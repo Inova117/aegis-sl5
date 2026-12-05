@@ -1,0 +1,109 @@
+import type {
+  AtomicClaimInput,
+  ClaimVerdict,
+  OperationalCapacity,
+  ThreatDossier,
+  VerifiedClaim,
+} from '../shared/types.js';
+import { getIntelCorpusStore } from '../intel/corpus.js';
+import { getArchitectureById } from '../engine/topology.js';
+import { buildMerkleTree } from './crypto.js';
+import { evaluateGate1SourceIntegrity } from './gates/g1Source.js';
+import { evaluateGate2TaxonomyAlignment } from './gates/g2Taxonomy.js';
+import { evaluateGate3TopologyReachability } from './gates/g3Topology.js';
+import { evaluateGate4ExfilPhysics } from './gates/g4Physics.js';
+import { evaluateGate5ProbabilityCalibration } from './gates/g5Calibration.js';
+import { evaluateGate6MerkleReceipt } from './gates/g6Merkle.js';
+
+export { verifyDossierIntegrity } from './integrity.js';
+
+export function verifyAtomicClaims(
+  claims: AtomicClaimInput[],
+  architectureId: string,
+  ocTier: OperationalCapacity,
+): {
+  verifiedClaims: VerifiedClaim[];
+  dossierMerkleRoot: string;
+  corpusMerkleRoot: string;
+  summary: ThreatDossier['summary'];
+} {
+  const corpus = getIntelCorpusStore();
+  const corpusMerkleRoot = corpus.getCorpusMerkleRoot();
+  const arch = getArchitectureById(architectureId);
+  const nodeIdSet = new Set(arch.nodes.map((n) => n.id));
+
+  let totalCitationsChecked = 0;
+  let totalCitationsValid = 0;
+
+  const preliminary = claims.map((claim) => {
+    const g1 = evaluateGate1SourceIntegrity(claim, corpus);
+    totalCitationsChecked += g1.citationsChecked;
+    totalCitationsValid += g1.citationsValid;
+
+    const g2 = evaluateGate2TaxonomyAlignment(claim, g1.resolvedEvidence, g1.resolvedLayers);
+    const g3 = evaluateGate3TopologyReachability(claim, arch, nodeIdSet);
+    const g4 = evaluateGate4ExfilPhysics(claim, arch);
+    const g5 = evaluateGate5ProbabilityCalibration(claim, ocTier);
+
+    const gates = [g1.gate, g2, g3, g4, g5];
+    const failedGates = gates.filter((g) => g.status === 'FAIL');
+    const warnGates = gates.filter((g) => g.status === 'WARN');
+    const applicableGates = gates.filter((g) => g.status !== 'NOT_APPLICABLE');
+
+    let verdict: ClaimVerdict = 'VERIFIED';
+    if (failedGates.length > 0) {
+      verdict = 'REJECTED';
+    } else if (warnGates.length > 0) {
+      verdict = 'PARTIAL';
+    }
+
+    const passWeight =
+      applicableGates.reduce((acc, g) => {
+        if (g.status === 'PASS') return acc + 1;
+        if (g.status === 'WARN') return acc + 0.6;
+        return acc;
+      }, 0) / Math.max(1, applicableGates.length);
+
+    const confidenceScore = Number(
+      (verdict === 'REJECTED' ? Math.min(0.25, passWeight * 0.4) : passWeight).toFixed(3),
+    );
+
+    const g6 = evaluateGate6MerkleReceipt(claim, verdict, gates, g1.resolvedEvidence, corpusMerkleRoot);
+
+    return {
+      claim,
+      verdict,
+      confidenceScore,
+      gates: [...gates, g6.gate],
+      resolvedEvidence: g1.resolvedEvidence,
+      leafHash: g6.leafHash,
+    };
+  });
+
+  const merkle = buildMerkleTree(preliminary.map((p) => p.leafHash));
+  const verifiedClaims: VerifiedClaim[] = preliminary.map((p, idx) => ({
+    ...p,
+    merkleProof: merkle.proofs[idx] ?? [],
+  }));
+
+  const verifiedCount = verifiedClaims.filter((c) => c.verdict === 'VERIFIED').length;
+  const partialCount = verifiedClaims.filter((c) => c.verdict === 'PARTIAL').length;
+  const rejectedCount = verifiedClaims.filter((c) => c.verdict === 'REJECTED').length;
+
+  return {
+    verifiedClaims,
+    dossierMerkleRoot: merkle.root,
+    corpusMerkleRoot,
+    summary: {
+      totalClaims: verifiedClaims.length,
+      verifiedCount,
+      partialCount,
+      rejectedCount,
+      verificationRate:
+        verifiedClaims.length > 0 ? Number(((verifiedCount / verifiedClaims.length) * 100).toFixed(1)) : 0,
+      hallucinationsBlocked: rejectedCount,
+      citationsChecked: totalCitationsChecked,
+      citationsValid: totalCitationsValid,
+    },
+  };
+}

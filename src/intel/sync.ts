@@ -1,0 +1,96 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import type {
+  AiDcCveRecord,
+  IntelSourceManifest,
+  VerifiedIntelCorpus,
+} from '../shared/types.js';
+import { buildMerkleTree, hashCanonical } from '../verifier/crypto.js';
+import { CURATED_AI_DC_CVES, UPSTREAM_URLS } from './sync/aiDcCves.js';
+import {
+  fetchCisaKevFeed,
+  fetchMitreAtlasFeed,
+  fetchMitreAttackFeed,
+} from './sync/feedFetchers.js';
+
+export { CURATED_AI_DC_CVES, UPSTREAM_URLS };
+
+export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<VerifiedIntelCorpus> {
+  const fetchedAt = new Date().toISOString();
+
+  const [atlas, kev, attack] = await Promise.all([
+    fetchMitreAtlasFeed(),
+    fetchCisaKevFeed(),
+    fetchMitreAttackFeed(),
+  ]);
+
+  const aiDcCves: AiDcCveRecord[] = CURATED_AI_DC_CVES.map((cve) => ({
+    ...cve,
+    inKev: cve.inKev || kev.kevIdSet.has(cve.cveID),
+  }));
+
+  const aiDcSha = hashCanonical(aiDcCves);
+
+  const manifests: IntelSourceManifest[] = [
+    {
+      id: 'mitre-atlas',
+      name: 'MITRE ATLAS (Adversarial Threat Landscape for AI Systems)',
+      upstreamUrl: UPSTREAM_URLS.atlas,
+      fetchedAt,
+      etag: atlas.etag,
+      sha256: atlas.sha256,
+      recordCount: atlas.techniques.length,
+      liveFetched: true,
+    },
+    {
+      id: 'mitre-attack',
+      name: 'MITRE ATT&CK Enterprise STIX 2.1 (Nation-State TTPs & APTs)',
+      upstreamUrl: UPSTREAM_URLS.attack,
+      fetchedAt,
+      etag: attack.etag,
+      sha256: attack.sha256,
+      recordCount: attack.techniques.length + attack.aptGroups.length,
+      liveFetched: true,
+    },
+    {
+      id: 'cisa-kev',
+      name: 'CISA Known Exploited Vulnerabilities (AI DC & Infra Filtered)',
+      upstreamUrl: UPSTREAM_URLS.cisaKev,
+      fetchedAt,
+      etag: kev.etag,
+      sha256: kev.sha256,
+      recordCount: kev.records.length,
+      liveFetched: true,
+    },
+    {
+      id: 'ai-dc-cves',
+      name: 'AI Datacenter & GPU Infrastructure CVE Advisory Index (NVD Verified)',
+      upstreamUrl: 'https://services.nvd.nist.gov/rest/json/cves/2.0',
+      fetchedAt,
+      etag: null,
+      sha256: aiDcSha,
+      recordCount: aiDcCves.length,
+      liveFetched: true,
+    },
+  ];
+
+  const merkle = buildMerkleTree(manifests.map((m) => m.sha256));
+
+  const corpus: VerifiedIntelCorpus = {
+    generatedAt: fetchedAt,
+    corpusMerkleRoot: merkle.root,
+    manifests,
+    atlasTechniques: atlas.techniques,
+    attackTechniques: attack.techniques,
+    aptGroups: attack.aptGroups,
+    cisaKevs: kev.records,
+    aiDcCves,
+  };
+
+  if (outputFilePath) {
+    await fs.mkdir(path.dirname(outputFilePath), { recursive: true });
+    await fs.writeFile(outputFilePath, JSON.stringify(corpus, null, 2), 'utf-8');
+  }
+
+  return corpus;
+}

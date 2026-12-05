@@ -17,6 +17,7 @@ import type {
   OperationalCapacity,
   OptimizationRequest,
   OptimizationResult,
+  RedTeamFuzzerReport,
   ResolvedEvidenceItem,
   SimulationRequest,
   SimulationResult,
@@ -88,6 +89,31 @@ export interface CorpusResponse {
   aptGroups?: AptGroupRecord[];
   cisaKevs?: CisaKevRecord[];
   aiDcCves?: AiDcCveRecord[];
+}
+
+export interface RedTeamBaselineSnapshot {
+  verifierRevision: string;
+  totalVectors: number;
+  adversarialTotal: number;
+  benignTotal: number;
+  confusionMatrix: {
+    truePositives: number;
+    falseNegatives: number;
+    trueNegatives: number;
+    falsePositives: number;
+  };
+  detectionRatePct: number;
+  detectionRateCi95: [number, number];
+  evasionRatePct: number;
+  deterministicEvasionRatePct: number;
+  falsePositiveRatePct: number;
+  falsePositiveRateCi95: [number, number];
+  f1Score: number;
+}
+
+export interface RedTeamApiResponse {
+  baseline: RedTeamBaselineSnapshot;
+  current: RedTeamFuzzerReport;
 }
 
 export interface BenchmarkApiResponse {
@@ -193,6 +219,7 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   benchmark: () => jsonFetch<BenchmarkApiResponse>('/api/benchmark'),
+  redteam: () => jsonFetch<RedTeamApiResponse>('/api/redteam'),
   runLiveBenchmark: (payload: {
     provider: 'openai' | 'anthropic' | 'gemini' | 'openrouter';
     apiKey?: string;

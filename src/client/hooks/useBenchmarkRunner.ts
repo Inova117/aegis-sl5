@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { BenchmarkReport } from '../../shared/types';
-import { api, type BenchmarkApiResponse } from '../api';
+import { api, type BenchmarkApiResponse, type RedTeamApiResponse } from '../api';
 
 export type LiveBenchProvider = 'openrouter' | 'openai' | 'anthropic' | 'gemini';
 
@@ -14,6 +14,7 @@ const DEFAULT_MODELS: Record<LiveBenchProvider, string> = {
 export function useBenchmarkRunner() {
   const [data, setData] = useState<BenchmarkApiResponse | null>(null);
   const [report, setReport] = useState<BenchmarkReport | null>(null);
+  const [redteam, setRedteam] = useState<RedTeamApiResponse | null>(null);
   const [loading, setLoading] = useState(false);
 
   const [liveProvider, setLiveProvider] = useState<LiveBenchProvider>('openrouter');
@@ -27,9 +28,10 @@ export function useBenchmarkRunner() {
     setLoading(true);
     setLiveError(null);
     try {
-      const res = await api.benchmark();
+      const [res, rt] = await Promise.all([api.benchmark(), api.redteam()]);
       setData(res);
       setReport(res.report);
+      setRedteam(rt);
     } finally {
       setLoading(false);
     }
@@ -65,6 +67,7 @@ export function useBenchmarkRunner() {
   return {
     data,
     report,
+    redteam,
     loading,
     liveProvider,
     selectProvider,

@@ -2,6 +2,7 @@ import React from 'react';
 import { Play, RefreshCw } from 'lucide-react';
 import { type LiveBenchProvider, useBenchmarkRunner } from '../hooks/useBenchmarkRunner';
 import { AblationCharts } from './benchmark/AblationCharts';
+import { RedTeamEvasionPanel } from './benchmark/RedTeamEvasionPanel';
 
 export const BenchmarkView: React.FC = () => {
   const bench = useBenchmarkRunner();
@@ -224,6 +225,8 @@ export const BenchmarkView: React.FC = () => {
               </table>
             </div>
           </div>
+
+          {bench.redteam && <RedTeamEvasionPanel redteam={bench.redteam} />}
         </>
       )}
     </div>

@@ -226,3 +226,50 @@ export async function fetchMitreAttackFeed(): Promise<{
   techniques.sort((a, b) => a.id.localeCompare(b.id));
   return { sha256: sha256Hex(resp.text), etag: resp.etag, techniques, aptGroups };
 }
+
+interface RawNvdResponse {
+  vulnerabilities?: Array<{
+    cve?: {
+      id?: string;
+      published?: string;
+      descriptions?: Array<{ lang?: string; value?: string }>;
+      metrics?: {
+        cvssMetricV31?: Array<{ cvssData?: { baseScore?: number } }>;
+      };
+    };
+  }>;
+}
+
+export interface NvdLiveVerification {
+  cveID: string;
+  published?: string;
+  nvdCvssScore?: number;
+  liveVerified: boolean;
+}
+
+/**
+ * Live-verifies curated AI Datacenter & GPU CVEs against NIST NVD API v2.0.
+ * Uses polite concurrency (2 reqs, 350ms spacing) to stay within public NVD rate limits.
+ */
+export async function verifyAiDcCvesAgainstNvd(cveIds: string[]): Promise<Map<string, NvdLiveVerification>> {
+  const results = new Map<string, NvdLiveVerification>();
+  for (const cveID of cveIds) {
+    try {
+      const url = `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${encodeURIComponent(cveID)}`;
+      const resp = await fetchWithTimeout(url, 12000);
+      const parsed = JSON.parse(resp.text) as RawNvdResponse;
+      const cve = parsed.vulnerabilities?.[0]?.cve;
+      const nvdCvssScore = cve?.metrics?.cvssMetricV31?.[0]?.cvssData?.baseScore;
+      results.set(cveID, {
+        cveID,
+        published: cve?.published,
+        nvdCvssScore,
+        liveVerified: Boolean(cve?.id),
+      });
+    } catch {
+      results.set(cveID, { cveID, liveVerified: false });
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return results;
+}

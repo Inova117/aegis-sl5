@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-05T02:03:49.203Z",
-  "corpusMerkleRoot": "d2d37726dcbb52d1e911435c7438ed16f79b4f182c22a17af2ba3837073d36fd",
+  "generatedAt": "2026-12-05T18:15:21.252Z",
+  "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
   "manifests": [
     {
       "id": "mitre-atlas",
       "name": "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
       "upstreamUrl": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml",
-      "fetchedAt": "2026-12-05T02:03:49.203Z",
+      "fetchedAt": "2026-12-05T18:15:21.252Z",
       "etag": "W/\"91a3fc0d5629ef7093e8f5ab43a6960af0edb4124416fa41e2687dfcbda29283\"",
       "sha256": "c9c23971d0db07e2782423d795a20e78d5c2c9bcdc78fc67e24530657daaec41",
       "recordCount": 170,
@@ -16,7 +16,7 @@
       "id": "mitre-attack",
       "name": "MITRE ATT&CK Enterprise STIX 2.1 (Nation-State TTPs & APTs)",
       "upstreamUrl": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json",
-      "fetchedAt": "2026-12-05T02:03:49.203Z",
+      "fetchedAt": "2026-12-05T18:15:21.252Z",
       "etag": "W/\"795cd6beeaa2ac642f40f99beffc58d0d72b6056eae8ceea7ad8e6cf557c59f5\"",
       "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
       "recordCount": 99,
@@ -26,7 +26,7 @@
       "id": "cisa-kev",
       "name": "CISA Known Exploited Vulnerabilities (AI DC & Infra Filtered)",
       "upstreamUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "fetchedAt": "2026-12-05T02:03:49.203Z",
+      "fetchedAt": "2026-12-05T18:15:21.252Z",
       "etag": "\"1d3986-661d3554f6fd8\"",
       "sha256": "ae395f250f83324e35fc64c4622d654a16646d6e0de9db652c7c74efc796d7e6",
       "recordCount": 260,
@@ -34,11 +34,11 @@
     },
     {
       "id": "ai-dc-cves",
-      "name": "AI Datacenter & GPU Infrastructure CVE Advisory Index (NVD Verified)",
+      "name": "AI Datacenter & GPU Infrastructure CVE Advisory Index (10/16 Live NVD 2.0 Verified)",
       "upstreamUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0",
-      "fetchedAt": "2026-12-05T02:03:49.203Z",
+      "fetchedAt": "2026-12-05T18:15:21.252Z",
       "etag": null,
-      "sha256": "8ff2960f81f365ff93d3e75cba89bbd66f8c90fb7ab7efd79eb697db5b967eb4",
+      "sha256": "b09e848a1c8465ec5cc5334d187a16241509e675cc04a9b13e2519ff9e44516e",
       "recordCount": 16,
       "liveFetched": true
     }
@@ -10367,7 +10367,7 @@
       "cveID": "CVE-2024-0074",
       "component": "NVIDIA Triton Inference Server",
       "vendor": "NVIDIA",
-      "cvssScore": 8.8,
+      "cvssScore": 7.1,
       "epssScore": 0.42,
       "inKev": false,
       "publishedYear": 2024,

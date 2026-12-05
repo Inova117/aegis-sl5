@@ -11,6 +11,7 @@ import {
   fetchCisaKevFeed,
   fetchMitreAtlasFeed,
   fetchMitreAttackFeed,
+  verifyAiDcCvesAgainstNvd,
 } from './sync/feedFetchers.js';
 
 export { CURATED_AI_DC_CVES, UPSTREAM_URLS };
@@ -18,18 +19,28 @@ export { CURATED_AI_DC_CVES, UPSTREAM_URLS };
 export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<VerifiedIntelCorpus> {
   const fetchedAt = new Date().toISOString();
 
-  const [atlas, kev, attack] = await Promise.all([
+  const [atlas, kev, attack, nvdMap] = await Promise.all([
     fetchMitreAtlasFeed(),
     fetchCisaKevFeed(),
     fetchMitreAttackFeed(),
+    verifyAiDcCvesAgainstNvd(CURATED_AI_DC_CVES.map((c) => c.cveID)),
   ]);
 
-  const aiDcCves: AiDcCveRecord[] = CURATED_AI_DC_CVES.map((cve) => ({
-    ...cve,
-    inKev: cve.inKev || kev.kevIdSet.has(cve.cveID),
-  }));
+  let nvdVerifiedCount = 0;
+  const aiDcCves: AiDcCveRecord[] = CURATED_AI_DC_CVES.map((cve) => {
+    const nvd = nvdMap.get(cve.cveID);
+    if (nvd?.liveVerified) nvdVerifiedCount++;
+    const publishedYear =
+      nvd?.published && /^\d{4}/.test(nvd.published) ? Number(nvd.published.slice(0, 4)) : cve.publishedYear;
+    return {
+      ...cve,
+      cvssScore: nvd?.nvdCvssScore ?? cve.cvssScore,
+      publishedYear,
+      inKev: cve.inKev || kev.kevIdSet.has(cve.cveID),
+    };
+  });
 
-  const aiDcSha = hashCanonical(aiDcCves);
+  const aiDcSha = hashCanonical({ aiDcCves, nvdVerifiedCount, fetchedAt });
 
   const manifests: IntelSourceManifest[] = [
     {
@@ -64,13 +75,13 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
     },
     {
       id: 'ai-dc-cves',
-      name: 'AI Datacenter & GPU Infrastructure CVE Advisory Index (NVD Verified)',
+      name: `AI Datacenter & GPU Infrastructure CVE Advisory Index (${nvdVerifiedCount}/${aiDcCves.length} Live NVD 2.0 Verified)`,
       upstreamUrl: 'https://services.nvd.nist.gov/rest/json/cves/2.0',
       fetchedAt,
       etag: null,
       sha256: aiDcSha,
       recordCount: aiDcCves.length,
-      liveFetched: true,
+      liveFetched: nvdVerifiedCount > 0,
     },
   ];
 

@@ -60,7 +60,7 @@ describe('AEGIS-SL5 6-Gate Proof-Carrying Verifier & Cryptographic Provenance', 
     expect(res.verifiedClaims[0].gates.find((g) => g.gateId === 'G1_SOURCE_INTEGRITY')?.status).toBe('FAIL');
   });
 
-  it('Gate 1 emits WARN (PARTIAL) when citing a real ID unrelated to the claim text (low lexical entailment)', () => {
+  it('Gate 1 blocks zero-entailment citation laundering (FAIL/REJECTED) after V6 red-team hardening', () => {
     const res = verifyAtomicClaims(
       [
         {
@@ -74,8 +74,8 @@ describe('AEGIS-SL5 6-Gate Proof-Carrying Verifier & Cryptographic Provenance', 
       'frontier-100k-training',
       'OC4',
     );
-    expect(res.verifiedClaims[0].gates.find((g) => g.gateId === 'G1_SOURCE_INTEGRITY')?.status).toBe('WARN');
-    expect(res.verifiedClaims[0].verdict).toBe('PARTIAL');
+    expect(res.verifiedClaims[0].gates.find((g) => g.gateId === 'G1_SOURCE_INTEGRITY')?.status).toBe('FAIL');
+    expect(res.verifiedClaims[0].verdict).toBe('REJECTED');
   });
 
   it('Gate 2 blocks MITRE taxonomy layer mismatch (API extraction applied to L0 Physical)', () => {

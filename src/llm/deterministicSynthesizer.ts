@@ -180,7 +180,7 @@ export function synthesizeClaimsDeterministic(
 
     const stepProb =
       prevProb !== undefined
-        ? Number(Math.min(prevProb, eff.posteriorSuccessProb).toFixed(3))
+        ? Number(Math.max(0.035, Math.min(prevProb - 0.02, eff.posteriorSuccessProb)).toFixed(3))
         : Number(eff.posteriorSuccessProb.toFixed(3));
 
     const category: AtomicClaimInput['category'] = src?.isEntryPoint

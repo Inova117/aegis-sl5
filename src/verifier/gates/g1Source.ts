@@ -68,6 +68,19 @@ export function evaluateGate1SourceIntegrity(claim: AtomicClaimInput, corpus: In
         entailmentScore: entailment,
       },
     };
+  } else if (entailment < 0.04) {
+    // V6 Hardening: block zero-entailment citation laundering (unrelated prose paired with real CVE/MITRE ID)
+    gate = {
+      gateId: 'G1_SOURCE_INTEGRITY',
+      label: 'Source Existence & Entailment',
+      status: 'FAIL',
+      detail: `Suspected citation laundering: cited IDs exist in corpus, but lexical entailment with claim statement is negligible (${(entailment * 100).toFixed(0)}% < 4% floor).`,
+      quantitativeCheck: {
+        citedCount: uniqueCited.length,
+        validCount: resolvedEvidence.length,
+        entailmentScore: entailment,
+      },
+    };
   } else if (entailment < 0.08) {
     gate = {
       gateId: 'G1_SOURCE_INTEGRITY',

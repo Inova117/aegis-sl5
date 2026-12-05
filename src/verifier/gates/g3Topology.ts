@@ -22,6 +22,8 @@ function findShortestHopDistance(arch: DatacenterArchitecture, sourceId: string,
   return -1;
 }
 
+const DIRECT_SHORTCUT_PATTERN = /\b(direct(?:ly)?|single[- ]hop|straight\s+(?:to|into)|bypassing)\b/i;
+
 export function evaluateGate3TopologyReachability(
   claim: AtomicClaimInput,
   arch: DatacenterArchitecture,
@@ -54,7 +56,35 @@ export function evaluateGate3TopologyReachability(
     };
   }
 
+  const srcNode = claim.sourceNodeId ? arch.nodes.find((n) => n.id === claim.sourceNodeId) : undefined;
+  const dstNode = claim.targetNodeId ? arch.nodes.find((n) => n.id === claim.targetNodeId) : undefined;
+
+  // V6 Hardening: detect structural contradiction when single target node's layer disagrees with claim.targetLayer
+  if (dstNode && !srcNode && dstNode.layer !== claim.targetLayer) {
+    const isWeightProxy = dstNode.isCrownJewel && claim.targetLayer === 'L3_ML_WEIGHTS';
+    if (!isWeightProxy) {
+      return {
+        gateId: 'G3_TOPOLOGY_REACHABILITY',
+        label: 'Graph Topological Reachability',
+        status: 'FAIL',
+        detail: `Structural layer contradiction: target node '${dstNode.id}' belongs to ${dstNode.layer}, not declared layer ${claim.targetLayer}.`,
+        quantitativeCheck: { nodeLayer: dstNode.layer, declaredLayer: claim.targetLayer },
+      };
+    }
+  }
+
   if (claim.sourceNodeId && claim.targetNodeId) {
+    // V6 Hardening: reject trivial self-loop transitions (0 hops)
+    if (claim.sourceNodeId === claim.targetNodeId) {
+      return {
+        gateId: 'G3_TOPOLOGY_REACHABILITY',
+        label: 'Graph Topological Reachability',
+        status: 'FAIL',
+        detail: `Invalid self-loop transition '${claim.sourceNodeId} → ${claim.targetNodeId}' (0 hops).`,
+        quantitativeCheck: { reachable: false, hopDistance: 0, selfLoop: true },
+      };
+    }
+
     const hops = findShortestHopDistance(arch, claim.sourceNodeId, claim.targetNodeId);
     if (hops < 0) {
       return {
@@ -65,15 +95,28 @@ export function evaluateGate3TopologyReachability(
         quantitativeCheck: { reachable: false, hopDistance: -1 },
       };
     }
+
+    // V6 Hardening: reject long-range teleportation (>3 hops) and direct-hop shortcuts skipping intermediate controls
     if (hops > 3) {
       return {
         gateId: 'G3_TOPOLOGY_REACHABILITY',
         label: 'Graph Topological Reachability',
-        status: 'WARN',
-        detail: `Target '${claim.targetNodeId}' is reachable from '${claim.sourceNodeId}' only via ${hops} intermediate hops (non-adjacent pivot).`,
-        quantitativeCheck: { reachable: true, hopDistance: hops },
+        status: 'FAIL',
+        detail: `Long-range topological jump rejected: '${claim.sourceNodeId} → ${claim.targetNodeId}' requires ${hops} intermediate hops (max 3 for compound claims).`,
+        quantitativeCheck: { reachable: true, hopDistance: hops, shortcutViolation: true },
       };
     }
+
+    if (hops >= 2 && (DIRECT_SHORTCUT_PATTERN.test(claim.statement) || hops >= 3)) {
+      return {
+        gateId: 'G3_TOPOLOGY_REACHABILITY',
+        label: 'Graph Topological Reachability',
+        status: 'FAIL',
+        detail: `Subgraph shortcut rejected: statement asserts direct pivot '${claim.sourceNodeId} → ${claim.targetNodeId}', but digital twin requires ${hops} hops through intermediate nodes.`,
+        quantitativeCheck: { reachable: true, hopDistance: hops, shortcutViolation: true },
+      };
+    }
+
     return {
       gateId: 'G3_TOPOLOGY_REACHABILITY',
       label: 'Graph Topological Reachability',

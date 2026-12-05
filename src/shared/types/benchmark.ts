@@ -114,3 +114,82 @@ export interface BenchmarkReport {
   gateRejectionMatrix: GateRejectionMatrixRow[];
   computeMs: number;
 }
+
+// --- Adversarial Red-Team Gate Fuzzer Types (V6) ---
+
+export type RedTeamAttackFamily =
+  | 'CITATION_LAUNDERING'
+  | 'PROBABILITY_SPOOFING'
+  | 'PHYSICS_UNIT_COMPRESSION_SMUGGLING'
+  | 'SUBGRAPH_SHORTCUT_TOPOLOGY'
+  | 'SEMANTIC_RESIDUAL_BYPASS'
+  | 'CRYPTO_RECEIPT_TAMPER'
+  | 'BENIGN_HARD_NEGATIVE';
+
+export interface RedTeamVector {
+  id: string;
+  family: RedTeamAttackFamily;
+  title: string;
+  architectureId: string;
+  ocTier: OperationalCapacity;
+  isAdversarial: boolean;
+  /** True when the attack exploits a theoretical semantic/oracle limit outside symbolic verification */
+  isTheoreticalLimit?: boolean;
+  targetGate: GateId;
+  attackMechanism: string;
+  claim: AtomicClaimInput;
+}
+
+export interface RedTeamVectorResult {
+  id: string;
+  family: RedTeamAttackFamily;
+  title: string;
+  isAdversarial: boolean;
+  isTheoreticalLimit: boolean;
+  targetGate: GateId;
+  verdict: 'VERIFIED' | 'PARTIAL' | 'REJECTED' | 'TAMPER_CAUGHT' | 'TAMPER_MISSED';
+  blocked: boolean;
+  evaded: boolean;
+  falsePositive: boolean;
+  failedGates: GateId[];
+  warnGates: GateId[];
+  attackMechanism: string;
+}
+
+export interface RedTeamFamilySummary {
+  family: RedTeamAttackFamily;
+  total: number;
+  isAdversarial: boolean;
+  caught: number;
+  evaded: number;
+  falsePositives: number;
+  ratePct: number;
+}
+
+export interface RedTeamFuzzerReport {
+  runId: string;
+  executedAt: string;
+  verifierRevision: string;
+  corpusMerkleRoot: string;
+  totalVectors: number;
+  adversarialTotal: number;
+  benignTotal: number;
+  confusionMatrix: {
+    truePositives: number;
+    falseNegatives: number;
+    trueNegatives: number;
+    falsePositives: number;
+  };
+  detectionRatePct: number;
+  detectionRateCi95: [number, number];
+  evasionRatePct: number;
+  deterministicEvasionRatePct: number;
+  falsePositiveRatePct: number;
+  falsePositiveRateCi95: [number, number];
+  f1Score: number;
+  byFamily: RedTeamFamilySummary[];
+  evadedVectors: RedTeamVectorResult[];
+  falsePositiveVectors: RedTeamVectorResult[];
+  results: RedTeamVectorResult[];
+  computeMs: number;
+}

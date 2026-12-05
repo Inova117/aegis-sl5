@@ -18,6 +18,8 @@
     "sync:intel": "tsx scripts/sync-intel.ts",
     "benchmark": "tsx scripts/run-benchmark.ts",
     "benchmark:llm": "tsx scripts/run-benchmark.ts",
+    "redteam:gates": "tsx scripts/redteam-gates.ts",
+    "reproduce:paper": "tsx scripts/reproduce-paper.ts",
     "verify:receipt": "tsx scripts/verify-receipt.ts"
   },
   "dependencies": {

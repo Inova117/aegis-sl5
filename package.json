@@ -1,0 +1,47 @@
+{
+  "name": "aegis-sl5",
+  "version": "1.0.0",
+  "description": "AEGIS-SL5: Verifiable Neuro-Symbolic Threat Intelligence & Probabilistic Attack-Graph Engine for Frontier AI Data Centers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server/index.ts & vite",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:client": "vite",
+    "build": "tsc --noEmit && vite build && esbuild src/server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/server/index.mjs",
+    "start": "NODE_ENV=production node dist/server/index.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:smoke": "tsx scripts/smoke-test.ts",
+    "lint": "biome lint src scripts tests vite.config.ts vitest.config.ts",
+    "typecheck": "tsc --noEmit",
+    "sync:intel": "tsx scripts/sync-intel.ts",
+    "benchmark": "tsx scripts/run-benchmark.ts",
+    "benchmark:llm": "tsx scripts/run-benchmark.ts",
+    "verify:receipt": "tsx scripts/verify-receipt.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "hono": "^4.7.6",
+    "js-yaml": "^4.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "esbuild": "^0.25.12",
+    "tailwindcss": "^4.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.3",
+    "vitest": "^3.1.2"
+  }
+}

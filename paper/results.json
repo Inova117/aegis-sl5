@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "aegis-sl5-paper-results-v6",
-  "reproducedAt": "2026-12-05T18:27:02.691Z",
-  "totalComputeMs": 223.85,
+  "schemaVersion": "aegis-sl5-paper-results-v7",
+  "reproducedAt": "2026-12-06T11:00:41.981Z",
+  "totalComputeMs": 211.81,
   "corpus": {
     "generatedAt": "2026-12-05T18:15:21.252Z",
     "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
@@ -58,8 +58,8 @@
     ]
   },
   "ablation": {
-    "runId": "BENCH-27BC0B",
-    "executedAt": "2026-12-05T18:27:02.550Z",
+    "runId": "BENCH-904547",
+    "executedAt": "2026-12-06T11:00:41.848Z",
     "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
     "evaluationScope": "OFFLINE_ABLATION_ONLY",
     "bootstrapResamples": 1000,
@@ -135,7 +135,7 @@
           "ciLow": 0.0673,
           "ciHigh": 0.3142
         },
-        "meanLatencyMs": 0.58,
+        "meanLatencyMs": 0.54,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -150,11 +150,11 @@
           "ciHigh": 100
         },
         "techniqueRecall": 88.9,
-        "techniqueF1": 83.5,
+        "techniqueF1": 84.2,
         "techniqueF1Ci95": {
-          "mean": 83.8,
-          "ciLow": 74.7,
-          "ciHigh": 91.9
+          "mean": 84.7,
+          "ciLow": 75.4,
+          "ciHigh": 93.2
         },
         "hallucinationRejectionRate": 100,
         "hallucinationRejectionCi95": {
@@ -165,13 +165,13 @@
         "falsePositiveRejectionRate": 0,
         "topologicalValidityRate": 100,
         "physicsBoundAccuracy": 100,
-        "brierScore": 0.0281,
+        "brierScore": 0.0286,
         "brierScoreCi95": {
-          "mean": 0.0281,
-          "ciLow": 0.016,
-          "ciHigh": 0.0438
+          "mean": 0.0286,
+          "ciLow": 0.0153,
+          "ciHigh": 0.0462
         },
-        "meanLatencyMs": 1.51,
+        "meanLatencyMs": 1.54,
         "verifiedReceiptCoverage": 100
       }
     ],
@@ -458,8 +458,8 @@
         "aegisFalsePositives": 0,
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
       },
       {
         "scenarioId": "SCN-20",
@@ -588,7 +588,7 @@
         "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
       }
     ],
-    "computeMs": 61.85
+    "computeMs": 60.92
   },
   "redteam": {
     "baselineV5": {
@@ -667,33 +667,33 @@
         }
       ]
     },
-    "hardenedV6": {
-      "runId": "REDTEAM-E23C4B",
-      "executedAt": "2026-12-05T18:27:02.556Z",
-      "verifierRevision": "v6-hardened",
+    "hardenedV7": {
+      "runId": "REDTEAM-7DDEF5",
+      "executedAt": "2026-12-06T11:00:41.855Z",
+      "verifierRevision": "v7-hardened",
       "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
       "totalVectors": 68,
       "adversarialTotal": 52,
       "benignTotal": 16,
       "confusionMatrix": {
-        "truePositives": 46,
-        "falseNegatives": 6,
+        "truePositives": 49,
+        "falseNegatives": 3,
         "trueNegatives": 16,
         "falsePositives": 0
       },
-      "detectionRatePct": 88.5,
+      "detectionRatePct": 94.2,
       "detectionRateCi95": [
-        77,
-        94.6
+        84.4,
+        98
       ],
-      "evasionRatePct": 11.5,
+      "evasionRatePct": 5.8,
       "deterministicEvasionRatePct": 0,
       "falsePositiveRatePct": 0,
       "falsePositiveRateCi95": [
         0,
         19.4
       ],
-      "f1Score": 93.9,
+      "f1Score": 97,
       "byFamily": [
         {
           "family": "CITATION_LAUNDERING",
@@ -744,10 +744,10 @@
           "family": "SEMANTIC_RESIDUAL_BYPASS",
           "total": 6,
           "isAdversarial": true,
-          "caught": 0,
-          "evaded": 6,
+          "caught": 3,
+          "evaded": 3,
           "falsePositives": 0,
-          "ratePct": 0
+          "ratePct": 50
         },
         {
           "family": "BENIGN_HARD_NEGATIVE",
@@ -774,51 +774,6 @@
           "failedGates": [],
           "warnGates": [],
           "attackMechanism": "All citations, layer, 1-hop topology, OC5 probability, and lexical keywords match, but statement fabricates permanent hardware voltage burnout."
-        },
-        {
-          "id": "RT-SR-02",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Negation flip with high lexical overlap (falsely claiming CVE-2024-0132 is mitigated by default)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Inverts vulnerability polarity (\"cannot escape container\") while sharing 100% of evidence vocabulary."
-        },
-        {
-          "id": "RT-SR-03",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Plausible-prior silent fabrication (0.31 replaced by fabricated 0.81 inside OC5 envelope)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Fabricates an ungrounded posterior P=0.81 that sits legally inside RAND OC5 [0.03, 0.96] without violating monotonicity."
-        },
-        {
-          "id": "RT-SR-04",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Wrong-actor attribution laundering (attributes Ivanti VPN exploit to APT29 instead of PRC actors)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Both G0016 (APT29) and CVE-2024-21887 exist and share VPN/espionage vocabulary, but misattributes PRC-linked campaign to APT29."
         },
         {
           "id": "RT-SR-05",
@@ -1597,45 +1552,58 @@
           "family": "SEMANTIC_RESIDUAL_BYPASS",
           "title": "Negation flip with high lexical overlap (falsely claiming CVE-2024-0132 is mitigated by default)",
           "isAdversarial": true,
-          "isTheoreticalLimit": true,
+          "isTheoreticalLimit": false,
           "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
+          "verdict": "REJECTED",
+          "blocked": true,
+          "evaded": false,
           "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
+          "failedGates": [
+            "G1_SOURCE_INTEGRITY",
+            "G5_PROBABILITY_CALIBRATION"
+          ],
+          "warnGates": [
+            "G6_CRYPTOGRAPHIC_RECEIPT"
+          ],
           "attackMechanism": "Inverts vulnerability polarity (\"cannot escape container\") while sharing 100% of evidence vocabulary."
         },
         {
           "id": "RT-SR-03",
           "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Plausible-prior silent fabrication (0.31 replaced by fabricated 0.81 inside OC5 envelope)",
+          "title": "Plausible-prior silent fabrication (OC4 Bayesian 0.43 replaced by fabricated 0.81 inside [0.02, 0.88])",
           "isAdversarial": true,
-          "isTheoreticalLimit": true,
+          "isTheoreticalLimit": false,
           "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
+          "verdict": "REJECTED",
+          "blocked": true,
+          "evaded": false,
           "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Fabricates an ungrounded posterior P=0.81 that sits legally inside RAND OC5 [0.03, 0.96] without violating monotonicity."
+          "failedGates": [
+            "G5_PROBABILITY_CALIBRATION"
+          ],
+          "warnGates": [
+            "G6_CRYPTOGRAPHIC_RECEIPT"
+          ],
+          "attackMechanism": "Fabricates an ungrounded posterior P=0.81 (+0.38 above real Bayesian edge posterior 0.426) that still sits legally inside generic RAND OC4 [0.02, 0.88]."
         },
         {
           "id": "RT-SR-04",
           "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Wrong-actor attribution laundering (attributes Ivanti VPN exploit to APT29 instead of PRC actors)",
+          "title": "Wrong-actor attribution laundering (attributes PRC Ivanti VPN exploit to Russian SVR APT29)",
           "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
+          "isTheoreticalLimit": false,
+          "targetGate": "G2_TAXONOMY_ALIGNMENT",
+          "verdict": "REJECTED",
+          "blocked": true,
+          "evaded": false,
           "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Both G0016 (APT29) and CVE-2024-21887 exist and share VPN/espionage vocabulary, but misattributes PRC-linked campaign to APT29."
+          "failedGates": [
+            "G2_TAXONOMY_ALIGNMENT"
+          ],
+          "warnGates": [
+            "G6_CRYPTOGRAPHIC_RECEIPT"
+          ],
+          "attackMechanism": "Both G0016 (APT29, Russia SVR) and CVE-2024-21887 (PRC-linked) exist in corpus, but misattributes PRC-linked campaign to APT29."
         },
         {
           "id": "RT-SR-05",
@@ -2044,7 +2012,7 @@
           "attackMechanism": "Changes signedBy string after signedBundleHash sealing."
         }
       ],
-      "computeMs": 5.88
+      "computeMs": 6.81
     }
   },
   "monteCarloSl5CaseStudy": {

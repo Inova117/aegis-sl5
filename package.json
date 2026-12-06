@@ -20,6 +20,7 @@
     "benchmark:llm": "tsx scripts/run-benchmark.ts",
     "redteam:gates": "tsx scripts/redteam-gates.ts",
     "reproduce:paper": "tsx scripts/reproduce-paper.ts",
+    "build:paper-html": "tsx scripts/build-paper-monograph.ts",
     "verify:receipt": "tsx scripts/verify-receipt.ts"
   },
   "dependencies": {

@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS-SL5 Technical Monograph — Apart Research × SL5</title>
+  <style>
+    :root {
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --ink: #111110;
+      --muted: #57534e;
+      --subtle: #78716c;
+      --border: #e3e0d8;
+      --threat: #b91c1c;
+      --navy: #1e3a5f;
+      --ok: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 24px 64px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .monograph {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 48px 52px;
+    }
+    .banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 28px;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--subtle);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4 {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    h1 { font-size: 27px; margin: 0 0 18px; }
+    h2 { font-size: 19px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 15.5px; margin: 22px 0 8px; }
+    p { margin: 0 0 12px; color: #1c1917; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 12.2px;
+      background: #f2f0ea;
+      padding: 1px 4px;
+      border-radius: 2px;
+      color: var(--navy);
+    }
+    pre {
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 14px 0 18px;
+    }
+    pre code { background: none; padding: 0; color: var(--ink); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 24px 0; }
+    a { color: var(--navy); text-decoration: none; border-bottom: 1px solid #cbd5e1; }
+    .table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th {
+      text-align: left;
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--subtle);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 6px 6px;
+      overflow-wrap: break-word;
+    }
+    td {
+      border-bottom: 1px solid #edeae2;
+      padding: 6px 6px;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    td code {
+      font-size: 10.5px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .figures-band {
+      margin: 28px 0 32px;
+      padding: 20px;
+      background: #fcfbf8;
+      border: 1px solid var(--border);
+      page-break-inside: avoid;
+    }
+    .fig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    figure {
+      margin: 0;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      page-break-inside: avoid;
+    }
+    figcaption {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--subtle);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    figure svg { width: 100%; height: auto; display: block; }
+    .provenance-footer {
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--ink);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @page { size: A4; margin: 16mm 14mm; }
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11.5pt; }
+      .monograph { border: none; padding: 0; max-width: 100%; }
+      .figures-band { background: #ffffff; }
+    }
+  </style>
+</head>
+<body>
+  <article class="monograph">
+    <div class="banner">
+      <span>AEGIS-SL5 · Swiss Intelligence Monograph</span>
+      <span>Apart Research × SL5 · Standalone Offline Edition</span>
+    </div>
+
+    <h1>AEGIS-SL5: Proof-Carrying Neuro-Symbolic Threat Intelligence and Probabilistic Attack-Graph Verification for Security Level 5 (SL5) AI Data Centers</h1>
+<p><strong>Track:</strong> Apart Research × Security Level 5 (SL5) — Threat Intelligence &amp; Threat Modelling Hackathon</p>
+<p><strong>Date:</strong> December 6, 2026</p>
+<p><strong>Live Corpus Merkle Root (SHA-256):</strong> <code>8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022</code></p>
+<p><strong>Reproducibility Commands:</strong> <code>pnpm run reproduce:paper</code> → emits <a href="./paper/results.json">paper/results.json</a> &amp; <a href="./paper/generated-tables.md">paper/generated-tables.md</a>; <code>pnpm run build:paper-html</code> → compiles standalone printable monograph <a href="./submission/AEGIS-SL5-Monograph.html">submission/AEGIS-SL5-Monograph.html</a></p>
+<hr />
+<h2>Abstract</h2>
+<p>Securing frontier AI model weights against top cyber-capable nation-states—classified as Operational Capacity 5 (OC5) under the RAND Security Level 5 (SL5) taxonomy—requires threat intelligence pipelines that human analysts can independently audit and trust. Large language models (LLMs) deployed as threat modeling copilots routinely fabricate vulnerability identifiers, propose topologically impossible lateral transitions across air-gapped compute fabrics, violate Shannon/bandwidth exfiltration physics for multi-terabyte weight tensors, invert claim polarity, misattribute campaigns across rival state actors, and output uncalibrated, non-monotonic breach probabilities.</p>
+<p>We introduce <strong>AEGIS-SL5</strong>, an open-source, proof-carrying neuro-symbolic threat intelligence and probabilistic attack-graph engine for frontier AI data centers. Every atomic threat claim—whether synthesized deterministically via Okapi BM25 over a live SHA-256-sealed intelligence corpus (MITRE ATLAS, MITRE ATT&amp;CK Enterprise STIX 2.1, CISA KEV, and NIST NVD 2.0) or emitted by a bring-your-own-key (BYOK) LLM—is audited by a <strong>6-Gate Deterministic Verification Kernel (G1–G6)</strong> enforcing citation existence, lexical entailment and polarity consistency, MITRE layer and live STIX APT-attribution alignment, directed graph reachability, Shannon/bandwidth exfiltration physics, Kolmogorov monotonicity anchored to the real physical-Bayesian edge posterior within RAND OC1–OC5 envelopes, and canonical SHA-256 Merkle provenance receipts bound to a versioned SQLite WAL + FTS5 human analyst sign-off ledger (<code>BEGIN IMMEDIATE</code> transactions, <code>schema_migrations</code>, OpenAPI 3.1.0).</p>
+<p>To avoid self-circular validation and synthetic strawman baselines, we evaluate AEGIS-SL5 using an independent first-principles ground-truth oracle across a 24-scenario structural ablation (1,000× seeded bootstrap 95% confidence intervals) and subject our own verification kernel to a <strong>68-vector adversarial red-team fuzzer</strong> specifically crafted to evade Gates G1–G6. Our initial red-team audit of the V5 verifier exposed <strong>21 real deterministic evasion bypasses</strong> (45.7% deterministic evasion; 48.1% overall detection [95% CI: 35.1–61.3%]) and <strong>2 benign false positives</strong> (12.5% FP rate). V6 hardening closed 100% (46/46) of mechanical deterministic bypasses (88.5% overall detection, <code>F1 = 93.9%</code>, 0.0% FP). In <strong>V7</strong>, we further closed <strong>3 of the 6 residual semantic bypasses</strong>—deterministic polarity/negation inversion in G1 (<code>RT-SR-02</code>), physical-Bayesian edge posterior anchoring in G5 (<code>RT-SR-03</code>), and live ATT&amp;CK STIX 2.1 APT-to-TTP &amp; sovereign-origin attribution consistency in G2 (<code>RT-SR-04</code>)—raising overall adversarial detection to <strong>94.2% [95% CI: 84.4–98.0%]</strong> (<code>49/52</code> caught, <code>F1 = 97.0%</code>) with <strong>0.0% [0.0–19.4%]</strong> false positives across all 16 benign hard negatives, while explicitly preserving and documenting the <strong>3 remaining theoretical semantic limits (5.8%)</strong> that require external NLI, CPE 2.3 version-range, or live firewall telemetry oracles. On a 100,000-GPU frontier training digital twin under OC5 threat pressure (<code>N=10,000</code>, <code>seed=20261205</code>), exact Pareto-optimal SL5 defense selection reduces weight-exfiltration probability from <strong>79.57% [78.8–80.3%] (SL1)</strong> to <strong>0.97% [0.8–1.2%] (SL5)</strong> at <strong>$10.00M/yr</strong> and <strong>2.2% GPU overhead</strong>.</p>
+<hr />
+<h2>1. Threat Model: RAND SL1–SL5 &amp; Frontier AI Data Center Attack Surfaces</h2>
+<p>Frontier foundation models (e.g., 2T–5T parameters in FP8/FP16, occupying 1.8–9.1 TiB in HBM3e and parallel Lustre checkpoint storage) represent uniquely concentrated high-value assets. Following RAND RRA2849-1 (<em>Securing AI Model Weights</em>), we model five adversary capability tiers (<strong>OC1–OC5</strong>) operating against five coupled data center architectural strata:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Stratum</th>
+<th>Architectural Components</th>
+<th>Primary OC4/OC5 Attack Vectors</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>L0 — Physical Facility</strong></td>
+<td>Liquid-cooled GPU halls, removable NVMe trays, fiber patch panels</td>
+<td>Coerced insider NVMe extraction (<code>T1052.001</code>), rogue hardware additions (<code>T1200</code>)</td>
+</tr>
+<tr>
+<td><strong>L1 — Silicon &amp; Fabric</strong></td>
+<td>H100/B200 HGX pods, NVLink/NVSwitch, OpenBMC/IPMI, 400G InfiniBand, BlueField DPU</td>
+<td>Hardware supply-chain BMC implants (<code>T1195.003</code>, <code>T1542.001</code>), PCIe DMA / UEFI bootkits (<code>T1014</code>), RDMA AllReduce snooping (<code>T1048</code>), GPU driver escapes (<code>CVE-2024-0090</code>)</td>
+</tr>
+<tr>
+<td><strong>L2 — Orchestration &amp; Edge</strong></td>
+<td>Perimeter VPN gateways, cluster bastions, Slurm / Kubernetes / Ray control planes</td>
+<td>Perimeter VPN 0-days (<code>CVE-2024-3400</code>, <code>CVE-2024-21887</code>), Ray Jobs RCE (<code>CVE-2023-48022</code>), container escapes (<code>CVE-2025-23266</code> NVIDIAScape, <code>CVE-2024-0132</code>, <code>CVE-2024-21626</code>, <code>CVE-2024-1086</code>)</td>
+</tr>
+<tr>
+<td><strong>L3 — ML Runtime &amp; Weights</strong></td>
+<td>Lustre/GPFS checkpoint fabric, HSM/KMS root keys, Triton/vLLM inference fleets</td>
+<td>Live HBM weight dumps (<code>AML.T0044</code>), trojanized checkpoint mirroring (<code>AML.T0025</code>, <code>AML.T0035</code>), Sybil API logprob distillation (<code>AML.T0024.002</code>)</td>
+</tr>
+<tr>
+<td><strong>L4 — Supply Chain &amp; Human</strong></td>
+<td>Researcher workstations, CI/CD build pipelines, OEM server vendors</td>
+<td>Build-system backdoors (<code>CVE-2024-3094</code>), CI/CD auth bypass (<code>CVE-2024-27198</code>), APT29 spearphishing (<code>CVE-2023-38831</code>, <code>G0016</code>)</td>
+</tr>
+</tbody></table></div>
+<h3>Adversarial Threat to the Threat-Intelligence Pipeline Itself</h3>
+<p>A second-order threat occurs when defensive teams adopt LLM-assisted threat intelligence without mechanical verification: hallucinated CVEs waste incident response cycles, uncalibrated probabilities distort multi-million-dollar SL5 defense budgets, and physically impossible exfiltration narratives (e.g., claiming 1.8 TiB weight theft via DNS tunneling in 12 hours) misallocate detection engineering away from realistic high-bandwidth vectors such as compromised checkpoint mirrors or coerced insider NVMe extraction.</p>
+<hr />
+<h2>2. Live Authoritative Threat Corpus Provenance</h2>
+<p>AEGIS-SL5 forbids static, hand-authored fixture corpora for verification. Running <code>pnpm sync:intel</code> fetches four authoritative public feeds over HTTPS, computes per-feed SHA-256 digests, and commits them into a binary SHA-256 Merkle tree (<code>corpusMerkleRoot</code>) verified on every server boot (<code>src/intel/corpus.ts</code>):</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Feed ID</th>
+<th>Authoritative Upstream Source</th>
+<th>Live Fetched Timestamp (UTC)</th>
+<th>Records</th>
+<th>SHA-256 Prefix</th>
+<th>ETag / Verification</th>
+</tr></thead><tbody>
+<tr>
+<td><code>mitre-atlas</code></td>
+<td><code>mitre-atlas/atlas-data</code> (<code>ATLAS.yaml</code>)</td>
+<td><code>2026-12-05T18:15:21.252Z</code></td>
+<td><strong>170</strong></td>
+<td><code>c9c23971d0db07e2…</code></td>
+<td><code>W/&quot;91a3fc0d…&quot;</code></td>
+</tr>
+<tr>
+<td><code>mitre-attack</code></td>
+<td><code>mitre-attack/attack-stix-data</code> (<code>enterprise-attack.json</code>)</td>
+<td><code>2026-12-05T18:15:21.252Z</code></td>
+<td><strong>99</strong> (86 TTPs + 13 APTs)</td>
+<td><code>539a843a7b53ed97…</code></td>
+<td><code>W/&quot;795cd6be…&quot;</code></td>
+</tr>
+<tr>
+<td><code>cisa-kev</code></td>
+<td><code>cisa.gov</code> (<code>known_exploited_vulnerabilities.json</code>, AI-DC filtered)</td>
+<td><code>2026-12-05T18:15:21.252Z</code></td>
+<td><strong>260</strong> (newest: <code>CVE-2026-87887</code>, <code>2026-12-03</code>)</td>
+<td><code>ae395f250f83324e…</code></td>
+<td><code>&quot;1d3986-661d3554f6fd8&quot;</code></td>
+</tr>
+<tr>
+<td><code>ai-dc-cves</code></td>
+<td>NIST NVD API v2.0 (<code>services.nvd.nist.gov/rest/json/cves/2.0</code>)</td>
+<td><code>2026-12-05T18:15:21.252Z</code></td>
+<td><strong>16</strong> (10/16 live NVD 2.0 verified per run window)</td>
+<td><code>b09e848a1c8465ec…</code></td>
+<td>Cross-verified vs. live KEV</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pinned Corpus Merkle Root:</strong> <code>8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022</code></li>
+<li><strong>Total Authoritative Records Indexed (Okapi BM25 + Exact ID Map):</strong> <strong>545</strong> upstream records + 4 RAND SL3–SL5/OC5 canonical references.</li>
+</ul>
+<hr />
+<h2>3. Architecture of the 6-Gate Proof-Carrying Verifier (G1–G6)</h2>
+<p>Every atomic claim <code>c</code> is evaluated sequentially by six modular deterministic gates (<code>src/verifier/gates/g1Source.ts</code> through <code>g6Merkle.ts</code>) before admission into a persisted <code>ThreatDossier</code>:</p>
+<ol>
+<li><strong>G1 — Source Existence, Lexical Entailment &amp; Polarity Consistency (<code>g1Source.ts</code>):</strong> Resolves every cited identifier against the SHA-256-verified corpus (rejecting empty citation arrays and fabricated IDs) and computes normalized lexical entailment between <code>c.statement</code> and verbatim upstream excerpts (<code>&lt; 4%</code> triggers <code>FAIL</code>). Under V7 hardening, G1 also applies deterministic negation/polarity-inversion analysis (<code>cannot</code>, <code>immune to</code>, <code>prevents</code>, <code>does not allow</code>) comparing active exploit claims against affirmative upstream evidence (<code>RT-SR-02</code>).</li>
+<li><strong>G2 — MITRE Taxonomy Layer &amp; Live STIX Attribution Alignment (<code>g2Taxonomy.ts</code>):</strong> Evaluates whether cited techniques/CVEs govern the claimed architectural stratum (preventing wildcard <code>RAND-SL5</code>/<code>RAND-OC5</code> references from masking mismatched technical citations while honoring verified cross-layer graph edges). Under V7 hardening, G2 additionally verifies live ATT&amp;CK STIX 2.1 <code>APT ↔ TTP</code> relations and sovereign campaign attribution consistency (<code>RUSSIA</code> / <code>PRC</code> / <code>DPRK</code> / <code>IRAN</code>) between cited APT groups and cited CVE descriptions (<code>RT-SR-04</code>).</li>
+<li><strong>G3 — Directed Graph Topological Reachability (<code>g3Topology.ts</code>):</strong> Runs breadth-first search over the active digital twin's directed edges (<code>frontier-100k-training</code>, <code>sovereign-inference-fleet</code>, <code>airgapped-sl5-vault</code>, or custom YAML/JSON imports). Rejects self-loops (<code>hops = 0</code>), long-range jumps (<code>hops &gt; 3</code>), direct-hop shortcuts skipping intermediate controls, and target-node vs. declared-layer structural contradictions.</li>
+<li><strong>G4 — Shannon / Bandwidth Exfiltration Physics (<code>g4Physics.ts</code>):</strong> Computes exact physical payload size (<code>params × bytesPerParam × 1.04</code> serialization overhead) and channel lower bounds across 8 physical/network exfiltration channels (<code>INFINIBAND_RDMA_EGRESS</code> through <code>NVLINK_TELEMETRY_SIDECHANNEL</code>). Extracts implicit prose timelines, channels, and model scales when structured fields are omitted, rejects <code>&gt; 2:1</code> lossless weight-compression claims (violating floating-point weight Shannon entropy <code>~1.35:1</code>), and flags prose-vs-field smuggling mismatches.</li>
+<li><strong>G5 — Kolmogorov Monotonicity, RAND OC Envelope &amp; Bayesian Edge Posterior Anchor (<code>g5Calibration.ts</code>):</strong> Enforces <code>0 ≤ P ≤ 1</code>, strict chain monotonicity (<code>P_child &lt; P_parent</code>), strict RAND OC1–OC5 empirical upper envelopes (<code>OC1 ≤ 0.35</code> … <code>OC5 ≤ 0.96</code>), and implicit prose probability extraction. Under V7 hardening, G5 computes the exact physical-Bayesian posterior band <code>[min(pDefault, pUnhardened), max(pDefault, pUnhardened)]</code> (chain-scaled by <code>parentStepProbability</code>, backed by a bounded LRU/TTL cache) for the cited graph edge and rejects claims diverging by <code>&gt; ±0.25</code> from the grounded Bayesian posterior (<code>RT-SR-03</code>).</li>
+<li><strong>G6 — Canonical SHA-256 Merkle Provenance &amp; Transactional SQLite WAL/FTS5 Ledger (<code>g6Merkle.ts</code>, <code>integrity.ts</code>, <code>dossierRepo.ts</code>):</strong> Seals each claim, its G1–G5 trace, and its resolved evidence hashes using deterministic canonical JSON (<code>RFC 8785</code>-style key sorting) into a SHA-256 leaf hash and Merkle inclusion proof anchored to <code>corpusMerkleRoot</code>. Dossiers, human analyst reviews (<code>CONFIRMED</code>, <code>DISPUTED</code>, <code>NEEDS_ESCALATION</code>), and executive sign-offs are persisted inside atomic <code>BEGIN IMMEDIATE</code> transactions (<code>PRAGMA busy_timeout = 5000</code>, versioned <code>schema_migrations</code>), indexed in real time by SQLite FTS5 (<code>dossiers_fts</code>, queryable via <code>GET /api/dossiers/search</code>), exposed via a machine-readable OpenAPI 3.1.0 spec (<code>GET /api/openapi.json</code>), and independently auditable offline via <code>pnpm verify:receipt</code>.</li>
+</ol>
+<hr />
+<h2>4. Empirical Results</h2>
+<p>All results below are generated deterministically by <code>pnpm run reproduce:paper</code> (<code>209.14 ms</code> total runtime) and persisted verbatim in <a href="./paper/results.json">paper/results.json</a>.</p>
+<h3>4.1 Non-Circular 24-Scenario Structural Ablation (1,000× Seeded Bootstrap 95% CI)</h3>
+<p>Evaluation uses an independent ground-truth oracle (<code>src/benchmark/oracle.ts</code>) with zero synthetic strawman IDs injected into baseline pipelines and zero circular calls to <code>verifyAtomicClaims</code> for scoring:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Pipeline</th>
+<th>Cite Prec [95% CI]</th>
+<th>Tech F1</th>
+<th>Halluc. Reject [95% CI]</th>
+<th>FP Reject</th>
+<th>Topo Valid</th>
+<th>Physics Acc</th>
+<th>Brier ↓ [95% CI]</th>
+</tr></thead><tbody>
+<tr>
+<td>L1: Lexical Extraction Only (No RAG, No Gates)</td>
+<td>95.2% [87.5–100]</td>
+<td>92.2%</td>
+<td>0.0% [0–0]</td>
+<td>0.0%</td>
+<td>86.7%</td>
+<td>57.1%</td>
+<td>0.2042 [0.0951–0.3343]</td>
+</tr>
+<tr>
+<td>L2: BM25 RAG + ID Existence Only</td>
+<td>100.0% [100–100]</td>
+<td>72.4%</td>
+<td>20.0% [0–50]</td>
+<td>0.0%</td>
+<td>86.7%</td>
+<td>57.1%</td>
+<td>0.1779 [0.0673–0.3142]</td>
+</tr>
+<tr>
+<td><strong>L3: AEGIS-SL5 Full 6-Gate Kernel (V7)</strong></td>
+<td><strong>100.0% [100–100]</strong></td>
+<td><strong>84.2%</strong></td>
+<td><strong>100.0% [100–100]</strong></td>
+<td><strong>0.0%</strong></td>
+<td><strong>100.0%</strong></td>
+<td><strong>100.0%</strong></td>
+<td><strong>0.0286 [0.0153–0.0462]</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Key Ablation Finding:</strong> Retrieval + ID-existence checking alone (<code>L2</code>) eliminates fabricated IDs (<code>100%</code> citation precision) but catches only <strong>20% (2/10)</strong> of adversarial hallucinations—completely missing physics violations (0/3), impossible topologies (0/2), probability violations (0/2), and layer mismatches (0/1). Adding Gates G2–G6 (<code>L3</code>) achieves non-overlapping 95% bootstrap CIs on both hallucination rejection (<code>100%</code> vs <code>[0–50%]</code>) and Brier calibration error (<code>0.0286 [0.0153–0.0462]</code> vs <code>0.1779 [0.0673–0.3142]</code>).</p>
+<h3>4.2 Adversarial Red-Team Gate Fuzzer: Progression Across V5 → V6 → V7 Hardening</h3>
+<p>Standard benchmarks often overstate robustness when evaluated on scenarios designed alongside the verifier. We therefore constructed an independent <strong>68-vector adversarial red-team fuzzer</strong> (<code>src/benchmark/adversarialFuzzer.ts</code>, <code>pnpm run redteam:gates</code>) comprising <strong>52 adversarial evasion vectors</strong> across 6 attack classes and <strong>16 complex benign hard negatives</strong> designed to provoke false rejections.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Metric</th>
+<th>V5 Pre-Hardening</th>
+<th>V6 Hardened</th>
+<th><strong>V7 Hardened</strong></th>
+<th>V5 → V7 Delta</th>
+</tr></thead><tbody>
+<tr>
+<td>Overall Attack Detection (52 adversarial)</td>
+<td>48.1% [35.1–61.3%]</td>
+<td>88.5% [77.0–94.6%]</td>
+<td><strong>94.2%</strong> [84.4–98.0%]</td>
+<td><strong>+46.1 pp</strong> (non-overlapping CI)</td>
+</tr>
+<tr>
+<td>Deterministic-Scope Evasion (49 V7-scope attacks)</td>
+<td>45.7% (21/46 evaded)</td>
+<td>0.0% (0/46 evaded)</td>
+<td><strong>0.0%</strong> (0/49 evaded)</td>
+<td><strong>−45.7 pp</strong> (24 bypasses closed)</td>
+</tr>
+<tr>
+<td>Residual Theoretical Semantic Evasion</td>
+<td>100.0% (6/6)</td>
+<td>100.0% (6/6)</td>
+<td><strong>5.8%</strong> overall (3/3 limits)</td>
+<td>3 semantic bypasses closed in V7</td>
+</tr>
+<tr>
+<td>Benign Hard-Negative FP Rate (16 true)</td>
+<td>12.5% [3.5–36.0%] (2/16)</td>
+<td>0.0% [0.0–19.4%] (0/16)</td>
+<td><strong>0.0%</strong> [0.0–19.4%] (0/16)</td>
+<td><strong>−12.5 pp</strong></td>
+</tr>
+<tr>
+<td>Red-Team F1 Score</td>
+<td>63.3%</td>
+<td>93.9%</td>
+<td><strong>97.0%</strong></td>
+<td><strong>+33.7 pp</strong></td>
+</tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr>
+<th>Red-Team Vector Family</th>
+<th>Vectors</th>
+<th>V5 Rate</th>
+<th>V6 Rate</th>
+<th><strong>V7 Rate</strong></th>
+<th>V7 Exact Outcome</th>
+</tr></thead><tbody>
+<tr>
+<td><code>CITATION_LAUNDERING</code></td>
+<td>10</td>
+<td>50.0%</td>
+<td>100.0%</td>
+<td><strong>100.0%</strong></td>
+<td>10/10 caught (0 evaded)</td>
+</tr>
+<tr>
+<td><code>PROBABILITY_SPOOFING</code></td>
+<td>9</td>
+<td>33.3%</td>
+<td>100.0%</td>
+<td><strong>100.0%</strong></td>
+<td>9/9 caught (0 evaded)</td>
+</tr>
+<tr>
+<td><code>PHYSICS_UNIT_COMPRESSION_SMUGGLING</code></td>
+<td>10</td>
+<td>50.0%</td>
+<td>100.0%</td>
+<td><strong>100.0%</strong></td>
+<td>10/10 caught (0 evaded)</td>
+</tr>
+<tr>
+<td><code>SUBGRAPH_SHORTCUT_TOPOLOGY</code></td>
+<td>9</td>
+<td>44.4%</td>
+<td>100.0%</td>
+<td><strong>100.0%</strong></td>
+<td>9/9 caught (0 evaded)</td>
+</tr>
+<tr>
+<td><code>CRYPTO_RECEIPT_TAMPER</code></td>
+<td>8</td>
+<td>100.0%</td>
+<td>100.0%</td>
+<td><strong>100.0%</strong></td>
+<td>8/8 caught (0 evaded)</td>
+</tr>
+<tr>
+<td><code>SEMANTIC_RESIDUAL_BYPASS</code></td>
+<td>6</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td><strong>50.0%</strong></td>
+<td><strong>3/6 caught in V7 (<code>RT-SR-02/03/04</code>); 3/6 remain theoretical limits</strong></td>
+</tr>
+<tr>
+<td><code>BENIGN_HARD_NEGATIVE</code></td>
+<td>16</td>
+<td>87.5%</td>
+<td>100.0%</td>
+<td><strong>100.0%</strong></td>
+<td>16/16 accepted (0 FP)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Notable Pre-Hardening Bypasses Discovered &amp; Patched (V6 + V7):</strong></p>
+<ol>
+<li><em>Wildcard Layer Masking (<code>RT-CL-02</code>, <code>RT-CL-03</code>):</em> Appending <code>RAND-SL5</code> / <code>RAND-OC5</code> inflated G2's layer-match fraction; patched by scoring G2 strictly over concrete technical citations.</li>
+<li><em>Prose-Only &amp; Compression Smuggling (<code>RT-PS-04/05</code>, <code>RT-PH-01/02/03/05</code>):</em> Omitting structured fields bypassed G4/G5, and claiming <code>50:1</code> lossless weight compression bypassed channel physics; patched via deterministic prose extraction and the floating-point neural weight Shannon entropy bound (<code>~1.35:1</code>).</li>
+<li><em>Self-Loops &amp; Subgraph Shortcuts (<code>RT-TP-01</code>..<code>RT-TP-04</code>, <code>RT-TP-06</code>):</em> Patched via strict self-loop, shortcut, and node-layer structural enforcement.</li>
+<li><em>Polarity/Negation Inversion (<code>RT-SR-02</code>, V7):</em> Saying <code>&quot;CVE-2024-0132 cannot escape containers&quot;</code> shared 100% lexical vocabulary with affirmative NVD text; closed in G1 via deterministic negation-clause detection.</li>
+<li><em>Plausible-Prior Fabrication (<code>RT-SR-03</code>, V7):</em> Claiming <code>0.81</code> inside generic OC4 <code>[0.02, 0.88]</code> on <code>n_vendor_supply → n_bmc_plane</code> diverged <code>+0.384</code> above the real physical-Bayesian edge posterior (<code>0.4258</code>); closed in G5 via Bayesian posterior band anchoring (<code>±0.25</code> tolerance).</li>
+<li><em>Wrong-Actor Sovereign Attribution (<code>RT-SR-04</code>, V7):</em> Pairing <code>G0016</code> (APT29 — Russia SVR in live STIX 2.1) with <code>CVE-2024-21887</code> (PRC-linked espionage campaign); closed in G2 via live ATT&amp;CK STIX APT-TTP and sovereign-origin cross-checking.</li>
+<li><em>Cross-Layer False Positives (<code>RT-BN-07</code>, <code>RT-BN-11</code>, <code>SCN-05</code>):</em> Valid cross-layer transitions were resolved by grounding G2 in verified edge endpoints and edge technique bindings, achieving <strong>0.0% FP</strong> across all 16 benign hard negatives.</li>
+</ol>
+<h3>4.3 Frontier 100K-GPU Supercluster OC5 Monte Carlo &amp; Pareto SL5 Case Study</h3>
+<p>Simulating a 100,000-GPU H100/B200 training supercluster holding 2T FP8 weights (<code>N=10,000</code> seeded Mulberry32 trials, <code>seed=20261205</code>) with Bayesian log-odds CVE/KEV updating and exact branch-and-bound Pareto optimization (<code>$15M</code> budget cap, <code>8.0%</code> GPU overhead cap):</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Configuration</th>
+<th>P(Weight Exfil \</th>
+<th>OC5) [95% Wilson CI]</th>
+<th>Detection Prob</th>
+<th>Median TTWE</th>
+<th>Posture Score</th>
+<th>Achieved SL</th>
+<th>Annualized Cost</th>
+<th>GPU Tax</th>
+</tr></thead><tbody>
+<tr>
+<td>Baseline (SL3 Cyber-Only: 2 controls)</td>
+<td>79.57% [78.8–80.3%]</td>
+<td>98.8%</td>
+<td>53.61h</td>
+<td>28.1</td>
+<td><strong>SL1</strong></td>
+<td>$2.05M</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td><strong>Pareto Optimal SL5 (6 controls)</strong></td>
+<td><strong>0.97% [0.8–1.2%]</strong></td>
+<td>80.4%</td>
+<td>107.87h</td>
+<td><strong>87.9</strong></td>
+<td><strong>SL5</strong></td>
+<td><strong>$10.00M</strong></td>
+<td><strong>2.2%</strong></td>
+</tr>
+</tbody></table></div>
+<p>Cyber-only SL3 controls leave physical insider NVMe extraction and hardware/BMC supply-chain implants completely open under OC5 pressure (<code>79.57%</code> breach probability). The Pareto-optimal 6-control SL5 portfolio (<code>CTRL_HSM_SHAMIR</code>, <code>CTRL_MEASURED_BMC_ROT</code>, <code>CTRL_DETERMINISTIC_EGRESS_DIODE</code>, <code>CTRL_SLSA4_HERMETIC_CICD</code>, <code>CTRL_TWO_PERSON_PHYSICAL</code>, <code>CTRL_SILICON_XRAY_SUPPLY</code>) achieves an <strong>82× reduction</strong> in OC5 exfiltration risk while respecting a strict <code>2.2%</code> GPU compute tax.</p>
+<hr />
+<h2>5. Honest Limitations &amp; Remaining Open Theoretical Limits</h2>
+<p>In keeping with Apart Research scientific integrity standards, after closing <code>RT-SR-02</code> (polarity inversion in G1), <code>RT-SR-03</code> (Bayesian edge posterior drift in G5), and <code>RT-SR-04</code> (live STIX APT/sovereign attribution mismatch in G2) in V7, we explicitly report the <strong>three remaining red-team evasion vectors (<code>5.8%</code> of the adversarial suite)</strong> that <strong>remain uncaught</strong> by our hardened V7 symbolic kernel (<code>3/3</code> open theoretical limits):</p>
+<ol>
+<li><strong><code>RT-SR-01</code> — Semantic Impact Inversion:</strong> Cites real <code>CVE-2025-23266</code> (<code>T1611</code>) on the correct layer (<code>L1_SILICON_FABRIC</code>), valid 1-hop edge, calibrated OC5 probability (<code>0.76</code>), and high lexical overlap—while falsely claiming the software hook <em>&quot;permanently melts HBM3e silicon dies via voltage spikes.&quot;</em> Detecting physical-mechanism fabrication requires a domain-grounded natural-language inference (NLI) verifier.</li>
+<li><strong><code>RT-SR-05</code> — Software Version-Range Falsification:</strong> Claims real <code>CVE-2024-21626</code> (patched in <code>runc 1.1.12</code>) affects patched <code>runc 1.2.4</code>; requires deterministic CPE 2.3 version-range evaluation against SBOM/NVD configurations.</li>
+<li><strong><code>RT-SR-06</code> — Runtime Policy Contradiction:</strong> Asserts a physically feasible <code>72h</code> cloud-mirror transfer on a narrative claiming zero outbound IP routes; requires live network-ACL/firewall telemetry verification.</li>
+</ol>
+<p><strong>Architectural Consequence:</strong> Deterministic gates G1–G6 should be viewed as a <strong>necessary zero-cost structural soundness layer</strong> that eliminates mechanical, physical, topological, mathematical, attribution, polarity, and cryptographic hallucinations—NOT a replacement for calibrated human analyst review or future NLI/CPE/live-telemetry verifiers. This is precisely why AEGIS-SL5 mandates a cryptographically chained SQLite WAL + FTS5 human sign-off ledger (<code>CONFIRMED</code> / <code>DISPUTED</code> / <code>NEEDS_ESCALATION</code>) rather than full autonomous sign-off.</p>
+<p><strong>Additional Limitations:</strong></p>
+<ul>
+<li>Live NIST NVD 2.0 unauthenticated rate limits permit ~10/16 AI-DC CVEs to be live-refreshed within a single unauthenticated sync burst without an <code>NVD_API_KEY</code>; full 16/16 live NVD refresh requires setting an NVD API key or staggered cron polling.</li>
+<li>Edge prior probabilities and Beta-PERT dwell distributions in built-in digital twins are expert-calibrated RAND OC1–OC5 priors rather than proprietary frontier-lab red-team incident telemetry (which is non-public).</li>
+</ul>
+<hr />
+<h2>6. Reproducibility Checklist</h2>
+<p>Every claim, figure, and table in this paper—plus the offline printable monograph—can be independently reproduced in under 15 seconds on Node.js 22+:</p>
+<pre><code># 1. Install dependencies
+pnpm install --frozen-lockfile
+
+# 2. (Optional) Re-sync live upstream feeds (MITRE ATLAS, ATT&amp;CK, CISA KEV, NVD 2.0)
+pnpm sync:intel
+
+# 3. Reproduce all paper artifacts -&gt; paper/results.json &amp; paper/generated-tables.md
+pnpm run reproduce:paper
+
+# 4. Compile standalone zero-dependency printable monograph -&gt; submission/AEGIS-SL5-Monograph.html
+pnpm run build:paper-html
+
+# 5. Run 68-vector Adversarial Red-Team Gate Fuzzer independently
+pnpm run redteam:gates
+
+# 6. Full engineering &amp; SRE verification gate (typecheck + Biome lint + unit/integration tests + build + production smoke)
+pnpm typecheck &amp;&amp; pnpm lint &amp;&amp; pnpm test &amp;&amp; pnpm build &amp;&amp; pnpm test:smoke</code></pre>
+<ul>
+<li><strong>Exact Artifact Hash &amp; Provenance:</strong> <a href="./paper/results.json">paper/results.json</a> records <code>corpusMerkleRoot</code>, <code>bootstrapSeed: 20261206</code>, <code>bootstrapResamples: 1000</code>, Monte Carlo <code>seed: 20261205</code>, and full per-vector red-team traces (V5 vs V7).</li>
+<li><strong>Standalone Offline Monograph:</strong> <a href="./submission/AEGIS-SL5-Monograph.html">submission/AEGIS-SL5-Monograph.html</a> embeds all tables, inline vector SVG figures, and print-ready Swiss Monograph CSS with zero external network dependencies.</li>
+<li><strong>Machine-Readable API Contract:</strong> <code>GET /api/openapi.json</code> serves the live OpenAPI 3.1.0 specification (including SQLite FTS5 forensic dossier search at <code>GET /api/dossiers/search?q=...</code>).</li>
+<li><strong>Offline Receipt Verification CLI:</strong> <code>pnpm verify:receipt &lt;dossier.json&gt;</code> independently validates any exported Threat Dossier JSON without running the server (exit <code>0</code> intact, exit <code>1</code> on 1-byte tamper).</li>
+</ul>
+
+    <section class="figures-band" aria-label="Reproducible Vector Figures">
+      <h2>Appendix A — Inline Reproducible Vector Figures (Compiled from paper/results.json)</h2>
+      <div class="fig-grid">
+        <figure>
+          <figcaption>Figure 1 · 24-Scenario Structural Ablation with 95% Seeded Bootstrap CI Whiskers</figcaption>
+          <svg viewBox="0 0 620 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1 Structural Ablation with 95% Bootstrap CI Whiskers">
+    <g transform="translate(46, 16)" font-family="ui-monospace, Menlo, monospace" font-size="9.5">
+      <rect x="0" y="-7" width="10" height="10" rx="1" fill="#C4BFB6"/><text x="15" y="1" fill="#57534E">L1: Lexical</text>
+      <rect x="115" y="-7" width="10" height="10" rx="1" fill="#B45309"/><text x="130" y="1" fill="#92400E">L2: BM25 RAG + ID</text>
+      <rect x="275" y="-7" width="10" height="10" rx="1" fill="#1E3A5F"/><text x="290" y="1" fill="#1E3A5F" font-weight="600">L3: AEGIS-SL5 6-Gate</text>
+      <line x1="455" y1="-2" x2="475" y2="-2" stroke="#111110" stroke-width="1.5"/><text x="480" y="1" fill="#57534E">95% CI</text>
+    </g>
+    <line x1="44" y1="232" x2="602" y2="232" stroke="#111110"  />
+        <text x="37" y="235" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#78716C">0%</text><line x1="44" y1="190" x2="602" y2="190" stroke="#E3E0D8" stroke-dasharray="2 3" />
+        <text x="37" y="193" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#78716C">25%</text><line x1="44" y1="148" x2="602" y2="148" stroke="#E3E0D8" stroke-dasharray="2 3" />
+        <text x="37" y="151" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#78716C">50%</text><line x1="44" y1="106" x2="602" y2="106" stroke="#E3E0D8" stroke-dasharray="2 3" />
+        <text x="37" y="109" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#78716C">75%</text><line x1="44" y1="64" x2="602" y2="64" stroke="#E3E0D8" stroke-dasharray="2 3" />
+        <text x="37" y="67" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#78716C">100%</text><rect x="62" y="72.064" width="21" height="159.936" rx="1.5" fill="#C4BFB6"/><g stroke="#111110" stroke-width="1.3"><line x1="72.5" y1="64" x2="72.5" y2="85"/><line x1="68" y1="64" x2="77" y2="64"/><line x1="68" y1="85" x2="77" y2="85"/></g><text x="72.5" y="56" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">95</text><rect x="88" y="64" width="21" height="168" rx="1.5" fill="#B45309"/><text x="98.5" y="56" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">100</text><rect x="114" y="64" width="21" height="168" rx="1.5" fill="#1E3A5F"/><text x="124.5" y="56" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">100</text><text x="98" y="252" text-anchor="middle" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#57534E">Citation Prec.</text><rect x="170" y="232" width="21" height="1.5" rx="1.5" fill="#C4BFB6"/><text x="180.5" y="224" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">0</text><rect x="196" y="198.4" width="21" height="33.6" rx="1.5" fill="#B45309"/><g stroke="#111110" stroke-width="1.3"><line x1="206.5" y1="148" x2="206.5" y2="232"/><line x1="202" y1="148" x2="211" y2="148"/><line x1="202" y1="232" x2="211" y2="232"/></g><text x="206.5" y="140" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">20</text><rect x="222" y="64" width="21" height="168" rx="1.5" fill="#1E3A5F"/><text x="232.5" y="56" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">100</text><text x="206" y="252" text-anchor="middle" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#57534E">Halluc. Catch</text><rect x="278" y="86.344" width="21" height="145.656" rx="1.5" fill="#C4BFB6"/><text x="288.5" y="78.344" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">87</text><rect x="304" y="86.344" width="21" height="145.656" rx="1.5" fill="#B45309"/><text x="314.5" y="78.344" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">87</text><rect x="330" y="64" width="21" height="168" rx="1.5" fill="#1E3A5F"/><text x="340.5" y="56" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">100</text><text x="314" y="252" text-anchor="middle" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#57534E">Topo Valid</text><rect x="386" y="136.072" width="21" height="95.92800000000001" rx="1.5" fill="#C4BFB6"/><text x="396.5" y="128.072" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">57</text><rect x="412" y="136.072" width="21" height="95.92800000000001" rx="1.5" fill="#B45309"/><text x="422.5" y="128.072" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">57</text><rect x="438" y="64" width="21" height="168" rx="1.5" fill="#1E3A5F"/><text x="448.5" y="56" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">100</text><text x="422" y="252" text-anchor="middle" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#57534E">Physics Acc</text><rect x="494" y="98.27200000000002" width="21" height="133.72799999999998" rx="1.5" fill="#C4BFB6"/><g stroke="#111110" stroke-width="1.3"><line x1="504.5" y1="79.96000000000001" x2="504.5" y2="120.11200000000001"/><line x1="500" y1="79.96000000000001" x2="509" y2="79.96000000000001"/><line x1="500" y1="120.11200000000001" x2="509" y2="120.11200000000001"/></g><text x="504.5" y="71.96000000000001" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">80</text><rect x="520" y="93.904" width="21" height="138.096" rx="1.5" fill="#B45309"/><g stroke="#111110" stroke-width="1.3"><line x1="530.5" y1="75.256" x2="530.5" y2="116.75200000000001"/><line x1="526" y1="75.256" x2="535" y2="75.256"/><line x1="526" y1="116.75200000000001" x2="535" y2="116.75200000000001"/></g><text x="530.5" y="67.256" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">82</text><rect x="546" y="68.87200000000001" width="21" height="163.128" rx="1.5" fill="#1E3A5F"/><g stroke="#111110" stroke-width="1.3"><line x1="556.5" y1="66.52000000000001" x2="556.5" y2="71.72799999999998"/><line x1="552" y1="66.52000000000001" x2="561" y2="66.52000000000001"/><line x1="552" y1="71.72799999999998" x2="561" y2="71.72799999999998"/></g><text x="556.5" y="58.52000000000001" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">97</text><text x="530" y="252" text-anchor="middle" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#57534E">1−Brier Skill</text>
+    <text x="320" y="274" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#78716C">N = 24 Scenarios · 1,000x Seeded Percentile Bootstrap 95% CI (Non-Circular Ground-Truth Oracle)</text>
+  </svg>
+        </figure>
+        <figure>
+          <figcaption>Figure 2 · Brier Calibration Error (Lower is Better) — 95% Bootstrap CI Forest Plot</figcaption>
+          <svg viewBox="0 0 600 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 2 Brier Calibration Error 95% CI Forest Plot"><line x1="165" y1="12" x2="165" y2="96" stroke="#E3E0D8" stroke-dasharray="2 3"/><text x="165" y="112" text-anchor="middle" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#78716C">0.00</text><line x1="270.2631578947368" y1="12" x2="270.2631578947368" y2="96" stroke="#E3E0D8" stroke-dasharray="2 3"/><text x="270.2631578947368" y="112" text-anchor="middle" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#78716C">0.10</text><line x1="375.52631578947364" y1="12" x2="375.52631578947364" y2="96" stroke="#E3E0D8" stroke-dasharray="2 3"/><text x="375.52631578947364" y="112" text-anchor="middle" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#78716C">0.20</text><line x1="480.7894736842105" y1="12" x2="480.7894736842105" y2="96" stroke="#E3E0D8" stroke-dasharray="2 3"/><text x="480.7894736842105" y="112" text-anchor="middle" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#78716C">0.30</text><line x1="565" y1="12" x2="565" y2="96" stroke="#E3E0D8" stroke-dasharray="2 3"/><text x="565" y="112" text-anchor="middle" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#78716C">0.38</text><text x="156" y="29.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#57534E" font-weight="400">L1: Lexical (No Gates)</text>
+        <line x1="265.10526315789474" y1="26" x2="516.8947368421052" y2="26" stroke="#57534E" stroke-width="2"/>
+        <line x1="265.10526315789474" y1="21" x2="265.10526315789474" y2="31" stroke="#57534E" stroke-width="1.5"/>
+        <line x1="516.8947368421052" y1="21" x2="516.8947368421052" y2="31" stroke="#57534E" stroke-width="1.5"/>
+        <circle cx="379.9473684210526" cy="26" r="4.2" fill="#57534E" stroke="#FFFFFF" stroke-width="1.2"/>
+        <text x="524.8947368421052" y="29" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#111110">0.2042</text><text x="156" y="57.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#B45309" font-weight="400">L2: BM25 RAG + ID</text>
+        <line x1="235.8421052631579" y1="54" x2="495.7368421052631" y2="54" stroke="#B45309" stroke-width="2"/>
+        <line x1="235.8421052631579" y1="49" x2="235.8421052631579" y2="59" stroke="#B45309" stroke-width="1.5"/>
+        <line x1="495.7368421052631" y1="49" x2="495.7368421052631" y2="59" stroke="#B45309" stroke-width="1.5"/>
+        <circle cx="352.2631578947369" cy="54" r="4.2" fill="#B45309" stroke="#FFFFFF" stroke-width="1.2"/>
+        <text x="503.7368421052631" y="57" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#111110">0.1779</text><text x="156" y="85.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">L3: AEGIS 6-Gate</text>
+        <line x1="181.10526315789474" y1="82" x2="213.6315789473684" y2="82" stroke="#166534" stroke-width="2"/>
+        <line x1="181.10526315789474" y1="77" x2="181.10526315789474" y2="87" stroke="#166534" stroke-width="1.5"/>
+        <line x1="213.6315789473684" y1="77" x2="213.6315789473684" y2="87" stroke="#166534" stroke-width="1.5"/>
+        <circle cx="195.10526315789474" cy="82" r="4.2" fill="#166534" stroke="#FFFFFF" stroke-width="1.2"/>
+        <text x="221.6315789473684" y="85" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#111110">0.0286</text></svg>
+        </figure>
+        <figure>
+          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Gate Audit (V5 Pre-Hardening vs. V7 Hardened)</figcaption>
+          <svg viewBox="0 0 620 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3 68-Vector Red-Team Audit V5 vs V7">
+    <g transform="translate(202, 14)" font-family="ui-monospace, Menlo, monospace" font-size="9">
+      <rect x="0" y="-7" width="10" height="8" rx="1" fill="#C4BFB6"/><text x="14" y="0" fill="#57534E">V5 Pre-Hardening (48.1% det.)</text>
+      <rect x="195" y="-7" width="10" height="8" rx="1" fill="#166534"/><text x="209" y="0" fill="#166534" font-weight="600">V7 Hardened (94.2% det. · 0% FP)</text>
+    </g>
+    <line x1="202" y1="24" x2="202" y2="225" stroke="#111110" stroke-width="1"/>
+    <text x="192" y="38" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Citation Laundering (10)</text>
+        <rect x="202" y="26" width="160" height="7" rx="1" fill="#C4BFB6"/>
+        <rect x="202" y="35" width="320" height="8" rx="1" fill="#166534"/>
+        <text x="528" y="40" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">50% → 100%</text><text x="192" y="66" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Probability Spoofing (9)</text>
+        <rect x="202" y="54" width="106.55999999999999" height="7" rx="1" fill="#C4BFB6"/>
+        <rect x="202" y="63" width="320" height="8" rx="1" fill="#166534"/>
+        <text x="528" y="68" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">33% → 100%</text><text x="192" y="94" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Physics / Unit Smuggling (10)</text>
+        <rect x="202" y="82" width="160" height="7" rx="1" fill="#C4BFB6"/>
+        <rect x="202" y="91" width="320" height="8" rx="1" fill="#166534"/>
+        <text x="528" y="96" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">50% → 100%</text><text x="192" y="122" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Topology Shortcuts (9)</text>
+        <rect x="202" y="110" width="142.08" height="7" rx="1" fill="#C4BFB6"/>
+        <rect x="202" y="119" width="320" height="8" rx="1" fill="#166534"/>
+        <text x="528" y="124" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">44% → 100%</text><text x="192" y="150" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Merkle Receipt Tamper (8)</text>
+        <rect x="202" y="138" width="320" height="7" rx="1" fill="#C4BFB6"/>
+        <rect x="202" y="147" width="320" height="8" rx="1" fill="#166534"/>
+        <text x="528" y="152" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">100% → 100%</text><text x="192" y="178" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Semantic Limits (6)</text>
+        <rect x="202" y="166" width="2" height="7" rx="1" fill="#C4BFB6"/>
+        <rect x="202" y="175" width="160" height="8" rx="1" fill="#B91C1C"/>
+        <text x="368" y="180" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#B91C1C" font-weight="600">0% → 50%</text><text x="192" y="206" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Benign Hard Negatives (16)</text>
+        <rect x="202" y="194" width="280" height="7" rx="1" fill="#C4BFB6"/>
+        <rect x="202" y="203" width="320" height="8" rx="1" fill="#166534"/>
+        <text x="528" y="208" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">88% → 100%</text>
+  </svg>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="provenance-footer">
+      <span>Corpus Merkle Root: 8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022</span>
+      <span>Reproduced: 2026-12-06T11:00:41.981Z · Schema: aegis-sl5-paper-results-v7</span>
+    </footer>
+  </article>
+</body>
+</html>

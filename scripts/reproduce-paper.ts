@@ -48,19 +48,19 @@ function formatTablesMarkdown(params: {
     '|---|---:|---:|---:|---:|---:|---:|---:|',
     ...ablationRows,
     '',
-    '## Table 2. 68-Vector Adversarial Red-Team Gate Audit (V5 Pre-Hardening vs. V6 Hardened)',
+    '## Table 2. 68-Vector Adversarial Red-Team Gate Audit (V5 Pre-Hardening vs. V7 Hardened)',
     '',
-    '| Metric | V5 Pre-Hardening | V6 Hardened | Delta |',
+    '| Metric | V5 Pre-Hardening | V7 Hardened | Delta |',
     '|---|---:|---:|---:|',
     `| Overall Detection Rate (52 attacks) | ${baseline.detectionRatePct}% [${baseline.detectionRateCi95[0]}–${baseline.detectionRateCi95[1]}%] | **${redteam.detectionRatePct}%** [${redteam.detectionRateCi95[0]}–${redteam.detectionRateCi95[1]}%] | +${(redteam.detectionRatePct - baseline.detectionRatePct).toFixed(1)} pp |`,
-    `| Deterministic-Scope Evasion (46 attacks) | ${baseline.deterministicEvasionRatePct}% | **${redteam.deterministicEvasionRatePct}%** | -${(baseline.deterministicEvasionRatePct - redteam.deterministicEvasionRatePct).toFixed(1)} pp |`,
-    `| Residual Semantic Evasion (6 limits) | 100.0% (6/6) | **100.0% (6/6)** | Honest Unsolved Limit |`,
+    `| Deterministic-Scope Evasion (49 attacks) | ${baseline.deterministicEvasionRatePct}% | **${redteam.deterministicEvasionRatePct}%** | -${(baseline.deterministicEvasionRatePct - redteam.deterministicEvasionRatePct).toFixed(1)} pp |`,
+    `| Residual Semantic Evasion (${redteam.confusionMatrix.falseNegatives} limits) | 100.0% (6/6) | **${redteam.evasionRatePct}% (${redteam.confusionMatrix.falseNegatives}/52)** | Honest Open Limits |`,
     `| Benign Hard-Negative FP Rate (16 true) | ${baseline.falsePositiveRatePct}% (${baseline.confusionMatrix.falsePositives}/16) | **${redteam.falsePositiveRatePct}%** (${redteam.confusionMatrix.falsePositives}/16) | -${(baseline.falsePositiveRatePct - redteam.falsePositiveRatePct).toFixed(1)} pp |`,
     `| Red-Team F1 Score | ${baseline.f1Score}% | **${redteam.f1Score}%** | +${(redteam.f1Score - baseline.f1Score).toFixed(1)} pp |`,
     '',
     '### Per-Family Red-Team Breakdown',
     '',
-    '| Family | Vectors | V5 Rate | V6 Rate | V6 Exact Outcome |',
+    '| Family | Vectors | V5 Rate | V7 Rate | V7 Exact Outcome |',
     '|---|---:|---:|---:|---|',
     ...familyRows,
     '',
@@ -90,7 +90,7 @@ async function main(): Promise<void> {
   const ablation = runEmpiricalBenchmark({ bootstrapResamples: 1000, bootstrapSeed: 20261206 });
 
   // 3. 68-Vector Adversarial Red-Team Gate Fuzzer (Before vs After)
-  const redteam = runAdversarialRedTeamFuzzer('v6-hardened');
+  const redteam = runAdversarialRedTeamFuzzer('v7-hardened');
 
   // 4. Deterministic Seeded Monte Carlo OC5 Baseline vs Pareto-Optimal SL5 Portfolio
   const simBaseline = runMonteCarloSimulation({
@@ -127,7 +127,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(paperDir, { recursive: true });
 
   const artifact = {
-    schemaVersion: 'aegis-sl5-paper-results-v6',
+    schemaVersion: 'aegis-sl5-paper-results-v7',
     reproducedAt: new Date().toISOString(),
     totalComputeMs: Number((performance.now() - started).toFixed(2)),
     corpus: {
@@ -147,7 +147,7 @@ async function main(): Promise<void> {
     ablation,
     redteam: {
       baselineV5: V5_PRE_HARDENING_BASELINE,
-      hardenedV6: redteam,
+      hardenedV7: redteam,
     },
     monteCarloSl5CaseStudy: {
       seed: 20261205,
@@ -209,7 +209,7 @@ async function main(): Promise<void> {
           fpRej: ablation.pipelines[2].falsePositiveRejectionRate,
           brier: ablation.pipelines[2].brierScore,
         },
-        redteamV6: {
+        redteamV7: {
           detectionRatePct: redteam.detectionRatePct,
           deterministicEvasionPct: redteam.deterministicEvasionRatePct,
           residualSemanticEvasionPct: redteam.evasionRatePct,

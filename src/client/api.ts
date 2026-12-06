@@ -192,6 +192,14 @@ export const api = {
     jsonFetch<ThreatDossier>('/api/analyze', { method: 'POST', body: JSON.stringify(req), signal }),
   listDossiers: (limit = 30, signal?: AbortSignal) =>
     jsonFetch<{ dossiers: DossierListItem[] }>(`/api/dossiers?limit=${limit}`, { signal }),
+  searchDossiers: (q: string, limit = 20, signal?: AbortSignal) =>
+    jsonFetch<{
+      query: string;
+      engine: string;
+      elapsedMs: number;
+      totalHits: number;
+      hits: Array<DossierListItem & { snippet: string; bm25Rank: number }>;
+    }>(`/api/dossiers/search?q=${encodeURIComponent(q)}&limit=${limit}`, { signal }),
   getDossier: (id: string, signal?: AbortSignal) =>
     jsonFetch<ThreatDossier>(`/api/dossiers/${encodeURIComponent(id)}`, { signal }),
   addClaimReview: (

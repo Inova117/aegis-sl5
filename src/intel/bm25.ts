@@ -1,4 +1,5 @@
 import type { DatacenterLayer, ResolvedEvidenceItem } from '../shared/types.js';
+import { BoundedLruCache } from '../shared/lruCache.js';
 
 export interface RandReferenceRecord {
   id: string;
@@ -73,11 +74,16 @@ export class BM25Index {
   private docs: IndexedDoc[] = [];
   private dfMap = new Map<string, number>();
   private avgDocLen = 1;
+  private queryCache = new BoundedLruCache<
+    string,
+    Array<{ score: number; evidence: ResolvedEvidenceItem; applicableLayers: DatacenterLayer[] }>
+  >(256, 5 * 60_000);
 
   public clear(): void {
     this.docs = [];
     this.dfMap.clear();
     this.avgDocLen = 1;
+    this.queryCache.clear();
   }
 
   public addDocument(
@@ -130,6 +136,10 @@ export class BM25Index {
     const qTokens = tokenize(query);
     if (qTokens.length === 0) return [];
 
+    const cacheKey = `${query.trim().toLowerCase()}|${options?.limit ?? 12}|${options?.layer ?? ''}|${(options?.sources ?? []).join(',')}`;
+    const cached = this.queryCache.get(cacheKey);
+    if (cached) return cached;
+
     const k1 = 1.5;
     const b = 0.75;
     const N = this.docs.length;
@@ -176,6 +186,8 @@ export class BM25Index {
     }
 
     results.sort((a, b) => b.score - a.score);
-    return results.slice(0, options?.limit ?? 12);
+    const sliced = results.slice(0, options?.limit ?? 12);
+    this.queryCache.set(cacheKey, sliced);
+    return sliced;
   }
 }

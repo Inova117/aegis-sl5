@@ -10,16 +10,17 @@ import type {
   ThreatDossier,
 } from '../shared/types.js';
 import { ArchBenchmarkRepository } from './archBenchmarkRepo.js';
-import { DossierRepository } from './dossierRepo.js';
+import { type DossierFtsHit, DossierRepository } from './dossierRepo.js';
 import { computeReviewSha256, computeSignedBundleHash } from './hashing.js';
 import { migrateAegisSchema } from './schema.js';
 
-export { computeReviewSha256, computeSignedBundleHash };
+export { computeReviewSha256, computeSignedBundleHash, type DossierFtsHit };
 
 export class AegisDatabase {
   private db: DatabaseSync;
   private closed = false;
   public readonly dbPath: string;
+  public readonly schemaVersion: number;
   private readonly dossiers: DossierRepository;
   private readonly archBench: ArchBenchmarkRepository;
 
@@ -34,11 +35,13 @@ export class AegisDatabase {
     }
 
     this.db = new DatabaseSync(this.dbPath);
+    this.db.exec('PRAGMA busy_timeout = 5000;');
+    this.db.exec('PRAGMA synchronous = NORMAL;');
     if (this.dbPath !== ':memory:') {
       this.db.exec('PRAGMA journal_mode = WAL;');
     }
     this.db.exec('PRAGMA foreign_keys = ON;');
-    migrateAegisSchema(this.db);
+    this.schemaVersion = migrateAegisSchema(this.db);
 
     this.dossiers = new DossierRepository(this.db);
     this.archBench = new ArchBenchmarkRepository(this.db);
@@ -78,6 +81,10 @@ export class AegisDatabase {
 
   public listDossiers(limit = 30): DossierListItem[] {
     return this.dossiers.listDossiers(limit);
+  }
+
+  public searchDossiersFts(query: string, limit = 20): DossierFtsHit[] {
+    return this.dossiers.searchDossiersFts(query, limit);
   }
 
   public countDossiers(): number {

@@ -6,6 +6,7 @@ import { DEFENSIVE_CONTROLS } from '../src/engine/controls.js';
 import { OC_PROFILES } from '../src/engine/ocProfiles.js';
 import { createApp } from '../src/server/index.js';
 import { logger } from '../src/shared/logger.js';
+import { BoundedLruCache } from '../src/shared/lruCache.js';
 import { resetAegisDatabaseForTests } from '../src/storage/db.js';
 import { REFERENCE_SEED_DOSSIER_ID, ensureReferenceDossierSeeded } from '../src/storage/seed.js';
 import { verifyDossierIntegrity } from '../src/verifier/claimVerifier.js';
@@ -84,5 +85,57 @@ describe('AEGIS-SL5 V4 Modular Architecture & Staff Hygiene', () => {
 
     const loaded = db.getDossier(REFERENCE_SEED_DOSSIER_ID)!;
     expect(verifyDossierIntegrity(loaded).valid).toBe(true);
+  });
+
+  it('V7: runs versioned schema_migrations (v2), SQLite FTS5 forensic dossier search, and OpenAPI 3.1.0 endpoint', async () => {
+    const db = resetAegisDatabaseForTests(':memory:');
+    expect(db.schemaVersion).toBe(2);
+
+    ensureReferenceDossierSeeded();
+    const directHits = db.searchDossiersFts('NVIDIAScape', 10);
+    expect(directHits.length).toBeGreaterThanOrEqual(1);
+    expect(directHits[0].dossierId).toBe(REFERENCE_SEED_DOSSIER_ID);
+    expect(directHits[0].snippet.length).toBeGreaterThan(0);
+
+    const app = createApp();
+    const searchRes = await app.request('/api/dossiers/search?q=CVE-2025-23266&limit=5');
+    expect(searchRes.status).toBe(200);
+    const searchBody = (await searchRes.json()) as {
+      engine: string;
+      totalHits: number;
+      hits: Array<{ dossierId: string }>;
+    };
+    expect(searchBody.engine).toBe('sqlite-fts5');
+    expect(searchBody.totalHits).toBeGreaterThanOrEqual(1);
+    expect(searchBody.hits[0].dossierId).toBe(REFERENCE_SEED_DOSSIER_ID);
+
+    const openapiRes = await app.request('/api/openapi.json');
+    expect(openapiRes.status).toBe(200);
+    const openapi = (await openapiRes.json()) as {
+      openapi: string;
+      paths: Record<string, unknown>;
+    };
+    expect(openapi.openapi).toBe('3.1.0');
+    expect(openapi.paths['/api/dossiers/search']).toBeDefined();
+    expect(openapi.paths['/api/redteam']).toBeDefined();
+  });
+
+  it('V7: BoundedLruCache enforces strict maxEntries eviction and TTL expiration', () => {
+    let fakeNow = 1_000;
+    const cache = new BoundedLruCache<string, number>(2, 500, () => fakeNow);
+
+    cache.set('a', 1);
+    cache.set('b', 2);
+    expect(cache.get('a')).toBe(1); // 'a' becomes MRU, 'b' is LRU
+    cache.set('c', 3); // evicts 'b'
+    expect(cache.size).toBe(2);
+    expect(cache.get('b')).toBeUndefined();
+    expect(cache.get('a')).toBe(1);
+    expect(cache.get('c')).toBe(3);
+
+    fakeNow += 600; // exceed 500ms TTL
+    expect(cache.get('a')).toBeUndefined();
+    expect(cache.get('c')).toBeUndefined();
+    expect(cache.size).toBe(0);
   });
 });

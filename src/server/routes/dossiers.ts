@@ -48,6 +48,21 @@ export function registerDossierRoutes(app: Hono): void {
     return c.json({ dossiers: getAegisDatabase().listDossiers(limit) });
   });
 
+  app.get('/api/dossiers/search', (c) => {
+    const q = (c.req.query('q') ?? '').trim();
+    const limit = Math.min(50, Math.max(1, Number(c.req.query('limit') || 20)));
+    const started = performance.now();
+    const hits = q.length > 0 ? getAegisDatabase().searchDossiersFts(q, limit) : [];
+    const elapsedMs = Number((performance.now() - started).toFixed(3));
+    return c.json({
+      query: q,
+      engine: 'sqlite-fts5',
+      elapsedMs,
+      totalHits: hits.length,
+      hits,
+    });
+  });
+
   app.get('/api/dossiers/:id', (c) => {
     const id = c.req.param('id');
     const dossier = getAegisDatabase().getDossier(id);

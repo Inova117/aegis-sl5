@@ -99,12 +99,24 @@ async function runSmokeTest(): Promise<void> {
     assert.equal(ready.checks.sqlite, 'ok');
     assert.equal(ready.checks.corpusMerkle, 'ok');
 
-    // 3. Root HTML + embedded SVG favicon + security headers
+    // 3. Root HTML + embedded SVG favicon + OpenAPI 3.1 + SQLite FTS5 Search
     const rootRes = await fetch(`${baseUrl}/`);
     assert.equal(rootRes.status, 200);
     const html = await rootRes.text();
     assert.ok(html.includes('AEGIS-SL5'), 'Root HTML should contain AEGIS-SL5 title');
     assert.ok(html.includes('data:image/svg+xml'), 'Root HTML should embed SVG favicon');
+
+    const openapiRes = await fetch(`${baseUrl}/api/openapi.json`);
+    assert.equal(openapiRes.status, 200);
+    const openapi = (await openapiRes.json()) as { openapi: string; paths: Record<string, unknown> };
+    assert.equal(openapi.openapi, '3.1.0');
+    assert.ok('/api/dossiers/search' in openapi.paths, 'OpenAPI must document FTS5 search endpoint');
+
+    const ftsRes = await fetch(`${baseUrl}/api/dossiers/search?q=NVIDIAScape`);
+    assert.equal(ftsRes.status, 200);
+    const fts = (await ftsRes.json()) as { engine: string; totalHits: number };
+    assert.equal(fts.engine, 'sqlite-fts5');
+    assert.ok(fts.totalHits >= 1, 'FTS5 search must find seeded NVIDIAScape dossier');
 
     // 4. 6-Gate Proof-Carrying Audit (valid + hallucinated claims)
     const analyzeRes = await fetch(`${baseUrl}/api/analyze`, {

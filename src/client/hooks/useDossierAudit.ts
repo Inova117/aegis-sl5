@@ -122,6 +122,8 @@ export function useDossierAudit(params: {
 
   const [dossier, setDossier] = useState<ThreatDossier | null>(initialDossier ?? null);
   const [savedDossiers, setSavedDossiers] = useState<DossierListItem[]>([]);
+  const [ftsQuery, setFtsQuery] = useState('');
+  const [ftsElapsedMs, setFtsElapsedMs] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [expandedClaims, setExpandedClaims] = useState<Record<string, boolean>>({});
@@ -145,10 +147,30 @@ export function useDossierAudit(params: {
     try {
       const res = await api.listDossiers(15);
       setSavedDossiers(res.dossiers);
+      setFtsElapsedMs(null);
     } catch {
       // ignore transient list error
     }
   }, []);
+
+  const searchLedgerFts = useCallback(
+    async (nextQuery: string) => {
+      setFtsQuery(nextQuery);
+      const trimmed = nextQuery.trim();
+      if (!trimmed) {
+        await refreshSavedDossiers();
+        return;
+      }
+      try {
+        const res = await api.searchDossiers(trimmed, 15);
+        setSavedDossiers(res.hits);
+        setFtsElapsedMs(res.elapsedMs);
+      } catch {
+        // ignore transient search error
+      }
+    },
+    [refreshSavedDossiers],
+  );
 
   const runAnalysis = useCallback(
     async (override?: { title?: string; rawText?: string; customClaims?: AtomicClaimInput[] }) => {
@@ -329,6 +351,9 @@ export function useDossierAudit(params: {
     setModel,
     dossier,
     savedDossiers,
+    ftsQuery,
+    ftsElapsedMs,
+    searchLedgerFts,
     loading,
     error,
     expandedClaims,

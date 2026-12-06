@@ -49,6 +49,9 @@ export const ClaimAuditorView: React.FC<ClaimAuditorViewProps> = ({
           error={audit.error}
           onRun={(ov) => void audit.runAnalysis(ov)}
           savedDossiers={audit.savedDossiers}
+          ftsQuery={audit.ftsQuery}
+          ftsElapsedMs={audit.ftsElapsedMs}
+          onSearchLedger={(q) => void audit.searchLedgerFts(q)}
           activeDossierId={audit.dossier?.dossierId ?? null}
           onSelectSaved={(id) => void audit.loadSavedDossier(id)}
         />

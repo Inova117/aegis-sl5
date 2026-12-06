@@ -19,6 +19,9 @@ interface AdvisoryInputPanelProps {
   error: string | null;
   onRun: (override?: { title?: string; rawText?: string; customClaims?: AtomicClaimInput[] }) => void;
   savedDossiers: DossierListItem[];
+  ftsQuery: string;
+  ftsElapsedMs: number | null;
+  onSearchLedger: (q: string) => void;
   activeDossierId: string | null;
   onSelectSaved: (id: string) => void;
 }
@@ -40,6 +43,9 @@ export const AdvisoryInputPanel: React.FC<AdvisoryInputPanelProps> = ({
   error,
   onRun,
   savedDossiers,
+  ftsQuery,
+  ftsElapsedMs,
+  onSearchLedger,
   activeDossierId,
   onSelectSaved,
 }) => {
@@ -189,12 +195,22 @@ export const AdvisoryInputPanel: React.FC<AdvisoryInputPanelProps> = ({
         {loading ? 'Running 6-Gate Verification…' : 'Synthesize, Verify & Persist Dossier'}
       </button>
 
-      {/* Persisted SQLite Dossiers */}
-      <div className="border-t border-[#E3E0D8] pt-3">
-        <div className="flex items-center justify-between text-[11px] text-[#78716C] mb-1.5">
+      {/* Persisted SQLite Dossiers + Live FTS5 Forensic Search */}
+      <div className="border-t border-[#E3E0D8] pt-3 space-y-2">
+        <div className="flex items-center justify-between text-[11px] text-[#78716C]">
           <span>Persisted SQLite ledger ({savedDossiers.length})</span>
-          <span className="font-mono text-[10px]">WAL</span>
+          <span className="font-mono text-[10px]">
+            {ftsElapsedMs !== null ? `FTS5 ${ftsElapsedMs} ms` : 'WAL · FTS5'}
+          </span>
         </div>
+        <input
+          type="search"
+          aria-label="Forensic full-text search across persisted SQLite dossiers and claims"
+          value={ftsQuery}
+          onChange={(e) => onSearchLedger(e.target.value)}
+          placeholder="FTS5 forensic search (e.g. CVE-2025-23266, NVIDIAScape, AML.T0044)..."
+          className="w-full bg-[#FCFBF8] border border-[#D6D3CB] rounded px-2.5 py-1.5 text-[11px] font-mono text-[#111110]"
+        />
         <div className="divide-y divide-[#EDEAE2] border border-[#E3E0D8] rounded max-h-40 overflow-y-auto">
           {savedDossiers.map((item) => {
             const active = activeDossierId === item.dossierId;

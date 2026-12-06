@@ -14,6 +14,7 @@ import { registerBenchmarkRoutes } from './routes/benchmark.js';
 import { registerDossierRoutes } from './routes/dossiers.js';
 import { registerHealthRoutes } from './routes/health.js';
 import { registerIntelRoutes } from './routes/intel.js';
+import { registerOpenApiRoute } from './routes/openapi.js';
 import { registerSimulationRoutes } from './routes/simulation.js';
 
 export function createApp() {
@@ -24,6 +25,7 @@ export function createApp() {
   app.use('/api/*', cors());
 
   registerHealthRoutes(app);
+  registerOpenApiRoute(app);
   registerSimulationRoutes(app);
   registerIntelRoutes(app);
   registerDossierRoutes(app);

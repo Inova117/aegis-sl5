@@ -19,7 +19,8 @@ export function registerHealthRoutes(app: Hono): void {
       corpusGeneratedAt: corpus.generatedAt,
       corpusMerkleRoot: corpus.corpusMerkleRoot,
       storage: {
-        engine: 'node:sqlite (WAL)',
+        engine: 'node:sqlite (WAL + FTS5)',
+        schemaVersion: db.schemaVersion,
         healthy: sqliteHealthy,
         persistedDossiers: sqliteHealthy ? db.listDossiers(1000).length : 0,
         customArchitectures: sqliteHealthy ? db.listCustomArchitectures().length : 0,

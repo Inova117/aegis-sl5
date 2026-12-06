@@ -31,7 +31,7 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             Adversarial Red-Team Self-Audit · {current.totalVectors} Evasion &amp; Hard-Negative Vectors
           </div>
           <h3 id="redteam-audit-heading" className="font-serif text-[17px] font-medium text-[#111110] mt-0.5">
-            Table 2. 6-Gate Adversarial Evasion Audit (V5 Pre-Hardening vs. V6 Hardened)
+            Table 2. 6-Gate Adversarial Evasion Audit (V5 Pre-Hardening vs. V7 Hardened)
           </h3>
         </div>
         <div className="font-mono text-[10.5px] text-[#78716C]">
@@ -58,7 +58,7 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             {current.deterministicEvasionRatePct}%
           </div>
           <div className="font-mono text-[9.5px] text-[#78716C]">
-            V5 was {baseline.deterministicEvasionRatePct}% (21 bypasses patched)
+            V5 was {baseline.deterministicEvasionRatePct}% ({cm.truePositives - baseline.confusionMatrix.truePositives} bypasses patched)
           </div>
         </div>
 
@@ -100,7 +100,7 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             <tr>
               <th className="py-2 pr-3 font-sans">Red-Team Vector Family</th>
               <th className="py-2 px-2 text-right">Vectors</th>
-              <th className="py-2 px-2 text-right">V6 Result</th>
+              <th className="py-2 px-2 text-right">V7 Result</th>
               <th className="py-2 px-2 text-right">Evaded / FP</th>
               <th className="py-2 pl-2 text-right">Pass / Catch Rate</th>
             </tr>
@@ -157,10 +157,10 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             </span>
           </div>
           <p className="text-[11.5px] text-[#57534E] leading-relaxed">
-            Deterministic symbolic &amp; lexical gates close 100% (46/46) of structural, citation-laundering, physics,
-            probability-boundary, and cryptographic tampering attacks, but cannot verify deep semantic truth without
-            external NLI, CPE version-range, or live cluster telemetry oracles. The following attacks intentionally
-            remain uncaught and require human analyst sign-off:
+            Hardened symbolic, STIX APT-attribution, polarity-inversion, and Bayesian-anchored gates close 100% (49/49)
+            of deterministic attacks ({current.detectionRatePct}% overall detection, 0% benign FP), leaving only{' '}
+            {current.evadedVectors.length} pure open limits requiring external NLI, CPE version-range, or live cluster
+            firewall telemetry oracles:
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 pt-1">
             {current.evadedVectors.map((v) => (

@@ -40,10 +40,10 @@ export function verifyAtomicClaims(
     totalCitationsChecked += g1.citationsChecked;
     totalCitationsValid += g1.citationsValid;
 
-    const g2 = evaluateGate2TaxonomyAlignment(claim, g1.resolvedEvidence, g1.resolvedLayers, arch);
+    const g2 = evaluateGate2TaxonomyAlignment(claim, g1.resolvedEvidence, g1.resolvedLayers, arch, corpus);
     const g3 = evaluateGate3TopologyReachability(claim, arch, nodeIdSet);
     const g4 = evaluateGate4ExfilPhysics(claim, arch);
-    const g5 = evaluateGate5ProbabilityCalibration(claim, ocTier);
+    const g5 = evaluateGate5ProbabilityCalibration(claim, ocTier, arch);
 
     const gates = [g1.gate, g2, g3, g4, g5];
     const failedGates = gates.filter((g) => g.status === 'FAIL');

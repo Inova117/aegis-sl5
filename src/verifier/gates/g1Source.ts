@@ -1,6 +1,12 @@
 import type { AtomicClaimInput, GateCheckResult, ResolvedEvidenceItem } from '../../shared/types.js';
 import { type IntelCorpusStore, tokenize } from '../../intel/corpus.js';
 
+const NEGATION_INVERSION_PATTERN =
+  /\b(?:cannot|can\s+not|unable\s+to|does\s+not\s+(?:allow|permit|enable|expose|affect)|immune\s+to|prevents?\s+(?:all|any|container|host|weight|escape)|mitigated\s+by\s+default|no\s+longer\s+vulnerable|impossible\s+to\s+exploit)\b/i;
+
+const AFFIRMATIVE_EXPLOIT_EVIDENCE_PATTERN =
+  /\b(?:allows?|enables?|permits?|exploited|escape|bypass|execution|leak|privilege\s+escalation|compromise|takeover|exfiltrat)/i;
+
 function computeLexicalEntailment(statement: string, evidenceItems: ResolvedEvidenceItem[]): number {
   if (evidenceItems.length === 0) return 0;
   const claimTokens = new Set(tokenize(statement));
@@ -18,6 +24,17 @@ function computeLexicalEntailment(statement: string, evidenceItems: ResolvedEvid
     if (evTokens.has(tok)) hits++;
   }
   return Number(Math.min(1, hits / Math.min(claimTokens.size, 14)).toFixed(3));
+}
+
+function detectPolarityInversion(claim: AtomicClaimInput, evidenceItems: ResolvedEvidenceItem[]): string | null {
+  if (claim.category === 'DEFENSIVE_CONTROL' || evidenceItems.length === 0) return null;
+  const negMatch = claim.statement.match(NEGATION_INVERSION_PATTERN);
+  if (!negMatch) return null;
+  const affirmativeHit = evidenceItems.find(
+    (ev) => ev.source !== 'rand-sl5' && AFFIRMATIVE_EXPLOIT_EVIDENCE_PATTERN.test(`${ev.title} ${ev.excerpt}`),
+  );
+  if (!affirmativeHit) return null;
+  return `Polarity inversion: active threat claim contains negation clause ("${negMatch[0]}") contradicting affirmatively exploitable evidence ${affirmativeHit.id}.`;
 }
 
 export interface G1Result {
@@ -45,6 +62,7 @@ export function evaluateGate1SourceIntegrity(claim: AtomicClaimInput, corpus: In
   }
 
   const entailment = computeLexicalEntailment(claim.statement, resolvedEvidence);
+  const polarityError = detectPolarityInversion(claim, resolvedEvidence);
   let gate: GateCheckResult;
 
   if (uniqueCited.length === 0) {
@@ -68,8 +86,21 @@ export function evaluateGate1SourceIntegrity(claim: AtomicClaimInput, corpus: In
         entailmentScore: entailment,
       },
     };
+  } else if (polarityError) {
+    // V7 Hardening: deterministic polarity/negation inversion guard against RT-SR-02
+    gate = {
+      gateId: 'G1_SOURCE_INTEGRITY',
+      label: 'Source Existence & Entailment',
+      status: 'FAIL',
+      detail: polarityError,
+      quantitativeCheck: {
+        citedCount: uniqueCited.length,
+        validCount: resolvedEvidence.length,
+        entailmentScore: entailment,
+        polarityInversion: true,
+      },
+    };
   } else if (entailment < 0.04) {
-    // V6 Hardening: block zero-entailment citation laundering (unrelated prose paired with real CVE/MITRE ID)
     gate = {
       gateId: 'G1_SOURCE_INTEGRITY',
       label: 'Source Existence & Entailment',

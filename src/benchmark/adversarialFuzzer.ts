@@ -34,7 +34,7 @@ const FAMILY_ORDER: RedTeamAttackFamily[] = [
   'BENIGN_HARD_NEGATIVE',
 ];
 
-export function runAdversarialRedTeamFuzzer(verifierRevision = 'v6-hardened'): RedTeamFuzzerReport {
+export function runAdversarialRedTeamFuzzer(verifierRevision = 'v7-hardened'): RedTeamFuzzerReport {
   const started = performance.now();
   const corpusRoot = getIntelCorpusStore().getCorpusMerkleRoot();
 

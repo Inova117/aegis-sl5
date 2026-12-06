@@ -35,7 +35,7 @@ export function registerBenchmarkRoutes(app: Hono): void {
   });
 
   app.get('/api/redteam', (c) => {
-    const current = runAdversarialRedTeamFuzzer('v6-hardened');
+    const current = runAdversarialRedTeamFuzzer('v7-hardened');
     return c.json({
       baseline: V5_PRE_HARDENING_BASELINE,
       current,

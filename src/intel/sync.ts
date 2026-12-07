@@ -9,6 +9,7 @@ import { buildMerkleTree, hashCanonical } from '../verifier/crypto.js';
 import { CURATED_AI_DC_CVES, UPSTREAM_URLS } from './sync/aiDcCves.js';
 import {
   fetchCisaKevFeed,
+  fetchFirstOrgEpssScores,
   fetchMitreAtlasFeed,
   fetchMitreAttackFeed,
   verifyAiDcCvesAgainstNvd,
@@ -26,10 +27,31 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
     verifyAiDcCvesAgainstNvd(CURATED_AI_DC_CVES.map((c) => c.cveID)),
   ]);
 
+  // Fetch live real EPSS scores from FIRST.org API for all AI-DC CVEs + all AI-DC CISA KEV CVEs
+  const allCveIds = [
+    ...CURATED_AI_DC_CVES.map((c) => c.cveID),
+    ...kev.records.map((k) => k.cveID),
+  ];
+  const epssMap = await fetchFirstOrgEpssScores(allCveIds);
+
+  const enrichedKevRecords = kev.records.map((rec) => {
+    const liveEpss = epssMap.get(rec.cveID.toUpperCase());
+    return {
+      ...rec,
+      epssScore: liveEpss?.epss,
+      epssDate: liveEpss?.date,
+      epssSource: liveEpss ? ('FIRST.org API' as const) : ('assumed' as const),
+    };
+  });
+
   let nvdVerifiedCount = 0;
+  let epssLiveCount = 0;
   const aiDcCves: AiDcCveRecord[] = CURATED_AI_DC_CVES.map((cve) => {
     const nvd = nvdMap.get(cve.cveID);
-    if (nvd?.liveVerified) nvdVerifiedCount++;
+    const liveEpss = epssMap.get(cve.cveID.toUpperCase());
+    const nvdVerified = Boolean(nvd?.liveVerified && nvd?.nvdDescription);
+    if (nvdVerified) nvdVerifiedCount++;
+    if (liveEpss) epssLiveCount++;
     const publishedYear =
       nvd?.published && /^\d{4}/.test(nvd.published) ? Number(nvd.published.slice(0, 4)) : cve.publishedYear;
     const upstreamSummary = nvd?.nvdDescription ?? kev.kevDescById.get(cve.cveID) ?? cve.summary;
@@ -37,12 +59,17 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
       ...cve,
       summary: upstreamSummary,
       cvssScore: nvd?.nvdCvssScore ?? cve.cvssScore,
+      epssScore: liveEpss ? liveEpss.epss : cve.epssScore,
+      epssDate: liveEpss?.date,
+      epssSource: liveEpss ? 'FIRST.org API' : 'assumed',
+      nvdVerified,
+      nvdCpeProducts: nvd?.nvdCpeProducts,
       publishedYear,
       inKev: cve.inKev || kev.kevIdSet.has(cve.cveID),
     };
   });
 
-  const aiDcSha = hashCanonical({ aiDcCves, nvdVerifiedCount, fetchedAt });
+  const aiDcSha = hashCanonical({ aiDcCves, nvdVerifiedCount, epssLiveCount, fetchedAt });
 
   const manifests: IntelSourceManifest[] = [
     {
@@ -77,7 +104,7 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
     },
     {
       id: 'ai-dc-cves',
-      name: `AI Datacenter & GPU Infrastructure CVE Advisory Index (${nvdVerifiedCount}/${aiDcCves.length} Live NVD 2.0 Verified)`,
+      name: `AI Datacenter & GPU Infrastructure CVE Index (${nvdVerifiedCount}/${aiDcCves.length} Live NVD 2.0 · ${epssLiveCount}/${aiDcCves.length} FIRST.org EPSS)`,
       upstreamUrl: 'https://services.nvd.nist.gov/rest/json/cves/2.0',
       fetchedAt,
       etag: null,
@@ -96,7 +123,7 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
     atlasTechniques: atlas.techniques,
     attackTechniques: attack.techniques,
     aptGroups: attack.aptGroups,
-    cisaKevs: kev.records,
+    cisaKevs: enrichedKevRecords,
     aiDcCves,
   };
 

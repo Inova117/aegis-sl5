@@ -76,6 +76,9 @@ export interface CisaKevRecord {
   dcRelevant: boolean;
   mappedLayers: DatacenterLayer[];
   mappedComponents: string[];
+  epssScore?: number;
+  epssDate?: string;
+  epssSource?: 'FIRST.org API' | 'assumed';
   url: string;
   source: 'cisa-kev';
 }
@@ -86,6 +89,10 @@ export interface AiDcCveRecord {
   vendor: string;
   cvssScore: number;
   epssScore: number;
+  epssDate?: string;
+  epssSource: 'FIRST.org API' | 'assumed';
+  nvdVerified: boolean;
+  nvdCpeProducts?: string[];
   inKev: boolean;
   publishedYear: number;
   title: string;

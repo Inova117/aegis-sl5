@@ -238,6 +238,11 @@ interface RawNvdResponse {
       metrics?: {
         cvssMetricV31?: Array<{ cvssData?: { baseScore?: number } }>;
       };
+      configurations?: Array<{
+        nodes?: Array<{
+          cpeMatch?: Array<{ criteria?: string }>;
+        }>;
+      }>;
     };
   }>;
 }
@@ -247,25 +252,70 @@ export interface NvdLiveVerification {
   published?: string;
   nvdCvssScore?: number;
   nvdDescription?: string;
+  nvdCpeProducts?: string[];
   liveVerified: boolean;
+}
+
+export interface EpssRecord {
+  cve: string;
+  epss: number;
+  date: string;
+}
+
+/**
+ * Fetches live real EPSS (Exploit Prediction Scoring System) scores from FIRST.org API.
+ * Batches up to 80 CVE IDs per HTTPS call.
+ */
+export async function fetchFirstOrgEpssScores(cveIds: string[]): Promise<Map<string, EpssRecord>> {
+  const unique = Array.from(new Set(cveIds.map((c) => c.toUpperCase())));
+  const out = new Map<string, EpssRecord>();
+  const batchSize = 80;
+
+  for (let i = 0; i < unique.length; i += batchSize) {
+    const batch = unique.slice(i, i + batchSize);
+    try {
+      const url = `${UPSTREAM_URLS.firstEpss}?cve=${encodeURIComponent(batch.join(','))}`;
+      const resp = await fetchWithTimeout(url, 20000);
+      const parsed = JSON.parse(resp.text) as {
+        data?: Array<{ cve?: string; epss?: string; date?: string }>;
+      };
+      for (const row of parsed.data ?? []) {
+        if (row.cve && row.epss !== undefined) {
+          const val = Number(row.epss);
+          if (Number.isFinite(val)) {
+            out.set(row.cve.toUpperCase(), {
+              cve: row.cve.toUpperCase(),
+              epss: Number(val.toFixed(5)),
+              date: row.date ?? new Date().toISOString().slice(0, 10),
+            });
+          }
+        }
+      }
+    } catch {
+      // Fallback handled explicitly as 'assumed' in sync.ts
+    }
+  }
+  return out;
 }
 
 /**
  * Live-verifies curated AI Datacenter & GPU CVEs against NIST NVD API v2.0,
- * fetching authoritative NVD English descriptions and CVSS v3.1 scores.
+ * fetching authoritative NVD English descriptions, CPE product strings, and CVSS v3.1 scores.
+ * Honors NVD public rate limit (5 requests / 30s without API key -> 6.2s spacing) so all 16/16 verify.
  */
 export async function verifyAiDcCvesAgainstNvd(cveIds: string[]): Promise<Map<string, NvdLiveVerification>> {
   const results = new Map<string, NvdLiveVerification>();
   const apiKey = process.env.NVD_API_KEY?.trim();
-  const spacingMs = apiKey ? 150 : 650;
+  const spacingMs = apiKey ? 200 : 6200;
 
-  for (const cveID of cveIds) {
+  for (let idx = 0; idx < cveIds.length; idx++) {
+    const cveID = cveIds[idx];
     let fetched = false;
-    for (let attempt = 0; attempt < 2 && !fetched; attempt++) {
+    for (let attempt = 0; attempt < 3 && !fetched; attempt++) {
       try {
         const url = `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${encodeURIComponent(cveID)}`;
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 14000);
+        const timer = setTimeout(() => controller.abort(), 16000);
         try {
           const headers: Record<string, string> = {
             'User-Agent': 'AEGIS-SL5-ThreatIntelEngine/1.0 (+https://apartresearch.com)',
@@ -274,7 +324,7 @@ export async function verifyAiDcCvesAgainstNvd(cveIds: string[]): Promise<Map<st
           if (apiKey) headers.apiKey = apiKey;
           const res = await fetch(url, { signal: controller.signal, headers });
           if (res.status === 429 || res.status === 503) {
-            await new Promise((r) => setTimeout(r, 1500));
+            await new Promise((r) => setTimeout(r, 6500));
             continue;
           }
           if (!res.ok) throw new Error(`NVD HTTP ${res.status}`);
@@ -282,25 +332,41 @@ export async function verifyAiDcCvesAgainstNvd(cveIds: string[]): Promise<Map<st
           const cve = parsed.vulnerabilities?.[0]?.cve;
           const nvdCvssScore = cve?.metrics?.cvssMetricV31?.[0]?.cvssData?.baseScore;
           const rawEn = cve?.descriptions?.find((d) => d.lang === 'en')?.value;
-          const nvdDescription = rawEn ? rawEn.replace(/\s+/g, ' ').trim().slice(0, 700) : undefined;
+          const nvdDescription = rawEn ? rawEn.replace(/\s+/g, ' ').trim().slice(0, 800) : undefined;
+          const cpeProducts = new Set<string>();
+          for (const cfg of cve?.configurations ?? []) {
+            for (const node of cfg.nodes ?? []) {
+              for (const m of node.cpeMatch ?? []) {
+                const parts = (m.criteria ?? '').split(':');
+                if (parts.length >= 5 && parts[3] && parts[4]) {
+                  cpeProducts.add(`${parts[3]}:${parts[4]}`);
+                }
+              }
+            }
+          }
           results.set(cveID, {
             cveID,
             published: cve?.published,
             nvdCvssScore,
             nvdDescription,
-            liveVerified: Boolean(cve?.id),
+            nvdCpeProducts: Array.from(cpeProducts).slice(0, 12),
+            liveVerified: Boolean(cve?.id && nvdDescription),
           });
           fetched = true;
         } finally {
           clearTimeout(timer);
         }
       } catch {
-        if (attempt === 1) {
+        if (attempt === 2) {
           results.set(cveID, { cveID, liveVerified: false });
+        } else {
+          await new Promise((r) => setTimeout(r, 2500));
         }
       }
     }
-    await new Promise((r) => setTimeout(r, spacingMs));
+    if (idx < cveIds.length - 1) {
+      await new Promise((r) => setTimeout(r, spacingMs));
+    }
   }
   return results;
 }

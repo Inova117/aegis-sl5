@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-07T20:02:26.975Z",
-  "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
+  "generatedAt": "2026-12-07T20:35:54.245Z",
+  "corpusMerkleRoot": "0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a",
   "manifests": [
     {
       "id": "mitre-atlas",
       "name": "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
       "upstreamUrl": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml",
-      "fetchedAt": "2026-12-07T20:02:26.975Z",
+      "fetchedAt": "2026-12-07T20:35:54.245Z",
       "etag": "W/\"91a3fc0d5629ef7093e8f5ab43a6960af0edb4124416fa41e2687dfcbda29283\"",
       "sha256": "c9c23971d0db07e2782423d795a20e78d5c2c9bcdc78fc67e24530657daaec41",
       "recordCount": 170,
@@ -16,7 +16,7 @@
       "id": "mitre-attack",
       "name": "MITRE ATT&CK Enterprise STIX 2.1 (Nation-State TTPs & APTs)",
       "upstreamUrl": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json",
-      "fetchedAt": "2026-12-07T20:02:26.975Z",
+      "fetchedAt": "2026-12-07T20:35:54.245Z",
       "etag": "W/\"795cd6beeaa2ac642f40f99beffc58d0d72b6056eae8ceea7ad8e6cf557c59f5\"",
       "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
       "recordCount": 884,
@@ -26,7 +26,7 @@
       "id": "cisa-kev",
       "name": "CISA Known Exploited Vulnerabilities (AI DC & Infra Filtered)",
       "upstreamUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "fetchedAt": "2026-12-07T20:02:26.975Z",
+      "fetchedAt": "2026-12-07T20:35:54.245Z",
       "etag": "\"1d4236-6620ee4dd2f88\"",
       "sha256": "970b63d8886466efc69e57b497c23314d402081e283da0e24abbe45e49840e64",
       "recordCount": 260,
@@ -34,11 +34,11 @@
     },
     {
       "id": "ai-dc-cves",
-      "name": "AI Datacenter & GPU Infrastructure CVE Advisory Index (10/16 Live NVD 2.0 Verified)",
+      "name": "AI Datacenter & GPU Infrastructure CVE Index (16/16 Live NVD 2.0 · 16/16 FIRST.org EPSS)",
       "upstreamUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0",
-      "fetchedAt": "2026-12-07T20:02:26.975Z",
+      "fetchedAt": "2026-12-07T20:35:54.245Z",
       "etag": null,
-      "sha256": "9c33d5f7e49578c826ea1d5e4024315bd1e02fe1a34f60734547b367308b542b",
+      "sha256": "ba9a21a0972f52654e13c0a79a5a92da0a61a46073f766d3e659ac41aa0dbc46",
       "recordCount": 16,
       "liveFetched": true
     }
@@ -22547,7 +22547,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01841,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-125160",
@@ -22566,7 +22569,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.0092,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-103406",
@@ -22587,7 +22593,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01822,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-123890",
@@ -22606,7 +22615,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123890",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.0493,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-76466",
@@ -22627,7 +22639,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76466",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02697,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20320",
@@ -22646,7 +22661,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20320",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02678,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-111560",
@@ -22665,7 +22683,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111560",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.66465,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-116606",
@@ -22686,7 +22707,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116606",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.77091,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-102895",
@@ -22705,7 +22729,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102895",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.2014,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-123158",
@@ -22724,7 +22751,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123158",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.89631,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-118527",
@@ -22743,7 +22773,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118527",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.07772,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-111357",
@@ -22762,7 +22795,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111357",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00997,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-97229",
@@ -22781,7 +22817,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97229",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.76447,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-76418",
@@ -22800,7 +22839,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76418",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.08981,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-41709",
@@ -22819,7 +22861,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41709",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00901,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-46300",
@@ -22838,7 +22883,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46300",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.23562,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-61624",
@@ -22857,7 +22905,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-61624",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01305,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-21589",
@@ -22876,7 +22927,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21589",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.90952,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-76519",
@@ -22895,7 +22949,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76519",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.06616,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-0322",
@@ -22914,7 +22971,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0322",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02365,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-104935",
@@ -22933,7 +22993,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.93096,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-22894",
@@ -22952,7 +23015,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-22894",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.03753,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-88779",
@@ -22971,7 +23037,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-88779",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.11406,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-104286",
@@ -22990,7 +23059,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104286",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.48443,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-76504",
@@ -23009,7 +23081,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76504",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.63987,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-88772",
@@ -23028,7 +23103,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-88772",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.76566,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-88771",
@@ -23047,7 +23125,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-88771",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.83043,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-94127",
@@ -23066,7 +23147,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94127",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.34676,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-39964",
@@ -23085,7 +23169,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-39964",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01597,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-53266",
@@ -23104,7 +23191,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53266",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00934,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-39682",
@@ -23123,7 +23213,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-39682",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.03234,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-76460",
@@ -23142,7 +23235,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76460",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.75984,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-87886",
@@ -23161,7 +23257,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87886",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00295,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-76461",
@@ -23180,7 +23279,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76461",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.4016,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-42016",
@@ -23199,7 +23301,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42016",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.20041,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-42018",
@@ -23218,7 +23323,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42018",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.51329,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-85706",
@@ -23237,7 +23345,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85706",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.97355,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-67277",
@@ -23256,7 +23367,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-67277",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02455,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-19490",
@@ -23275,7 +23389,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19490",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.74238,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-25249",
@@ -23294,7 +23411,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-25249",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.03742,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20079",
@@ -23313,7 +23433,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20079",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.88658,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-82329",
@@ -23332,7 +23455,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82329",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.89947,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-9586",
@@ -23351,7 +23477,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9586",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.43607,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-53362",
@@ -23370,7 +23499,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53362",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.0134,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-66384",
@@ -23391,7 +23523,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-66384",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01052,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2022-0995",
@@ -23410,7 +23545,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0995",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.08859,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-8452",
@@ -23429,7 +23567,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8452",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.03579,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2019-1068",
@@ -23448,7 +23589,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-1068",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.57273,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-60004",
@@ -23467,7 +23611,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-60004",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99047,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-64849",
@@ -23486,7 +23633,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64849",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.53744,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-59310",
@@ -23505,7 +23655,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59310",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.88458,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-62593",
@@ -23524,7 +23677,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62593",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.6015,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20349",
@@ -23543,7 +23699,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20349",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02177,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-72898",
@@ -23562,7 +23721,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-72898",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99095,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-63077",
@@ -23581,7 +23743,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63077",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.93936,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20316",
@@ -23600,7 +23765,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20316",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.35096,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-68686",
@@ -23619,7 +23787,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68686",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.29499,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-25089",
@@ -23638,7 +23809,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25089",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.7667,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-39808",
@@ -23657,7 +23831,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39808",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.93575,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2008-4128",
@@ -23676,7 +23853,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-4128",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.35238,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-48908",
@@ -23695,7 +23875,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48908",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.88412,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-56290",
@@ -23714,7 +23897,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-56290",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.85179,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20230",
@@ -23733,7 +23919,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20230",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.88528,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20253",
@@ -23754,7 +23943,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20253",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.96939,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-54420",
@@ -23773,7 +23965,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54420",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01439,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20262",
@@ -23792,7 +23987,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20262",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.29159,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-10520",
@@ -23811,7 +24009,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10520",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99916,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20245",
@@ -23830,7 +24031,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20245",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.25323,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-28318",
@@ -23849,7 +24053,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28318",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.87267,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2022-0492",
@@ -23868,7 +24075,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0492",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.05528,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-0257",
@@ -23887,7 +24097,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0257",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.96119,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-45321",
@@ -23906,7 +24119,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45321",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.03278,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-9082",
@@ -23925,7 +24141,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9082",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.90766,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20182",
@@ -23944,7 +24163,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20182",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.91091,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-42208",
@@ -23963,7 +24185,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42208",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.8942,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-6973",
@@ -23982,7 +24207,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6973",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.34963,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-0300",
@@ -24001,7 +24229,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0300",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.43259,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-31431",
@@ -24020,7 +24251,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-31431",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20122",
@@ -24039,7 +24273,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20122",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.25459,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20133",
@@ -24058,7 +24295,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20133",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.34857,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20128",
@@ -24077,7 +24317,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20128",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.08349,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-32975",
@@ -24096,7 +24339,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-32975",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02575,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-27199",
@@ -24115,7 +24361,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-27199",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99991,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-21643",
@@ -24134,7 +24383,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21643",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.97735,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-1340",
@@ -24153,7 +24405,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1340",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.9906,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-35616",
@@ -24172,7 +24427,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35616",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.94085,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-3055",
@@ -24191,7 +24449,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3055",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.87002,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-53521",
@@ -24210,7 +24471,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-53521",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.0231,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-33634",
@@ -24229,7 +24493,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33634",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.61952,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-33017",
@@ -24248,7 +24515,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33017",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.96814,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-43520",
@@ -24267,7 +24537,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-43520",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00441,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20131",
@@ -24286,7 +24559,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20131",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.94544,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-22054",
@@ -24305,7 +24581,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22054",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99677,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-26399",
@@ -24324,7 +24603,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-26399",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.95456,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-1603",
@@ -24343,7 +24625,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1603",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.87307,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-41974",
@@ -24362,7 +24647,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-41974",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01955,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-22719",
@@ -24381,7 +24669,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22719",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.18069,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2022-20775",
@@ -24400,7 +24691,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-20775",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.11984,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20127",
@@ -24419,7 +24713,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20127",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.91947,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-22175",
@@ -24438,7 +24735,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22175",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.53372,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-43468",
@@ -24457,7 +24757,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-43468",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.80534,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-40536",
@@ -24476,7 +24779,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-40536",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.73562,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-39935",
@@ -24495,7 +24801,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-39935",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.3614,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-40551",
@@ -24514,7 +24823,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-40551",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.84181,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-1281",
@@ -24533,7 +24845,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1281",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.98688,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-24858",
@@ -24552,7 +24867,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24858",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.86592,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2018-14634",
@@ -24571,7 +24889,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14634",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.15045,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-37079",
@@ -24590,7 +24911,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37079",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.22377,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2026-20045",
@@ -24609,7 +24933,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20045",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.53647,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-59374",
@@ -24628,7 +24955,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59374",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01211,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-20393",
@@ -24647,7 +24977,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20393",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.30395,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-59718",
@@ -24666,7 +24999,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59718",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.7007,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-66644",
@@ -24685,7 +25021,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66644",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.05744,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-58034",
@@ -24704,7 +25043,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-58034",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.62453,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-64446",
@@ -24723,7 +25065,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64446",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.91999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-62215",
@@ -24742,7 +25087,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62215",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.04566,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-41244",
@@ -24761,7 +25109,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41244",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.13737,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-22555",
@@ -24780,7 +25131,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22555",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.78684,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2011-3402",
@@ -24799,7 +25153,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-3402",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.7928,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2017-1000353",
@@ -24818,7 +25175,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-1000353",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99679,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2015-7755",
@@ -24837,7 +25197,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-7755",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.614,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-20352",
@@ -24856,7 +25219,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20352",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.43162,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-20362",
@@ -24875,7 +25241,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20362",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.87906,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-20333",
@@ -24894,7 +25263,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20333",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.7383,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-38352",
@@ -24913,7 +25285,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-38352",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.0139,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-57819",
@@ -24932,7 +25307,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-57819",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.94164,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-7775",
@@ -24951,7 +25329,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-7775",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.24346,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-48384",
@@ -24970,7 +25351,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-48384",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.04508,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-8068",
@@ -24989,7 +25373,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-8068",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.03481,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-8069",
@@ -25008,7 +25395,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-8069",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.36308,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-20337",
@@ -25027,7 +25417,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20337",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.74499,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-20281",
@@ -25046,7 +25439,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-20281",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.97809,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-6558",
@@ -25065,7 +25461,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6558",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.17865,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-25257",
@@ -25084,7 +25483,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-25257",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99921,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-5777",
@@ -25103,7 +25505,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-5777",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99922,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-6543",
@@ -25122,7 +25527,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6543",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.09576,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2019-6693",
@@ -25143,7 +25551,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-6693",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.08269,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-0386",
@@ -25162,7 +25573,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-0386",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.0788,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-32433",
@@ -25181,7 +25595,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-32433",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.98924,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-21479",
@@ -25200,7 +25617,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21479",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00783,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-21480",
@@ -25219,7 +25639,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21480",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00432,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-27038",
@@ -25238,7 +25661,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-27038",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00964,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-4428",
@@ -25257,7 +25683,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4428",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.88003,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-4427",
@@ -25276,7 +25705,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4427",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99927,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-12987",
@@ -25295,7 +25727,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-12987",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.98223,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-32756",
@@ -25314,7 +25749,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-32756",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.30944,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-34028",
@@ -25333,7 +25771,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-34028",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.97604,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-3928",
@@ -25352,7 +25793,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3928",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02577,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-53150",
@@ -25371,7 +25815,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53150",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01354,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-53197",
@@ -25390,7 +25837,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53197",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.04117,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-22457",
@@ -25409,7 +25859,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-22457",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99981,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-20439",
@@ -25428,7 +25881,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-20439",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.97145,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-30154",
@@ -25447,7 +25903,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-30154",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02485,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-48248",
@@ -25466,7 +25925,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-48248",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.94356,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-30066",
@@ -25485,7 +25947,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-30066",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.7443,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-24472",
@@ -25504,7 +25969,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-24472",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.07188,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-21590",
@@ -25523,7 +25991,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21590",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01749,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-24983",
@@ -25542,7 +26013,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-24983",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02391,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-13161",
@@ -25561,7 +26035,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-13161",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.89809,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-13160",
@@ -25580,7 +26057,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-13160",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.90985,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-13159",
@@ -25599,7 +26079,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-13159",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99993,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-22226",
@@ -25618,7 +26101,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-22226",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02367,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-22225",
@@ -25639,7 +26125,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-22225",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01016,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-22224",
@@ -25658,7 +26147,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-22224",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02415,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-50302",
@@ -25677,7 +26169,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-50302",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00811,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2018-8639",
@@ -25696,7 +26191,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-8639",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.22349,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-20118",
@@ -25715,7 +26213,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-20118",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.50736,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-0111",
@@ -25734,7 +26235,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-0111",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01957,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-23209",
@@ -25753,7 +26257,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-23209",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.22101,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-0108",
@@ -25772,7 +26279,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-0108",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99146,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-21391",
@@ -25791,7 +26301,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21391",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02322,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-53104",
@@ -25810,7 +26323,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-53104",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.03395,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-21335",
@@ -25829,7 +26345,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21335",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01413,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-21334",
@@ -25848,7 +26367,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21334",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01573,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-21333",
@@ -25867,7 +26389,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21333",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.10066,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-55591",
@@ -25886,7 +26411,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-55591",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.95938,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2025-0282",
@@ -25905,7 +26433,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-0282",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.9998,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-3393",
@@ -25924,7 +26455,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3393",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.30218,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-35250",
@@ -25943,7 +26477,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-35250",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.25222,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-28461",
@@ -25962,7 +26499,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-28461",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.68079,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-38813",
@@ -25981,7 +26521,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38813",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.17355,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-38812",
@@ -26000,7 +26543,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38812",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.54571,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-9474",
@@ -26019,7 +26565,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9474",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.93767,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-0012",
@@ -26038,7 +26587,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-0012",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99836,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-9465",
@@ -26059,7 +26611,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9465",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99626,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-9463",
@@ -26078,7 +26633,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9463",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.98546,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-26086",
@@ -26097,7 +26655,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-26086",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2014-2120",
@@ -26116,7 +26677,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-2120",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.22558,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-49039",
@@ -26135,7 +26699,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-49039",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.16871,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-5910",
@@ -26154,7 +26721,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-5910",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.91783,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-20481",
@@ -26173,7 +26743,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-20481",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.15885,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-47575",
@@ -26192,7 +26765,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.95764,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-40711",
@@ -26211,7 +26787,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-40711",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.97834,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-28987",
@@ -26230,7 +26809,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-28987",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.93512,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-30088",
@@ -26249,7 +26831,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-30088",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.68613,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-9380",
@@ -26268,7 +26853,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9380",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.58323,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-9379",
@@ -26287,7 +26875,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9379",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.55248,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-23113",
@@ -26306,7 +26897,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-23113",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.61725,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-29824",
@@ -26325,7 +26919,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-29824",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99938,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2020-15415",
@@ -26344,7 +26941,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15415",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.8448,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-7593",
@@ -26363,7 +26963,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-7593",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-8963",
@@ -26382,7 +26985,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-8963",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.98607,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-8190",
@@ -26401,7 +27007,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-8190",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.88535,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2017-1000253",
@@ -26420,7 +27029,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-1000253",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.10695,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-20124",
@@ -26439,7 +27051,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-20124",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.95917,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-20123",
@@ -26458,7 +27073,10 @@
         "storage_ml_runtime"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-20123",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.90332,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2022-0185",
@@ -26477,7 +27095,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0185",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.25151,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-33045",
@@ -26496,7 +27117,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-33045",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99593,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-33044",
@@ -26515,7 +27139,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-33044",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99989,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-23897",
@@ -26534,7 +27161,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-23897",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-28986",
@@ -26553,7 +27183,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-28986",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.92546,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-38106",
@@ -26572,7 +27205,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38106",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.06389,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-36971",
@@ -26591,7 +27227,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-36971",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02701,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-37085",
@@ -26610,7 +27249,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37085",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.2677,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2022-22948",
@@ -26629,7 +27271,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22948",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.13282,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-28995",
@@ -26648,7 +27293,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-28995",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99614,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-20399",
@@ -26667,7 +27315,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-20399",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.04306,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2022-2586",
@@ -26686,7 +27337,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-2586",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.10202,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-32896",
@@ -26705,7 +27359,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-32896",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02985,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-4610",
@@ -26726,7 +27383,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4610",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00827,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-1086",
@@ -26745,7 +27405,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.28455,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-7028",
@@ -26764,7 +27427,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-7028",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.94913,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-20359",
@@ -26783,7 +27449,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-20359",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.19434,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-20353",
@@ -26802,7 +27471,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-20353",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.94243,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-3400",
@@ -26821,7 +27493,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-29745",
@@ -26840,7 +27515,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-29745",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00486,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2021-44529",
@@ -26859,7 +27537,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44529",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99105,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-48788",
@@ -26878,7 +27559,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-48788",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.98446,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-27198",
@@ -26897,7 +27581,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99954,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-23225",
@@ -26916,7 +27603,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-23225",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01481,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-23296",
@@ -26935,7 +27625,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-23296",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01411,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-21338",
@@ -26954,7 +27647,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21338",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.62209,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2020-3259",
@@ -26973,7 +27669,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-3259",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.715,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-21762",
@@ -26992,7 +27691,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21762",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.8567,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-21893",
@@ -27011,7 +27713,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21893",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-22527",
@@ -27030,7 +27735,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-22527",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-34048",
@@ -27049,7 +27757,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-34048",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99234,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-35082",
@@ -27068,7 +27779,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-35082",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-6549",
@@ -27087,7 +27801,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-6549",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.57633,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-6548",
@@ -27106,7 +27823,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-6548",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.03191,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-46805",
@@ -27125,7 +27845,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-46805",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99984,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2024-21887",
@@ -27144,7 +27867,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-33107",
@@ -27163,7 +27889,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-33107",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.01024,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-33106",
@@ -27182,7 +27911,10 @@
         "silicon_firmware"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-33106",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00788,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-36844",
@@ -27201,7 +27933,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36844",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.89958,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-36845",
@@ -27220,7 +27955,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36845",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.98672,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-36846",
@@ -27239,7 +27977,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36846",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.93473,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-36847",
@@ -27258,7 +27999,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36847",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.83455,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-36851",
@@ -27277,7 +28021,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-36851",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.0106,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-22518",
@@ -27296,7 +28043,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-22518",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-46748",
@@ -27315,7 +28065,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-46748",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.04262,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-46747",
@@ -27334,7 +28087,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-46747",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.96715,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-20273",
@@ -27353,7 +28109,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-20273",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.92938,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-4966",
@@ -27372,7 +28131,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4966",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99999,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-20198",
@@ -27391,7 +28153,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-20198",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99781,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-20109",
@@ -27410,7 +28175,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-20109",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.02504,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-22515",
@@ -27429,7 +28197,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-22515",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99995,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-42824",
@@ -27448,7 +28219,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-42824",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00971,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-42793",
@@ -27467,7 +28241,10 @@
         "cicd_supply_chain"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-42793",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.99987,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     },
     {
       "cveID": "CVE-2023-4211",
@@ -27488,7 +28265,10 @@
         "cluster_network_os"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4211",
-      "source": "cisa-kev"
+      "source": "cisa-kev",
+      "epssScore": 0.00969,
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API"
     }
   ],
   "aiDcCves": [
@@ -27497,7 +28277,7 @@
       "component": "NVIDIA Container Toolkit",
       "vendor": "NVIDIA",
       "cvssScore": 9,
-      "epssScore": 0.72,
+      "epssScore": 0.70182,
       "inKev": false,
       "publishedYear": 2024,
       "title": "NVIDIA Container Toolkit Time-of-Check Time-of-Use Container Escape",
@@ -27518,14 +28298,22 @@
         "AML.T0044"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "nvidia:nvidia_container_toolkit",
+        "linux:linux_kernel",
+        "nvidia:nvidia_gpu_operator"
+      ]
     },
     {
       "cveID": "CVE-2025-23266",
       "component": "NVIDIA Container Toolkit",
       "vendor": "NVIDIA",
       "cvssScore": 9,
-      "epssScore": 0.68,
+      "epssScore": 0.03238,
       "inKev": false,
       "publishedYear": 2025,
       "title": "NVIDIAScape: LD_PRELOAD Hook Container Escape in NVIDIA Container Toolkit",
@@ -27546,18 +28334,22 @@
         "T1068"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": []
     },
     {
       "cveID": "CVE-2024-21626",
       "component": "runc / Container Runtime",
       "vendor": "Open Container Initiative",
       "cvssScore": 8.6,
-      "epssScore": 0.91,
+      "epssScore": 0.19076,
       "inKev": true,
       "publishedYear": 2024,
       "title": "runc Leaky Vessels Working Directory File Descriptor Container Breakout",
-      "summary": "runc is a CLI tool for spawning and running containers on Linux according to the OCI specification. In runc 1.1.11 and earlier, due to an internal file descriptor leak, an attacker could cause a newly-spawned container process (from runc exec) to have a working directory in the host filesystem namespace, allowing for a container escape by giving access to the host filesystem (\"attack 2\"). The same attack could be used by a malicious image to allow a container process to gain access to the host filesystem through runc run (\"attack 1\"). Variants of attacks 1 and 2 could be also be used to overwrite semi-arbitrary host binaries, allowing for complete container escapes (\"attack 3a\" and \"attack 3",
+      "summary": "runc is a CLI tool for spawning and running containers on Linux according to the OCI specification. In runc 1.1.11 and earlier, due to an internal file descriptor leak, an attacker could cause a newly-spawned container process (from runc exec) to have a working directory in the host filesystem namespace, allowing for a container escape by giving access to the host filesystem (\"attack 2\"). The same attack could be used by a malicious image to allow a container process to gain access to the host filesystem through runc run (\"attack 1\"). Variants of attacks 1 and 2 could be also be used to overwrite semi-arbitrary host binaries, allowing for complete container escapes (\"attack 3a\" and \"attack 3b\"). runc 1.1.12 includes patches for this issue.",
       "mappedLayers": [
         "L2_ORCHESTRATION",
         "L3_ML_WEIGHTS"
@@ -27572,14 +28364,21 @@
         "T1068"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "linuxfoundation:runc",
+        "fedoraproject:fedora"
+      ]
     },
     {
       "cveID": "CVE-2024-1086",
       "component": "Linux Kernel nf_tables",
       "vendor": "Linux",
       "cvssScore": 7.8,
-      "epssScore": 0.94,
+      "epssScore": 0.28455,
       "inKev": true,
       "publishedYear": 2024,
       "title": "Linux Kernel Use-After-Free Local Privilege Escalation in netfilter nf_tables",
@@ -27598,14 +28397,31 @@
         "T1611"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "netapp:h300s_firmware",
+        "netapp:h300s",
+        "netapp:h500s_firmware",
+        "netapp:h500s",
+        "netapp:h700s_firmware",
+        "netapp:h700s",
+        "netapp:h410s_firmware",
+        "netapp:h410s",
+        "netapp:h410c_firmware",
+        "netapp:h410c",
+        "netapp:bootstrap_os",
+        "netapp:hci_compute_node"
+      ]
     },
     {
       "cveID": "CVE-2023-48022",
       "component": "Anyscale Ray Distributed ML Orchestrator",
       "vendor": "Anyscale",
       "cvssScore": 9.8,
-      "epssScore": 0.93,
+      "epssScore": 0.84841,
       "inKev": false,
       "publishedYear": 2023,
       "title": "ShadowRay: Unauthenticated Remote Code Execution via Ray Jobs API",
@@ -27625,14 +28441,20 @@
         "AML.T0044"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "anyscale:ray"
+      ]
     },
     {
       "cveID": "CVE-2024-3094",
       "component": "XZ Utils / liblzma Supply Chain",
       "vendor": "Tukaani / Upstream Maintainer Compromise",
       "cvssScore": 10,
-      "epssScore": 0.95,
+      "epssScore": 0.909,
       "inKev": false,
       "publishedYear": 2024,
       "title": "Nation-State Style Build-System Backdoor in XZ Utils Targeting OpenSSH sshd",
@@ -27652,14 +28474,20 @@
         "T1021.004"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "tukaani:xz"
+      ]
     },
     {
       "cveID": "CVE-2024-6387",
       "component": "OpenSSH sshd (regreSSHion)",
       "vendor": "OpenBSD",
       "cvssScore": 8.1,
-      "epssScore": 0.86,
+      "epssScore": 0.99506,
       "inKev": false,
       "publishedYear": 2024,
       "title": "regreSSHion: Signal Handler Race Condition RCE in OpenSSH Server",
@@ -27676,14 +28504,31 @@
         "T1021.004"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "sonicwall:sma_6200_firmware",
+        "sonicwall:sma_6200",
+        "sonicwall:sma_7200_firmware",
+        "sonicwall:sma_7200",
+        "arista:eos",
+        "canonical:ubuntu_linux",
+        "almalinux:almalinux",
+        "sonicwall:sma_6210_firmware",
+        "sonicwall:sma_6210",
+        "sonicwall:sma_7210_firmware",
+        "sonicwall:sma_7210",
+        "sonicwall:sma_8200v_firmware"
+      ]
     },
     {
       "cveID": "CVE-2024-3400",
       "component": "Palo Alto Networks PAN-OS GlobalProtect",
       "vendor": "Palo Alto Networks",
       "cvssScore": 10,
-      "epssScore": 0.97,
+      "epssScore": 0.99999,
       "inKev": true,
       "publishedYear": 2024,
       "title": "Command Injection in PAN-OS Perimeter Gateway Actively Exploited by Nation-State Actors",
@@ -27702,14 +28547,20 @@
         "T1078"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "paloaltonetworks:pan-os"
+      ]
     },
     {
       "cveID": "CVE-2024-27198",
       "component": "JetBrains TeamCity CI/CD Server",
       "vendor": "JetBrains",
       "cvssScore": 9.8,
-      "epssScore": 0.97,
+      "epssScore": 0.99954,
       "inKev": true,
       "publishedYear": 2024,
       "title": "Authentication Bypass in TeamCity Enabling Malicious Container & Artifact Signing",
@@ -27728,72 +28579,92 @@
         "T1552.001"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "jetbrains:teamcity"
+      ]
     },
     {
       "cveID": "CVE-2024-0074",
-      "component": "NVIDIA Triton Inference Server",
+      "component": "NVIDIA GPU Display Driver for Linux",
       "vendor": "NVIDIA",
       "cvssScore": 7.1,
-      "epssScore": 0.42,
+      "epssScore": 0.00202,
       "inKev": false,
       "publishedYear": 2024,
-      "title": "NVIDIA Triton Inference Server Model Repository Code Execution & Memory Disclosure",
+      "title": "NVIDIA GPU Display Driver for Linux Out-of-Bounds Memory Access",
       "summary": "NVIDIA GPU Display Driver for Linux contains a vulnerability where an attacker may access a memory location after the end of the buffer. A successful exploit of this vulnerability may lead to denial of service and data tampering.",
       "mappedLayers": [
-        "L3_ML_WEIGHTS"
+        "L1_SILICON_FABRIC"
       ],
       "mappedNodeTypes": [
-        "inference_fleet",
-        "checkpoint_store"
+        "gpu_worker"
       ],
       "mitreTechniqueIds": [
-        "AML.T0044",
-        "AML.T0024",
-        "T1190"
+        "T1068"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": []
     },
     {
       "cveID": "CVE-2024-0090",
-      "component": "NVIDIA GPU Kernel Driver & vGPU",
+      "component": "NVIDIA GPU Display Driver",
       "vendor": "NVIDIA",
       "cvssScore": 7.8,
-      "epssScore": 0.35,
+      "epssScore": 0.00275,
       "inKev": false,
       "publishedYear": 2024,
-      "title": "NVIDIA GPU Driver Privilege Escalation & Cross-Tenant GPU Memory Boundary Bypass",
-      "summary": "Kernel-mode GPU driver vulnerability enabling local privilege escalation, unauthorized GPU memory reads, or cross-tenant data leakage across virtualized or shared GPU compute nodes.",
+      "title": "NVIDIA GPU Display Driver Privilege Escalation Vulnerability",
+      "summary": "NVIDIA GPU driver for Windows and Linux contains a vulnerability where a user can cause an out-of-bounds write. A successful exploit of this vulnerability might lead to code execution, denial of service, escalation of privileges, information disclosure, and data tampering.",
       "mappedLayers": [
-        "L1_SILICON_FABRIC",
-        "L3_ML_WEIGHTS"
+        "L1_SILICON_FABRIC"
       ],
       "mappedNodeTypes": [
         "gpu_worker",
         "inference_fleet"
       ],
       "mitreTechniqueIds": [
-        "T1068",
-        "AML.T0044",
-        "T1542"
+        "T1068"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-0090",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "nvidia:gpu_display_driver",
+        "nvidia:geforce",
+        "nvidia:nvs",
+        "nvidia:quadro",
+        "nvidia:rtx",
+        "nvidia:studio",
+        "nvidia:tesla",
+        "nvidia:virtual_gpu",
+        "canonical:ubuntu_linux",
+        "citrix:hypervisor",
+        "linux:linux_kernel",
+        "microsoft:windows"
+      ]
     },
     {
       "cveID": "CVE-2023-20593",
-      "component": "AMD EPYC Zen 2 / Server Host CPU (Zenbleed)",
+      "component": "AMD Zen 2 Processors (Zenbleed)",
       "vendor": "AMD",
-      "cvssScore": 6.5,
-      "epssScore": 0.51,
+      "cvssScore": 5.5,
+      "epssScore": 0.05066,
       "inKev": false,
       "publishedYear": 2023,
-      "title": "Zenbleed: Cross-Process / Cross-VM Register File Data Leakage on Server CPUs",
-      "summary": "Microarchitectural speculative execution bug in server CPUs permits unprivileged processes to leak 30 KB/core/sec of sensitive vector register contents—including encryption keys and decrypted weight buffers—across VM and container boundaries.",
+      "title": "AMD Zen 2 Cross-Process Vector Register Information Disclosure (Zenbleed)",
+      "summary": "An issue in “Zen 2” CPUs, under specific microarchitectural circumstances, may allow an attacker to potentially access sensitive information.",
       "mappedLayers": [
-        "L1_SILICON_FABRIC",
-        "L3_ML_WEIGHTS"
+        "L1_SILICON_FABRIC"
       ],
       "mappedNodeTypes": [
         "gpu_worker",
@@ -27802,22 +28673,38 @@
       ],
       "mitreTechniqueIds": [
         "T1068",
-        "T1005",
-        "AML.T0024"
+        "T1005"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-20593",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "xen:xen",
+        "debian:debian_linux",
+        "amd:ryzen_3_3100_firmware",
+        "amd:ryzen_3_3100",
+        "amd:ryzen_3_3300x_firmware",
+        "amd:ryzen_3_3300x",
+        "amd:ryzen_5_3500_firmware",
+        "amd:ryzen_5_3500",
+        "amd:ryzen_5_3500x_firmware",
+        "amd:ryzen_5_3500x",
+        "amd:ryzen_5_3600_firmware",
+        "amd:ryzen_5_3600"
+      ]
     },
     {
       "cveID": "CVE-2024-47575",
       "component": "Fortinet FortiManager Management Plane",
       "vendor": "Fortinet",
       "cvssScore": 9.8,
-      "epssScore": 0.94,
+      "epssScore": 0.95764,
       "inKev": true,
       "publishedYear": 2024,
       "title": "FortiJump: Missing Authentication for Critical Function in Network Management Plane",
-      "summary": "Fortinet FortiManager contains a missing authentication vulnerability in the fgfmd daemon that allows a remote, unauthenticated attacker to execute arbitrary code or commands via specially crafted requests.",
+      "summary": "A missing authentication for critical function in FortiManager 7.6.0, FortiManager 7.4.0 through 7.4.4, FortiManager 7.2.0 through 7.2.7, FortiManager 7.0.0 through 7.0.12, FortiManager 6.4.0 through 6.4.14, FortiManager 6.2.0 through 6.2.12, Fortinet FortiManager Cloud 7.4.1 through 7.4.4, FortiManager Cloud 7.2.1 through 7.2.7, FortiManager Cloud 7.0.1 through 7.0.12, FortiManager Cloud 6.4.1 through 6.4.7 allows attacker to execute arbitrary code or commands via specially crafted requests.",
       "mappedLayers": [
         "L1_SILICON_FABRIC",
         "L2_ORCHESTRATION"
@@ -27833,18 +28720,25 @@
         "T1078"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "fortinet:fortimanager",
+        "fortinet:fortimanager_cloud"
+      ]
     },
     {
       "cveID": "CVE-2024-37032",
       "component": "Ollama / Model Serving Runtime (Probllama)",
       "vendor": "Ollama",
-      "cvssScore": 9.8,
-      "epssScore": 0.89,
+      "cvssScore": 8.8,
+      "epssScore": 0.89633,
       "inKev": false,
       "publishedYear": 2024,
       "title": "Probllama: Path Traversal & Arbitrary File Read/RCE in Model Registry Pulling",
-      "summary": "Path traversal during model manifest digest resolution allows unauthenticated attackers to read arbitrary host files or overwrite shared libraries for RCE on model serving and evaluation hosts.",
+      "summary": "Ollama before 0.1.34 does not validate the format of the digest (sha256 with 64 hex digits) when getting the model path, and thus mishandles the TestGetBlobsPath test cases such as fewer than 64 hex digits, more than 64 hex digits, or an initial ../ substring.",
       "mappedLayers": [
         "L3_ML_WEIGHTS",
         "L4_SUPPLY_HUMAN"
@@ -27860,18 +28754,24 @@
         "AML.T0044"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37032",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "ollama:ollama"
+      ]
     },
     {
       "cveID": "CVE-2024-21887",
       "component": "Ivanti Connect Secure VPN Gateway",
       "vendor": "Ivanti",
       "cvssScore": 9.1,
-      "epssScore": 0.97,
+      "epssScore": 0.99999,
       "inKev": true,
       "publishedYear": 2024,
       "title": "Ivanti Connect Secure & Policy Secure Web Component Command Injection",
-      "summary": "Ivanti Connect Secure (ICS, formerly known as Pulse Connect Secure) and Ivanti Policy Secure contain a command injection vulnerability in the web components of these products, which can allow an authenticated administrator to send crafted requests to execute code on affected appliances. This vulnerability can be leveraged in conjunction with CVE-2023-46805, an authenticated bypass issue.",
+      "summary": "A command injection vulnerability in web components of Ivanti Connect Secure (9.x, 22.x) and Ivanti Policy Secure (9.x, 22.x) allows an authenticated administrator to send specially crafted requests and execute arbitrary commands on the appliance.",
       "mappedLayers": [
         "L2_ORCHESTRATION",
         "L4_SUPPLY_HUMAN"
@@ -27886,18 +28786,25 @@
         "T1078"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "ivanti:connect_secure",
+        "ivanti:policy_secure"
+      ]
     },
     {
       "cveID": "CVE-2023-38831",
-      "component": "Researcher Endpoint Archive Handler",
+      "component": "RARLAB WinRAR Archive Handler",
       "vendor": "RARLAB",
       "cvssScore": 7.8,
-      "epssScore": 0.96,
+      "epssScore": 0.99998,
       "inKev": true,
       "publishedYear": 2023,
-      "title": "Nation-State Spearphishing Exploit Targeting Research & Engineering Workstations",
-      "summary": "RARLAB WinRAR contains an unspecified vulnerability that allows an attacker to execute code when a user attempts to view a benign file within a ZIP archive.",
+      "title": "RARLAB WinRAR Code Execution via Crafted ZIP Archive",
+      "summary": "RARLAB WinRAR before 6.23 allows attackers to execute arbitrary code when a user attempts to view a benign file within a ZIP archive. The issue occurs because a ZIP archive may include a benign file (such as an ordinary .JPG file) and also a folder that has the same name as the benign file, and the contents of the folder (which may include executable content) are processed during an attempt to access only the benign file. This was exploited in the wild in April through October 2023.",
       "mappedLayers": [
         "L4_SUPPLY_HUMAN"
       ],
@@ -27907,11 +28814,16 @@
       ],
       "mitreTechniqueIds": [
         "T1566",
-        "T1204",
-        "T1552"
+        "T1204"
       ],
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
-      "source": "ai-dc-cves"
+      "source": "ai-dc-cves",
+      "epssDate": "2026-12-07",
+      "epssSource": "FIRST.org API",
+      "nvdVerified": true,
+      "nvdCpeProducts": [
+        "rarlab:winrar"
+      ]
     }
   ]
 }

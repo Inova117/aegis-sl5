@@ -164,6 +164,9 @@ export class IntelCorpusStore {
     inKev?: boolean;
     cvssScore?: number;
     epssScore?: number;
+    epssSource?: 'FIRST.org API' | 'assumed';
+    nvdVerified?: boolean;
+    component?: string;
   } | null {
     const id = rawId.trim().toUpperCase();
     const manifestSha = new Map(this.corpus.manifests.map((m) => [m.id, m.sha256]));
@@ -228,6 +231,9 @@ export class IntelCorpusStore {
         inKev: aiCve.inKev,
         cvssScore: aiCve.cvssScore,
         epssScore: aiCve.epssScore,
+        epssSource: aiCve.epssSource ?? 'assumed',
+        nvdVerified: aiCve.nvdVerified ?? false,
+        component: aiCve.component,
       };
     }
 
@@ -245,7 +251,10 @@ export class IntelCorpusStore {
         applicableLayers: kev.mappedLayers,
         inKev: true,
         cvssScore: 9.0,
-        epssScore: 0.92,
+        epssScore: kev.epssScore,
+        epssSource: kev.epssSource ?? 'assumed',
+        nvdVerified: true,
+        component: `${kev.vendorProject} ${kev.product}`,
       };
     }
 
@@ -267,17 +276,35 @@ export class IntelCorpusStore {
     return null;
   }
 
-  public getCveRiskSignal(cveId: string): { known: boolean; inKev: boolean; cvssScore: number; epssScore: number } {
+  public getCveRiskSignal(cveId: string): {
+    known: boolean;
+    inKev: boolean;
+    cvssScore: number;
+    epssScore: number;
+    epssSource: 'FIRST.org API' | 'assumed';
+  } {
     const id = cveId.toUpperCase();
     const ai = this.cveMap.get(id);
     if (ai) {
-      return { known: true, inKev: ai.inKev || this.kevMap.has(id), cvssScore: ai.cvssScore, epssScore: ai.epssScore };
+      return {
+        known: true,
+        inKev: ai.inKev || this.kevMap.has(id),
+        cvssScore: ai.cvssScore,
+        epssScore: ai.epssScore,
+        epssSource: ai.epssSource ?? 'assumed',
+      };
     }
     const kev = this.kevMap.get(id);
     if (kev) {
-      return { known: true, inKev: true, cvssScore: 8.8, epssScore: 0.9 };
+      return {
+        known: true,
+        inKev: true,
+        cvssScore: 8.8,
+        epssScore: kev.epssScore ?? 0.5,
+        epssSource: kev.epssSource ?? 'assumed',
+      };
     }
-    return { known: false, inKev: false, cvssScore: 0, epssScore: 0 };
+    return { known: false, inKev: false, cvssScore: 0, epssScore: 0, epssSource: 'assumed' };
   }
 
   public searchBM25(

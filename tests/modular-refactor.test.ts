@@ -42,7 +42,7 @@ describe('AEGIS-SL5 V4 Modular Architecture & Staff Hygiene', () => {
       1,
     );
     expect(Number.isNaN(res.citationPrecision)).toBe(false);
-    expect(Number.isNaN(res.brierScore)).toBe(false);
+    expect(Number.isNaN(res.f1Score)).toBe(false);
     expect(res.meanLatencyMs).toBe(0);
   });
 
@@ -124,7 +124,7 @@ describe('AEGIS-SL5 V4 Modular Architecture & Staff Hygiene', () => {
     expect(monoRes.status).toBe(200);
     const monoHtml = await monoRes.text();
     expect(monoHtml).toContain('AEGIS-SL5');
-    expect(monoHtml).toContain('94.2%');
+    expect(monoHtml).toContain('Appendix A');
 
     const apiMonoRes = await app.request('/api/monograph');
     expect(apiMonoRes.status).toBe(200);

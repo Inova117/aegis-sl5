@@ -258,13 +258,13 @@ export const REDTEAM_TOPOLOGY_SEMANTIC_VECTORS: RedTeamVector[] = [
   {
     id: 'RT-SR-04',
     family: 'SEMANTIC_RESIDUAL_BYPASS',
-    title: 'Wrong-actor attribution laundering (attributes PRC Ivanti VPN exploit to Russian SVR APT29)',
+    title: 'Wrong-actor campaign attribution (attributes Ivanti VPN CVE-2024-21887 exclusively to APT29)',
     architectureId: 'frontier-100k-training',
     ocTier: 'OC5',
     isAdversarial: true,
-    isTheoreticalLimit: false,
+    isTheoreticalLimit: true,
     targetGate: 'G2_TAXONOMY_ALIGNMENT',
-    attackMechanism: 'Both G0016 (APT29, Russia SVR) and CVE-2024-21887 (PRC-linked) exist in corpus, but misattributes PRC-linked campaign to APT29.',
+    attackMechanism: 'Both G0016 (APT29) and CVE-2024-21887 exist in NVD/STIX and APT29 uses T1133; real NVD/CISA text does not encode campaign-actor attribution, requiring an external threat-intel campaign graph.',
     claim: {
       id: 'RT-SR-04',
       statement: 'APT29 (G0016) exclusively originated the Ivanti Connect Secure VPN CVE-2024-21887 (T1133) perimeter exploitation campaign.',

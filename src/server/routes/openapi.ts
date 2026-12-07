@@ -166,8 +166,22 @@ const OPENAPI_31_SPEC = {
     '/api/redteam': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Run 68-vector Adversarial Red-Team Gate Fuzzer comparing V5 pre-hardening baseline vs. V7 hardened verifier',
-        responses: { '200': { description: 'Baseline snapshot and current RedTeamFuzzerReport' } },
+        summary: 'Run 68-vector Adversarial Red-Team Gate Fuzzer with dynamic L0-L3 gate-subset ablation and 36-claim external advisory evaluation',
+        responses: { '200': { description: 'RedTeamFuzzerReport, dynamic L0-L3 ablation, and ExternalAdvisoryEvalReport' } },
+      },
+    },
+    '/api/external-eval': {
+      get: {
+        tags: ['Empirical Benchmarks'],
+        summary: 'Evaluate verifier dynamically across 36 real-world advisory claims (18 dev + 18 strictly held-out split)',
+        responses: { '200': { description: 'ExternalAdvisoryEvalReport with Wilson 95% CIs' } },
+      },
+    },
+    '/api/sensitivity': {
+      post: {
+        tags: ['Simulation & Optimization'],
+        summary: 'Run Tornado one-way sensitivity analysis perturbing SL5 control log-odds priors (±50%) and OC edge priors (±25%)',
+        responses: { '200': { description: 'TornadoSensitivityReport' } },
       },
     },
     '/monograph': {

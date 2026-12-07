@@ -106,7 +106,7 @@ async function main() {
   process.stdout.write(header);
   for (const p of report.pipelines) {
     process.stdout.write(
-      `  ${p.pipelineId.padEnd(26)} | Cite=${p.citationPrecision}% [${p.citationPrecisionCi95.ciLow}-${p.citationPrecisionCi95.ciHigh}] | F1=${p.techniqueF1}% | HallucRej=${p.hallucinationRejectionRate}% [${p.hallucinationRejectionCi95.ciLow}-${p.hallucinationRejectionCi95.ciHigh}] | FP=${p.falsePositiveRejectionRate}% | Topo=${p.topologicalValidityRate}% | Phys=${p.physicsBoundAccuracy}% | Brier=${p.brierScore} [${p.brierScoreCi95.ciLow}-${p.brierScoreCi95.ciHigh}]\n`,
+      `  ${p.pipelineId.padEnd(26)} | Cite=${p.citationPrecision}% [${p.citationPrecisionCi95.ciLow}-${p.citationPrecisionCi95.ciHigh}] | Prec=${p.precision}% | Recall=${p.hallucinationRejectionRate}% [${p.hallucinationRejectionCi95.ciLow}-${p.hallucinationRejectionCi95.ciHigh}] | F1=${p.f1Score}% | FPR=${p.falsePositiveRejectionRate}% | Topo=${p.topologicalValidityRate}% | Phys=${p.physicsBoundAccuracy}%\n`,
     );
   }
   logger.info('AEGIS-SL5', `Saved reproducible benchmark artifact -> ${outPath}`);

@@ -121,7 +121,12 @@ async function runSmokeTest(): Promise<void> {
     const monographRes = await fetch(`${baseUrl}/monograph`);
     assert.equal(monographRes.status, 200, 'GET /monograph must return 200');
     const monographHtml = await monographRes.text();
-    assert.ok(monographHtml.includes('AEGIS-SL5') && monographHtml.includes('94.2%'), 'Monograph must contain V7 metrics');
+    assert.ok(monographHtml.includes('AEGIS-SL5') && monographHtml.includes('Tornado'), 'Monograph must contain V9 monograph sections');
+
+    const extRes = await fetch(`${baseUrl}/api/external-eval`);
+    assert.equal(extRes.status, 200, 'GET /api/external-eval must return 200');
+    const ext = (await extRes.json()) as { totalClaims: number; heldOutSplit: { totalClaims: number } };
+    assert.ok(ext.totalClaims >= 30 && ext.heldOutSplit.totalClaims >= 15, 'External eval must include >=30 claims and held-out split');
 
     // 4. 6-Gate Proof-Carrying Audit (valid + hallucinated claims)
     const analyzeRes = await fetch(`${baseUrl}/api/analyze`, {

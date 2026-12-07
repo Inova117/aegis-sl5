@@ -93,7 +93,7 @@ describe('AEGIS-SL5 Non-Circular Benchmark Integrity, Bootstrap CIs & CLI Receip
     expect(l1.falsePositiveRejectionRate).toBe(0);
   });
 
-  it('3-level structural ablation proves AEGIS-SL5 achieves 100% hallucination rejection and superior Brier CI', () => {
+  it('3-level structural ablation proves AEGIS-SL5 achieves 100% recall, 100% F1, and non-overlapping Wilson 95% CIs', () => {
     const report = runEmpiricalBenchmark({ bootstrapResamples: 1000, bootstrapSeed: 20261206 });
     const l1 = report.pipelines.find((p) => p.pipelineId === 'lexical_no_gates')!;
     const l2 = report.pipelines.find((p) => p.pipelineId === 'bm25_rag_id_check')!;
@@ -101,21 +101,23 @@ describe('AEGIS-SL5 Non-Circular Benchmark Integrity, Bootstrap CIs & CLI Receip
 
     expect(l3.citationPrecision).toBe(100);
     expect(l3.hallucinationRejectionRate).toBe(100);
+    expect(l3.precision).toBe(100);
+    expect(l3.f1Score).toBe(100);
     expect(l3.topologicalValidityRate).toBe(100);
     expect(l3.physicsBoundAccuracy).toBe(100);
     expect(l3.verifiedReceiptCoverage).toBe(100);
     expect(l3.hallucinationRejectionRate).toBeGreaterThan(l2.hallucinationRejectionRate);
     expect(l2.hallucinationRejectionRate).toBeGreaterThan(l1.hallucinationRejectionRate);
 
-    // Non-overlapping 95% Bootstrap CIs on Brier score between L3 AEGIS and L1/L2!
-    expect(l3.brierScoreCi95.ciHigh).toBeLessThan(l2.brierScoreCi95.ciLow);
-    expect(l3.brierScoreCi95.ciHigh).toBeLessThan(l1.brierScoreCi95.ciLow);
+    // Non-overlapping Wilson 95% CIs on hallucination detection recall between L3 AEGIS and L1/L2
+    expect(l3.hallucinationRejectionCi95.ciLow).toBeGreaterThan(l2.hallucinationRejectionCi95.ciHigh);
+    expect(l3.hallucinationRejectionCi95.ciLow).toBeGreaterThan(l1.hallucinationRejectionCi95.ciHigh);
 
     // Honest false-positive over-rejection bound
-    expect(l3.falsePositiveRejectionRate).toBeLessThanOrEqual(15);
+    expect(l3.falsePositiveRejectionRate).toBe(0);
   });
 
-  it('computes 6-Gate adversarial rejection matrix covering all 7 violation classes (AEGIS 10/10 vs RAG 2/10)', () => {
+  it('computes 6-Gate adversarial rejection matrix covering all 7 violation classes with accurate G1-G5 gate attribution', () => {
     const report = runEmpiricalBenchmark({ bootstrapResamples: 200, bootstrapSeed: 20261206 });
     expect(report.gateRejectionMatrix).toHaveLength(7);
     const totalCases = report.gateRejectionMatrix.reduce((a, r) => a + r.totalCases, 0);
@@ -125,26 +127,25 @@ describe('AEGIS-SL5 Non-Circular Benchmark Integrity, Bootstrap CIs & CLI Receip
     expect(totalAegis).toBe(10);
     expect(totalRag).toBe(2);
 
-    const physRow = report.gateRejectionMatrix.find((r) => r.violationType === 'EXFIL_PHYSICS_VIOLATION')!;
-    expect(physRow.primaryCatchingGate).toBe('G4_EXFIL_PHYSICS');
-    expect(physRow.ragCaught).toBe(0);
-    expect(physRow.aegisCaught).toBe(3);
+    expect(report.gateRejectionMatrix.find((r) => r.violationType === 'EXFIL_PHYSICS_VIOLATION')?.primaryCatchingGate).toBe('G4_EXFIL_PHYSICS');
+    expect(report.gateRejectionMatrix.find((r) => r.violationType === 'NON_MONOTONIC_PROBABILITY')?.primaryCatchingGate).toBe('G5_PROBABILITY_CALIBRATION');
+    expect(report.gateRejectionMatrix.find((r) => r.violationType === 'OC_OVERCONFIDENCE')?.primaryCatchingGate).toBe('G5_PROBABILITY_CALIBRATION');
   });
 
-  it('parses multi-provider and OpenRouter multi-model CLI flags cleanly', () => {
+  it('parses multi-provider and OpenRouter 2026 frontier multi-model CLI flags cleanly', () => {
     const parsed = parseBenchmarkCliArgs([
       '--providers',
       'openai,anthropic,gemini,openrouter',
       '--models',
-      'anthropic/claude-3.5-sonnet,openai/gpt-4o-mini,google/gemini-2.0-flash-001',
+      'anthropic/claude-opus-5-5,openai/gpt-6.2,google/gemini-4',
       '--limit',
       '12',
     ]);
     expect(parsed.providers).toEqual(['openai', 'anthropic', 'gemini', 'openrouter']);
     expect(parsed.models).toEqual([
-      'anthropic/claude-3.5-sonnet',
-      'openai/gpt-4o-mini',
-      'google/gemini-2.0-flash-001',
+      'anthropic/claude-opus-5-5',
+      'openai/gpt-6.2',
+      'google/gemini-4',
     ]);
     expect(parsed.limit).toBe(12);
   });

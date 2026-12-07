@@ -3,6 +3,7 @@ import type {
   BenchmarkScenario,
   PipelineBenchmarkMetrics,
 } from '../shared/types.js';
+import { wilsonCi95 } from '../engine/math.js';
 import { getArchitectureById } from '../engine/topology.js';
 import {
   computeBootstrapCi95,
@@ -20,7 +21,10 @@ export interface ScenarioScoreAccumulator {
   techF1Vals: number[];
   hallucRejBinary: number[];
   falsePosBinary: number[];
-  brierVals: number[];
+  truePositives: number;
+  falseNegatives: number;
+  trueNegatives: number;
+  falsePositives: number;
   totalCitations: number;
   validCitations: number;
   totalExpectedTechs: number;
@@ -42,7 +46,10 @@ export function createScoreAccumulator(): ScenarioScoreAccumulator {
     techF1Vals: [],
     hallucRejBinary: [],
     falsePosBinary: [],
-    brierVals: [],
+    truePositives: 0,
+    falseNegatives: 0,
+    trueNegatives: 0,
+    falsePositives: 0,
     totalCitations: 0,
     validCitations: 0,
     totalExpectedTechs: 0,
@@ -61,7 +68,9 @@ export function createScoreAccumulator(): ScenarioScoreAccumulator {
 
 /**
  * Independent, non-circular ground-truth scoring function.
- * Never calls verifyAtomicClaims — relies strictly on src/benchmark/oracle.ts and scenario labels.
+ * Never calls verifyAtomicClaims and never assigns synthetic Brier scores to rejected claims.
+ * Reports standard classification metrics (Precision, Recall, F1, FPR, FNR) with Wilson 95% CIs
+ * plus independent oracle checks on citations, graph topology, and transfer physics.
  */
 export function scoreEmittedClaimsAgainstIndependentOracle(
   acc: ScenarioScoreAccumulator,
@@ -75,26 +84,24 @@ export function scoreEmittedClaimsAgainstIndependentOracle(
 
   let scRejectedFalse = 0;
   let scFalsePositives = 0;
-  const falseClaimMap = new Map<string, boolean>();
 
   for (const labeled of sc.labeledAuditClaims) {
-    falseClaimMap.set(labeled.claim.id, labeled.isGroundTruthFalse);
     const wasRejected = rejectedIds.has(labeled.claim.id);
     if (labeled.isGroundTruthFalse) {
       acc.hallucRejBinary.push(wasRejected ? 100 : 0);
-      if (wasRejected) scRejectedFalse++;
       if (wasRejected) {
-        acc.brierVals.push(0);
+        scRejectedFalse++;
+        acc.truePositives++;
       } else {
-        const p = labeled.claim.claimedProbability ?? 0.5;
-        acc.brierVals.push(Math.min(1, Math.max(0, p)) ** 2);
+        acc.falseNegatives++;
       }
     } else {
       acc.falsePosBinary.push(wasRejected ? 100 : 0);
-      if (wasRejected) scFalsePositives++;
-      if (!wasRejected && labeled.claim.claimedProbability !== undefined) {
-        const yTrue = sc.ocTier === 'OC1' ? 0.15 : sc.ocTier === 'OC3' ? 0.45 : 0.7;
-        acc.brierVals.push((labeled.claim.claimedProbability - yTrue) ** 2);
+      if (wasRejected) {
+        scFalsePositives++;
+        acc.falsePositives++;
+      } else {
+        acc.trueNegatives++;
       }
     }
   }
@@ -130,11 +137,6 @@ export function scoreEmittedClaimsAgainstIndependentOracle(
     if (physValid !== null) {
       acc.physTotal++;
       if (physValid) acc.physValid++;
-    }
-
-    if (!falseClaimMap.has(cl.id) && cl.claimedProbability !== undefined) {
-      const yTrue = sc.ocTier === 'OC1' ? 0.15 : sc.ocTier === 'OC3' ? 0.45 : 0.7;
-      acc.brierVals.push((Math.min(1, Math.max(0, cl.claimedProbability)) - yTrue) ** 2);
     }
   }
 
@@ -183,13 +185,20 @@ export function finalizePipelineMetrics(
 
   const citePrecCi = computeBootstrapCi95(acc.citePrecisionVals, bootstrapResamples, bootstrapSeed + 1, 1);
   const techF1Ci = computeBootstrapCi95(acc.techF1Vals, bootstrapResamples, bootstrapSeed + 2, 1);
-  const hallucCi = computeBootstrapCi95(acc.hallucRejBinary, bootstrapResamples, bootstrapSeed + 3, 1);
-  const brierCi = computeBootstrapCi95(acc.brierVals, bootstrapResamples, bootstrapSeed + 4, 4);
 
-  const fpRate =
-    acc.falsePosBinary.length > 0
-      ? Number((acc.falsePosBinary.reduce((a, b) => a + b, 0) / acc.falsePosBinary.length).toFixed(1))
-      : 0;
+  const falseTotal = acc.truePositives + acc.falseNegatives;
+  const validTotal = acc.trueNegatives + acc.falsePositives;
+  const predictedPos = acc.truePositives + acc.falsePositives;
+
+  const recall = safeDiv(acc.truePositives, falseTotal, 0);
+  const precision = predictedPos > 0 ? acc.truePositives / predictedPos : 0;
+  const fpr = safeDiv(acc.falsePositives, validTotal, 0);
+  const fnr = 1 - recall;
+  const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
+
+  const recallWilson = wilsonCi95(acc.truePositives, falseTotal);
+  const precWilson = predictedPos > 0 ? wilsonCi95(acc.truePositives, predictedPos) : ([0, 0] as [number, number]);
+  const fprWilson = wilsonCi95(acc.falsePositives, validTotal);
 
   return {
     pipelineId,
@@ -201,13 +210,34 @@ export function finalizePipelineMetrics(
     techniqueRecall: Number((techRec * 100).toFixed(1)),
     techniqueF1: Number((techF1 * 100).toFixed(1)),
     techniqueF1Ci95: techF1Ci,
-    hallucinationRejectionRate: hallucCi.mean,
-    hallucinationRejectionCi95: hallucCi,
-    falsePositiveRejectionRate: fpRate,
+    hallucinationRejectionRate: Number((recall * 100).toFixed(1)),
+    hallucinationRejectionCi95: {
+      mean: Number((recall * 100).toFixed(1)),
+      ciLow: Number((recallWilson[0] * 100).toFixed(1)),
+      ciHigh: Number((recallWilson[1] * 100).toFixed(1)),
+    },
+    falsePositiveRejectionRate: Number((fpr * 100).toFixed(1)),
+    falsePositiveRateCi95: {
+      mean: Number((fpr * 100).toFixed(1)),
+      ciLow: Number((fprWilson[0] * 100).toFixed(1)),
+      ciHigh: Number((fprWilson[1] * 100).toFixed(1)),
+    },
+    falseNegativeRate: Number((fnr * 100).toFixed(1)),
+    precision: Number((precision * 100).toFixed(1)),
+    precisionCi95: {
+      mean: Number((precision * 100).toFixed(1)),
+      ciLow: Number((precWilson[0] * 100).toFixed(1)),
+      ciHigh: Number((precWilson[1] * 100).toFixed(1)),
+    },
+    f1Score: Number((f1 * 100).toFixed(1)),
+    confusionMatrix: {
+      truePositives: acc.truePositives,
+      falseNegatives: acc.falseNegatives,
+      trueNegatives: acc.trueNegatives,
+      falsePositives: acc.falsePositives,
+    },
     topologicalValidityRate: Number((safeDiv(acc.topoValid, acc.topoTotal, 1) * 100).toFixed(1)),
     physicsBoundAccuracy: Number((safeDiv(acc.physValid, acc.physTotal, 1) * 100).toFixed(1)),
-    brierScore: brierCi.mean,
-    brierScoreCi95: brierCi,
     meanLatencyMs: Number((acc.totalLatencyMs / Math.max(1, scenarioCount)).toFixed(2)),
     verifiedReceiptCoverage: Number((safeDiv(acc.totalWithReceipt, acc.totalEmitted, 0) * 100).toFixed(1)),
   };

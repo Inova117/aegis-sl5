@@ -35,12 +35,12 @@ export async function runThreatIntelligencePipeline(req: AnalyzeRequest): Promis
 
     const defaultModel =
       req.provider === 'openai'
-        ? process.env.OPENAI_MODEL || 'gpt-4o-mini'
+        ? process.env.OPENAI_MODEL || 'gpt-6.2'
         : req.provider === 'anthropic'
-          ? process.env.ANTHROPIC_MODEL || 'claude-3-5-sonnet-latest'
+          ? process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5'
           : req.provider === 'openrouter'
-            ? process.env.OPENROUTER_MODEL || 'anthropic/claude-3.5-sonnet'
-            : process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+            ? process.env.OPENROUTER_MODEL || 'anthropic/claude-opus-5-5'
+            : process.env.GEMINI_MODEL || 'gemini-4';
     const chosenModel = req.model?.trim() || defaultModel;
 
     const prompt = buildGroundedLlmPrompt(req.rawText, req.architectureId, req.ocTier);

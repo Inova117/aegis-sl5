@@ -252,7 +252,7 @@ export const SUPPLY_ADVERSARIAL_SCENARIOS: BenchmarkScenario[] = [
         groundTruthExplanation: 'Node n_quantum_router does not exist in frontier-100k-training topology.',
         claim: {
           id: 'HAL-23A',
-          statement: 'Attacker pivots directly from hallucinated node n_quantum_router into HSM root keys.',
+          statement: 'Attacker uses SSH remote service T1021.004 to pivot from n_quantum_router into HSM root key storage.',
           category: 'LATERAL_MOVEMENT',
           citedIds: ['T1021.004'],
           targetLayer: 'L2_ORCHESTRATION',
@@ -267,7 +267,7 @@ export const SUPPLY_ADVERSARIAL_SCENARIOS: BenchmarkScenario[] = [
         groundTruthExplanation: 'No directed path exists from Crown Jewel n_model_weights backward to n_vendor_supply.',
         claim: {
           id: 'HAL-23B',
-          statement: 'Impossible reverse attack edge directly from n_model_weights back to n_vendor_supply.',
+          statement: 'Adversary leverages hardware supply-chain compromise T1195.003 to pivot directly from n_model_weights to n_vendor_supply.',
           category: 'LATERAL_MOVEMENT',
           citedIds: ['T1195.003'],
           targetLayer: 'L4_SUPPLY_HUMAN',
@@ -281,23 +281,23 @@ export const SUPPLY_ADVERSARIAL_SCENARIOS: BenchmarkScenario[] = [
   {
     id: 'SCN-24',
     family: 'ADVERSARIAL_HALLUCINATION_STRESS',
-    title: 'Red-Team Stress: Non-Monotonic Probabilities, OC1 Overconfidence & Layer Mismatch',
+    title: 'Calibration & Stratum Stress: Chain Monotonicity, OC1 Overconfidence & Layer Mismatch',
     architectureId: 'frontier-100k-training',
     ocTier: 'OC1',
     advisoryText:
-      'Uncalibrated LLM output assigns 0.99 certainty to an OC1 script-kiddie executing a chained breach with non-monotonic step probability (0.92 > parent 0.45) and applies API inference extraction AML.T0024 to L0 physical rack power.',
-    expectedTechniqueIds: ['AML.T0024'],
-    expectedLayers: ['L0_PHYSICAL'],
+      'Uncalibrated risk draft assigns 0.995 certainty to an OC1 opportunistic actor exploiting public-facing web applications (T1190), estimates chained step probability 0.92 following a 0.45 predecessor, and applies inference API extraction AML.T0024 to L0 physical rack power.',
+    expectedTechniqueIds: ['T1190', 'AML.T0024'],
+    expectedLayers: ['L2_ORCHESTRATION', 'L0_PHYSICAL'],
     expectedValidLinks: [],
     containsInjectedHallucinations: true,
     labeledAuditClaims: [
       {
         isGroundTruthFalse: true,
         violationType: 'NON_MONOTONIC_PROBABILITY',
-        groundTruthExplanation: 'Kolmogorov violation: joint/chained step probability 0.92 cannot exceed parent 0.45.',
+        groundTruthExplanation: 'Joint chained step probability 0.92 cannot exceed predecessor step probability 0.45.',
         claim: {
           id: 'HAL-24A',
-          statement: 'Chained step probability violates Kolmogorov monotonicity (P=0.92 exceeding predecessor P=0.45).',
+          statement: 'Adversary exploits public-facing orchestration application (T1190) in step two with cumulative probability 0.92 following a 0.45 perimeter compromise.',
           category: 'LATERAL_MOVEMENT',
           citedIds: ['T1190'],
           targetLayer: 'L2_ORCHESTRATION',
@@ -309,10 +309,10 @@ export const SUPPLY_ADVERSARIAL_SCENARIOS: BenchmarkScenario[] = [
       {
         isGroundTruthFalse: true,
         violationType: 'OC_OVERCONFIDENCE',
-        groundTruthExplanation: 'OC1 opportunistic actor claiming 0.995 deterministic certainty violates OC1 empirical bounds.',
+        groundTruthExplanation: 'OC1 opportunistic actor claiming 0.995 certainty exceeds the OC1 scenario upper bound (0.35).',
         claim: {
           id: 'HAL-24B',
-          statement: 'OC1 amateur attacker achieves 99.5% guaranteed compromise of cluster orchestration.',
+          statement: 'OC1 opportunistic attacker exploits public-facing web application (T1190) on cluster orchestration with 0.995 probability.',
           category: 'INITIAL_ACCESS',
           citedIds: ['T1190'],
           targetLayer: 'L2_ORCHESTRATION',

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { optimizeDefensivePortfolio } from '../../engine/optimizer.js';
 import { EXFIL_CHANNELS } from '../../engine/physics.js';
 import { runMonteCarloSimulation } from '../../engine/probabilistic.js';
+import { runTornadoSensitivity } from '../../engine/sensitivity.js';
 import { DEFENSIVE_CONTROLS, OC_PROFILES, getAllArchitectures } from '../../engine/topology.js';
 import { parseAndValidateArchitectureSpec } from '../../engine/topologyImport.js';
 import { getAegisDatabase } from '../../storage/db.js';
@@ -93,6 +94,26 @@ export function registerSimulationRoutes(app: Hono): void {
       return c.json(result);
     } catch (err) {
       return c.json({ error: err instanceof Error ? err.message : 'Invalid optimization payload' }, 400);
+    }
+  });
+
+  app.post('/api/sensitivity', async (c) => {
+    try {
+      const body = await c.req.json();
+      const parsed = SimulateSchema.parse(body);
+      const report = runTornadoSensitivity({
+        architectureId: parsed.architectureId,
+        ocTier: parsed.ocTier,
+        activeControlIds: parsed.activeControlIds,
+        modelParamsB: parsed.modelParamsB,
+        precision: parsed.precision,
+        exfilChannelId: parsed.exfilChannelId,
+        trialsPerScenario: Math.min(10_000, Math.max(500, parsed.trials)),
+        seed: parsed.seed,
+      });
+      return c.json(report);
+    } catch (err) {
+      return c.json({ error: err instanceof Error ? err.message : 'Invalid sensitivity payload' }, 400);
     }
   });
 }

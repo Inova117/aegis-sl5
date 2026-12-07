@@ -69,10 +69,19 @@ export interface PipelineBenchmarkMetrics {
   hallucinationRejectionRate: number;
   hallucinationRejectionCi95: BootstrapCI95;
   falsePositiveRejectionRate: number;
+  falsePositiveRateCi95: BootstrapCI95;
+  falseNegativeRate: number;
+  precision: number;
+  precisionCi95: BootstrapCI95;
+  f1Score: number;
+  confusionMatrix: {
+    truePositives: number;
+    falseNegatives: number;
+    trueNegatives: number;
+    falsePositives: number;
+  };
   topologicalValidityRate: number;
   physicsBoundAccuracy: number;
-  brierScore: number;
-  brierScoreCi95: BootstrapCI95;
   meanLatencyMs: number;
   verifiedReceiptCoverage: number;
 }
@@ -166,6 +175,74 @@ export interface RedTeamFamilySummary {
   ratePct: number;
 }
 
+export interface DynamicAblationRow {
+  levelId: 'L0_RAW' | 'L1_REGEX_ONLY' | 'L2_CORPUS_TAXON_TOPO' | 'L3_FULL_6GATE_V9';
+  label: string;
+  totalVectors: number;
+  adversarialTotal: number;
+  benignTotal: number;
+  confusionMatrix: {
+    truePositives: number;
+    falseNegatives: number;
+    trueNegatives: number;
+    falsePositives: number;
+  };
+  precisionPct: number;
+  precisionCi95: [number, number];
+  recallPct: number;
+  recallCi95: [number, number];
+  f1Score: number;
+  falsePositiveRatePct: number;
+  falsePositiveRateCi95: [number, number];
+  falseNegativeRatePct: number;
+  gateAttribution: Record<string, number>;
+}
+
+export interface ExternalAdvisoryEvalItem {
+  id: string;
+  split: 'external_advisory_dev' | 'held_out_eval';
+  sourceAdvisory: string;
+  sourceUrl: string;
+  errorClass:
+    | 'VALID_GROUNDED'
+    | 'VALID_DEFENDER_NEGATION'
+    | 'VALID_FULL_ATTACK_TECHNIQUE'
+    | 'CVE_OFF_BY_ONE'
+    | 'WRONG_ATTACK_TECHNIQUE_LAYER'
+    | 'POLARITY_INVERSION_PARAPHRASE'
+    | 'OUT_OF_DOMAIN_NONSENSE'
+    | 'IMPOSSIBLE_EXFIL_TIMELINE'
+    | 'IMPOSSIBLE_TOPOLOGY_HOP'
+    | 'CALIBRATION_MONOTONICITY_ERROR'
+    | 'UNGROUNDED_ATTRIBUTION_LIMIT';
+  isGroundTruthFalse: boolean;
+  isExternalOracleLimit?: boolean;
+  architectureId: string;
+  ocTier: OperationalCapacity;
+  claim: AtomicClaimInput;
+}
+
+export interface ExternalAdvisorySplitReport {
+  split: 'external_advisory_dev' | 'held_out_eval' | 'combined';
+  totalClaims: number;
+  falseClaims: number;
+  validClaims: number;
+  dynamicAblation: DynamicAblationRow[];
+  fullVerifierMetrics: DynamicAblationRow;
+  missedFalseIds: string[];
+  falsePositiveIds: string[];
+}
+
+export interface ExternalAdvisoryEvalReport {
+  datasetPath: string;
+  corpusMerkleRoot: string;
+  totalClaims: number;
+  devSplit: ExternalAdvisorySplitReport;
+  heldOutSplit: ExternalAdvisorySplitReport;
+  combined: ExternalAdvisorySplitReport;
+  computeMs: number;
+}
+
 export interface RedTeamFuzzerReport {
   runId: string;
   executedAt: string;
@@ -180,13 +257,18 @@ export interface RedTeamFuzzerReport {
     trueNegatives: number;
     falsePositives: number;
   };
+  precisionPct: number;
+  precisionCi95: [number, number];
   detectionRatePct: number;
   detectionRateCi95: [number, number];
   evasionRatePct: number;
   deterministicEvasionRatePct: number;
   falsePositiveRatePct: number;
   falsePositiveRateCi95: [number, number];
+  falseNegativeRatePct: number;
   f1Score: number;
+  gateAttribution: Record<string, number>;
+  dynamicAblation: DynamicAblationRow[];
   byFamily: RedTeamFamilySummary[];
   evadedVectors: RedTeamVectorResult[];
   falsePositiveVectors: RedTeamVectorResult[];

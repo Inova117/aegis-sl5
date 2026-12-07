@@ -1,8 +1,8 @@
 import type { Hono } from 'hono';
 import { z } from 'zod';
 import { runAdversarialRedTeamFuzzer } from '../../benchmark/adversarialFuzzer.js';
+import { runExternalAdvisoryEvaluation } from '../../benchmark/externalEval.js';
 import { runEmpiricalBenchmark, runLiveByokLlmEvaluation } from '../../benchmark/harness.js';
-import { V5_PRE_HARDENING_BASELINE } from '../../benchmark/redteam/baselineSnapshot.js';
 import { BENCHMARK_SCENARIOS } from '../../benchmark/scenarios.js';
 import { getAegisDatabase } from '../../storage/db.js';
 
@@ -35,11 +35,17 @@ export function registerBenchmarkRoutes(app: Hono): void {
   });
 
   app.get('/api/redteam', (c) => {
-    const current = runAdversarialRedTeamFuzzer('v7-hardened');
+    const current = runAdversarialRedTeamFuzzer('v9-semantic-hardened');
+    const externalEval = runExternalAdvisoryEvaluation();
     return c.json({
-      baseline: V5_PRE_HARDENING_BASELINE,
       current,
+      dynamicAblation: current.dynamicAblation,
+      externalEval,
     });
+  });
+
+  app.get('/api/external-eval', (c) => {
+    return c.json(runExternalAdvisoryEvaluation());
   });
 
   app.post('/api/benchmark/live', async (c) => {

@@ -79,6 +79,13 @@ export interface CisaKevRecord {
   epssScore?: number;
   epssDate?: string;
   epssSource?: 'FIRST.org API' | 'assumed';
+  cvssScore?: number;
+  cvssVector?: string;
+  nvdCpeProducts?: string[];
+  affectedProducts?: string[];
+  cveDescription?: string;
+  nvdVerified?: boolean;
+  cveSource?: string;
   url: string;
   source: 'cisa-kev';
 }

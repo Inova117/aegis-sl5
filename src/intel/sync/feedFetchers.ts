@@ -257,6 +257,12 @@ export interface NvdLiveVerification {
   liveVerified: boolean;
 }
 
+export {
+  type CvelistV5Enrichment,
+  buildCvelistV5Url,
+  fetchCvelistV5Enrichment,
+} from './cvelistV5Fetcher.js';
+
 export interface EpssRecord {
   cve: string;
   epss: number;

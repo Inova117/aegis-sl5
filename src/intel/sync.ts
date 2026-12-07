@@ -9,6 +9,7 @@ import { buildMerkleTree, hashCanonical } from '../verifier/crypto.js';
 import { CURATED_AI_DC_CVES, UPSTREAM_URLS } from './sync/aiDcCves.js';
 import {
   fetchCisaKevFeed,
+  fetchCvelistV5Enrichment,
   fetchFirstOrgEpssScores,
   fetchMitreAtlasFeed,
   fetchMitreAttackFeed,
@@ -27,22 +28,51 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
     verifyAiDcCvesAgainstNvd(CURATED_AI_DC_CVES.map((c) => c.cveID)),
   ]);
 
-  // Fetch live real EPSS scores from FIRST.org API for all AI-DC CVEs + all AI-DC CISA KEV CVEs
+  // Fetch live real EPSS scores from FIRST.org API + official CVEProject/cvelistV5 CVSS/CPE/descriptions
   const allCveIds = [
     ...CURATED_AI_DC_CVES.map((c) => c.cveID),
     ...kev.records.map((k) => k.cveID),
   ];
-  const epssMap = await fetchFirstOrgEpssScores(allCveIds);
+  const [epssMap, cveV5Map] = await Promise.all([
+    fetchFirstOrgEpssScores(allCveIds),
+    fetchCvelistV5Enrichment(kev.records.map((k) => k.cveID), 12),
+  ]);
 
+  let kevCvssCount = 0;
+  let kevProductsCount = 0;
   const enrichedKevRecords = kev.records.map((rec) => {
-    const liveEpss = epssMap.get(rec.cveID.toUpperCase());
+    const upperId = rec.cveID.toUpperCase();
+    const liveEpss = epssMap.get(upperId);
+    const v5 = cveV5Map.get(upperId);
+    const fallbackCpe =
+      rec.vendorProject && rec.product
+        ? [
+            `${rec.vendorProject.toLowerCase().replace(/[^a-z0-9._-]+/g, '_')}:${rec.product.toLowerCase().replace(/[^a-z0-9._-]+/g, '_')}`,
+          ]
+        : [];
+    const nvdCpeProducts = v5 && v5.nvdCpeProducts.length > 0 ? v5.nvdCpeProducts : fallbackCpe;
+    const affectedProducts =
+      v5 && v5.affectedProducts.length > 0
+        ? v5.affectedProducts
+        : [`${rec.vendorProject} ${rec.product}`.trim()];
+    if (v5?.cvssVector) kevCvssCount++;
+    if (affectedProducts.length > 0) kevProductsCount++;
     return {
       ...rec,
       epssScore: liveEpss?.epss,
       epssDate: liveEpss?.date,
       epssSource: liveEpss ? ('FIRST.org API' as const) : ('assumed' as const),
+      cvssScore: v5?.cvssScore,
+      cvssVector: v5?.cvssVector,
+      nvdCpeProducts,
+      affectedProducts,
+      cveDescription: v5?.cveDescription,
+      nvdVerified: Boolean(v5?.verified),
+      cveSource: v5?.verified ? 'CVEProject/cvelistV5 + CISA KEV' : 'CISA KEV',
     };
   });
+
+  const kevEnrichedSha = hashCanonical({ rawKevSha: kev.sha256, enrichedKevRecords });
 
   let nvdVerifiedCount = 0;
   let epssLiveCount = 0;
@@ -95,11 +125,11 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
     },
     {
       id: 'cisa-kev',
-      name: 'CISA Known Exploited Vulnerabilities (AI DC & Infra Filtered)',
+      name: `CISA KEV + CVEProject/cvelistV5 (${kevCvssCount}/${kev.records.length} CVSS · ${kevProductsCount}/${kev.records.length} Products)`,
       upstreamUrl: UPSTREAM_URLS.cisaKev,
       fetchedAt,
       etag: kev.etag,
-      sha256: kev.sha256,
+      sha256: kevEnrichedSha,
       recordCount: kev.records.length,
       liveFetched: true,
     },

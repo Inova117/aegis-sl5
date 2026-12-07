@@ -243,23 +243,29 @@ export class IntelCorpusStore {
 
     const kev = this.kevMap.get(id);
     if (kev) {
+      const fullExcerpt =
+        kev.cveDescription && !kev.cveDescription.toLowerCase().includes(kev.shortDescription.toLowerCase().slice(0, 48))
+          ? `${kev.shortDescription} ${kev.cveDescription}`
+          : kev.cveDescription ?? kev.shortDescription;
       return {
         evidence: {
           id: kev.cveID,
           source: 'cisa-kev',
           title: `${kev.cveID} — ${kev.vendorProject} ${kev.product} (CISA KEV Added ${kev.dateAdded})`,
-          excerpt: `${kev.shortDescription} Required action: ${kev.requiredAction}`,
+          excerpt: fullExcerpt,
           url: kev.url,
           corpusSha256: manifestSha.get('cisa-kev') ?? '',
+          cvssVector: kev.cvssVector,
+          nvdCpeProducts: kev.nvdCpeProducts ?? kev.affectedProducts,
           vendor: kev.vendorProject,
           component: `${kev.vendorProject} ${kev.product}`,
         },
         applicableLayers: kev.mappedLayers,
         inKev: true,
-        cvssScore: 9.0,
+        cvssScore: kev.cvssScore ?? 9.0,
         epssScore: kev.epssScore,
         epssSource: kev.epssSource ?? 'assumed',
-        nvdVerified: true,
+        nvdVerified: kev.nvdVerified ?? true,
         component: `${kev.vendorProject} ${kev.product}`,
       };
     }
@@ -305,7 +311,7 @@ export class IntelCorpusStore {
       return {
         known: true,
         inKev: true,
-        cvssScore: 8.8,
+        cvssScore: kev.cvssScore ?? 8.8,
         epssScore: kev.epssScore ?? 0.5,
         epssSource: kev.epssSource ?? 'assumed',
       };

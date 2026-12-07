@@ -3,6 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runAdversarialRedTeamFuzzer } from '../src/benchmark/adversarialFuzzer.js';
 import { runExternalAdvisoryEvaluation } from '../src/benchmark/externalEval.js';
+import {
+  type GeneralizationSuiteReport,
+  runProductionGeneralizationSuite,
+} from '../src/benchmark/generalizationSuite.js';
 import { runEmpiricalBenchmark } from '../src/benchmark/harness.js';
 import { type V10BenchmarkReport, runV10FullBenchmark } from '../src/benchmark/v10Benchmark.js';
 import { optimizeDefensivePortfolio } from '../src/engine/optimizer.js';
@@ -17,10 +21,12 @@ function formatTablesMarkdown(params: {
   newestKev: string;
   totalCorpusRecords: number;
   nvdVerifiedCount: number;
+  cvssVectorCount: number;
   aiDcTotal: number;
   liveEpssCount: number;
   epssDate: string;
   v10: V10BenchmarkReport;
+  generalization: GeneralizationSuiteReport;
   ablation: ReturnType<typeof runEmpiricalBenchmark>;
   redteam: ReturnType<typeof runAdversarialRedTeamFuzzer>;
   externalEval: ReturnType<typeof runExternalAdvisoryEvaluation>;
@@ -35,10 +41,12 @@ function formatTablesMarkdown(params: {
     newestKev,
     totalCorpusRecords,
     nvdVerifiedCount,
+    cvssVectorCount,
     aiDcTotal,
     liveEpssCount,
     epssDate,
     v10,
+    generalization,
     ablation,
     redteam,
     externalEval,
@@ -53,9 +61,8 @@ function formatTablesMarkdown(params: {
       `| ${m.label} | ${m.precisionPct}% [${m.precisionCi95[0]}–${m.precisionCi95[1]}] | ${m.recallPct}% [${m.recallCi95[0]}–${m.recallCi95[1]}] | **${m.f1Score}%** | ${m.falsePositiveRatePct}% [${m.falsePositiveRateCi95[0]}–${m.falsePositiveRateCi95[1]}] | ${m.falseNegativeRatePct}% | ${m.meanLatencyMs.toFixed(2)} ms |`,
   );
 
-  const v10CatRows = v10.byCategory.map(
-    (c) =>
-      `| \`${c.category}\` | ${c.total} | ${c.compositionalCaughtOrAccepted}/${c.total} (${c.compositionalRatePct}%) | **${c.hybridNliCaughtOrAccepted}/${c.total} (${c.hybridNliRatePct}%)** |`,
+  const genFamRows = generalization.byFamily.map(
+    (f) => `| \`${f.family}\` | ${f.total} | ${f.isFalseFamily ? 'False (Reject)' : 'True (Accept)'} | **${f.passed}/${f.total} (${f.ratePct}%)** |`,
   );
 
   const dynRtRows = redteam.dynamicAblation.map(
@@ -85,20 +92,22 @@ function formatTablesMarkdown(params: {
       `| ${p.pipelineName} | ${p.citationPrecision}% [${p.citationPrecisionCi95.ciLow}–${p.citationPrecisionCi95.ciHigh}] | ${p.precision}% [${p.precisionCi95.ciLow}–${p.precisionCi95.ciHigh}] | ${p.hallucinationRejectionRate}% [${p.hallucinationRejectionCi95.ciLow}–${p.hallucinationRejectionCi95.ciHigh}] | ${p.f1Score}% | ${p.falsePositiveRejectionRate}% [${p.falsePositiveRateCi95.ciLow}–${p.falsePositiveRateCi95.ciHigh}] | ${p.topologicalValidityRate}% | ${p.physicsBoundAccuracy}% |`,
   );
 
-  const [rrLow, rrHigh] = tornado.jointUncertainty.riskReductionInterval;
+  const ju = tornado.jointUncertainty;
 
   return [
-    '# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V10 Single Source of Truth)',
+    '# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V11 Single Source of Truth)',
     '',
     `- **Generated At:** \`${new Date().toISOString()}\``,
     `- **Live Corpus Timestamp:** \`${corpusGeneratedAt}\``,
-    `- **Total Live Authoritative Records:** \`${totalCorpusRecords}\` (${nvdVerifiedCount}/${aiDcTotal} AI-DC CVEs live NIST NVD 2.0 verified; ${liveEpssCount} live FIRST.org EPSS scores dated \`${epssDate}\`)`,
+    `- **Total Live Authoritative Records:** \`${totalCorpusRecords}\` (${nvdVerifiedCount}/${aiDcTotal} AI-DC CVEs live NIST NVD 2.0 verified, ${cvssVectorCount}/${aiDcTotal} live CVSS 3.1 vectors; ${liveEpssCount} live FIRST.org EPSS scores dated \`${epssDate}\`)`,
     `- **Verified Corpus Merkle Root:** \`${corpusRoot}\``,
     `- **Newest CISA KEV Record:** \`${newestKev}\``,
-    `- **Frozen V10 Evaluation Dataset SHA-256:** \`${v10.datasetSha256}\` (n=${v10.totalClaims}: ${v10.trueClaims} true, ${v10.falseClaims} false)`,
-    `- **Local NLI Model:** \`${v10.localNliModelId}\``,
+    `- **Structured Stress & Paraphrase Ablation SHA-256:** \`${v10.datasetSha256}\` (n=${v10.totalClaims}: ${v10.trueClaims} true, ${v10.falseClaims} false)`,
+    `- **Production Local NLI Model:** \`${v10.localNliModelId}\` (wired live into \`src/llm/pipeline.ts\`)`,
     '',
-    '## Table 1 (Primary Evaluation). Hash-Frozen n=224 Unseen Paraphrase & Adversarial Benchmark — 5-Way Head-to-Head Ablation (Wilson 95% CIs)',
+    '## Table 1 (Primary Evaluation). Structured Stress & Paraphrase Ablation Suite (n=224) — 5-Way Head-to-Head Ablation (Wilson 95% CIs)',
+    '',
+    '> *Provenance Disclosure:* Developer-constructed, hash-committed structured stress & paraphrase ablation suite (not a blind third-party benchmark).',
     '',
     '| Verifier Architecture | Precision [95% CI] | Recall [95% CI] | F1 | FPR ↓ [95% CI] | FNR ↓ | Mean Latency |',
     '|---|---:|---:|---:|---:|---:|---:|',
@@ -106,14 +115,14 @@ function formatTablesMarkdown(params: {
     '',
     `- **Hybrid (L4) Residual Misses:** \`${v10.hybridMissedFalseIds.join(', ') || 'none'}\``,
     `- **Hybrid (L4) False Positives:** \`${v10.hybridFalsePositiveIds.join(', ') || 'none'}\``,
-    `- **Symbolic Compositional (L2) Residual Misses:** \`${v10.compositionalMissedFalseIds.join(', ') || 'none'}\``,
-    `- **Symbolic Compositional (L2) False Positives:** \`${v10.compositionalFalsePositiveIds.join(', ') || 'none'}\``,
     '',
-    '### Table 1B. Per-Category Breakdown (L2 Compositional Symbolic vs. L4 Hybrid + Local DeBERTa-v3 NLI)',
+    '### Table 1B. Explicit Production Generalization Probe Suite (n=36, Executed Live via `src/llm/pipeline.ts`)',
     '',
-    '| Benchmark Category | Claims | L2 Compositional | L4 Hybrid + DeBERTa-v3 NLI |',
-    '|---|---:|---:|---:|',
-    ...v10CatRows,
+    `| Probe Family | Probes | Ground Truth | Production Hybrid Outcome |`,
+    `|---|---:|---|---:|`,
+    ...genFamRows,
+    '',
+    `- **Production Generalization Aggregate:** Precision **${generalization.precisionPct}% [${generalization.precisionCi95[0]}–${generalization.precisionCi95[1]}]**, Recall **${generalization.recallPct}% [${generalization.recallCi95[0]}–${generalization.recallCi95[1]}]**, F1 **${generalization.f1Score}%**, FPR **${generalization.falsePositiveRatePct}% [${generalization.falsePositiveRateCi95[0]}–${generalization.falsePositiveRateCi95[1]}]** (${generalization.computeMs} ms).`,
     '',
     '## Table 2. Dynamic Gate-Subset Ablation on 68-Vector Adversarial Red-Team Suite (Executed Live)',
     '',
@@ -121,9 +130,9 @@ function formatTablesMarkdown(params: {
     '|---|---:|---:|---:|---:|---:|',
     ...dynRtRows,
     '',
-    '### Per-Family Red-Team Breakdown (V10 Full 6-Gate Compositional Verifier)',
+    '### Per-Family Red-Team Breakdown (V11 Full 6-Gate Symbolic + CVSS/CPE Verifier)',
     '',
-    '| Family | Vectors | V10 Rate | V10 Exact Outcome |',
+    '| Family | Vectors | V11 Rate | V11 Exact Outcome |',
     '|---|---:|---:|---|',
     ...familyRows,
     '',
@@ -136,22 +145,22 @@ function formatTablesMarkdown(params: {
     `- **Held-Out Missed False Claims:** \`${externalEval.heldOutSplit.missedFalseIds.join(', ') || 'none'}\``,
     `- **Held-Out False Positives:** \`${externalEval.heldOutSplit.falsePositiveIds.join(', ') || 'none'}\``,
     '',
-    '## Table 4. Bayesian Scenario Analysis — 100K-GPU Supercluster OC5 Defense Posture (N=10,000, seed=20261205)',
+    '## Table 4. Bayesian Scenario Analysis & Paired-World Monte Carlo Sensitivity (100K-GPU Supercluster OC5, seed=20261205)',
     '',
-    `> *Scenario Modeling Note:* Transition priors and control log-odds deltas are expert-elicited assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), not measured empirical nation-state breach rates. Under joint simultaneous prior uncertainty (±25% attacker edge priors AND ±25% all control log-odds), the Pareto SL5 portfolio yields a **${rrLow}×–${rrHigh}× risk-reduction interval** (SL5 breach range: ${tornado.jointUncertainty.optimisticSl5BreachPct.toFixed(2)}%–${tornado.jointUncertainty.pessimisticSl5BreachPct.toFixed(2)}% vs. Baseline ${tornado.jointUncertainty.optimisticBaselineBreachPct.toFixed(2)}%–${tornado.jointUncertainty.pessimisticBaselineBreachPct.toFixed(2)}%).`,
+    `> *Scenario Modeling Note:* Transition priors and control log-odds deltas are expert-elicited assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), not measured empirical nation-state breach rates. Across **N=${ju.pairedWorlds.toLocaleString()} independent Paired-World Monte Carlo draws** (each world sampling one shared baseline edge-prior scale \`Uniform[0.75, 1.25]\` and one shared per-control log-odds scale vector \`Uniform[0.75, 1.25]\` applied identically to baseline and SL5), the exact paired ratio \`R(w) = P_baseline(w) / P_sl5(w)\` has **median ${ju.medianRiskReduction}×** and **5th–95th percentile interval ${ju.riskReductionInterval[0]}×–${ju.riskReductionInterval[1]}×** (paired SL5 breach [p5, median, p95]: ${ju.optimisticSl5BreachPct}% / ${ju.medianSl5BreachPct}% / ${ju.pessimisticSl5BreachPct}% vs. Baseline ${ju.optimisticBaselineBreachPct}% / ${ju.medianBaselineBreachPct}% / ${ju.pessimisticBaselineBreachPct}%).`,
     '',
-    '| Configuration | P(Weight Exfil \\| OC5) [95% Wilson CI] | Detection Prob | Median TTWE | Posture Score | Achieved SL | Annualized Cost | GPU Tax |',
+    '| Configuration | P(Weight Exfil \\| OC5) [95% Wilson CI] | Paired-World [p5–p95] | Median TTWE | Posture Score | Achieved SL | Annualized Cost | GPU Tax |',
     '|---|---:|---:|---:|---:|---|---:|---:|',
-    `| Baseline (SL3 Cyber-Only: 2 controls) | ${(simBaseline.breachProbability * 100).toFixed(2)}% [${(simBaseline.breachProbCi95[0] * 100).toFixed(1)}–${(simBaseline.breachProbCi95[1] * 100).toFixed(1)}%] | ${(simBaseline.detectionProbability * 100).toFixed(1)}% | ${simBaseline.medianTtweHours ?? 'Blocked'}h | ${simBaseline.slPostureScore} | **${simBaseline.achievedSecurityLevel}** | $2.05M | 1.2% |`,
-    `| Pareto Optimal SL5 ($15M / 8% cap: ${opt.recommended.controlIds.length} controls) | ${(simSl5.breachProbability * 100).toFixed(2)}% [${(simSl5.breachProbCi95[0] * 100).toFixed(1)}–${(simSl5.breachProbCi95[1] * 100).toFixed(1)}%] | ${(simSl5.detectionProbability * 100).toFixed(1)}% | ${simSl5.medianTtweHours ?? 'Blocked'}h | ${simSl5.slPostureScore} | **${simSl5.achievedSecurityLevel}** | $${(opt.recommended.totalCostUsd / 1e6).toFixed(2)}M | ${opt.recommended.totalGpuOverheadPct.toFixed(1)}% |`,
+    `| Baseline (SL3 Cyber-Only: 2 controls) | ${(simBaseline.breachProbability * 100).toFixed(2)}% [${(simBaseline.breachProbCi95[0] * 100).toFixed(1)}–${(simBaseline.breachProbCi95[1] * 100).toFixed(1)}%] | ${ju.optimisticBaselineBreachPct}%–${ju.pessimisticBaselineBreachPct}% | ${simBaseline.medianTtweHours ?? 'Blocked'}h | ${simBaseline.slPostureScore} | **${simBaseline.achievedSecurityLevel}** | $2.05M | 1.2% |`,
+    `| Pareto Optimal SL5 ($15M / 8% cap: ${opt.recommended.controlIds.length} controls) | ${(simSl5.breachProbability * 100).toFixed(2)}% [${(simSl5.breachProbCi95[0] * 100).toFixed(1)}–${(simSl5.breachProbCi95[1] * 100).toFixed(1)}%] | ${ju.optimisticSl5BreachPct}%–${ju.pessimisticSl5BreachPct}% | ${simSl5.medianTtweHours ?? 'Blocked'}h | ${simSl5.slPostureScore} | **${simSl5.achievedSecurityLevel}** | $${(opt.recommended.totalCostUsd / 1e6).toFixed(2)}M | ${opt.recommended.totalGpuOverheadPct.toFixed(1)}% |`,
     '',
-    '## Table 5. Tornado One-Way & Joint Prior Sensitivity Analysis on SL5 Portfolio (±50% Control Log-Odds, ±25% Edge Priors, N=10,000)',
+    '## Table 5. Tornado One-Way Prior Sensitivity Analysis on SL5 Portfolio (±50% Control Log-Odds, ±25% Edge Priors, N=10,000)',
     '',
     '| Perturbed Assumption | Optimistic P(Exfil) | Baseline P(Exfil) | Pessimistic P(Exfil) | Total Swing |',
     '|---|---:|---:|---:|---:|',
     ...tornadoRows,
     '',
-    '## Appendix B (Sanity Check). 24-Scenario Internal Structural Ablation (Wilson 95% CIs, seed=20261206)',
+    '## Appendix B (Internal Sanity Check). 24-Scenario Structural Ablation (Wilson 95% CIs, seed=20261206)',
     '',
     '| Pipeline | Cite Prec [95% CI] | Precision [95% CI] | Recall [95% CI] | F1 | FPR ↓ [95% CI] | Topo Valid | Physics Acc |',
     '|---|---:|---:|---:|---:|---:|---:|---:|',
@@ -178,23 +187,25 @@ async function main(): Promise<void> {
     corpus.cisaKevs.length +
     corpus.aiDcCves.length;
   const nvdVerifiedCount = corpus.aiDcCves.filter((c) => c.nvdVerified).length;
+  const cvssVectorCount = corpus.aiDcCves.filter((c) => Boolean(c.cvssVector)).length;
   const liveEpssAiDcCount = corpus.aiDcCves.filter((c) => c.epssSource === 'FIRST.org API').length;
   const liveEpssKevCount = corpus.cisaKevs.filter((k) => k.epssSource === 'FIRST.org API').length;
   const epssDate = corpus.aiDcCves[0]?.epssDate ?? corpus.cisaKevs[0]?.epssDate ?? 'unknown';
 
-  // 2. Primary V10 Hash-Frozen n=224 5-Way Ablation (incl. Real Local ONNX DeBERTa-v3-xsmall NLI)
+  // 2. Primary V11 Evaluations: Structured Stress & Paraphrase Ablation (n=224) + 36-Probe Production Generalization Suite
   const v10Benchmark = await runV10FullBenchmark({ includeLocalNli: true });
+  const generalizationSuite = await runProductionGeneralizationSuite();
 
-  // 3. Appendix B Sanity Check: 24-Scenario Structural Ablation
+  // 3. Appendix B Internal Sanity Check: 24-Scenario Structural Ablation
   const ablation = runEmpiricalBenchmark({ bootstrapResamples: 1000, bootstrapSeed: 20261206 });
 
   // 4. 68-Vector Adversarial Red-Team Suite with Live Dynamic L0-L3 Gate-Subset Ablation
-  const redteam = runAdversarialRedTeamFuzzer('v10.0-compositional-nli');
+  const redteam = runAdversarialRedTeamFuzzer('v11.0-deberta-fever-cvss');
 
   // 5. 36-Claim External Public Advisory Evaluation (18 Dev + 18 Strictly Held-Out)
   const externalEval = runExternalAdvisoryEvaluation();
 
-  // 6. Bayesian Scenario Analysis (OC5 Baseline vs. Pareto SL5) + Joint & Tornado Prior Sensitivity
+  // 6. Bayesian Scenario Analysis (OC5 Baseline vs. Pareto SL5) + Paired-World Monte Carlo (N=2,000) & Tornado Sensitivity
   const simBaseline = runMonteCarloSimulation({
     architectureId: 'frontier-100k-training',
     ocTier: 'OC5',
@@ -243,7 +254,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(paperDir, { recursive: true });
 
   const artifact = {
-    schemaVersion: 'aegis-sl5-paper-results-v10',
+    schemaVersion: 'aegis-sl5-paper-results-v11',
     reproducedAt: new Date().toISOString(),
     totalComputeMs: Number((performance.now() - started).toFixed(2)),
     corpus: {
@@ -253,6 +264,7 @@ async function main(): Promise<void> {
       newestCisaKev: newestKev,
       totalRecords: totalCorpusRecords,
       nvdVerifiedAiDcCves: `${nvdVerifiedCount}/${corpus.aiDcCves.length}`,
+      nvdCvssVectorsAiDcCves: `${cvssVectorCount}/${corpus.aiDcCves.length}`,
       liveFirstOrgEpssCount: liveEpssAiDcCount + liveEpssKevCount,
       liveFirstOrgEpssDate: epssDate,
       counts: {
@@ -265,6 +277,7 @@ async function main(): Promise<void> {
       manifests: corpus.manifests,
     },
     v10Benchmark,
+    generalizationSuite,
     redteam,
     externalAdvisoryEval: externalEval,
     ablationAppendixSanityCheck: ablation,
@@ -273,7 +286,9 @@ async function main(): Promise<void> {
       seed: 20261205,
       trials: 10000,
       riskReductionFactor,
+      pairedWorldMedianRiskReduction: tornado.jointUncertainty.medianRiskReduction,
       riskReductionInterval: tornado.jointUncertainty.riskReductionInterval,
+      pairedWorldsCount: tornado.jointUncertainty.pairedWorlds,
       methodologyNote: tornado.methodologyNote,
       baseline: {
         activeControls: simBaseline.activeControlIds,
@@ -313,10 +328,12 @@ async function main(): Promise<void> {
       newestKev,
       totalCorpusRecords,
       nvdVerifiedCount,
+      cvssVectorCount,
       aiDcTotal: corpus.aiDcCves.length,
       liveEpssCount: liveEpssAiDcCount + liveEpssKevCount,
       epssDate,
       v10: v10Benchmark,
+      generalization: generalizationSuite,
       ablation,
       redteam,
       externalEval,
@@ -342,15 +359,22 @@ async function main(): Promise<void> {
         corpusMerkleRoot: corpus.corpusMerkleRoot,
         totalCorpusRecords,
         nvdVerifiedAiDcCves: `${nvdVerifiedCount}/${corpus.aiDcCves.length}`,
+        nvdCvssVectorsAiDcCves: `${cvssVectorCount}/${corpus.aiDcCves.length}`,
         liveFirstOrgEpssCount: liveEpssAiDcCount + liveEpssKevCount,
-        v10PrimaryBenchmark: {
+        structuredStressAblation224: {
           datasetSha256: v10Benchmark.datasetSha256,
           totalClaims: v10Benchmark.totalClaims,
           l2Compositional: { recallPct: l2.recallPct, fprPct: l2.falsePositiveRatePct, f1Score: l2.f1Score },
           l3LocalNli: { recallPct: l3.recallPct, fprPct: l3.falsePositiveRatePct, f1Score: l3.f1Score },
           l4HybridNli: { recallPct: l4.recallPct, fprPct: l4.falsePositiveRatePct, f1Score: l4.f1Score },
         },
-        redteamV10: {
+        productionGeneralizationSuite36: {
+          precisionPct: generalizationSuite.precisionPct,
+          recallPct: generalizationSuite.recallPct,
+          f1Score: generalizationSuite.f1Score,
+          fprPct: generalizationSuite.falsePositiveRatePct,
+        },
+        redteamV11: {
           runId: redteam.runId,
           precisionPct: redteam.precisionPct,
           recallPct: redteam.detectionRatePct,
@@ -369,8 +393,8 @@ async function main(): Promise<void> {
           baselineSL: simBaseline.achievedSecurityLevel,
           optimalBreachPct: Number((simSl5.breachProbability * 100).toFixed(2)),
           optimalSL: simSl5.achievedSecurityLevel,
-          riskReductionFactor,
-          riskReductionInterval: tornado.jointUncertainty.riskReductionInterval,
+          pairedWorldMedianRiskReduction: tornado.jointUncertainty.medianRiskReduction,
+          pairedWorldIntervalP5P95: tornado.jointUncertainty.riskReductionInterval,
           tornadoMaxSwingPp: tornado.rows[0]?.swingPp ?? 0,
         },
         elapsedMs: artifact.totalComputeMs,

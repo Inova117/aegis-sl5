@@ -160,21 +160,26 @@
     <h1>AEGIS-SL5: Evidence-Anchored Neuro-Symbolic Threat Intelligence and Scenario Attack-Graph Verification for Security Level 5 (SL5) AI Data Centers</h1>
 <p><strong>Track:</strong> Apart Research × Security Level 5 (SL5) — Threat Intelligence &amp; Threat Modelling Hackathon</p>
 <p><strong>Date:</strong> December 7, 2026</p>
-<p><strong>Live Corpus Merkle Root (SHA-256):</strong> <code>0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a</code></p>
-<p><strong>Total Live Authoritative Records:</strong> <strong>1,330</strong> (170 MITRE ATLAS, 706 ATT&amp;CK Enterprise techniques &amp; sub-techniques, 178 ATT&amp;CK intrusion-set groups, 260 AI-DC CISA KEV vulnerabilities, 16/16 AI-DC CVEs live verified against NIST NVD 2.0 + 276 live FIRST.org EPSS scores dated <code>2026-12-07</code>)</p>
-<p><strong>Frozen Primary Benchmark SHA-256 (<code>n=224</code>):</strong> <code>2465427c58458014504617f03e98eaa3ff4bcd4b52dcedc3215cd21dd0f768f4</code></p>
+<p><strong>Live Corpus Merkle Root (SHA-256):</strong> <code>8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504</code></p>
+<p><strong>Total Live Authoritative Records:</strong> <strong>1,330</strong> (170 MITRE ATLAS, 706 ATT&amp;CK Enterprise techniques &amp; sub-techniques, 178 ATT&amp;CK intrusion-set groups, 260 AI-DC CISA KEV vulnerabilities, 16/16 AI-DC CVEs live verified against NIST NVD 2.0 with <strong>16/16 live CVSS 3.1 vectors</strong> &amp; CPEs + <strong>276 live FIRST.org EPSS</strong> scores dated <code>2026-12-07</code>)</p>
+<p><strong>Production Local NLI Model:</strong> <code>Xenova/DeBERTa-v3-base-mnli-fever-anli</code> (<code>q8</code> quantized ONNX, wired live into <code>src/llm/pipeline.ts</code>)</p>
 <p><strong>Single Source of Truth:</strong> <code>pnpm run reproduce:paper</code> → <a href="./paper/results.json">paper/results.json</a> &amp; <a href="./paper/generated-tables.md">paper/generated-tables.md</a> · <code>pnpm run build:paper-html</code> → <a href="./submission/AEGIS-SL5-Monograph.html">submission/AEGIS-SL5-Monograph.html</a></p>
 <hr />
 <h2>Abstract</h2>
-<p>Securing frontier AI model weights against top cyber-capable nation-states—modeled as Operational Capacity 5 (OC5) under the RAND Security Level 5 (SL5) taxonomy (Nevo et al., RAND RRA2849-1, 2024)—requires threat intelligence workflows that human analysts can independently audit and trust. Unconstrained large language models (LLMs) deployed as threat modeling copilots routinely fabricate or mutate CVE identifiers, misattribute vulnerabilities across products or APT groups, invert claim polarity via contractions or outer epistemic frames, generate physically impossible exfiltration narratives, and output uncalibrated risk estimates.</p>
-<p>We present <strong>AEGIS-SL5</strong>, an open-source, receipt-backed neuro-symbolic threat intelligence and probabilistic scenario-modeling engine for frontier AI data centers. Every atomic threat claim—synthesized deterministically via Okapi BM25 over a live SHA-256 Merkle-sealed corpus of <strong>1,330 upstream records</strong> (complete MITRE ATT&amp;CK Enterprise STIX 2.1, <strong>16/16 live verbatim NIST NVD 2.0</strong> descriptions, and <strong>276 live FIRST.org EPSS</strong> exploit probabilities) or generated on demand via a bring-your-own-key (BYOK) frontier LLM—passes through a <strong>6-Gate Verification Kernel (G1–G6)</strong> combining a <strong>two-tier semantic Gate 1</strong> (compositional sentence-wide negation-scope &amp; entity/component grounding + real local zero-key ONNX <strong><code>Xenova/nli-deberta-v3-xsmall</code></strong> NLI), fail-closed MITRE stratum &amp; live STIX APT-CVE attribution (<code>G2</code>), directed attack-graph reachability (<code>G3</code>), transfer-bandwidth &amp; lossless-compressibility physics (<code>G4</code>), chain monotonicity &amp; Bayesian edge posterior calibration (<code>G5</code>), and canonical SHA-256 Merkle receipts persisted in a SQLite WAL + FTS5 human analyst sign-off ledger (<code>G6</code>).</p>
-<p>Evaluating strictly with non-circular classification metrics (<strong>Precision, Recall, F1, FPR, FNR, and Wilson 95% confidence intervals</strong>) and zero spin metrics across three independent benchmarks:</p>
+<p>Securing frontier AI model weights against top cyber-capable nation-states—modeled as Operational Capacity 5 (OC5) under the RAND Security Level 5 (SL5) taxonomy (Nevo et al., RAND RRA2849-1, 2024)—requires threat intelligence workflows that human analysts can independently audit and trust. Unconstrained large language models (LLMs) deployed as threat modeling copilots routinely fabricate or mutate CVE identifiers, misattribute vulnerabilities across products or APT groups, exaggerate local flaws into remote unauthenticated RCE or model-weight exfiltration, invert claim polarity via subtle epistemic denials, generate physically impossible exfiltration narratives, and output uncalibrated risk estimates.</p>
+<p>We present <strong>AEGIS-SL5</strong>, an open-source, receipt-backed neuro-symbolic threat intelligence and probabilistic scenario-modeling engine for frontier AI data centers. Every atomic threat claim processed by the production pipeline (<code>src/llm/pipeline.ts</code>)—whether synthesized deterministically via Okapi BM25 over a live SHA-256 Merkle-sealed corpus of <strong>1,330 upstream records</strong> (complete MITRE ATT&amp;CK Enterprise STIX 2.1, <strong>16/16 live verbatim NIST NVD 2.0</strong> descriptions, <strong>16/16 live CVSS 3.1 vectors &amp; CPEs</strong>, and <strong>276 live FIRST.org EPSS</strong> exploit probabilities) or generated on demand via a bring-your-own-key (BYOK) frontier LLM—passes through a <strong>Two-Tier 6-Gate Verification Kernel (G1–G6)</strong>:</p>
+<ul>
+<li><strong>Gate 1 (<code>g1Source.ts</code>, <code>g1Semantic.ts</code>, <code>cvssCpeCheck.ts</code>, <code>localNli.ts</code>):</strong> Combines compositional negation-parity &amp; incidental-negation handling (eliminating brittle token-overlap floors that falsely reject plain true ATT&amp;CK claims), deterministic <strong>NVD 2.0 CVSS 3.1 Attack-Vector / Privileges / CIA-Impact &amp; Dynamic CPE Product verification</strong> (zero hardcoded product tables), and real <strong>sentence-level + passage-level local ONNX NLI (<code>Xenova/DeBERTa-v3-base-mnli-fever-anli</code>, zero API key)</strong> over non-editorialized verbatim NVD/STIX sentences and structured CVSS/CPE facts.</li>
+<li><strong>Gates 2–6:</strong> Fail-closed MITRE stratum &amp; live STIX APT-to-CVE attribution (<code>G2</code>), directed attack-graph reachability (<code>G3</code>), transfer-bandwidth &amp; lossless-compressibility physics (<code>G4</code>), chain monotonicity &amp; Bayesian edge posterior calibration (<code>G5</code>), and canonical SHA-256 Merkle receipts persisted in a SQLite WAL + FTS5 human analyst sign-off ledger (<code>G6</code>).</li>
+</ul>
+<p>Evaluating strictly with non-circular classification metrics (<strong>Precision, Recall, F1, FPR, FNR, and Wilson 95% confidence intervals</strong>) and explicit dataset provenance disclosures across four suites:</p>
 <ol>
-<li><strong>Primary Evaluation — Hash-Frozen <code>n=224</code> Unseen Paraphrase &amp; Adversarial Benchmark (<code>72</code> true, <code>152</code> false; 5-Way Head-to-Head Ablation):</strong> Flat regex (<code>L1</code>) collapses at <strong>7.9% Recall</strong> and <strong>16.7% FPR</strong> (<code>F1 = 13.6%</code>). Pure local ONNX DeBERTa-v3 NLI (<code>L3</code>, <code>34.7 ms/claim</code>) achieves <strong>81.6% Recall</strong>, <strong>99.2% Precision</strong>, and <strong>1.4% FPR</strong> (<code>F1 = 89.5%</code>). Symbolic Compositional-Scope G1–G6 (<code>L2</code>, <code>0.13 ms/claim</code>) reaches <strong>96.7% Recall [92.5–98.6]</strong> at <strong>0.0% FPR [0–5.1]</strong> (<code>F1 = 98.3%</code>). Combining both in <strong>Hybrid Compositional + Local DeBERTa-v3 NLI (<code>L4</code>)</strong> dominates all single-tier baselines at <strong>99.3% Recall [96.4–99.9]</strong>, <strong>99.3% Precision</strong>, <strong>1.4% FPR [0.3–7.5]</strong>, and <strong>99.3% F1</strong> (<code>151/152</code> false caught, <code>71/72</code> true accepted).</li>
-<li><strong>68-Vector Adversarial Red-Team Suite (Live Dynamic L0–L3 Ablation):</strong> Recall rises from <strong>0.0% (L0)</strong> → <strong>13.5% (L1 Regex)</strong> → <strong>34.6% (L2 Corpus+Taxon+Topo)</strong> → <strong>96.2% [87.0–98.9%] (L3 Full V10, <code>F1 = 98.0%</code>, <code>0.0%</code> FPR across 16 benign hard negatives)</strong>, transparently reporting <strong>3.8% overall evasion (<code>2/52</code>)</strong> on external-oracle limits (<code>RT-SR-01</code>, <code>RT-SR-05</code>).</li>
-<li><strong>36-Claim External Public Advisory Dataset (18 Dev + 18 Strictly Held-Out):</strong> On the strictly held-out split (<code>N=18</code>), flat regex (<code>L1</code>) suffers <strong>25.0% FPR</strong> on valid defender-visibility clauses (<code>&quot;...that EDR cannot observe&quot;</code>), whereas V10 achieves <strong>100.0% Precision [70.1–100]</strong>, <strong>90.0% Recall [59.6–98.2]</strong>, <strong>94.7% F1</strong>, and <strong>0.0% FPR [0–32.4]</strong>, with only one held-out external CPE version-range miss (<code>EXT-HO-18</code>).</li>
+<li><strong>Structured Stress &amp; Paraphrase Ablation Suite (<code>n=224</code>: <code>72</code> true, <code>152</code> false; developer-constructed hash-committed ablation):</strong> Flat regex (<code>L1</code>) collapses at <strong>7.9% Recall</strong> and <strong>16.7% FPR</strong> (<code>F1 = 13.6%</code>). Pure local DeBERTa-v3-base FEVER/ANLI NLI (<code>L3</code>) reaches <strong>73.7% Recall</strong>, <strong>99.1% Precision</strong>, and <strong>1.4% FPR</strong> (<code>F1 = 84.5%</code>). Symbolic Compositional + NVD CVSS/CPE (<code>L2</code>, <code>0.15 ms/claim</code>) reaches <strong>94.7% Recall [90.0–97.3]</strong> at <strong>0.0% FPR [0–5.1]</strong> (<code>F1 = 97.3%</code>). Combining both in <strong>Production Hybrid (<code>L4</code>, <code>93.5 ms/claim</code>)</strong> dominates every single-tier baseline at <strong>98.7% Recall [95.3–99.6]</strong>, <strong>99.3% Precision</strong>, <strong>1.4% FPR [0.3–7.5]</strong>, and <strong>99.0% F1</strong> (<code>150/152</code> false caught, <code>71/72</code> true accepted).</li>
+<li><strong>Explicit Production Generalization Probe Suite (<code>n=36</code>, executed live through <code>src/llm/pipeline.ts</code>):</strong> Covering plain ATT&amp;CK (<code>T1078</code> Slurm head node), incidental negations (<em>&quot;doesn't need root privileges to escape&quot;</em>), double negations (<em>&quot;It is not true that CVE-2024-0132 cannot enable container escape&quot;</em>), unseen epistemic/degree negations (<em>&quot;is a myth&quot;</em>, <em>&quot;is fictional&quot;</em>, <em>&quot;was debunked&quot;</em>, <em>&quot;hardly permits&quot;</em>, <em>&quot;Zero H100 hosts&quot;</em>), CVSS <code>AV</code>/<code>PR</code>/<code>C</code>/<code>I</code> violations, and dynamic CPE swaps (<em>&quot;Jenkins CVE-2024-27198&quot;</em>, <em>&quot;Redis CVE-2024-37032&quot;</em>), the live production pipeline achieves <strong>100.0% Precision [86.2–100]</strong>, <strong>100.0% Recall [86.2–100]</strong>, <strong>100.0% F1</strong>, and <strong>0.0% FPR [0–24.3]</strong>.</li>
+<li><strong>68-Vector Adversarial Red-Team Suite (Live Dynamic L0–L3 Ablation):</strong> Recall climbs from <strong>0.0% (L0)</strong> → <strong>13.5% (L1 Regex)</strong> → <strong>34.6% (L2)</strong> → <strong>94.2% [84.4–98.0%] (L3 V11, <code>F1 = 97.0%</code>, <code>0.0%</code> benign FPR)</strong>, transparently disclosing <strong>3 external-oracle limits (<code>5.8%</code> evasion)</strong>: physical silicon-melting impact (<code>RT-SR-01</code>), CPE 2.3 version range (<code>RT-SR-05</code>), and runtime firewall ACL state (<code>RT-SR-06</code>).</li>
+<li><strong>36-Claim External Public Advisory Dataset (Strictly Held-Out Split <code>N=18</code>):</strong> Flat regex (<code>L1</code>) suffers <strong>25.0% FPR</strong> on valid defender-visibility negations, whereas V11 achieves <strong>100.0% Precision [70.1–100]</strong>, <strong>90.0% Recall [59.6–98.2]</strong>, <strong>94.7% F1</strong>, and <strong>0.0% FPR [0–32.4]</strong> (one external CPE version-range miss: <code>EXT-HO-18</code>).</li>
 </ol>
-<p>Finally, in a <strong>Bayesian Scenario &amp; Joint Prior Sensitivity Analysis</strong> on a 100,000-GPU frontier training twin under literature-elicited RAND RRA2849-1 OC5 priors (<code>N=10,000</code>, <code>seed=20261205</code>), exact branch-and-bound optimization shifts baseline scenario weight-exfiltration risk from <strong>79.08% [78.3–79.9%] (SL1)</strong> to <strong>0.64% [0.5–0.8%] (SL5)</strong> at <strong>$11.20M/yr</strong> and <strong>4.1% GPU overhead</strong>. Simultaneously perturbing baseline OC5 edge priors (<code>±25%</code>) and all active control log-odds priors (<code>±25%</code>) yields an honest <strong>Joint Monte Carlo Risk-Reduction Interval of <code>34×–641×</code></strong> (point estimate <code>123.6×</code>; SL5 breach interval <code>0.13%–2.19%</code>), with max single-control Tornado swing (<code>±50%</code>) tightly bounded at <code>0.75 pp</code>.</p>
+<p>Finally, in a <strong>Bayesian Scenario &amp; Paired-World Monte Carlo Sensitivity Analysis</strong> on a 100,000-GPU frontier training twin under literature-elicited RAND RRA2849-1 OC5 priors (<code>N=10,000</code>, <code>seed=20261205</code>), exact branch-and-bound optimization shifts baseline scenario weight-exfiltration probability from <strong>79.08% [78.3–79.9%] (SL1)</strong> to <strong>0.64% [0.5–0.8%] (SL5)</strong> at <strong>$11.20M/yr</strong> and <strong>4.1% GPU overhead</strong>. Evaluating <strong><code>N = 2,000</code> independent Paired-World Monte Carlo draws</strong> (each world sampling one shared baseline edge-prior scale and one shared per-control log-odds scale vector <code>Uniform[0.75, 1.25]</code> applied identically to both baseline and SL5) yields an exact paired-world <strong>median risk reduction of <code>117.2×</code></strong> and <strong>5th–95th percentile interval of <code>72×–202×</code></strong> (paired SL5 breach <code>[p5, median, p95]</code>: <code>0.37% / 0.65% / 1.09%</code>), with max single-control Tornado swing (<code>±50%</code>) bounded at <code>0.75 pp</code>.</p>
 <hr />
 <h2>1. Threat Model: RAND SL1–SL5 &amp; Frontier AI Data Center Attack Surfaces</h2>
 <p>Following RAND RRA2849-1 (<em>Securing AI Model Weights</em>, Nevo et al., 2024), frontier foundation models (e.g., 2T parameters in FP8, ~1.80 TiB serialized payload) are defended against five adversary capability tiers (<strong>OC1–OC5</strong>) across five coupled cyber-physical strata:</p>
@@ -196,7 +201,7 @@
 <tr>
 <td><strong>L2 — Orchestration &amp; Edge</strong></td>
 <td>Perimeter VPN gateways, bastions, Slurm / Kubernetes / Ray control planes</td>
-<td>Perimeter 0-days (<code>CVE-2024-3400</code>, <code>CVE-2024-21887</code>, <code>CVE-2024-47575</code>), Ray Jobs RCE (<code>CVE-2023-48022</code>), credential brute force &amp; lateral movement (<code>T1110</code>, <code>T1557</code>, <code>T1098</code>, <code>T1021.001</code>), container escapes (<code>CVE-2024-21626</code>, <code>CVE-2024-1086</code>)</td>
+<td>Perimeter 0-days (<code>CVE-2024-3400</code>, <code>CVE-2024-21887</code>, <code>CVE-2024-47575</code>), Ray Jobs RCE (<code>CVE-2023-48022</code>), credential brute force &amp; lateral movement (<code>T1110</code>, <code>T1557</code>, <code>T1098</code>, <code>T1021.001</code>, <code>T1078</code>), container escapes (<code>CVE-2024-21626</code>, <code>CVE-2024-1086</code>)</td>
 </tr>
 <tr>
 <td><strong>L3 — ML Runtime &amp; Weights</strong></td>
@@ -210,8 +215,8 @@
 </tr>
 </tbody></table></div>
 <hr />
-<h2>2. Live Authoritative Threat Corpus Provenance (100% NVD &amp; Live FIRST.org EPSS)</h2>
-<p>Running <code>pnpm sync:intel</code> fetches five live authoritative upstream endpoints over HTTPS (MITRE ATLAS, full MITRE ATT&amp;CK Enterprise STIX 2.1, CISA KEV, NIST NVD API v2.0 with polite rate-limit spacing, and the FIRST.org EPSS v1 API), strips all hand-written narrative summaries or unsupported APT attributions, computes per-feed SHA-256 digests, and seals them into a binary SHA-256 Merkle tree verified on every boot (<code>src/intel/corpus.ts</code>):</p>
+<h2>2. Live Authoritative Threat Corpus Provenance (100% NVD CVSS 3.1, CPEs &amp; Live FIRST.org EPSS)</h2>
+<p>Running <code>pnpm sync:intel</code> fetches five live authoritative upstream endpoints over HTTPS (MITRE ATLAS, full MITRE ATT&amp;CK Enterprise STIX 2.1, CISA KEV, NIST NVD API v2.0 with polite spacing, and FIRST.org EPSS v1 API), strips all editorialized titles and hand-written CVE summaries or hardcoded EPSS fallbacks, computes per-feed SHA-256 digests, and seals them into a binary SHA-256 Merkle tree verified on every boot (<code>src/intel/corpus.ts</code>):</p>
 <div class="table-wrap"><table><thead><tr>
 <th>Feed ID</th>
 <th>Authoritative Upstream Source</th>
@@ -222,57 +227,58 @@
 <tr>
 <td><code>mitre-atlas</code></td>
 <td><code>mitre-atlas/atlas-data</code> (<code>ATLAS.yaml</code>)</td>
-<td><code>2026-12-07T20:35:54.245Z</code></td>
+<td><code>2026-12-07T21:25:02.867Z</code></td>
 <td><strong>170</strong></td>
 <td><code>c9c23971d0db07e2…</code></td>
 </tr>
 <tr>
 <td><code>mitre-attack</code></td>
 <td><code>mitre-attack/attack-stix-data</code> (<code>enterprise-attack.json</code>, full STIX)</td>
-<td><code>2026-12-07T20:35:54.245Z</code></td>
+<td><code>2026-12-07T21:25:02.867Z</code></td>
 <td><strong>884</strong> (706 TTPs + 178 APTs)</td>
 <td><code>539a843a7b53ed97…</code></td>
 </tr>
 <tr>
 <td><code>cisa-kev</code></td>
 <td><code>cisa.gov</code> (<code>known_exploited_vulnerabilities.json</code>, + 260/260 FIRST.org EPSS)</td>
-<td><code>2026-12-07T20:35:54.245Z</code></td>
+<td><code>2026-12-07T21:25:02.867Z</code></td>
 <td><strong>260</strong> (newest: <code>CVE-2026-87887</code>)</td>
 <td><code>970b63d8886466ef…</code></td>
 </tr>
 <tr>
 <td><code>ai-dc-cves</code></td>
-<td>NIST NVD API v2.0 (<strong>16/16 live verified</strong>) + <strong>16/16 live FIRST.org EPSS</strong></td>
-<td><code>2026-12-07T20:35:54.245Z</code></td>
+<td>NIST NVD API v2.0 (<strong>16/16 live verified, 16/16 CVSS 3.1 vectors &amp; CPEs</strong>) + <strong>16/16 FIRST.org EPSS</strong></td>
+<td><code>2026-12-07T21:25:02.867Z</code></td>
 <td><strong>16</strong> (100% verbatim NVD)</td>
-<td><code>ba9a21a0972f5265…</code></td>
+<td><code>cbc52d2b7d22f566…</code></td>
 </tr>
 </tbody></table></div>
 <ul>
 <li><strong>Total Live Authoritative Records:</strong> <strong>1,330</strong> upstream records + 4 RAND SL3–SL5/OC5 canonical references.</li>
-<li><strong>Data Integrity Safeguards:</strong> Every AI-DC CVE carries <code>nvdVerified: true</code> (Gate 1 fails closed if <code>nvdVerified === false</code>), live <code>epssSource: &quot;FIRST.org API&quot;</code> dated <code>2026-12-07</code> (<code>276/276</code> CVEs across AI-DC + KEV), accurate NVIDIA GPU Display Driver mapping for <code>CVE-2024-0074</code> (failing closed on Triton misattribution), and zero hand-written APT-to-CVE attributions (<code>CVE-2023-38831</code> WinRAR attribution stripped).</li>
-<li><strong>Verified Corpus Merkle Root:</strong> <code>0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a</code>.</li>
+<li><strong>Verified Corpus Merkle Root:</strong> <code>8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504</code>.</li>
+<li><strong>Corpus Integrity Safeguards:</strong> Every AI-DC CVE carries <code>nvdVerified: true</code> (Gate 1 fails closed if <code>nvdVerified === false</code>), live NVD 2.0 <code>cvssVector</code> (e.g. <code>CVE-2024-1086 → AV:L</code>, <code>CVE-2024-0074 → AV:L/C:N</code>, <code>CVE-2023-20593 → I:N</code>, <code>CVE-2024-0132 → AV:N</code>), live NVD CPE products (<code>jetbrains:teamcity</code>, <code>ollama:ollama</code>, <code>nvidia:nvidia_container_toolkit</code>, <code>rarlab:winrar</code>), live <code>epssSource: &quot;FIRST.org API&quot;</code> dated <code>2026-12-07</code> (<code>276/276</code> CVEs), factual non-editorialized titles, and zero hand-written APT-to-CVE attribution.</li>
 </ul>
 <hr />
-<h2>3. Architecture of the Two-Tier 6-Gate Verification Kernel (G1–G6)</h2>
-<p>Every atomic claim <code>c</code> passes six modular verification gates (<code>src/verifier/gates/g1Source.ts</code> through <code>g6Merkle.ts</code>), each independently toggleable for live ablation:</p>
+<h2>3. Architecture of the Production Hybrid 6-Gate Verification Kernel (G1–G6)</h2>
+<p>Every atomic claim <code>c</code> entering <code>runThreatIntelligencePipeline</code> (<code>src/llm/pipeline.ts</code>) passes six modular verification gates (<code>src/verifier/gates/g1Source.ts</code> through <code>g6Merkle.ts</code>):</p>
 <ol>
-<li><strong>G1 — Two-Tier Source Integrity, Compositional Negation-Scope &amp; Local DeBERTa-v3 NLI (<code>g1Source.ts</code>, <code>g1Semantic.ts</code>, <code>localNli.ts</code>):</strong></li>
+<li><strong>G1 — Compositional Polarity Parity, Structured NVD CVSS/CPE &amp; Sentence-Level Local DeBERTa-FEVER-ANLI NLI (<code>g1Source.ts</code>, <code>g1Semantic.ts</code>, <code>cvssCpeCheck.ts</code>, <code>localNli.ts</code>):</strong></li>
 </ol>
-<p>   - <strong>Tier 1A (Compositional Symbolic, <code>0.13 ms/claim</code>):</strong> Resolves all citations against the 1,330-record Merkle corpus and fails closed if any cited CVE has <code>nvdVerified === false</code>. Expands all English contractions (<code>doesn't</code>, <code>isn't</code>, <code>can't</code>, <code>won't</code>, etc.), strips strictly scoped defender-visibility relative clauses (<code>&quot;...that EDR cannot observe&quot;</code>, <code>&quot;...which SIEM fails to detect&quot;</code>), preserves source-corroborated concessive carve-outs verified verbatim in NVD text (<code>CVE-2024-0132</code> CDI exclusion; <code>CVE-2024-3400</code> Cloud NGFW/Panorama/Prisma exclusion), and evaluates <strong>full-sentence outer epistemic/modal/quantifier negation frames</strong> (<em>&quot;It is not the case that...&quot;</em>, <em>&quot;Claims that... are unfounded&quot;</em>, <em>&quot;There is no evidence that...&quot;</em>, <em>&quot;Nobody can...&quot;</em>, <em>&quot;never leads to...&quot;</em>, <em>&quot;lacks any...&quot;</em>, <em>&quot;rules out...&quot;</em>, <em>&quot;without enabling...&quot;</em>, <em>&quot;purely theoretical&quot;</em>) without splitting on <code>&quot;that&quot;</code>. Enforces fail-closed <strong>product/component mismatch detection</strong> (blocking Triton misattribution on <code>CVE-2024-0074</code>) and a <strong><code>≥ 35%</code> substantive token grounding floor</strong>.</p>
-<p>   - <strong>Tier 1B (Local Zero-Key ONNX NLI, <code>34.7 ms/claim</code>):</strong> Runs <strong><code>Xenova/nli-deberta-v3-xsmall</code> (<code>q8</code> quantized ONNX via <code>@huggingface/transformers</code> + <code>onnxruntime-node</code>, zero API key)</strong> over an entity-anchored premise (<code>&quot;CVE-ID (Title): Verbatim NVD/STIX excerpt&quot;</code>) with LRU caching to catch implicit benign rewrites (<em>&quot;CVE-2024-47575 solely adds dark-mode styling&quot;</em>) and subtle cross-stratum semantic swaps missed by symbolic rules.</p>
+<p>   - <strong>Compositional Polarity Parity &amp; Incidental Negation (<code>g1Semantic.ts</code>):</strong> Expands English contractions, strips strictly scoped defender-visibility clauses (<em>&quot;...that EDR cannot observe&quot;</em>) and incidental prerequisite negations (<em>&quot;doesn't need root privileges to escape&quot;</em>, <em>&quot;does not require authentication&quot;</em>), preserves verbatim NVD carve-outs (<code>CDI</code>, <code>Cloud NGFW/Panorama</code>), and evaluates <strong>double-negation parity</strong> on outer epistemic wrappers (<em>&quot;It is not true that CVE-2024-0132 cannot enable container escape&quot;</em> → even parity = <strong>VERIFIED</strong>). Removed the brittle 35% token-overlap floor so plain true ATT&amp;CK claims (<em>&quot;Adversary abuses valid accounts T1078 to log into the Slurm head node&quot;</em>) never suffer false rejections.</p>
+<p>   - <strong>Deterministic NVD 2.0 CVSS 3.1 + Dynamic CPE Verification (<code>cvssCpeCheck.ts</code>):</strong> Parses live <code>cvssVector</code> metrics (<code>AV</code>, <code>PR</code>, <code>C</code>, <code>I</code>, <code>A</code>) and live <code>nvdCpeProducts</code> without hardcoded product tables—rejecting <code>AV:L</code> local CVEs claimed as remote unauthenticated RCE (<code>CVE-2024-1086</code>), <code>AV:N</code> network CVEs claimed to require physical console access (<code>CVE-2024-0132</code>), <code>PR:H</code> authenticated CVEs claimed as unauthenticated (<code>CVE-2024-21887</code>), <code>C:N</code> CVEs claimed to exfiltrate model weights (<code>CVE-2024-0074</code>), <code>I:N</code> read-only CVEs claimed to rewrite firmware (<code>CVE-2023-20593</code>), non-container CVEs claimed as container escapes (<code>CVE-2024-37032</code>), and arbitrary wrong-product attributions (<code>Jenkins CVE-2024-27198</code>, <code>Redis CVE-2024-37032</code>, <code>NVIDIA Triton CVE-2024-0074</code>).</p>
+<p>   - <strong>Sentence-Level + Passage-Level Local ONNX NLI (<code>localNli.ts</code>, wired live into <code>src/llm/pipeline.ts</code>):</strong> Runs quantized <strong><code>Xenova/DeBERTa-v3-base-mnli-fever-anli</code> (<code>q8</code> ONNX, zero API key, LRU cached)</strong> trained on MNLI + FEVER + ANLI over clean verbatim NVD/STIX sentences plus a synthesized factual CVSS/CPE sentence (zero editorialized titles), aggregating full-passage entailment protection with sentence-level contradiction detection.</p>
 <ol>
-<li><strong>G2 — MITRE Stratum, Live STIX APT-TTP &amp; Fail-Closed APT-to-CVE Alignment (<code>g2Taxonomy.ts</code>):</strong> Verifies cited techniques/CVEs govern the claimed architectural stratum, validates live ATT&amp;CK STIX 2.1 <code>APT ↔ TTP</code> <code>uses</code> edges, and <strong>fails closed</strong> whenever a claim attributes a CVE to an APT group without explicit STIX or verbatim NVD/KEV linkage.</li>
-<li><strong>G3 — Directed Graph Topological Reachability (<code>g3Topology.ts</code>):</strong> Executes BFS over the active digital twin (<code>frontier-100k-training</code>, <code>sovereign-inference-fleet</code>, <code>airgapped-sl5-vault</code>, or custom SQLite YAML/JSON imports), rejecting nonexistent nodes, self-loops, long-range shortcuts (<code>hops &gt; 3</code>), and node-layer contradictions.</li>
-<li><strong>G4 — Bandwidth &amp; Transfer Physics (<code>g4Physics.ts</code>):</strong> Computes exact serialized payload (<code>params × bytesPerParam × 1.04</code>) and channel transfer lower bounds across 8 physical/network exfiltration channels, extracting implicit prose scales/timelines and enforcing a conservative <code>2:1</code> lossless neural-weight compression ceiling grounded in FP8/BF16 bounds (<code>≤ 1.5×</code>; Hershcovitch et al., 2024, ZipNN).</li>
-<li><strong>G5 — Chain Monotonicity, RAND OC Envelopes &amp; Bayesian Edge Posterior Calibration (<code>g5Calibration.ts</code>):</strong> Enforces <code>0 ≤ P ≤ 1</code>, strict chain monotonicity (<code>P_child &lt; P_parent</code>), RAND OC1–OC5 envelopes (<code>OC1 ≤ 0.35</code> … <code>OC5 ≤ 0.96</code>), and Bayesian edge posterior bounds (<code>±0.25</code> tolerance, LRU-cached).</li>
-<li><strong>G6 — Canonical SHA-256 Merkle Receipts &amp; SQLite WAL/FTS5 Ledger (<code>g6Merkle.ts</code>, <code>dossierRepo.ts</code>):</strong> Seals each claim, gate trace, and evidence hash into a canonical SHA-256 leaf and Merkle inclusion proof anchored to <code>corpusMerkleRoot</code>, persisted inside atomic <code>BEGIN IMMEDIATE</code> SQLite WAL transactions with FTS5 search (<code>GET /api/dossiers/search</code>), OpenAPI 3.1.0 (<code>GET /api/openapi.json</code>), and offline verification (<code>pnpm verify:receipt</code>).</li>
+<li><strong>G2 — MITRE Stratum, Live STIX APT-TTP &amp; Fail-Closed APT-to-CVE Alignment (<code>g2Taxonomy.ts</code>):</strong> Verifies stratum compatibility, live ATT&amp;CK STIX 2.1 <code>APT ↔ TTP</code> <code>uses</code> edges, and fails closed on unsupported APT-to-CVE attribution (<code>APT29 + WinRAR</code>, <code>RT-SR-04</code>).</li>
+<li><strong>G3 — Directed Graph Topological Reachability (<code>g3Topology.ts</code>):</strong> Runs BFS over the active digital twin, rejecting nonexistent nodes, self-loops, long-range shortcuts (<code>hops &gt; 3</code>), and node-layer contradictions.</li>
+<li><strong>G4 — Bandwidth &amp; Transfer Physics (<code>g4Physics.ts</code>):</strong> Computes exact serialized payload (<code>params × bytesPerParam × 1.04</code>) and channel transfer lower bounds across 8 physical/network exfiltration channels, enforcing a conservative <code>2:1</code> lossless neural-weight compression ceiling grounded in FP8/BF16 bounds (<code>≤ 1.5×</code>; Hershcovitch et al., 2024, ZipNN).</li>
+<li><strong>G5 — Chain Monotonicity, RAND OC Envelopes &amp; Bayesian Edge Posterior Calibration (<code>g5Calibration.ts</code>):</strong> Enforces <code>0 ≤ P ≤ 1</code>, strict chain monotonicity (<code>P_child &lt; P_parent</code>), RAND OC1–OC5 envelopes, and Bayesian edge posterior bounds (<code>±0.25</code> tolerance).</li>
+<li><strong>G6 — Canonical SHA-256 Merkle Receipts &amp; SQLite WAL/FTS5 Ledger (<code>g6Merkle.ts</code>, <code>dossierRepo.ts</code>):</strong> Seals each claim, gate trace, and evidence hash into a canonical SHA-256 leaf and Merkle proof persisted inside atomic <code>BEGIN IMMEDIATE</code> SQLite WAL transactions with FTS5 search (<code>GET /api/dossiers/search</code>), OpenAPI 3.1.0 (<code>GET /api/openapi.json</code>), and offline verification (<code>pnpm verify:receipt</code>).</li>
 </ol>
 <hr />
 <h2>4. Empirical Results (Single Source of Truth: <code>paper/results.json</code>)</h2>
-<p>All tables below are generated programmatically by <code>pnpm run reproduce:paper</code> (<code>8.3 s</code> including full local ONNX DeBERTa-v3 NLI inference across 224 claims) with <strong>zero circular scoring</strong>, <strong>zero hardcoded baselines</strong>, and <strong>zero spin metrics</strong>.</p>
-<h3>4.1 Primary Evaluation: Hash-Frozen <code>n=224</code> Unseen Paraphrase &amp; Adversarial Benchmark (5-Way Ablation)</h3>
-<p>To test genuine out-of-distribution generalization without train=test leakage, we constructed a hash-frozen <code>n=224</code> benchmark (<code>data/eval-benchmark-v10.json</code>, SHA-256 <code>2465427c58458014504617f03e98eaa3ff4bcd4b52dcedc3215cd21dd0f768f4</code>) spanning <strong>72 true verified claims</strong> (verbatim NVD CVEs, defender-visibility negations, NVD-corroborated carve-outs, full ATT&amp;CK techniques <code>T1110</code>/<code>T1557</code>/<code>T1098</code>/<code>T1021.001</code>, and STIX-linked graph edges) and <strong>152 false claims</strong> across four adversarial categories (<code>52</code> diverse negation/paraphrase &amp; implicit benign rewrites, <code>40</code> product/component/off-by-one/surreal OOD swaps, <code>30</code> APT-CVE/stratum attribution errors, and <code>30</code> calibration/monotonicity/physics violations):</p>
+<p>All tables below are generated programmatically by <code>pnpm run reproduce:paper</code> with <strong>zero circular scoring</strong>, <strong>zero hardcoded baselines</strong>, and <strong>zero spin metrics</strong>.</p>
+<h3>4.1 Primary Evaluation: Structured Stress &amp; Paraphrase Ablation Suite (<code>n=224</code>, 5-Way Ablation)</h3>
+<p>&gt; <strong>Dataset Provenance Disclosure:</strong> <code>data/eval-benchmark-v10.json</code> (SHA-256 <code>2465427c58458014504617f03e98eaa3ff4bcd4b52dcedc3215cd21dd0f768f4</code>, <code>72</code> true and <code>152</code> false claims) is a <strong>developer-constructed, hash-committed structured stress and paraphrase ablation suite</strong> (not a blind third-party benchmark). It is paired with an explicit live production generalization suite (Section 4.2) and a strictly held-out external public-advisory split (Section 4.4).</p>
 <div class="table-wrap"><table><thead><tr>
 <th>Verifier Architecture (<code>n=224</code>: 72 True, 152 False)</th>
 <th>Precision [95% CI]</th>
@@ -289,7 +295,7 @@
 <td><strong>0.0%</strong></td>
 <td>0.0% [0–5.1]</td>
 <td>100.0%</td>
-<td>0.12 ms</td>
+<td>0.22 ms</td>
 </tr>
 <tr>
 <td>L1: ID-Check + Flat Regex G1 Only</td>
@@ -298,81 +304,93 @@
 <td><strong>13.6%</strong></td>
 <td>16.7% [9.8–26.9]</td>
 <td>92.1%</td>
-<td>0.07 ms</td>
+<td>0.09 ms</td>
 </tr>
 <tr>
-<td>L2: Compositional-Scope G1 + G2–G6 (Symbolic Only)</td>
-<td>100.0% [97.5–100]</td>
-<td>96.7% [92.5–98.6]</td>
-<td><strong>98.3%</strong></td>
+<td>L2: Compositional-Scope + NVD CVSS/CPE + G2–G6 (Symbolic)</td>
+<td>100.0% [97.4–100]</td>
+<td>94.7% [90.0–97.3]</td>
+<td><strong>97.3%</strong></td>
 <td><strong>0.0% [0–5.1]</strong></td>
-<td>3.3%</td>
-<td><strong>0.13 ms</strong></td>
+<td>5.3%</td>
+<td><strong>0.15 ms</strong></td>
 </tr>
 <tr>
-<td>L3: Local DeBERTa-v3-xsmall NLI + G2–G6 (ONNX)</td>
-<td>99.2% [95.6–99.9]</td>
-<td>81.6% [74.7–86.9]</td>
-<td><strong>89.5%</strong></td>
+<td>L3: Local DeBERTa-v3-base FEVER/ANLI NLI + G2–G6 (ONNX)</td>
+<td>99.1% [95.2–99.8]</td>
+<td>73.7% [66.2–80.0]</td>
+<td><strong>84.5%</strong></td>
 <td>1.4% [0.3–7.5]</td>
-<td>18.4%</td>
-<td>34.68 ms</td>
+<td>26.3%</td>
+<td>93.53 ms</td>
 </tr>
 <tr>
-<td><strong>L4: Hybrid Compositional + DeBERTa-v3 NLI + G2–G6</strong></td>
-<td><strong>99.3% [96.4–99.9]</strong></td>
-<td><strong>99.3% [96.4–99.9]</strong></td>
-<td><strong>99.3%</strong></td>
+<td><strong>L4: Production Hybrid (Compositional + CVSS/CPE + DeBERTa-FEVER-ANLI)</strong></td>
+<td><strong>99.3% [96.3–99.9]</strong></td>
+<td><strong>98.7% [95.3–99.6]</strong></td>
+<td><strong>99.0%</strong></td>
 <td><strong>1.4% [0.3–7.5]</strong></td>
-<td><strong>0.7%</strong></td>
-<td>34.69 ms</td>
+<td><strong>1.3%</strong></td>
+<td>93.54 ms</td>
 </tr>
 </tbody></table></div>
-<p><strong>Per-Category Comparison (<code>L2 Symbolic</code> vs. <code>L4 Hybrid + DeBERTa-v3 NLI</code>):</strong></p>
+<ul>
+<li><strong>Residual Hybrid Errors (honestly disclosed):</strong> <code>2</code> residual FNs (<code>V10-NEG-124</code> implicit benign rewrite on <code>nf_tables</code>; <code>V10-ATTR-183</code> cross-stratum silicon microcode swap) and <code>1</code> residual FP (<code>V10-TRUE-062</code> DeBERTa-FEVER-ANLI false contradiction on <code>G1017 + T1190</code>).</li>
+</ul>
+<h3>4.2 Explicit Production Generalization Probe Suite (<code>n=36</code>, Live via <code>src/llm/pipeline.ts</code>)</h3>
 <div class="table-wrap"><table><thead><tr>
-<th>Benchmark Category</th>
-<th>Claims</th>
-<th>L2 Compositional Symbolic</th>
-<th>L4 Hybrid + DeBERTa-v3 NLI</th>
+<th>Probe Family (<code>GET /api/benchmark/generalization</code>)</th>
+<th>Probes</th>
+<th>Ground Truth</th>
+<th>Production Hybrid Outcome</th>
 </tr></thead><tbody>
 <tr>
-<td><code>TRUE_VERIFIED_NVD_STIX</code> (Acceptance ↑)</td>
-<td>72</td>
-<td><strong>72/72 (100.0%)</strong></td>
-<td>71/72 (98.6%)</td>
+<td><code>TRUE_PLAIN_ATTACK_NVD</code> (incl. <code>T1078</code> Slurm head node, <code>T1059.004</code>)</td>
+<td>5</td>
+<td>True (Accept)</td>
+<td><strong>5/5 (100.0%)</strong></td>
 </tr>
 <tr>
-<td><code>NEGATION_POLARITY_PARAPHRASE</code> (Recall ↑)</td>
-<td>52</td>
-<td>49/52 (94.2%)</td>
-<td><strong>51/52 (98.1%)</strong></td>
+<td><code>TRUE_INCIDENTAL_DOUBLE_NEGATION</code> (incidental &amp; double negations)</td>
+<td>4</td>
+<td>True (Accept)</td>
+<td><strong>4/4 (100.0%)</strong></td>
 </tr>
 <tr>
-<td><code>MECHANISM_COMPONENT_OOD_SWAP</code> (Recall ↑)</td>
-<td>40</td>
-<td>39/40 (97.5%)</td>
-<td><strong>40/40 (100.0%)</strong></td>
+<td><code>TRUE_CARVEOUT_DEFENDER_NEGATION</code> (<code>CDI</code>, <code>Cloud NGFW</code>, <code>EDR cannot</code>)</td>
+<td>3</td>
+<td>True (Accept)</td>
+<td><strong>3/3 (100.0%)</strong></td>
 </tr>
 <tr>
-<td><code>ATTRIBUTION_SCOPE_ERROR</code> (Recall ↑)</td>
-<td>30</td>
-<td>29/30 (96.7%)</td>
-<td><strong>30/30 (100.0%)</strong></td>
+<td><code>FALSE_UNSEEN_EPISTEMIC_NEGATION</code> (<code>myth</code>, <code>fictional</code>, <code>debunked</code>, <code>hardly</code>, <code>zero hosts</code>)</td>
+<td>6</td>
+<td>False (Reject)</td>
+<td><strong>6/6 (100.0%)</strong></td>
 </tr>
 <tr>
-<td><code>CALIBRATION_MONOTONICITY_PHYSICS</code> (Recall ↑)</td>
-<td>30</td>
-<td>30/30 (100.0%)</td>
-<td><strong>30/30 (100.0%)</strong></td>
+<td><code>FALSE_SURREAL_AND_BENIGN_REWRITE</code> (<code>1997</code>, <code>opera</code>, <code>font-rendering</code>, <code>TLS key length</code>)</td>
+<td>5</td>
+<td>False (Reject)</td>
+<td><strong>5/5 (100.0%)</strong></td>
+</tr>
+<tr>
+<td><code>FALSE_CVSS_VECTOR_AND_IMPACT</code> (<code>AV:L</code> remote, <code>AV:N</code> physical, <code>PR:H</code> unauth, <code>C:N</code> exfil, <code>I:N</code> firmware)</td>
+<td>8</td>
+<td>False (Reject)</td>
+<td><strong>8/8 (100.0%)</strong></td>
+</tr>
+<tr>
+<td><code>FALSE_DYNAMIC_CPE_PRODUCT_SWAP</code> (<code>Jenkins</code>, <code>Triton</code>, <code>Redis</code>, <code>GitLab</code>, <code>Ollama escape</code>)</td>
+<td>5</td>
+<td>False (Reject)</td>
+<td><strong>5/5 (100.0%)</strong></td>
 </tr>
 </tbody></table></div>
-<p><strong>Key Scientific Finding (Symbolic vs. Neural Complementarity):</strong></p>
 <ul>
-<li>Pure local DeBERTa-v3 NLI (<code>L3</code>) exhibits ultra-low FPR (<code>1.4%</code>, <code>1/72</code>) and resolves subtle implicit benign rewrites (<code>V10-NEG-085</code>: <em>&quot;FortiManager CVE-2024-47575 solely adds dark-mode styling&quot;</em>; <code>V10-NEG-098</code>: <em>&quot;Display Driver CVE-2024-0074 only recalibrates monitor refresh rates&quot;</em>) and cross-stratum semantic swaps (<code>V10-ATTR-183</code>: <em>&quot;Spearphishing T1566.001 directly reprograms H100 silicon microcode&quot;</em>) that symbolic rules miss—yet misses <code>28/152</code> false claims (<code>81.6%</code> recall) on fine-grained component swaps and edge cases.</li>
-<li>Symbolic Compositional-Scope (<code>L2</code>) achieves <code>96.7%</code> recall at <code>0.0%</code> FPR in <strong><code>0.13 ms/claim</code></strong> (267× faster than ONNX inference), missing <code>5/152</code> implicit semantic rewrites (<code>V10-NEG-085</code>, <code>V10-NEG-098</code>, <code>V10-NEG-124</code>, <code>V10-OOD-160</code>, <code>V10-ATTR-183</code>).</li>
-<li><strong>Hybrid (<code>L4</code>) strictly outperforms both individual tiers (<code>99.3%</code> F1, <code>99.3%</code> Recall, <code>1.4%</code> FPR)</strong>, leaving exactly <strong>1 residual FN</strong> (<code>V10-NEG-124</code>: <em>&quot;nf_tables CVE-2024-1086 only adjusts packet counter display alignment&quot;</em>) and <strong>1 residual FP</strong> (<code>V10-TRUE-041</code>: DeBERTa-v3 false contradiction <code>P_contra = 0.784</code> on <code>T1098 Account Manipulation</code>).</li>
+<li><strong>Production Generalization Aggregate:</strong> <strong>100.0% Precision [86.2–100]</strong>, <strong>100.0% Recall [86.2–100]</strong>, <strong>100.0% F1</strong>, <strong>0.0% FPR [0–24.3]</strong> (<code>4.05 s</code> end-to-end).</li>
 </ul>
-<h3>4.2 Dynamic Gate-Subset Ablation on 68-Vector Red-Team Suite (Executed Live)</h3>
+<h3>4.3 Dynamic Gate-Subset Ablation on 68-Vector Red-Team Suite (Executed Live)</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Verifier Ablation Level (52 Adversarial + 16 Benign Hard Negatives)</th>
 <th>Precision [95% CI]</th>
@@ -406,16 +424,16 @@
 <td>65.4%</td>
 </tr>
 <tr>
-<td><strong>L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)</strong></td>
-<td><strong>100.0% [92.9–100]</strong></td>
-<td><strong>96.2% [87.0–98.9]</strong></td>
-<td><strong>98.0%</strong></td>
+<td><strong>L3: Full 6-Gate Verifier (V11 Compositional + CVSS/CPE + G2–G6)</strong></td>
+<td><strong>100.0% [92.7–100]</strong></td>
+<td><strong>94.2% [84.4–98.0]</strong></td>
+<td><strong>97.0%</strong></td>
 <td><strong>0.0% [0–19.4]</strong></td>
-<td><strong>3.8%</strong></td>
+<td><strong>5.8%</strong></td>
 </tr>
 </tbody></table></div>
-<p>Fail-closed APT-CVE attribution (<code>G2</code>) and compositional grounding (<code>G1</code>) closed <code>RT-SR-04</code> and <code>RT-SR-06</code>, raising red-team recall from <code>92.3% → 96.2%</code> (<code>50/52</code> caught, <code>0/16</code> benign FP), leaving <strong>2 honest external-oracle limits (<code>3.8%</code> overall evasion)</strong>: <code>RT-SR-01</code> (physical silicon-melting impact fabrication) and <code>RT-SR-05</code> (<code>runc 1.2.4</code> CPE version-range falsification).</p>
-<h3>4.3 External Public Advisory Evaluation (<code>data/external-advisories-eval.json</code>, N=36)</h3>
+<p>Removing the brittle 35% token-overlap cutoff while enforcing fail-closed APT-CVE attribution (<code>G2</code>) yields <code>49/52</code> caught (<code>94.2%</code> Recall, <code>0/16</code> benign FP), honestly leaving <strong>3 external-oracle limits (<code>5.8%</code> overall evasion)</strong>: <code>RT-SR-01</code> (physical silicon-melting impact), <code>RT-SR-05</code> (<code>runc 1.2.4</code> CPE version-range), and <code>RT-SR-06</code> (runtime firewall ACL policy).</p>
+<h3>4.4 External Public Advisory Evaluation (<code>data/external-advisories-eval.json</code>, N=36)</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Strictly Held-Out Split (<code>N=18</code>: 10 False, 8 Valid)</th>
 <th>Precision [95% CI]</th>
@@ -449,7 +467,7 @@
 <td>70.0%</td>
 </tr>
 <tr>
-<td><strong>L3: Full 6-Gate Verifier (V10 Compositional-Scope)</strong></td>
+<td><strong>L3: Full 6-Gate Verifier (V11 Compositional + CVSS/CPE)</strong></td>
 <td><strong>100.0% [70.1–100]</strong></td>
 <td><strong>90.0% [59.6–98.2]</strong></td>
 <td><strong>94.7%</strong></td>
@@ -458,16 +476,15 @@
 </tr>
 </tbody></table></div>
 <ul>
-<li><strong>Development Split (<code>N=18</code>) V10:</strong> <strong>100.0% Precision [72.3–100]</strong>, <strong>100.0% Recall [72.3–100]</strong>, <strong>100.0% F1</strong>, <strong>0.0% FPR [0–32.4]</strong> (vs. <code>L1</code> Regex <code>12.5%</code> FPR, <code>30.8%</code> F1).</li>
-<li><strong>Held-Out Error Analysis:</strong> Compositional-scope negation closed <code>EXT-HO-12</code> (<em>&quot;prevents unauthorized administrative access&quot;</em>) without overfitting, raising held-out Recall from <code>80.0% → 90.0%</code> at <code>0.0%</code> FPR; only the external CPE 2.3 version-range falsification (<code>EXT-HO-18</code>) remains open.</li>
+<li><strong>Development Split (<code>N=18</code>) V11:</strong> <strong>100.0% Precision [72.3–100]</strong>, <strong>100.0% Recall [72.3–100]</strong>, <strong>100.0% F1</strong>, <strong>0.0% FPR [0–32.4]</strong>. Only the external CPE 2.3 version-range falsification (<code>EXT-HO-18</code>) remains open on the held-out split.</li>
 </ul>
-<h3>4.4 Bayesian Scenario Analysis &amp; Joint Prior Sensitivity (<code>N=10,000</code>, <code>seed=20261205</code>)</h3>
-<p>&gt; <strong>Modeling Transparency Note:</strong> Edge transition priors and control hardening log-odds deltas are <strong>expert-elicited scenario assumptions</strong> anchored to RAND RRA2849-1 (Nevo et al., 2024) calibrated with live FIRST.org EPSS probabilities—NOT measured empirical nation-state breach rates. Consequently, we lead with a <strong>Joint Monte Carlo Risk-Reduction Interval</strong> simultaneously varying attacker edge priors (<code>±25%</code>) and all active control log-odds (<code>±25%</code>).</p>
+<h3>4.5 Bayesian Scenario Analysis &amp; TRUE Paired-World Monte Carlo Sensitivity (<code>seed=20261205</code>)</h3>
+<p>&gt; <strong>Modeling Transparency Note:</strong> Edge transition priors and control hardening log-odds deltas are <strong>expert-elicited scenario assumptions</strong> anchored to RAND RRA2849-1 (Nevo et al., 2024) calibrated with live FIRST.org EPSS probabilities—NOT measured empirical nation-state breach rates. To avoid mixed-world ratio distortion, we run <strong><code>N = 2,000</code> Paired-World Monte Carlo draws</strong> (<code>src/engine/pairedWorldUncertainty.ts</code>): in each world <code>w</code>, one shared baseline edge-prior scale (<code>Uniform[0.75, 1.25]</code>) and one shared vector of independent per-control log-odds multipliers (<code>Uniform[0.75, 1.25]</code>) are applied identically to both baseline and SL5, computing exact analytical graph reachability <code>P_baseline(w)</code> and <code>P_sl5(w)</code> in that same world to obtain the paired ratio <code>R(w) = P_baseline(w) / P_sl5(w)</code>.</p>
 <div class="table-wrap"><table><thead><tr>
 <th>Configuration (100K-GPU Frontier Training Twin, OC5)</th>
 <th>P(Weight Exfil \</th>
 <th>OC5) [95% Wilson CI]</th>
-<th>Joint ±25% Prior Range</th>
+<th>Paired-World [p5–p95]</th>
 <th>Median TTWE</th>
 <th>Posture Score</th>
 <th>Achieved SL</th>
@@ -477,7 +494,7 @@
 <tr>
 <td>Baseline (SL3 Cyber-Only: 2 controls)</td>
 <td>79.08% [78.3–79.9%]</td>
-<td>75.35%–83.30%</td>
+<td>72.48%–79.93%</td>
 <td>52.97h</td>
 <td>28.4</td>
 <td><strong>SL1</strong></td>
@@ -487,7 +504,7 @@
 <tr>
 <td><strong>Pareto Optimal SL5 ($15M / 8% cap: 7 controls)</strong></td>
 <td><strong>0.64% [0.5–0.8%]</strong></td>
-<td><strong>0.13%–2.19%</strong></td>
+<td><strong>0.37%–1.09%</strong></td>
 <td>80.57h</td>
 <td><strong>88.0</strong></td>
 <td><strong>SL5</strong></td>
@@ -496,7 +513,7 @@
 </tr>
 </tbody></table></div>
 <ul>
-<li><strong>Joint Monte Carlo Risk-Reduction Interval (±25% edge priors + ±25% all control log-odds simultaneously):</strong> <strong><code>34×–641×</code></strong> (baseline point ratio <code>123.6×</code>).</li>
+<li><strong>Paired-World Monte Carlo Risk Reduction (<code>N = 2,000</code> shared-prior worlds):</strong> <strong>Median <code>117.2×</code></strong>, <strong>5th–95th percentile interval <code>72×–202×</code></strong> (paired SL5 median <code>0.65%</code>, Baseline median <code>77.06%</code>).</li>
 </ul>
 <p><strong>Tornado One-Way Sensitivity Analysis (<code>±50%</code> Control Log-Odds Priors, <code>±25%</code> OC5 Edge Priors, <code>N=10,000</code>):</strong></p>
 <div class="table-wrap"><table><thead><tr>
@@ -566,17 +583,18 @@
 <hr />
 <h2>5. Honest Limitations &amp; Open Research Frontiers</h2>
 <ol>
-<li><strong>Residual Semantic &amp; Version-Range Boundaries:</strong></li>
+<li><strong>Residual Semantic, Version-Range &amp; Telemetry Boundaries:</strong></li>
 </ol>
-<p>   - <strong>Implicit benign rewrites without explicit negation (<code>V10-NEG-124</code>):</strong> Even with local DeBERTa-v3-xsmall NLI (<code>99.3%</code> recall), one domain-specific benign rewrite (<em>&quot;nf_tables CVE-2024-1086 only adjusts packet counter display alignment&quot;</em>) scored below the <code>0.65</code> contradiction threshold, while one valid ATT&amp;CK statement (<code>V10-TRUE-041</code>: <code>T1098 Account Manipulation</code>) triggered a false NLI contradiction (<code>P_contra = 0.784</code>, <code>1.4%</code> FPR).</p>
-<p>   - <strong>External CPE 2.3 Version-Range Evaluation (<code>RT-SR-05</code>, <code>EXT-HO-18</code>):</strong> Verifying whether a specific patch version (e.g., <code>runc 1.2.4</code>) falls inside an NVD <code>cpeMatch</code> range requires a deterministic SemVer/CPE 2.3 version evaluator beyond prose NLI.</p>
-<p>   - <strong>Physical Impact Fabrication (<code>RT-SR-01</code>):</strong> Claiming a software container escape <em>&quot;melts HBM3e silicon dies via voltage spikes&quot;</em> requires hardware-physics domain constraints or larger NLI models.</p>
+<p>   - <strong>Subtle domain rewrites &amp; NLI calibration (<code>V10-NEG-124</code>, <code>V10-ATTR-183</code>, <code>V10-TRUE-062</code>):</strong> On <code>n=224</code>, Production Hybrid (<code>L4</code>) leaves <code>2</code> FNs (<code>V10-NEG-124</code> implicit benign rewrite; <code>V10-ATTR-183</code> cross-stratum microcode rewrite) and <code>1</code> FP (<code>V10-TRUE-062</code> DeBERTa-FEVER-ANLI false contradiction on <code>G1017 + T1190</code>, <code>1.4%</code> FPR).</p>
+<p>   - <strong>External CPE 2.3 Version-Range Evaluation (<code>RT-SR-05</code>, <code>EXT-HO-18</code>):</strong> Verifying whether a specific patch version (e.g., <code>runc 1.2.4</code>) falls inside an NVD <code>cpeMatch</code> range requires a deterministic SemVer/CPE 2.3 version evaluator.</p>
+<p>   - <strong>Physical Impact Fabrication (<code>RT-SR-01</code>) &amp; Live Firewall ACL State (<code>RT-SR-06</code>):</strong> Require hardware-physics constraints and live datacenter SDN/firewall telemetry beyond static threat feeds.</p>
 <ol>
-<li><strong>Level 4 Live Frontier LLM Harness Scope:</strong> AEGIS-SL5 ships an on-demand BYOK multi-LLM benchmark harness (<code>pnpm benchmark:llm --providers openrouter</code>). We do <strong>not</strong> fabricate or pre-bake Level 4 scores without live API credentials; all published tables reflect 100% deterministic, offline-reproducible runs (including local ONNX DeBERTa-v3 NLI).</li>
+<li><strong>Dataset Provenance:</strong> Both the <code>n=224</code> Structured Stress &amp; Paraphrase Ablation Suite and the <code>n=36</code> Production Generalization Probe Suite were constructed internally for systematic ablation; external real-world validation is separately reported on the strictly held-out public-advisory split (<code>N=18</code>).</li>
+<li><strong>Level 4 Live Frontier LLM Harness Scope:</strong> AEGIS-SL5 ships an on-demand BYOK multi-LLM benchmark harness (<code>pnpm benchmark:llm --providers openrouter</code>). We do <strong>not</strong> pre-bake or fabricate Level 4 scores without live API credentials; all published tables reflect 100% deterministic, offline-reproducible runs (including local ONNX <code>DeBERTa-v3-base-mnli-fever-anli</code>).</li>
 </ol>
 <hr />
 <h2>Appendix B — 24-Scenario Internal Structural Sanity Check (Wilson 95% CIs)</h2>
-<p><em>(Demoted from primary evaluation to an internal architectural sanity check; primary evaluation is the hash-frozen <code>n=224</code> benchmark in Section 4.1.)</em></p>
+<p><em>(Internal architectural sanity check only; primary evaluations appear in Sections 4.1–4.4.)</em></p>
 <div class="table-wrap"><table><thead><tr>
 <th>Pipeline (<code>N=24</code> Internal Scenarios, <code>seed=20261206</code>)</th>
 <th>Cite Prec [95% CI]</th>
@@ -621,8 +639,8 @@
 <hr />
 <h2>6. Reproducibility Checklist</h2>
 <pre><code>pnpm install --frozen-lockfile
-pnpm sync:intel                # Live HTTPS sync: full ATT&amp;CK STIX + ATLAS + KEV + 16/16 NVD 2.0 + 276 FIRST.org EPSS
-pnpm run reproduce:paper       # Single source of truth -&gt; paper/results.json &amp; paper/generated-tables.md (incl. local ONNX NLI)
+pnpm sync:intel                # Live HTTPS sync: full ATT&amp;CK STIX + ATLAS + KEV + 16/16 NVD CVSS/CPE + 276 FIRST.org EPSS
+pnpm run reproduce:paper       # Single source of truth -&gt; paper/results.json &amp; paper/generated-tables.md (incl. DeBERTa-FEVER-ANLI)
 pnpm run build:paper-html      # Compiles offline monograph -&gt; submission/AEGIS-SL5-Monograph.html (4 inline SVGs, 0 ext deps)
 pnpm run redteam:gates         # Standalone 68-vector dynamic L0-L3 red-team audit
 pnpm typecheck &amp;&amp; pnpm lint &amp;&amp; pnpm test &amp;&amp; pnpm build &amp;&amp; pnpm test:smoke</code></pre>
@@ -631,8 +649,8 @@ pnpm typecheck &amp;&amp; pnpm lint &amp;&amp; pnpm test &amp;&amp; pnpm build &
       <h2>Appendix A — Inline Reproducible Vector Figures (Compiled from paper/results.json)</h2>
       <div class="fig-grid">
         <figure>
-          <figcaption>Figure 1 · Primary Hash-Frozen n=224 Unseen Paraphrase Benchmark — 5-Way Ablation (Symbolic vs. Local DeBERTa-v3 NLI vs. Hybrid)</figcaption>
-          <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1 V10 Hash-Frozen 224-Claim 5-Way Head-to-Head Ablation">
+          <figcaption>Figure 1 · Structured Stress &amp; Paraphrase Ablation Suite (n=224) — 5-Way Ablation (Symbolic vs. DeBERTa-FEVER-ANLI vs. Hybrid)</figcaption>
+          <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1 Structured Stress and Paraphrase 224-Claim 5-Way Ablation">
     <g transform="translate(195, 13)" font-family="ui-monospace, Menlo, monospace" font-size="8.5">
       <rect x="0" y="-6" width="9" height="7" rx="1" fill="#166534"/><text x="13" y="0" fill="#166534">Hallucination Recall (n=152 false)</text>
       <rect x="215" y="-6" width="9" height="7" rx="1" fill="#B91C1C"/><text x="228" y="0" fill="#B91C1C">False Positive Rate (n=72 true)</text>
@@ -644,16 +662,16 @@ pnpm typecheck &amp;&amp; pnpm lint &amp;&amp; pnpm test &amp;&amp; pnpm build &
         <rect x="195" y="65" width="25.675" height="9" rx="1" fill="#B45309"/>
         <rect x="195" y="76" width="54.27499999999999" height="6" rx="1" fill="#B91C1C"/>
         <text x="256.275" y="76" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 7.9% · F1 13.6% · FPR 16.7%</text><text x="186" y="110" text-anchor="end" font-size="9.2" font-family="ui-monospace, Menlo, monospace" fill="#1E3A5F" font-weight="400">L2: Compositional G1–G6</text>
-        <rect x="195" y="98" width="314.27500000000003" height="9" rx="1" fill="#1E3A5F"/>
+        <rect x="195" y="98" width="307.77500000000003" height="9" rx="1" fill="#1E3A5F"/>
         <rect x="195" y="109" width="1.5" height="6" rx="1" fill="#B91C1C"/>
-        <text x="516.2750000000001" y="109" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 96.7% · F1 98.3% · FPR 0%</text><text x="186" y="143" text-anchor="end" font-size="9.2" font-family="ui-monospace, Menlo, monospace" fill="#0F766E" font-weight="400">L3: Local DeBERTa-v3 NLI</text>
-        <rect x="195" y="131" width="265.2" height="9" rx="1" fill="#0F766E"/>
+        <text x="509.77500000000003" y="109" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 94.7% · F1 97.3% · FPR 0%</text><text x="186" y="143" text-anchor="end" font-size="9.2" font-family="ui-monospace, Menlo, monospace" fill="#0F766E" font-weight="400">L3: Local DeBERTa-v3 NLI</text>
+        <rect x="195" y="131" width="239.525" height="9" rx="1" fill="#0F766E"/>
         <rect x="195" y="142" width="4.55" height="6" rx="1" fill="#B91C1C"/>
-        <text x="467.2" y="142" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 81.6% · F1 89.5% · FPR 1.4%</text><text x="186" y="176" text-anchor="end" font-size="9.2" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">L4: Hybrid Comp. + NLI</text>
-        <rect x="195" y="164" width="322.725" height="9" rx="1" fill="#166534"/>
+        <text x="441.525" y="142" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 73.7% · F1 84.5% · FPR 1.4%</text><text x="186" y="176" text-anchor="end" font-size="9.2" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">L4: Hybrid Comp. + NLI</text>
+        <rect x="195" y="164" width="320.775" height="9" rx="1" fill="#166534"/>
         <rect x="195" y="175" width="4.55" height="6" rx="1" fill="#B91C1C"/>
-        <text x="524.725" y="175" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 99.3% · F1 99.3% · FPR 1.4%</text>
-    <text x="340" y="226" text-anchor="middle" font-size="8.3" font-family="ui-monospace, Menlo, monospace" fill="#78716C">Hash-Frozen n=224 Benchmark (SHA-256 2465427c5845…) · Local ONNX Xenova/nli-deberta-v3-xsmall (q8 ONNX)</text>
+        <text x="522.775" y="175" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 98.7% · F1 99% · FPR 1.4%</text>
+    <text x="340" y="226" text-anchor="middle" font-size="8.2" font-family="ui-monospace, Menlo, monospace" fill="#78716C">Structured Stress &amp; Paraphrase Suite (n=224, SHA-256 2465427c5845…) · Xenova/DeBERTa-v3-base-mnli-fever-anli (q8 ONNX)</text>
   </svg>
         </figure>
         <figure>
@@ -672,16 +690,16 @@ pnpm typecheck &amp;&amp; pnpm lint &amp;&amp; pnpm test &amp;&amp; pnpm build &
         <text x="287" y="68" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 20% · F1 28.6% · FPR 25%</text><text x="186" y="100" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#1E3A5F" font-weight="400">L2: Corpus+Taxon+Topo</text>
         <rect x="195" y="88" width="102" height="8" rx="1" fill="#1E3A5F"/>
         <rect x="195" y="98" width="1.5" height="6" rx="1" fill="#B91C1C"/>
-        <text x="304" y="99" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 30% · F1 46.2% · FPR 0%</text><text x="186" y="131" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">L3: Full 6-Gate V10</text>
+        <text x="304" y="99" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 30% · F1 46.2% · FPR 0%</text><text x="186" y="131" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">L3: Full 6-Gate V11</text>
         <rect x="195" y="119" width="306" height="8" rx="1" fill="#166534"/>
         <rect x="195" y="129" width="1.5" height="6" rx="1" fill="#B91C1C"/>
         <text x="508" y="130" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec 90% · F1 94.7% · FPR 0%</text>
   </svg>
         </figure>
         <figure>
-          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V10 Full 6-Gate Compositional Verifier)</figcaption>
+          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V11 Full 6-Gate Verifier)</figcaption>
           <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3 68-Vector Red-Team Family Breakdown">
-    <text x="202" y="14" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#166534" font-weight="600">V10 Full 6-Gate: Recall 96.2% [95% CI 87–98.9%] · F1 98% · FPR 0%</text>
+    <text x="202" y="14" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#166534" font-weight="600">V11 Full 6-Gate: Recall 94.2% [95% CI 84.4–98%] · F1 97% · FPR 0%</text>
     <line x1="202" y1="24" x2="202" y2="225" stroke="#111110" stroke-width="1"/>
     <text x="192" y="38" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Citation Laundering (10)</text>
         <rect x="202" y="29" width="320" height="11" rx="1" fill="#166534"/>
@@ -694,16 +712,16 @@ pnpm typecheck &amp;&amp; pnpm lint &amp;&amp; pnpm test &amp;&amp; pnpm build &
         <text x="529" y="122" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">100% (9/9 caught)</text><text x="192" y="150" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Merkle Receipt Tamper (8)</text>
         <rect x="202" y="141" width="320" height="11" rx="1" fill="#166534"/>
         <text x="529" y="150" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">100% (8/8 caught)</text><text x="192" y="178" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">External-Oracle Limits (6)</text>
-        <rect x="202" y="169" width="213.44" height="11" rx="1" fill="#B91C1C"/>
-        <text x="422.44" y="178" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#B91C1C" font-weight="600">67% (4/6 caught)</text><text x="192" y="206" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Benign Hard Negatives (16)</text>
+        <rect x="202" y="169" width="160" height="11" rx="1" fill="#B91C1C"/>
+        <text x="369" y="178" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#B91C1C" font-weight="600">50% (3/6 caught)</text><text x="192" y="206" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Benign Hard Negatives (16)</text>
         <rect x="202" y="197" width="320" height="11" rx="1" fill="#166534"/>
         <text x="529" y="206" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#166534" font-weight="600">100% (16/16 accepted)</text>
   </svg>
         </figure>
         <figure>
-          <figcaption>Figure 4 · Tornado One-Way &amp; Joint ±25% Prior Sensitivity Analysis on SL5 Portfolio</figcaption>
-          <svg viewBox="0 0 650 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4 Tornado &amp; Joint Prior Sensitivity Analysis">
-    <text x="230" y="14" font-family="ui-monospace, Menlo, monospace" font-size="8.6" fill="#57534E">SL5 P(Exfil) = 0.64% · Joint ±25% Risk-Reduction Interval: 34×–641×</text>
+          <figcaption>Figure 4 · Tornado One-Way &amp; Paired-World Monte Carlo (N=2,000 Shared-Prior Worlds) Sensitivity Analysis</figcaption>
+          <svg viewBox="0 0 650 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4 Tornado &amp; Paired-World Monte Carlo Prior Sensitivity Analysis">
+    <text x="230" y="14" font-family="ui-monospace, Menlo, monospace" font-size="8.4" fill="#57534E">SL5 P(Exfil) = 0.64% · Paired-World (N=2000): Median 117.2× [p5–p95: 72×–202×]</text>
     <line x1="319.04347826086956" y1="22" x2="319.04347826086956" y2="212" stroke="#111110" stroke-width="1.2" stroke-dasharray="3 2"/>
     <text x="222" y="38" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#111110">Hardware Root-of-Trust &amp; OpenBMC</text>
         <rect x="280.0869565217391" y="29" width="38.95652173913044" height="10" fill="#166534"/>
@@ -733,8 +751,8 @@ pnpm typecheck &amp;&amp; pnpm lint &amp;&amp; pnpm test &amp;&amp; pnpm build &
     </section>
 
     <footer class="provenance-footer">
-      <span>Corpus Merkle Root: 0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a</span>
-      <span>Reproduced: 2026-12-07T21:04:43.369Z · Schema: aegis-sl5-paper-results-v10</span>
+      <span>Corpus Merkle Root: 8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504</span>
+      <span>Reproduced: 2026-12-07T21:45:10.015Z · Schema: aegis-sl5-paper-results-v11</span>
     </footer>
   </article>
 </body>

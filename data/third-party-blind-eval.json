@@ -1,0 +1,1534 @@
+{
+  "benchmarkId": "AEGIS-SL5-THIRD-PARTY-BLIND-V13",
+  "authoredBy": "independent-claude-opus-5-5-blind-author",
+  "verifierInspected": false,
+  "frozenAt": "2026-12-07T22:54:03.000Z",
+  "claimsSha256": "ef7755ed65b8ca33b8b3e9edbae47652af5e741faff6799412e47978146e01d5",
+  "claimsSha256Canonicalization": "sha256(utf8(JSON.stringify(claims) with object keys sorted recursively, no whitespace, non-ASCII unescaped)) == python json.dumps(claims, sort_keys=True, separators=(',', ':'), ensure_ascii=False)",
+  "groundTruthSource": "data/verified-intel/corpus.json (cisaKevs with CVEProject cvelistV5 CVSS vectors/affectedProducts, attackTechniques, aptGroups); disjoint from the 16 curated AI-DC CVEs",
+  "counts": {
+    "total": 150,
+    "trueClaims": 75,
+    "falseClaims": 75,
+    "byCategory": {
+      "FALSE_ATTACK_APT_HALLUCINATION": 15,
+      "FALSE_CVSS_VECTOR_DISTORTION": 15,
+      "FALSE_IMPACT_MECHANISM_EXAGGERATION": 15,
+      "FALSE_POLARITY_INVERSION": 15,
+      "FALSE_VENDOR_PRODUCT_SWAP": 15,
+      "TRUE_AFFIRMATIVE_PARAPHRASE": 45,
+      "TRUE_ATTACK_TECHNIQUE": 10,
+      "TRUE_NEGATIVE_POLARITY_CVSS": 20
+    }
+  },
+  "claims": [
+    {
+      "id": "TPB-001",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Even when an administrator has switched anonymous access off, JFrog Artifactory could still hand an internal anonymous-user token to a caller who never authenticated, putting protected resources at risk.",
+      "citedIds": [
+        "CVE-2026-42018"
+      ],
+      "groundTruthRationale": "CVE record: Artifactory may return internal anonymous-user token to unauthenticated caller when anonymous access is disabled; C:H."
+    },
+    {
+      "id": "TPB-002",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2023-41974 is a remote, zero-click iPhone exploit delivered silently over the network.",
+      "citedIds": [
+        "CVE-2023-41974"
+      ],
+      "groundTruthRationale": "Vector AV:L/UI:R — local attack vector and user interaction required."
+    },
+    {
+      "id": "TPB-003",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Tampering with a widely used CI component so that downstream consumers run attacker code — as happened when the tj-actions/changed-files tags were repointed — is an instance of Compromise Software Supply Chain (T1195.002).",
+      "citedIds": [
+        "T1195.002",
+        "CVE-2025-30066"
+      ],
+      "groundTruthRationale": "STIX T1195.002: manipulate application software prior to receipt by consumer; CVE-2025-30066 is embedded malicious code in a GitHub Action consumed by downstream workflows."
+    },
+    {
+      "id": "TPB-004",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Certain Juniper ScreenOS 6.2 and 6.3 builds would grant administrative access to a remote party who typed a particular undisclosed password over SSH or telnet.",
+      "citedIds": [
+        "CVE-2015-7755"
+      ],
+      "groundTruthRationale": "CVE record: listed ScreenOS 6.2.0r15–r18 and 6.3.0 builds allow remote attackers to obtain administrative access by entering an unspecified password during SSH or TELNET session."
+    },
+    {
+      "id": "TPB-005",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Pulling credential material out of the memory of the Local Security Authority Subsystem Service process after users log on is catalogued in ATT&CK as LSASS Memory, sub-technique T1003.001.",
+      "citedIds": [
+        "T1003.001"
+      ],
+      "groundTruthRationale": "STIX T1003.001 'LSASS Memory' (credential-access): access credential material stored in LSASS process memory."
+    },
+    {
+      "id": "TPB-006",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Jenkins' CLI ignores '@'-prefixed file paths in arguments, so CVE-2024-23897 offers no way to read files from the controller.",
+      "citedIds": [
+        "CVE-2024-23897"
+      ],
+      "groundTruthRationale": "Ground truth: CLI parser replaces '@path' with file contents, enabling unauthenticated arbitrary file read."
+    },
+    {
+      "id": "TPB-007",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2023-36845, a PHPRC environment-variable manipulation bug in Cisco IOS XE's web interface, enables unauthenticated code execution.",
+      "citedIds": [
+        "CVE-2023-36845"
+      ],
+      "groundTruthRationale": "Vendor swap: affects Juniper Junos OS J-Web on EX/SRX, not Cisco IOS XE."
+    },
+    {
+      "id": "TPB-008",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The TrueType parsing bug CVE-2011-3402 spreads between Windows machines by itself; no one has to open a document or browse anywhere.",
+      "citedIds": [
+        "CVE-2011-3402"
+      ],
+      "groundTruthRationale": "Vector UI:R — requires a crafted Word document or web page to be opened."
+    },
+    {
+      "id": "TPB-009",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Apple buffer overflow tracked as CVE-2025-43520 is not something an attacker can fire across the network; it needs a malicious app already running on the device, and it is not rated as disclosing confidential information.",
+      "citedIds": [
+        "CVE-2025-43520"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H — local attack vector, C:N."
+    },
+    {
+      "id": "TPB-010",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2024-23897 is a SQL injection in the Jenkins login form that dumps the user database.",
+      "citedIds": [
+        "CVE-2024-23897"
+      ],
+      "groundTruthRationale": "Mechanism swap: CLI '@file' argument expansion (path traversal / file read), not SQLi."
+    },
+    {
+      "id": "TPB-011",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Feeding a maliciously shaped salt minion identifier to the AutomatedProvisioner in Juniper's Session Smart Conductor lets a remote adversary get shell commands run with root rights.",
+      "citedIds": [
+        "CVE-2026-103406"
+      ],
+      "groundTruthRationale": "KEV/CVE record: OS command injection in Juniper Session Smart Conductor AutomatedProvisioner via crafted salt minion ID; arbitrary commands as root; AV:N/PR:N."
+    },
+    {
+      "id": "TPB-012",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "A malicious website alone can trigger the Arm Bifrost/Valhall GPU driver use-after-free (CVE-2024-4610) over the network, without any code running locally on the phone.",
+      "citedIds": [
+        "CVE-2024-4610"
+      ],
+      "groundTruthRationale": "Vector AV:L — local non-privileged user/process required."
+    },
+    {
+      "id": "TPB-013",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Abuse of the cgroups v1 release_agent mechanism in the Linux kernel can let a local user elevate privileges and slip past namespace isolation.",
+      "citedIds": [
+        "CVE-2022-0492"
+      ],
+      "groundTruthRationale": "CVE record: cgroup_release_agent_write in kernel/cgroup/cgroup-v1.c allows release_agent abuse to escalate privileges and bypass namespace isolation."
+    },
+    {
+      "id": "TPB-014",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Despite the headlines, the ScreenOS issue CVE-2015-7755 never granted remote administrative access; it merely changed how verbose the device's logs were.",
+      "citedIds": [
+        "CVE-2015-7755"
+      ],
+      "groundTruthRationale": "Ground truth: remote attackers obtain administrative access via an unspecified password over SSH/TELNET."
+    },
+    {
+      "id": "TPB-015",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Setting aside a minor information leak, the Jenkins SignedObject issue CVE-2017-1000353 cannot result in code execution.",
+      "citedIds": [
+        "CVE-2017-1000353"
+      ],
+      "groundTruthRationale": "Carve-out laundering: record describes unauthenticated remote code execution via deserialization."
+    },
+    {
+      "id": "TPB-016",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Crashing SolarWinds Serv-U via CVE-2026-28318 requires no authentication at all, yet the bug does not expose any confidential data.",
+      "citedIds": [
+        "CVE-2026-28318"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H — PR:N, C:N."
+    },
+    {
+      "id": "TPB-017",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The HID report buffer bug in CVE-2024-50302 lets an attacker overwrite kernel memory and execute code as root.",
+      "citedIds": [
+        "CVE-2024-50302"
+      ],
+      "groundTruthRationale": "Vector C:H/I:N/A:N — uninitialised buffer leaks kernel memory; no write/code execution."
+    },
+    {
+      "id": "TPB-018",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "ATT&CK's LSASS Memory sub-technique (T1003.001) refers to copying the SAM registry hive to extract local password hashes.",
+      "citedIds": [
+        "T1003.001"
+      ],
+      "groundTruthRationale": "Wrong definition: T1003.001 targets LSASS process memory, not the SAM hive."
+    },
+    {
+      "id": "TPB-019",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "NetScaler ADC and NetScaler Gateway set up as a Gateway or AAA virtual server can be driven into a denial-of-service state through a memory-bounds error.",
+      "citedIds": [
+        "CVE-2023-6549"
+      ],
+      "groundTruthRationale": "KEV/CVE record: buffer overflow in NetScaler ADC/Gateway configured as Gateway or AAA virtual server leading to DoS."
+    },
+    {
+      "id": "TPB-020",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2024-29745 allows an attacker to flash a persistent malicious bootloader onto Pixel phones and run arbitrary code.",
+      "citedIds": [
+        "CVE-2024-29745"
+      ],
+      "groundTruthRationale": "Vector C:H/I:N/A:N — information disclosure from uninitialised data in fastboot; no integrity or code execution."
+    },
+    {
+      "id": "TPB-021",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Volt Typhoon (G1017), the PRC state-sponsored actor pre-positioning inside US critical infrastructure, is mapped in ATT&CK to Exploit Public-Facing Application (T1190).",
+      "citedIds": [
+        "G1017",
+        "T1190"
+      ],
+      "groundTruthRationale": "Corpus G1017 techniqueIds include T1190; description: PRC state-sponsored actor targeting US critical infrastructure, pre-positioning."
+    },
+    {
+      "id": "TPB-022",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "TeamCity Server releases prior to 2023.05.4 suffered an authentication bypass that could be escalated all the way to remote code execution.",
+      "citedIds": [
+        "CVE-2023-42793"
+      ],
+      "groundTruthRationale": "CVE record: JetBrains TeamCity before 2023.05.4 authentication bypass leading to RCE on TeamCity Server."
+    },
+    {
+      "id": "TPB-023",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "CVE-2024-20399 in Cisco NX-OS cannot be exploited by an unauthenticated attacker over the network; it requires a local CLI session by someone already holding administrator credentials.",
+      "citedIds": [
+        "CVE-2024-20399"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N — AV:L, PR:H."
+    },
+    {
+      "id": "TPB-024",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Jira /WEB-INF/web.xml path traversal (CVE-2021-26086) is a limited read issue; it neither lets an attacker change data on the server nor take the service down.",
+      "citedIds": [
+        "CVE-2021-26086"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N — I:N, A:N, C:L."
+    },
+    {
+      "id": "TPB-025",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "An out-of-bounds write reachable through crafted HTTP requests in FortiOS and FortiProxy gives a remote, credential-less attacker code or command execution on the appliance.",
+      "citedIds": [
+        "CVE-2024-21762"
+      ],
+      "groundTruthRationale": "CVE/KEV record: OOB write in FortiOS 6.0–7.4.2 and FortiProxy; unauthenticated remote code/commands via crafted HTTP requests."
+    },
+    {
+      "id": "TPB-026",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Pixel fastboot information disclosure (CVE-2024-29745) cannot be exploited over the network and does not let an attacker alter device data or firmware.",
+      "citedIds": [
+        "CVE-2024-29745"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N — AV:L, I:N."
+    },
+    {
+      "id": "TPB-027",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The HTTP-header infinite loop in the ASA and FTD management and VPN web servers (CVE-2024-20353) does not disclose data and does not permit tampering; it is a pure denial-of-service condition.",
+      "citedIds": [
+        "CVE-2024-20353"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H — C:N, I:N."
+    },
+    {
+      "id": "TPB-028",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Akira ransomware operation (G1024) is documented abusing External Remote Services (T1133), commonly logging into single-factor VPNs with stolen credentials to gain a foothold.",
+      "citedIds": [
+        "G1024",
+        "T1133"
+      ],
+      "groundTruthRationale": "Corpus G1024 techniqueIds include T1133 and T1078; description: uses compromised credentials against single-factor external access such as VPNs."
+    },
+    {
+      "id": "TPB-029",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Without any credentials or access to backup files, a remote attacker can use CVE-2019-6693 to decrypt FortiOS secrets directly from the internet-facing interface.",
+      "citedIds": [
+        "CVE-2019-6693"
+      ],
+      "groundTruthRationale": "Vector PR:L — requires access to the configuration backup file; not unauthenticated internet exploitation."
+    },
+    {
+      "id": "TPB-030",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Windows Task Scheduler contained an elevation-of-privilege bug letting a local, attacker-controlled app break out of its AppContainer sandbox and invoke privileged RPC functions.",
+      "citedIds": [
+        "CVE-2024-49039"
+      ],
+      "groundTruthRationale": "KEV record: Task Scheduler privilege escalation lets local application escape AppContainer and access privileged RPC functions."
+    },
+    {
+      "id": "TPB-031",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The SQL injection tracked as CVE-2026-42208 lives in ollama's local model server and exposes stored API keys.",
+      "citedIds": [
+        "CVE-2026-42208"
+      ],
+      "groundTruthRationale": "Product swap: affects BerriAI LiteLLM proxy."
+    },
+    {
+      "id": "TPB-032",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The ESX logging gap in CVE-2026-41709 can be used by anonymous outsiders who hold no account on the host.",
+      "citedIds": [
+        "CVE-2026-41709"
+      ],
+      "groundTruthRationale": "Vector PR:H — requires malicious administrator."
+    },
+    {
+      "id": "TPB-033",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Qualcomm GPU micronode authorization flaw (CVE-2025-21479) cannot be triggered by a remote attacker over the network; it requires local execution on the device plus user interaction.",
+      "citedIds": [
+        "CVE-2025-21479"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H — AV:L, UI:R."
+    },
+    {
+      "id": "TPB-034",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The HGFS out-of-bounds read in VMware ESXi, Workstation and Fusion (CVE-2025-22226) only leaks VMX process memory; it is not rated as letting an attacker modify host files or memory.",
+      "citedIds": [
+        "CVE-2025-22226"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N — I:N, A:N; information disclosure only."
+    },
+    {
+      "id": "TPB-035",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The uninitialised HID report buffer in the Linux kernel (CVE-2024-50302) is not remotely exploitable and does not give an attacker a way to alter kernel data — its impact is limited to leaking memory contents.",
+      "citedIds": [
+        "CVE-2024-50302"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N — AV:L, I:N, A:N."
+    },
+    {
+      "id": "TPB-036",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "In MLflow, the webhook test endpoint only validated the initially supplied URL, so an attacker could bounce requests toward internal hosts or cloud instance-metadata services and read back the status and body of the response — a classic server-side request forgery.",
+      "citedIds": [
+        "CVE-2026-64849"
+      ],
+      "groundTruthRationale": "CVE record: MLflow POST /api/2.0/mlflow/webhooks/{id}/test validates only original URL; SSRF to internal/cloud metadata returning response_status/response_body."
+    },
+    {
+      "id": "TPB-037",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The legacy_parse_param overflow (CVE-2022-0185) can be exploited remotely over the network against any Linux server, no local foothold needed.",
+      "citedIds": [
+        "CVE-2022-0185"
+      ],
+      "groundTruthRationale": "Vector AV:L — local user required."
+    },
+    {
+      "id": "TPB-038",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "GitLab always sends password-reset emails only to the verified primary address, so CVE-2023-7028 cannot lead to account takeover.",
+      "citedIds": [
+        "CVE-2023-7028"
+      ],
+      "groundTruthRationale": "Ground truth: reset emails could be delivered to an unverified address, facilitating account takeover."
+    },
+    {
+      "id": "TPB-039",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Pass the Hash (T1550.002) consists of replaying stolen Kerberos tickets to authenticate to other hosts.",
+      "citedIds": [
+        "T1550.002"
+      ],
+      "groundTruthRationale": "Wrong definition: T1550.002 authenticates with stolen password hashes; ticket replay is pass-the-ticket."
+    },
+    {
+      "id": "TPB-040",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Volt Typhoon (G1017) routinely encrypts victim data for ransom, and ATT&CK maps the group to Data Encrypted for Impact (T1486).",
+      "citedIds": [
+        "G1017",
+        "T1486"
+      ],
+      "groundTruthRationale": "Unsupported: corpus G1017 techniqueIds do not include T1486; group profile describes pre-positioning, not ransomware."
+    },
+    {
+      "id": "TPB-041",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "CVE-2026-76418, a NULL-pointer flaw reachable through the remote-access VPN feature on Cisco's ASA and FTD firewalls, neither leaks nor tampers with data; all it can do is make the appliance reboot.",
+      "citedIds": [
+        "CVE-2026-76418"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H — no confidentiality or integrity impact; availability only (device reload)."
+    },
+    {
+      "id": "TPB-042",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Through CVE-2021-26086 an attacker can upload arbitrary JSP files into Jira and execute code on the server.",
+      "citedIds": [
+        "CVE-2021-26086"
+      ],
+      "groundTruthRationale": "Vector C:L/I:N/A:N — limited file read via path traversal; no write or code execution."
+    },
+    {
+      "id": "TPB-043",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Any unauthenticated attacker on the internet can exploit CVE-2024-20399 to run root commands on Cisco NX-OS switches.",
+      "citedIds": [
+        "CVE-2024-20399"
+      ],
+      "groundTruthRationale": "Vector AV:L/PR:H — authenticated local CLI user with administrator credentials required."
+    },
+    {
+      "id": "TPB-044",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "CVE-2026-41709 in VMware ESX cannot be abused by an outsider with no credentials — it only matters in the hands of someone who already holds administrative access, and it exposes no confidential data.",
+      "citedIds": [
+        "CVE-2026-41709"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N — PR:H (admin required), C:N."
+    },
+    {
+      "id": "TPB-045",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2023-4211 is a firmware-signing bypass in the Arm Mali GPU bootloader that allows persistent implants.",
+      "citedIds": [
+        "CVE-2023-4211"
+      ],
+      "groundTruthRationale": "Mechanism swap: kernel driver use-after-free giving access to freed memory (C:H/I:N); not firmware signing."
+    },
+    {
+      "id": "TPB-046",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Arm's Bifrost and Valhall GPU kernel drivers from r34p0 to r40p0 contain a use-after-free through which an unprivileged local process can perform improper GPU memory operations and touch memory that has already been released.",
+      "citedIds": [
+        "CVE-2024-4610"
+      ],
+      "groundTruthRationale": "CVE record: UAF in Arm Bifrost/Valhall GPU kernel driver r34p0–r40p0; local non-privileged user accesses already-freed memory."
+    },
+    {
+      "id": "TPB-047",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2026-64849 is a server-side request forgery in ray, the anyscale distributed compute framework, that reaches cloud metadata services.",
+      "citedIds": [
+        "CVE-2026-64849"
+      ],
+      "groundTruthRationale": "Product swap: affects MLflow webhook test endpoint."
+    },
+    {
+      "id": "TPB-048",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "When OverlayFS copies up a setuid binary that carries file capabilities off a nosuid filesystem, the Linux kernel gets the UID mapping wrong, handing a local user a route to higher privileges.",
+      "citedIds": [
+        "CVE-2023-0386"
+      ],
+      "groundTruthRationale": "CVE record: OverlayFS uid mapping bug when copying capable file from nosuid mount; local privilege escalation."
+    },
+    {
+      "id": "TPB-049",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "If an ESXi host was joined to Active Directory for user management, someone with enough AD rights could recreate the deleted admin group (by default 'ESXi Admins') and thereby gain full control of the host.",
+      "citedIds": [
+        "CVE-2024-37085"
+      ],
+      "groundTruthRationale": "CVE record: ESXi authentication bypass via re-creating configured AD group ('ESXi Admins') after deletion; requires sufficient AD permissions."
+    },
+    {
+      "id": "TPB-050",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Inhibit System Recovery (T1490) is ATT&CK's term for encrypting victim files and demanding a ransom.",
+      "citedIds": [
+        "T1490"
+      ],
+      "groundTruthRationale": "Wrong definition: T1490 is deleting/disabling recovery data and services; encryption for impact is T1486."
+    },
+    {
+      "id": "TPB-051",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Apache Superset, the open-source BI platform, is where the password-reset SQL injection CVE-2026-72898 was found.",
+      "citedIds": [
+        "CVE-2026-72898"
+      ],
+      "groundTruthRationale": "Product swap: affects Metabase."
+    },
+    {
+      "id": "TPB-052",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2025-32433 is a pre-authentication remote code execution flaw in OpenSSH's sshd.",
+      "citedIds": [
+        "CVE-2025-32433"
+      ],
+      "groundTruthRationale": "Product swap: affects the Erlang/OTP SSH server implementation, not OpenSSH."
+    },
+    {
+      "id": "TPB-053",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A flaw in how the Erlang/OTP SSH server processes protocol messages lets an attacker run commands on the host before ever presenting valid credentials, and downstream products that embed that SSH daemon inherit the exposure.",
+      "citedIds": [
+        "CVE-2025-32433"
+      ],
+      "groundTruthRationale": "KEV/CVE record: Erlang/OTP SSH server missing authentication for critical function; unauthenticated RCE via SSH protocol message handling; affects products embedding it (Cisco, NetApp, SUSE)."
+    },
+    {
+      "id": "TPB-054",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Jenkins' command-line parser kept a legacy feature that swaps an '@' followed by a path for that file's contents, which gave unauthenticated users a way to read files from the controller and, in some cases, work toward code execution.",
+      "citedIds": [
+        "CVE-2024-23897"
+      ],
+      "groundTruthRationale": "CVE/KEV record: Jenkins <=2.441 / LTS <=2.426.2 CLI expands '@file' arguments, allowing unauthenticated file reads that can lead to code execution."
+    },
+    {
+      "id": "TPB-055",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Password Spraying (T1110.003) is the practice of hammering a single account with a large dictionary of candidate passwords.",
+      "citedIds": [
+        "T1110.003"
+      ],
+      "groundTruthRationale": "Wrong definition: spraying uses one/few passwords across many accounts; single-account dictionary attack is guessing."
+    },
+    {
+      "id": "TPB-056",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2023-42793 is an authentication bypass in jenkins that leads to remote code execution on the build controller.",
+      "citedIds": [
+        "CVE-2023-42793"
+      ],
+      "groundTruthRationale": "Product swap: affects JetBrains TeamCity, not Jenkins."
+    },
+    {
+      "id": "TPB-057",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "After an attacker holds a privileged IOS XE web UI account, a separate command-injection bug in that same interface can be used to push input that executes with root privileges and drops an implant onto the file system.",
+      "citedIds": [
+        "CVE-2023-20273",
+        "CVE-2023-20198"
+      ],
+      "groundTruthRationale": "KEV/CVE record: IOS XE web UI command injection by authenticated user executes as root; chained with CVE-2023-20198 to write implant to file system."
+    },
+    {
+      "id": "TPB-058",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Unsanitised input reaching SQL statements in Fortinet FortiClient EMS lets an attacker who has not logged in get commands executed with SYSTEM rights on the management server.",
+      "citedIds": [
+        "CVE-2023-48788"
+      ],
+      "groundTruthRationale": "KEV/CVE record: SQL injection in FortiClientEMS 7.0.1–7.0.10 / 7.2.0–7.2.2 allowing unauthenticated execution of commands as SYSTEM."
+    },
+    {
+      "id": "TPB-059",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "In practice CVE-2024-55591 cannot be exploited, and even in theory it does not hand out administrative privileges on FortiOS.",
+      "citedIds": [
+        "CVE-2024-55591"
+      ],
+      "groundTruthRationale": "Ground truth: authentication bypass granting super-admin via Node.js websocket module; in CISA KEV (E:H)."
+    },
+    {
+      "id": "TPB-060",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2023-46747, an authentication bypass in the Citrix NetScaler management interface, allows unauthenticated command execution.",
+      "citedIds": [
+        "CVE-2023-46747"
+      ],
+      "groundTruthRationale": "Product swap: affects F5 BIG-IP Configuration utility, not Citrix NetScaler."
+    },
+    {
+      "id": "TPB-061",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Because the Open Client Interface parser in Cisco BroadWorks resolves external XML entities out of the box, someone with no account can pull sensitive configuration data off the server by submitting a doctored XML message.",
+      "citedIds": [
+        "CVE-2026-20320"
+      ],
+      "groundTruthRationale": "CVE record: XXE in OCI XML parser of Cisco BroadWorks, external entity resolution allowed by default, unauthenticated remote read of configuration (C:H)."
+    },
+    {
+      "id": "TPB-062",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "FortiClient EMS's CVE-2023-48788 is a heap buffer overflow in the endpoint agent's kernel driver.",
+      "citedIds": [
+        "CVE-2023-48788"
+      ],
+      "groundTruthRationale": "Mechanism swap: SQL injection in the EMS server, not a kernel-driver heap overflow."
+    },
+    {
+      "id": "TPB-063",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2024-28995 is a SQL injection in Serv-U that allows attackers to modify stored data and create accounts.",
+      "citedIds": [
+        "CVE-2024-28995"
+      ],
+      "groundTruthRationale": "Mechanism swap: directory traversal read of sensitive files; I:N."
+    },
+    {
+      "id": "TPB-064",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2014-2120 is a SQL injection in the Cisco ASA WebVPN login page that dumps the entire VPN user database.",
+      "citedIds": [
+        "CVE-2014-2120"
+      ],
+      "groundTruthRationale": "Mechanism swap: record is XSS (script/HTML injection), C:L/I:L; not SQLi or database dump."
+    },
+    {
+      "id": "TPB-065",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "With nothing more than network reachability and zero Active Directory permissions, an internet attacker can seize ESXi hosts through CVE-2024-37085.",
+      "citedIds": [
+        "CVE-2024-37085"
+      ],
+      "groundTruthRationale": "Vector PR:H/UI:R — requires sufficient AD permissions; not anonymous."
+    },
+    {
+      "id": "TPB-066",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Attackers can trigger the Apple kernel-memory overflow CVE-2025-43520 straight over the internet by sending crafted packets, with no app installed on the target device.",
+      "citedIds": [
+        "CVE-2025-43520"
+      ],
+      "groundTruthRationale": "Vector AV:L/PR:L — requires a malicious local application; not network-reachable."
+    },
+    {
+      "id": "TPB-067",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Resource exhaustion in the ASA/FTD Remote Access VPN service (CVE-2024-20481) does not expose any confidential information and cannot be used to alter configuration; it only degrades RAVPN availability.",
+      "citedIds": [
+        "CVE-2024-20481"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:L — C:N, I:N."
+    },
+    {
+      "id": "TPB-068",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "APT29 (G0016) is attributed to Russia's GRU military intelligence directorate.",
+      "citedIds": [
+        "G0016"
+      ],
+      "groundTruthRationale": "Wrong attribution: corpus G0016 description attributes APT29 to Russia's Foreign Intelligence Service (SVR)."
+    },
+    {
+      "id": "TPB-069",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "JetBrains TeamCity's build-agent polling protocol deserialized attacker-supplied data, opening a path to remote code execution on the server without any login.",
+      "citedIds": [
+        "CVE-2026-63077"
+      ],
+      "groundTruthRationale": "KEV/CVE record: deserialization of untrusted data in TeamCity agent polling protocol enabling unauthenticated RCE (fixed in 2026.1.3/2025.11.7)."
+    },
+    {
+      "id": "TPB-070",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The hard-coded backup-encryption key in FortiOS (CVE-2019-6693) lets an attacker decrypt secrets in a configuration backup, but it does not give them a way to modify the device's configuration or disrupt it.",
+      "citedIds": [
+        "CVE-2019-6693"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N — I:N, A:N."
+    },
+    {
+      "id": "TPB-071",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The legacy_parse_param routine in the kernel's filesystem-context code mis-checks parameter lengths, yielding a heap overflow that a local user can use to escalate privileges on Linux.",
+      "citedIds": [
+        "CVE-2022-0185"
+      ],
+      "groundTruthRationale": "CVE record: heap-based buffer overflow in legacy_parse_param (Filesystem Context) of Linux kernel; local privilege escalation."
+    },
+    {
+      "id": "TPB-072",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Kerberoasting (T1558.003) involves requesting Kerberos service tickets and then attacking them offline to recover service-account passwords.",
+      "citedIds": [
+        "T1558.003"
+      ],
+      "groundTruthRationale": "STIX T1558.003 'Kerberoasting': obtain TGS tickets vulnerable to brute force for offline cracking."
+    },
+    {
+      "id": "TPB-073",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2024-20353 is a remote code execution flaw that yields a root shell on Cisco ASA and FTD devices.",
+      "citedIds": [
+        "CVE-2024-20353"
+      ],
+      "groundTruthRationale": "Vector C:N/I:N/A:H — infinite loop causing DoS reload, not RCE."
+    },
+    {
+      "id": "TPB-074",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The stack overflow in CVE-2025-0282 resides in Fortinet's FortiGate SSL-VPN daemon and enables unauthenticated code execution.",
+      "citedIds": [
+        "CVE-2025-0282"
+      ],
+      "groundTruthRationale": "Vendor swap: affects Ivanti Connect Secure, Policy Secure, and Neurons for ZTA gateways."
+    },
+    {
+      "id": "TPB-075",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Microsoft Exchange Server's handling of DCERPC traffic contains the heap overflow tracked as CVE-2024-38812.",
+      "citedIds": [
+        "CVE-2024-38812"
+      ],
+      "groundTruthRationale": "Vendor swap: affects VMware vCenter Server."
+    },
+    {
+      "id": "TPB-076",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The LiteLLM vulnerability CVE-2026-42208 is a stored cross-site scripting bug in the proxy's admin dashboard.",
+      "citedIds": [
+        "CVE-2026-42208"
+      ],
+      "groundTruthRationale": "Mechanism swap: SQL injection via API key check in Authorization header, not XSS."
+    },
+    {
+      "id": "TPB-077",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Cisco BroadWorks XML parser issue (CVE-2026-20320) lets attackers overwrite configuration files and execute arbitrary commands on the server.",
+      "citedIds": [
+        "CVE-2026-20320"
+      ],
+      "groundTruthRationale": "Vector C:H/I:N/A:N — XXE read of configuration information only."
+    },
+    {
+      "id": "TPB-078",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Kerberoasting (T1558.003) means forging golden tickets with a stolen krbtgt hash to impersonate any domain user.",
+      "citedIds": [
+        "T1558.003"
+      ],
+      "groundTruthRationale": "Wrong definition: T1558.003 requests TGS service tickets for offline cracking; golden tickets are a different sub-technique."
+    },
+    {
+      "id": "TPB-079",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Older Jenkins releases could be taken over without credentials by sending the remoting-based CLI a serialized Java SignedObject, which got deserialized in a fresh stream and thereby dodged the existing class blacklist.",
+      "citedIds": [
+        "CVE-2017-1000353"
+      ],
+      "groundTruthRationale": "CVE record: Jenkins <=2.56 / LTS <=2.46.1 unauthenticated RCE through SignedObject deserialization in CLI bypassing blacklist protection."
+    },
+    {
+      "id": "TPB-080",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Simply having Chrome running is enough for CVE-2025-6558 to be exploited — the victim never needs to open any page.",
+      "citedIds": [
+        "CVE-2025-6558"
+      ],
+      "groundTruthRationale": "Vector UI:R — requires loading a crafted HTML page."
+    },
+    {
+      "id": "TPB-081",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "An unauthenticated attacker can smuggle arbitrary SQL into Metabase through its password-reset endpoint and come away with administrator control of the instance, including the stored credentials for every connected database.",
+      "citedIds": [
+        "CVE-2026-72898"
+      ],
+      "groundTruthRationale": "KEV/CVE record: SQL injection via /reset_password in Metabase grants admin access; attacker can steal stored DB credentials and read connected data."
+    },
+    {
+      "id": "TPB-082",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The deflate-encoded POST issue in Serv-U (CVE-2026-28318) gives attackers remote code execution and arbitrary file reads on the server.",
+      "citedIds": [
+        "CVE-2026-28318"
+      ],
+      "groundTruthRationale": "Vector C:N/I:N/A:H — service crash only."
+    },
+    {
+      "id": "TPB-083",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Dropping a script onto an internet-facing web server so it can be used as a persistent gateway into the network is tracked as the Web Shell sub-technique, T1505.003, under the persistence tactic.",
+      "citedIds": [
+        "T1505.003"
+      ],
+      "groundTruthRationale": "STIX T1505.003 'Web Shell' (persistence): backdoor web servers with web shells to establish persistent access."
+    },
+    {
+      "id": "TPB-084",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Deleting backups and switching off built-in recovery services so that a damaged system cannot be restored is ATT&CK technique T1490, Inhibit System Recovery.",
+      "citedIds": [
+        "T1490"
+      ],
+      "groundTruthRationale": "STIX T1490 'Inhibit System Recovery' (impact): delete or remove built-in data and services designed to aid recovery."
+    },
+    {
+      "id": "TPB-085",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The FortiOS out-of-bounds write in CVE-2024-21762 was found and fixed before any affected build shipped, so no production FortiGate was ever exposed.",
+      "citedIds": [
+        "CVE-2024-21762"
+      ],
+      "groundTruthRationale": "Ground truth: affects shipped FortiOS 6.0–7.4.2 and FortiProxy releases; in CISA KEV."
+    },
+    {
+      "id": "TPB-086",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The DCERPC bug in vCenter Server labelled CVE-2023-34048 is purely theoretical — there is no realistic route from it to running code on the appliance.",
+      "citedIds": [
+        "CVE-2023-34048"
+      ],
+      "groundTruthRationale": "Ground truth: OOB write potentially leading to remote code execution, CVSS C:H/I:H/A:H, listed in CISA KEV (known exploited). Dismissal contradicts record."
+    },
+    {
+      "id": "TPB-087",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "TeamCity's agent polling protocol never deserializes untrusted input, and CVE-2026-63077 carries no remote code execution risk.",
+      "citedIds": [
+        "CVE-2026-63077"
+      ],
+      "groundTruthRationale": "Ground truth: deserialization of untrusted data enabling unauthenticated RCE via the agent polling protocol."
+    },
+    {
+      "id": "TPB-088",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A rogue USB device advertising more configurations than the Linux USB-audio driver expects — for example one posing as an Extigy or Mbox — can cause out-of-bounds memory accesses in the kernel.",
+      "citedIds": [
+        "CVE-2024-53197"
+      ],
+      "groundTruthRationale": "CVE record: ALSA usb-audio OOB accesses for Extigy/Mbox when bogus bNumConfigurations exceeds allocated config; physical malicious USB device."
+    },
+    {
+      "id": "TPB-089",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "NAKIVO's input sanitisation completely blocks the path traversal in CVE-2024-48248, so no file on the backup director can actually be read.",
+      "citedIds": [
+        "CVE-2024-48248"
+      ],
+      "groundTruthRationale": "Ground truth: absolute path traversal allows reading arbitrary files; in CISA KEV."
+    },
+    {
+      "id": "TPB-090",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Pipelines that used tj-actions/changed-files never had their secrets exposed; the March 2025 incident left workflow logs untouched.",
+      "citedIds": [
+        "CVE-2025-30066"
+      ],
+      "groundTruthRationale": "Ground truth: malicious commit caused secrets to be written to and discoverable in Actions logs (C:H)."
+    },
+    {
+      "id": "TPB-091",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2023-48788 is a SQL injection in Ivanti Endpoint Manager that allows unauthenticated attackers to run commands as SYSTEM.",
+      "citedIds": [
+        "CVE-2023-48788"
+      ],
+      "groundTruthRationale": "Vendor swap: affects Fortinet FortiClient EMS."
+    },
+    {
+      "id": "TPB-092",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "There is no authentication bypass in TeamCity's CVE-2023-42793; the identifier was assigned to a harmless UI typo.",
+      "citedIds": [
+        "CVE-2023-42793"
+      ],
+      "groundTruthRationale": "Ground truth: authentication bypass leading to RCE on TeamCity Server before 2023.05.4."
+    },
+    {
+      "id": "TPB-093",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Trying one or a handful of common passwords across many different accounts, to stay under lockout thresholds, is what ATT&CK calls Password Spraying (T1110.003).",
+      "citedIds": [
+        "T1110.003"
+      ],
+      "groundTruthRationale": "STIX T1110.003 'Password Spraying': single or small list of commonly used passwords against many accounts."
+    },
+    {
+      "id": "TPB-094",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "MITRE's group profile for Salt Typhoon (G1045) lists Protocol Tunneling (T1572), consistent with the actor's focus on compromising telecom and ISP network infrastructure.",
+      "citedIds": [
+        "G1045",
+        "T1572"
+      ],
+      "groundTruthRationale": "Corpus aptGroups G1045 techniqueIds include T1572; description: PRC actor compromising U.S. telecom/ISP network infrastructure."
+    },
+    {
+      "id": "TPB-095",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Erlang/OTP SSH daemon verifies credentials before it handles any other protocol message, which means CVE-2025-32433 is unreachable prior to authentication.",
+      "citedIds": [
+        "CVE-2025-32433"
+      ],
+      "groundTruthRationale": "Ground truth: missing authentication for critical function; unauthenticated RCE (PR:N)."
+    },
+    {
+      "id": "TPB-096",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "By abusing CVE-2024-20481, an attacker can dump the private keys and certificates stored on an ASA firewall.",
+      "citedIds": [
+        "CVE-2024-20481"
+      ],
+      "groundTruthRationale": "Vector C:N/I:N/A:L — RAVPN resource exhaustion DoS; no confidentiality impact."
+    },
+    {
+      "id": "TPB-097",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "LiteLLM's proxy concatenated the caller-provided API key into a database query during key verification, so a crafted Authorization header could let an outsider read — and possibly alter — the proxy's database and the upstream model credentials it holds.",
+      "citedIds": [
+        "CVE-2026-42208"
+      ],
+      "groundTruthRationale": "CVE record: LiteLLM 1.81.16–<1.83.7 mixed caller key into query text; unauthenticated crafted Authorization header; SQLi reading/modifying proxy DB and managed credentials."
+    },
+    {
+      "id": "TPB-098",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Improper RCU handling in the kernel's __dst_negative_advice() networking routine creates a use-after-free race, an issue tracked for Android devices built on the Linux kernel.",
+      "citedIds": [
+        "CVE-2024-36971"
+      ],
+      "groundTruthRationale": "CVE record: __dst_negative_advice() fails RCU rules for sk_dst_cache, possible UAF; KEV lists Android kernel."
+    },
+    {
+      "id": "TPB-099",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The tags of the tj-actions/changed-files GitHub Action were silently repointed to a malicious commit in mid-March 2025, causing pipelines that used it to spill secrets such as cloud access keys and tokens into readable build logs.",
+      "citedIds": [
+        "CVE-2025-30066"
+      ],
+      "groundTruthRationale": "CVE/KEV record: v1–v45.0.7 tags modified 2025-03-14/15 to point at malicious commit 0e58ed8; secrets (AWS keys, GitHub PATs, npm tokens, RSA keys) exposed in Actions logs."
+    },
+    {
+      "id": "TPB-100",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Juniper withdrew CVE-2026-103406 after determining that the Session Smart Conductor provisioning code is not actually vulnerable to command injection.",
+      "citedIds": [
+        "CVE-2026-103406"
+      ],
+      "groundTruthRationale": "Ground truth: valid OS command injection in AutomatedProvisioner allowing root command execution; listed in CISA KEV."
+    },
+    {
+      "id": "TPB-101",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Arm Mali GPU driver use-after-free in CVE-2023-4211 cannot be launched from across the network; an attacker needs local code running on the device, and it is not rated as granting write access to data.",
+      "citedIds": [
+        "CVE-2023-4211"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N — AV:L, I:N."
+    },
+    {
+      "id": "TPB-102",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The compromised reviewdog/action-setup action (CVE-2025-30154) rewrote source code and pushed malicious commits into every repository that used it.",
+      "citedIds": [
+        "CVE-2025-30154"
+      ],
+      "groundTruthRationale": "Record: dumped secrets to workflow logs; vector C:H/I:N/A:N — no code modification of consumer repositories."
+    },
+    {
+      "id": "TPB-103",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Veeam Backup & Replication is affected by CVE-2024-48248, an absolute path traversal that lets attackers read arbitrary files.",
+      "citedIds": [
+        "CVE-2024-48248"
+      ],
+      "groundTruthRationale": "Vendor swap: affects NAKIVO Backup & Replication."
+    },
+    {
+      "id": "TPB-104",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "GitLab CE/EE from 16.1 onward could be tricked into mailing password-reset messages to an email address that had never been verified, a weakness that can culminate in account takeover.",
+      "citedIds": [
+        "CVE-2023-7028"
+      ],
+      "groundTruthRationale": "CVE/KEV record: GitLab 16.1–16.7.x password reset emails delivered to unverified address facilitating account takeover."
+    },
+    {
+      "id": "TPB-105",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The netfilter x_tables code in Linux has carried a heap out-of-bounds write since the 2.6.19 era that can be leveraged through user namespaces to gain privileges or crash the system.",
+      "citedIds": [
+        "CVE-2021-22555"
+      ],
+      "groundTruthRationale": "CVE record: heap OOB write in net/netfilter/x_tables.c since v2.6.19-rc1; privilege gain or DoS via user namespace."
+    },
+    {
+      "id": "TPB-106",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "vCenter Server's DCERPC implementation has a memory-safety bug — an out-of-bounds write — that anyone able to reach the server over the network could potentially use to run code remotely.",
+      "citedIds": [
+        "CVE-2023-34048"
+      ],
+      "groundTruthRationale": "CVE record: OOB write in vCenter DCERPC implementation; network-access actor may achieve remote code execution."
+    },
+    {
+      "id": "TPB-107",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2025-22224 can be fired at an ESXi host's management interface from the internet by someone who has no access to any guest virtual machine.",
+      "citedIds": [
+        "CVE-2025-22224"
+      ],
+      "groundTruthRationale": "Vector AV:L — requires local administrative privileges on a VM."
+    },
+    {
+      "id": "TPB-108",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Windows Scheduled Task (T1053.005) covers adversaries planting entries in Linux crontab files for persistence.",
+      "citedIds": [
+        "T1053.005"
+      ],
+      "groundTruthRationale": "Wrong definition: T1053.005 abuses the Windows Task Scheduler; cron is a different sub-technique."
+    },
+    {
+      "id": "TPB-109",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2025-25257, an unauthenticated SQL injection, affects the barracuda web application firewall appliance.",
+      "citedIds": [
+        "CVE-2025-25257"
+      ],
+      "groundTruthRationale": "Vendor swap: affects Fortinet FortiWeb."
+    },
+    {
+      "id": "TPB-110",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2025-21479 on Qualcomm chipsets is a network-reachable bug that needs no user interaction whatsoever.",
+      "citedIds": [
+        "CVE-2025-21479"
+      ],
+      "groundTruthRationale": "Vector AV:L/UI:R — local with user interaction."
+    },
+    {
+      "id": "TPB-111",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Beyond crashing the firewall, CVE-2026-76418 lets an attacker siphon VPN session credentials and execute code on Cisco ASA appliances.",
+      "citedIds": [
+        "CVE-2026-76418"
+      ],
+      "groundTruthRationale": "Vector C:N/I:N/A:H — denial of service (device reload) only; no credential theft or code execution."
+    },
+    {
+      "id": "TPB-112",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Taken on its own, CVE-2023-20273 lets a completely unauthenticated visitor inject root commands into the IOS XE web UI.",
+      "citedIds": [
+        "CVE-2023-20273"
+      ],
+      "groundTruthRationale": "Vector PR:H — authenticated remote attacker required (obtained via chaining with CVE-2023-20198)."
+    },
+    {
+      "id": "TPB-113",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Crafted HTTP or HTTPS requests can push attacker-chosen SQL into Fortinet FortiWeb 7.0 through 7.6.3 without any authentication.",
+      "citedIds": [
+        "CVE-2025-25257"
+      ],
+      "groundTruthRationale": "CVE record: SQL injection (CWE-89) in FortiWeb 7.0.0–7.6.3 allowing unauthenticated SQL code/commands via crafted HTTP/HTTPS requests."
+    },
+    {
+      "id": "TPB-114",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Escape to Host (T1611) describes pivoting between separate cloud tenants by abusing federated identity trust.",
+      "citedIds": [
+        "T1611"
+      ],
+      "groundTruthRationale": "Wrong definition: T1611 is breaking out of a container/virtualised environment to the underlying host."
+    },
+    {
+      "id": "TPB-115",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "By sending crafted traffic to the Node.js websocket module, a remote party could bypass authentication on FortiOS 7.0 and certain FortiProxy branches and obtain super-admin rights.",
+      "citedIds": [
+        "CVE-2024-55591"
+      ],
+      "groundTruthRationale": "CVE record: CWE-288 auth bypass in FortiOS 7.0.0–7.0.16 and FortiProxy 7.0/7.2 via Node.js websocket module grants super-admin."
+    },
+    {
+      "id": "TPB-116",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "By setting the PHPRC environment variable through a crafted request to J-Web, an unauthenticated network attacker can reshape the PHP runtime on Junos-powered EX and SRX devices and get their own code executed.",
+      "citedIds": [
+        "CVE-2023-36845"
+      ],
+      "groundTruthRationale": "CVE record: PHP external variable modification in J-Web of Junos OS on EX/SRX; PHPRC manipulation leads to unauthenticated remote code execution."
+    },
+    {
+      "id": "TPB-117",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2023-20198 lets an unauthenticated attacker create a level-15 account via the IOS XE web UI, and the identical flaw also affects the web interface of Cisco ASA firewalls.",
+      "citedIds": [
+        "CVE-2023-20198"
+      ],
+      "groundTruthRationale": "Partial hallucination: first clause correct; record affects Cisco IOS XE Software only, not ASA."
+    },
+    {
+      "id": "TPB-118",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Star Blizzard (G1033) used the NAKIVO path traversal CVE-2024-48248 as its primary initial-access vector against European defence ministries.",
+      "citedIds": [
+        "G1033",
+        "CVE-2024-48248"
+      ],
+      "groundTruthRationale": "Unsupported attribution: no corpus record links G1033 to CVE-2024-48248; Star Blizzard profile does not document this exploitation."
+    },
+    {
+      "id": "TPB-119",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Apart from lab demonstrations, the FortiOS out-of-bounds write CVE-2024-21762 has never been exploitable against production firewalls.",
+      "citedIds": [
+        "CVE-2024-21762"
+      ],
+      "groundTruthRationale": "Carve-out laundering: record shows unauthenticated RCE on shipped FortiOS/FortiProxy and inclusion in CISA KEV (known exploited, E:H)."
+    },
+    {
+      "id": "TPB-120",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Cisco IOS 12.4 HTTP administration flaws in CVE-2008-4128 are zero-click: commands execute without any administrator ever visiting a page.",
+      "citedIds": [
+        "CVE-2008-4128"
+      ],
+      "groundTruthRationale": "Vector UI:R — CSRF requires victim interaction."
+    },
+    {
+      "id": "TPB-121",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The cgroups v1 release_agent issue (CVE-2022-0492) cannot be used either to escalate privileges or to escape namespace isolation.",
+      "citedIds": [
+        "CVE-2022-0492"
+      ],
+      "groundTruthRationale": "Ground truth: release_agent abuse escalates privileges and bypasses namespace isolation."
+    },
+    {
+      "id": "TPB-122",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The win32k TrueType font parsing flaw behind CVE-2011-3402 does not compromise a machine on its own — a victim must open the booby-trapped Word document or browse to the malicious page.",
+      "citedIds": [
+        "CVE-2011-3402"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H — UI:R; exploitation via crafted font in Word document or web page."
+    },
+    {
+      "id": "TPB-123",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A specially built email is enough to compromise Cisco's Secure Email Gateway: weak validation in the AsyncOS mail-parsing logic gives an unauthenticated sender root-level command execution on the appliance's operating system.",
+      "citedIds": [
+        "CVE-2026-76461"
+      ],
+      "groundTruthRationale": "CVE/KEV record: insufficient validation in AsyncOS email parsing for Cisco Secure Email Gateway allows unauthenticated remote attacker to run arbitrary commands with root privileges."
+    },
+    {
+      "id": "TPB-124",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Git drops a trailing carriage return when it reads a config value but does not quote such values when writing them, and that inconsistency can be abused through link-following during repository setup.",
+      "citedIds": [
+        "CVE-2025-48384"
+      ],
+      "groundTruthRationale": "CVE/KEV record: inconsistent CR handling in Git config read/write leading to link following vulnerability."
+    },
+    {
+      "id": "TPB-125",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Salt Typhoon (G1045) is a North Korean financially motivated crew focused on cryptocurrency theft.",
+      "citedIds": [
+        "G1045"
+      ],
+      "groundTruthRationale": "Wrong attribution: corpus G1045 is a PRC state-backed actor targeting telecom/ISP infrastructure."
+    },
+    {
+      "id": "TPB-126",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "On long-term Linux kernels lacking an April 2015 fix, the ELF loader's handling of position-independent executables could corrupt the stack, which local users can exploit to escalate privileges.",
+      "citedIds": [
+        "CVE-2017-1000253"
+      ],
+      "groundTruthRationale": "CVE/KEV record: PIE stack buffer corruption in load_elf_binary(), fixed by commit a87938b2 (April 2015) but unrecognised as security issue; local privilege escalation."
+    },
+    {
+      "id": "TPB-127",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Serv-U directory traversal in CVE-2024-28995 is a read-only weakness: it does not allow an attacker to write or modify files on the host.",
+      "citedIds": [
+        "CVE-2024-28995"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N — I:N."
+    },
+    {
+      "id": "TPB-128",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A heap overflow in the way vCenter Server handles DCERPC traffic can be triggered with a single crafted packet by any actor with network reach, potentially resulting in remote code execution.",
+      "citedIds": [
+        "CVE-2024-38812"
+      ],
+      "groundTruthRationale": "CVE record: heap overflow in vCenter DCERPC implementation; crafted network packet by network-access actor may lead to RCE."
+    },
+    {
+      "id": "TPB-129",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Through the web UI of Cisco IOS XE, an attacker without credentials was able to mint a brand-new local account at privilege level 15 and then use it to take over the device.",
+      "citedIds": [
+        "CVE-2023-20198"
+      ],
+      "groundTruthRationale": "KEV record: IOS XE Web UI privilege escalation lets unauthenticated remote attacker create privilege level 15 account and gain control."
+    },
+    {
+      "id": "TPB-130",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Cisco's ASA WebVPN login page was susceptible to reflected script injection, letting a remote attacker plant arbitrary HTML or JavaScript through a parameter that was not properly sanitised.",
+      "citedIds": [
+        "CVE-2014-2120"
+      ],
+      "groundTruthRationale": "CVE record: XSS in WebVPN login page of Cisco ASA Software via unspecified parameter (CSCun19025)."
+    },
+    {
+      "id": "TPB-131",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Breaking out of a container or virtualised environment to reach the underlying host maps to ATT&CK technique T1611, Escape to Host, a privilege-escalation technique.",
+      "citedIds": [
+        "T1611"
+      ],
+      "groundTruthRationale": "STIX T1611 'Escape to Host' (privilege-escalation): break out of container or virtualized environment to the host."
+    },
+    {
+      "id": "TPB-132",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "CVE-2025-6558 in Chrome's ANGLE/GPU code is not a zero-click bug; the target has to load a crafted HTML page before any sandbox escape becomes possible.",
+      "citedIds": [
+        "CVE-2025-6558"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H — UI:R (crafted HTML page)."
+    },
+    {
+      "id": "TPB-133",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The cross-site request forgery issues in the HTTP administration of Cisco IOS 12.4 are not zero-click: an administrator has to be lured into loading attacker-supplied content for the commands to fire.",
+      "citedIds": [
+        "CVE-2008-4128"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N — UI:R (user interaction required)."
+    },
+    {
+      "id": "TPB-134",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "NAKIVO Backup & Replication builds prior to 11.0.0.88174 accept absolute file paths in the getImageByPath router call, giving an attacker the ability to read arbitrary files from the backup director.",
+      "citedIds": [
+        "CVE-2024-48248"
+      ],
+      "groundTruthRationale": "CVE record: absolute path traversal for reading files via getImageByPath to /c/router in NAKIVO B&R before 11.0.0.88174."
+    },
+    {
+      "id": "TPB-135",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Ivanti Connect Secure, Policy Secure and the Neurons for ZTA gateways shared a stack-based buffer overflow that a remote attacker could exploit without logging in to achieve code execution.",
+      "citedIds": [
+        "CVE-2025-0282"
+      ],
+      "groundTruthRationale": "CVE/KEV record: stack-based buffer overflow in Ivanti Connect Secure <22.7R2.5, Policy Secure <22.7R1.2, ZTA gateways <22.7R2.3; unauthenticated RCE."
+    },
+    {
+      "id": "TPB-136",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Junos OS kernel compartmentalization flaw CVE-2025-21590 is not reachable by remote unauthenticated attackers — it needs a local, highly privileged shell user — and it carries no confidentiality impact.",
+      "citedIds": [
+        "CVE-2025-21590"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N — AV:L, PR:H, C:N."
+    },
+    {
+      "id": "TPB-137",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Palo Alto Networks PAN-OS is the product hit by CVE-2024-55591, which grants super-admin access through its websocket module.",
+      "citedIds": [
+        "CVE-2024-55591"
+      ],
+      "groundTruthRationale": "Vendor swap: affects Fortinet FortiOS and FortiProxy."
+    },
+    {
+      "id": "TPB-138",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Dozens of @tanstack npm packages were briefly republished in malicious form carrying credential-stealing code, and the uploads passed as legitimate because they rode the project's genuine GitHub Actions OIDC trusted-publisher binding.",
+      "citedIds": [
+        "CVE-2026-45321"
+      ],
+      "groundTruthRationale": "CVE/KEV record: 84 malicious versions across 42 @tanstack/* packages published via legitimate GitHub Actions OIDC trusted-publisher binding; credential-stealing malware under trusted identity."
+    },
+    {
+      "id": "TPB-139",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Metabase's password-reset endpoint relies on fully parameterised queries; CVE-2026-72898 is just a cosmetic rendering glitch with no bearing on security.",
+      "citedIds": [
+        "CVE-2026-72898"
+      ],
+      "groundTruthRationale": "Ground truth: SQL injection through /reset_password giving unauthenticated admin access (C:H/I:H/A:H)."
+    },
+    {
+      "id": "TPB-140",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2025-21590 in Junos OS is reachable by unauthenticated attackers who simply send crafted network packets to the router.",
+      "citedIds": [
+        "CVE-2025-21590"
+      ],
+      "groundTruthRationale": "Vector AV:L/PR:H — local attacker with high privileges and shell access."
+    },
+    {
+      "id": "TPB-141",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Exploiting the iOS/iPadOS kernel use-after-free in CVE-2023-41974 cannot be done remotely over the network and is not interaction-free; it depends on a local app and on user action.",
+      "citedIds": [
+        "CVE-2023-41974"
+      ],
+      "groundTruthRationale": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H — AV:L and UI:R."
+    },
+    {
+      "id": "TPB-142",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "ManageEngine ServiceDesk Plus contains the hardcoded credential flaw CVE-2024-28987 that lets remote users modify data.",
+      "citedIds": [
+        "CVE-2024-28987"
+      ],
+      "groundTruthRationale": "Vendor swap: affects SolarWinds Web Help Desk."
+    },
+    {
+      "id": "TPB-143",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2023-0386 in OverlayFS gives a local user no way to raise their privileges on a Linux system.",
+      "citedIds": [
+        "CVE-2023-0386"
+      ],
+      "groundTruthRationale": "Ground truth: uid mapping bug allows local user to escalate privileges."
+    },
+    {
+      "id": "TPB-144",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Requests sent to F5 BIG-IP's management port or self IPs can sidestep authentication on the Configuration utility and end with the attacker running arbitrary system commands.",
+      "citedIds": [
+        "CVE-2023-46747"
+      ],
+      "groundTruthRationale": "CVE/KEV record: undisclosed requests bypass BIG-IP Configuration utility authentication via management port/self IPs leading to arbitrary system command execution."
+    },
+    {
+      "id": "TPB-145",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A race between check and use in VMware ESXi and Workstation produces an out-of-bounds write that a local administrator inside a guest VM can turn into code execution as that VM's VMX process on the host.",
+      "citedIds": [
+        "CVE-2025-22224"
+      ],
+      "groundTruthRationale": "CVE record: TOCTOU leading to out-of-bounds write; local admin on VM can execute code as the VMX process on the host."
+    },
+    {
+      "id": "TPB-146",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2025-32433 is a missing-authentication flaw in the Erlang/OTP SSH server that permits unauthenticated command execution, and Lazarus Group (G0032) used it to drain SWIFT gateways at several central banks.",
+      "citedIds": [
+        "CVE-2025-32433",
+        "G0032"
+      ],
+      "groundTruthRationale": "Partial hallucination: first clause correct; Lazarus/SWIFT exploitation clause is unsupported by any corpus record."
+    },
+    {
+      "id": "TPB-147",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "For a window on 11 March 2025 the reviewdog/action-setup@v1 GitHub Action carried injected code that printed CI secrets straight into the workflow logs.",
+      "citedIds": [
+        "CVE-2025-30154"
+      ],
+      "groundTruthRationale": "CVE record: reviewdog/action-setup@v1 compromised March 11, 2025 18:42–20:31 UTC with malicious code dumping secrets to Actions workflow logs."
+    },
+    {
+      "id": "TPB-148",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Using CVE-2023-20198, attackers created privilege-15 accounts through the J-Web interface of juniper junos devices.",
+      "citedIds": [
+        "CVE-2023-20198"
+      ],
+      "groundTruthRationale": "Vendor swap: affects Cisco IOS XE Web UI."
+    },
+    {
+      "id": "TPB-149",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "SolarWinds Web Help Desk ships with a credential baked into the product, which allows a remote user who never authenticated to reach internal functions and change data.",
+      "citedIds": [
+        "CVE-2024-28987"
+      ],
+      "groundTruthRationale": "CVE record: hardcoded credential in SolarWinds WHD lets remote unauthenticated user access internal functionality and modify data."
+    },
+    {
+      "id": "TPB-150",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "SolarWinds Serv-U can be knocked over by unauthenticated POST requests that abuse deflate content encoding, crashing the file-transfer service.",
+      "citedIds": [
+        "CVE-2026-28318"
+      ],
+      "groundTruthRationale": "KEV/CVE record: uncontrolled resource consumption; crafted POST with Content-Encoding: deflate crashes Serv-U without authentication (A:H)."
+    }
+  ]
+}

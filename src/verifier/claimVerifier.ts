@@ -8,7 +8,7 @@ import type {
 import { getIntelCorpusStore } from '../intel/corpus.js';
 import { getArchitectureById } from '../engine/topology.js';
 import { buildMerkleTree } from './crypto.js';
-import { evaluateGate1SourceIntegrity } from './gates/g1Source.js';
+import { evaluateGate1SourceIntegrity, type G1Options } from './gates/g1Source.js';
 import { evaluateGate2TaxonomyAlignment } from './gates/g2Taxonomy.js';
 import { evaluateGate3TopologyReachability } from './gates/g3Topology.js';
 import { evaluateGate4ExfilPhysics } from './gates/g4Physics.js';
@@ -17,16 +17,34 @@ import { evaluateGate6MerkleReceipt } from './gates/g6Merkle.js';
 
 export { verifyDossierIntegrity } from './integrity.js';
 
+export interface VerifierGateOptions {
+  /** Enable/disable individual gates for genuine dynamic ablation benchmarking */
+  g1Mode?: G1Options['mode'];
+  enableG1?: boolean;
+  enableG2?: boolean;
+  enableG3?: boolean;
+  enableG4?: boolean;
+  enableG5?: boolean;
+}
+
 export function verifyAtomicClaims(
   claims: AtomicClaimInput[],
   architectureId: string,
   ocTier: OperationalCapacity,
+  options?: VerifierGateOptions,
 ): {
   verifiedClaims: VerifiedClaim[];
   dossierMerkleRoot: string;
   corpusMerkleRoot: string;
   summary: ThreatDossier['summary'];
 } {
+  const enableG1 = options?.enableG1 ?? true;
+  const enableG2 = options?.enableG2 ?? true;
+  const enableG3 = options?.enableG3 ?? true;
+  const enableG4 = options?.enableG4 ?? true;
+  const enableG5 = options?.enableG5 ?? true;
+  const g1Mode = options?.g1Mode ?? 'full';
+
   const corpus = getIntelCorpusStore();
   const corpusMerkleRoot = corpus.getCorpusMerkleRoot();
   const arch = getArchitectureById(architectureId);
@@ -36,16 +54,17 @@ export function verifyAtomicClaims(
   let totalCitationsValid = 0;
 
   const preliminary = claims.map((claim) => {
-    const g1 = evaluateGate1SourceIntegrity(claim, corpus);
+    const g1 = evaluateGate1SourceIntegrity(claim, corpus, { mode: g1Mode });
     totalCitationsChecked += g1.citationsChecked;
     totalCitationsValid += g1.citationsValid;
 
-    const g2 = evaluateGate2TaxonomyAlignment(claim, g1.resolvedEvidence, g1.resolvedLayers, arch, corpus);
-    const g3 = evaluateGate3TopologyReachability(claim, arch, nodeIdSet);
-    const g4 = evaluateGate4ExfilPhysics(claim, arch);
-    const g5 = evaluateGate5ProbabilityCalibration(claim, ocTier, arch);
+    const gates = [];
+    if (enableG1) gates.push(g1.gate);
+    if (enableG2) gates.push(evaluateGate2TaxonomyAlignment(claim, g1.resolvedEvidence, g1.resolvedLayers, arch, corpus));
+    if (enableG3) gates.push(evaluateGate3TopologyReachability(claim, arch, nodeIdSet));
+    if (enableG4) gates.push(evaluateGate4ExfilPhysics(claim, arch));
+    if (enableG5) gates.push(evaluateGate5ProbabilityCalibration(claim, ocTier, arch));
 
-    const gates = [g1.gate, g2, g3, g4, g5];
     const failedGates = gates.filter((g) => g.status === 'FAIL');
     const warnGates = gates.filter((g) => g.status === 'WARN');
     const applicableGates = gates.filter((g) => g.status !== 'NOT_APPLICABLE');

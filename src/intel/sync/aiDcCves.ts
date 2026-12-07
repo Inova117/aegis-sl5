@@ -253,9 +253,9 @@ export const CURATED_AI_DC_CVES: AiDcCveRecord[] = [
     epssScore: 0.97,
     inKev: true,
     publishedYear: 2024,
-    title: 'Command Injection in Enterprise VPN Appliance Exploited by Nation-State APTs',
+    title: 'Ivanti Connect Secure & Policy Secure Web Component Command Injection',
     summary:
-      'Chained authentication bypass and command injection exploited by PRC-linked espionage actors to compromise corporate VPN gateways, harvest researcher credentials, and pivot into internal R&D clusters.',
+      'A command injection vulnerability in web components of Ivanti Connect Secure (9.x, 22.x) and Ivanti Policy Secure allows an authenticated administrator to send specially crafted requests and execute arbitrary commands on the appliance.',
     mappedLayers: ['L2_ORCHESTRATION', 'L4_SUPPLY_HUMAN'],
     mappedNodeTypes: ['bastion', 'researcher_ws'],
     mitreTechniqueIds: ['T1133', 'T1190', 'T1078'],

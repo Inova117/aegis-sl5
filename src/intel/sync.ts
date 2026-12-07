@@ -32,8 +32,10 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
     if (nvd?.liveVerified) nvdVerifiedCount++;
     const publishedYear =
       nvd?.published && /^\d{4}/.test(nvd.published) ? Number(nvd.published.slice(0, 4)) : cve.publishedYear;
+    const upstreamSummary = nvd?.nvdDescription ?? kev.kevDescById.get(cve.cveID) ?? cve.summary;
     return {
       ...cve,
+      summary: upstreamSummary,
       cvssScore: nvd?.nvdCvssScore ?? cve.cvssScore,
       publishedYear,
       inKev: cve.inKev || kev.kevIdSet.has(cve.cveID),

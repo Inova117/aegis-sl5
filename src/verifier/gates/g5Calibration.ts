@@ -93,7 +93,7 @@ export function evaluateGate5ProbabilityCalibration(
       gateId: 'G5_PROBABILITY_CALIBRATION',
       label: 'Prior Calibration & Chain Monotonicity',
       status: 'FAIL',
-      detail: `Probability ${p} violates Kolmogorov axiom 0 ≤ P ≤ 1.`,
+      detail: `Probability ${p} lies outside valid probability bounds [0, 1].`,
       quantitativeCheck: { claimedProbability: p },
     };
   }

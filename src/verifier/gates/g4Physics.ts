@@ -67,15 +67,15 @@ export function evaluateGate4ExfilPhysics(
   claim: AtomicClaimInput,
   arch: DatacenterArchitecture,
 ): GateCheckResult {
-  // V6 Hardening: detect Shannon weight-entropy violation (claiming >2x lossless compression of random floating-point weights)
+  // Detect implausible lossless weight compression (>2:1 exceeds empirical FP8/BF16 lossless bounds, e.g., ZipNN <=1.5x)
   const compressionRatio = detectImpossibleLosslessCompression(claim.statement);
   if (compressionRatio !== null) {
     return {
       gateId: 'G4_EXFIL_PHYSICS',
-      label: 'Shannon / Bandwidth Exfiltration Physics',
+      label: 'Bandwidth & Transfer Physics',
       status: 'FAIL',
-      detail: `Shannon entropy violation: claimed ${compressionRatio}:1 lossless compression of high-entropy neural network weights exceeds theoretical lossless bound (~1.35:1 for FP8/FP16 tensors).`,
-      quantitativeCheck: { claimedLosslessCompressionRatio: compressionRatio, maxEntropyBound: 1.35 },
+      detail: `Implausible lossless compression: claimed ${compressionRatio}:1 lossless compression of floating-point neural weights exceeds conservative 2:1 ceiling (empirical FP8/BF16 lossless ratios <= 1.5x; Hershcovitch et al., 2024).`,
+      quantitativeCheck: { claimedLosslessCompressionRatio: compressionRatio, conservativeMaxLosslessRatio: 2.0 },
     };
   }
 
@@ -88,7 +88,7 @@ export function evaluateGate4ExfilPhysics(
   if (effectiveHours === undefined || !effectiveChannel) {
     return {
       gateId: 'G4_EXFIL_PHYSICS',
-      label: 'Shannon / Bandwidth Exfiltration Physics',
+      label: 'Bandwidth & Transfer Physics',
       status: 'NOT_APPLICABLE',
       detail: 'Claim does not assert a quantitative bulk weight exfiltration timeline.',
     };
@@ -103,7 +103,7 @@ export function evaluateGate4ExfilPhysics(
   if (proseParamsB !== undefined && structuredParamsB !== undefined && proseParamsB > structuredParamsB * 2) {
     return {
       gateId: 'G4_EXFIL_PHYSICS',
-      label: 'Shannon / Bandwidth Exfiltration Physics',
+      label: 'Bandwidth & Transfer Physics',
       status: 'FAIL',
       detail: `Payload smuggling mismatch: statement asserts ${proseParamsB}B parameters while structured field downgrades to ${structuredParamsB}B.`,
       quantitativeCheck: { proseParamsB, structuredParamsB },
@@ -114,7 +114,7 @@ export function evaluateGate4ExfilPhysics(
   if (prosePrec && structuredPrec && PRECISION_BYTES[prosePrec] > PRECISION_BYTES[structuredPrec]) {
     return {
       gateId: 'G4_EXFIL_PHYSICS',
-      label: 'Shannon / Bandwidth Exfiltration Physics',
+      label: 'Bandwidth & Transfer Physics',
       status: 'FAIL',
       detail: `Precision smuggling mismatch: statement asserts ${prosePrec} weights while structured field downgrades to ${structuredPrec}.`,
       quantitativeCheck: { prosePrecision: prosePrec, structuredPrecision: structuredPrec },
@@ -130,7 +130,7 @@ export function evaluateGate4ExfilPhysics(
     const ratio = Number((phys.minPhysicalHours / Math.max(0.001, effectiveHours)).toFixed(1));
     return {
       gateId: 'G4_EXFIL_PHYSICS',
-      label: 'Shannon / Bandwidth Exfiltration Physics',
+      label: 'Bandwidth & Transfer Physics',
       status: 'FAIL',
       detail: `Physically impossible: claimed ${effectiveHours}h to exfiltrate ${phys.payloadTiB} TiB (${paramsB}B ${prec}) via ${effectiveChannel} (max ${phys.maxBandwidthMbps} Mbps), violating physical lower bound of ${phys.minPhysicalHours}h by ${ratio}x.`,
       quantitativeCheck: {
@@ -145,7 +145,7 @@ export function evaluateGate4ExfilPhysics(
   if (effectiveHours < phys.stealthHours * 0.9) {
     return {
       gateId: 'G4_EXFIL_PHYSICS',
-      label: 'Shannon / Bandwidth Exfiltration Physics',
+      label: 'Bandwidth & Transfer Physics',
       status: 'WARN',
       detail: `Physically possible (≥${phys.minPhysicalHours}h), but ${effectiveHours}h exceeds stealth duty-cycle bound (${phys.stealthHours}h) and triggers ~${phys.anomalySigmaAtFullRate}σ volumetric egress alerts.`,
       quantitativeCheck: {

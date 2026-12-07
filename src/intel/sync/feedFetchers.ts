@@ -6,13 +6,8 @@ import type {
   CisaKevRecord,
 } from '../../shared/types.js';
 import { sha256Hex } from '../../verifier/crypto.js';
-import { APT_OC_ESTIMATE, CURATED_APT_NAMES, UPSTREAM_URLS } from './aiDcCves.js';
-import {
-  CORE_ATTACK_TECHNIQUE_IDS,
-  classifyKevForAiDc,
-  inferAtlasLayers,
-  inferAttackLayers,
-} from './classifiers.js';
+import { APT_OC_ESTIMATE, UPSTREAM_URLS } from './aiDcCves.js';
+import { classifyKevForAiDc, inferAtlasLayers, inferAttackLayers } from './classifiers.js';
 
 interface RawAtlasYaml {
   matrices?: Array<{
@@ -112,12 +107,19 @@ export async function fetchCisaKevFeed(): Promise<{
   sha256: string;
   etag: string | null;
   kevIdSet: Set<string>;
+  kevDescById: Map<string, string>;
   records: CisaKevRecord[];
 }> {
   const resp = await fetchWithTimeout(UPSTREAM_URLS.cisaKev, 25000);
   const raw = JSON.parse(resp.text) as RawKevFeed;
   const allKevs = raw.vulnerabilities ?? [];
   const kevIdSet = new Set(allKevs.map((k) => k.cveID));
+  const kevDescById = new Map<string, string>();
+  for (const k of allKevs) {
+    if (k.cveID && k.shortDescription) {
+      kevDescById.set(k.cveID, k.shortDescription.replace(/\s+/g, ' ').trim());
+    }
+  }
 
   const records: CisaKevRecord[] = allKevs
     .map((v) => {
@@ -142,7 +144,7 @@ export async function fetchCisaKevFeed(): Promise<{
     .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded))
     .slice(0, 260);
 
-  return { sha256: sha256Hex(resp.text), etag: resp.etag, kevIdSet, records };
+  return { sha256: sha256Hex(resp.text), etag: resp.etag, kevIdSet, kevDescById, records };
 }
 
 export async function fetchMitreAttackFeed(): Promise<{
@@ -165,29 +167,29 @@ export async function fetchMitreAttackFeed(): Promise<{
     url: string;
   }> = [];
 
+  // Ingest the FULL live MITRE ATT&CK Enterprise STIX 2.1 taxonomy (all non-revoked techniques,
+  // sub-techniques, and intrusion sets — zero artificial ID whitelist).
   for (const obj of stix.objects ?? []) {
     if (obj.revoked || obj.x_mitre_deprecated) continue;
     const mitreRef = obj.external_references?.find((r) => r.source_name === 'mitre-attack');
     const extId = mitreRef?.external_id;
     if (!extId) continue;
 
-    if (obj.type === 'attack-pattern') {
+    if (obj.type === 'attack-pattern' && /^T\d{4}(?:\.\d{3})?$/i.test(extId)) {
       stixIdToTechId.set(obj.id, extId);
-      if (CORE_ATTACK_TECHNIQUE_IDS.has(extId)) {
-        const tactics = (obj.kill_chain_phases ?? []).map((p) => p.phase_name);
-        const cleanDesc = (obj.description ?? '').replace(/\s+/g, ' ').trim().slice(0, 620);
-        techniques.push({
-          id: extId,
-          name: obj.name ?? extId,
-          tactics,
-          description: cleanDesc,
-          platforms: obj.x_mitre_platforms ?? [],
-          applicableLayers: inferAttackLayers(obj.name ?? '', cleanDesc, tactics),
-          url: mitreRef?.url ?? `https://attack.mitre.org/techniques/${extId.replace('.', '/')}/`,
-          source: 'mitre-attack',
-        });
-      }
-    } else if (obj.type === 'intrusion-set' && obj.name && CURATED_APT_NAMES.has(obj.name)) {
+      const tactics = (obj.kill_chain_phases ?? []).map((p) => p.phase_name);
+      const cleanDesc = (obj.description ?? '').replace(/\s+/g, ' ').trim().slice(0, 520);
+      techniques.push({
+        id: extId,
+        name: obj.name ?? extId,
+        tactics,
+        description: cleanDesc,
+        platforms: obj.x_mitre_platforms ?? [],
+        applicableLayers: inferAttackLayers(obj.name ?? '', cleanDesc, tactics),
+        url: mitreRef?.url ?? `https://attack.mitre.org/techniques/${extId.replace('.', '/')}/`,
+        source: 'mitre-attack',
+      });
+    } else if (obj.type === 'intrusion-set' && obj.name && /^G\d{4}$/i.test(extId)) {
       aptCandidates.push({
         stixId: obj.id,
         id: extId,
@@ -244,32 +246,61 @@ export interface NvdLiveVerification {
   cveID: string;
   published?: string;
   nvdCvssScore?: number;
+  nvdDescription?: string;
   liveVerified: boolean;
 }
 
 /**
- * Live-verifies curated AI Datacenter & GPU CVEs against NIST NVD API v2.0.
- * Uses polite concurrency (2 reqs, 350ms spacing) to stay within public NVD rate limits.
+ * Live-verifies curated AI Datacenter & GPU CVEs against NIST NVD API v2.0,
+ * fetching authoritative NVD English descriptions and CVSS v3.1 scores.
  */
 export async function verifyAiDcCvesAgainstNvd(cveIds: string[]): Promise<Map<string, NvdLiveVerification>> {
   const results = new Map<string, NvdLiveVerification>();
+  const apiKey = process.env.NVD_API_KEY?.trim();
+  const spacingMs = apiKey ? 150 : 650;
+
   for (const cveID of cveIds) {
-    try {
-      const url = `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${encodeURIComponent(cveID)}`;
-      const resp = await fetchWithTimeout(url, 12000);
-      const parsed = JSON.parse(resp.text) as RawNvdResponse;
-      const cve = parsed.vulnerabilities?.[0]?.cve;
-      const nvdCvssScore = cve?.metrics?.cvssMetricV31?.[0]?.cvssData?.baseScore;
-      results.set(cveID, {
-        cveID,
-        published: cve?.published,
-        nvdCvssScore,
-        liveVerified: Boolean(cve?.id),
-      });
-    } catch {
-      results.set(cveID, { cveID, liveVerified: false });
+    let fetched = false;
+    for (let attempt = 0; attempt < 2 && !fetched; attempt++) {
+      try {
+        const url = `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=${encodeURIComponent(cveID)}`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 14000);
+        try {
+          const headers: Record<string, string> = {
+            'User-Agent': 'AEGIS-SL5-ThreatIntelEngine/1.0 (+https://apartresearch.com)',
+            Accept: 'application/json',
+          };
+          if (apiKey) headers.apiKey = apiKey;
+          const res = await fetch(url, { signal: controller.signal, headers });
+          if (res.status === 429 || res.status === 503) {
+            await new Promise((r) => setTimeout(r, 1500));
+            continue;
+          }
+          if (!res.ok) throw new Error(`NVD HTTP ${res.status}`);
+          const parsed = (await res.json()) as RawNvdResponse;
+          const cve = parsed.vulnerabilities?.[0]?.cve;
+          const nvdCvssScore = cve?.metrics?.cvssMetricV31?.[0]?.cvssData?.baseScore;
+          const rawEn = cve?.descriptions?.find((d) => d.lang === 'en')?.value;
+          const nvdDescription = rawEn ? rawEn.replace(/\s+/g, ' ').trim().slice(0, 700) : undefined;
+          results.set(cveID, {
+            cveID,
+            published: cve?.published,
+            nvdCvssScore,
+            nvdDescription,
+            liveVerified: Boolean(cve?.id),
+          });
+          fetched = true;
+        } finally {
+          clearTimeout(timer);
+        }
+      } catch {
+        if (attempt === 1) {
+          results.set(cveID, { cveID, liveVerified: false });
+        }
+      }
     }
-    await new Promise((r) => setTimeout(r, 400));
+    await new Promise((r) => setTimeout(r, spacingMs));
   }
   return results;
 }

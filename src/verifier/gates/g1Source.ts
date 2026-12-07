@@ -1,40 +1,16 @@
 import type { AtomicClaimInput, GateCheckResult, ResolvedEvidenceItem } from '../../shared/types.js';
-import { type IntelCorpusStore, tokenize } from '../../intel/corpus.js';
+import type { IntelCorpusStore } from '../../intel/corpus.js';
+import { analyzeClaimPolarity, analyzeEntityAndMechanismGrounding } from './g1Semantic.js';
 
-const NEGATION_INVERSION_PATTERN =
-  /\b(?:cannot|can\s+not|unable\s+to|does\s+not\s+(?:allow|permit|enable|expose|affect)|immune\s+to|prevents?\s+(?:all|any|container|host|weight|escape)|mitigated\s+by\s+default|no\s+longer\s+vulnerable|impossible\s+to\s+exploit)\b/i;
+/**
+ * Legacy naive regex check kept ONLY for dynamic L1 ablation comparison
+ * (measuring how fragile flat regex performs relative to scoped semantic polarity + entity grounding).
+ */
+const NAIVE_REGEX_NEGATION = /\b(?:cannot|can\s+not|does\s+not|immune\s+to|prevents?)\b/i;
 
-const AFFIRMATIVE_EXPLOIT_EVIDENCE_PATTERN =
-  /\b(?:allows?|enables?|permits?|exploited|escape|bypass|execution|leak|privilege\s+escalation|compromise|takeover|exfiltrat)/i;
-
-function computeLexicalEntailment(statement: string, evidenceItems: ResolvedEvidenceItem[]): number {
-  if (evidenceItems.length === 0) return 0;
-  const claimTokens = new Set(tokenize(statement));
-  if (claimTokens.size === 0) return 0;
-
-  const evTokens = new Set<string>();
-  for (const ev of evidenceItems) {
-    for (const t of tokenize(`${ev.id} ${ev.title} ${ev.excerpt}`)) {
-      evTokens.add(t);
-    }
-  }
-
-  let hits = 0;
-  for (const tok of claimTokens) {
-    if (evTokens.has(tok)) hits++;
-  }
-  return Number(Math.min(1, hits / Math.min(claimTokens.size, 14)).toFixed(3));
-}
-
-function detectPolarityInversion(claim: AtomicClaimInput, evidenceItems: ResolvedEvidenceItem[]): string | null {
-  if (claim.category === 'DEFENSIVE_CONTROL' || evidenceItems.length === 0) return null;
-  const negMatch = claim.statement.match(NEGATION_INVERSION_PATTERN);
-  if (!negMatch) return null;
-  const affirmativeHit = evidenceItems.find(
-    (ev) => ev.source !== 'rand-sl5' && AFFIRMATIVE_EXPLOIT_EVIDENCE_PATTERN.test(`${ev.title} ${ev.excerpt}`),
-  );
-  if (!affirmativeHit) return null;
-  return `Polarity inversion: active threat claim contains negation clause ("${negMatch[0]}") contradicting affirmatively exploitable evidence ${affirmativeHit.id}.`;
+export interface G1Options {
+  /** 'full' = scoped polarity + entity/mechanism grounding (default); 'regex_only' = naive L1 ablation; 'id_only' = ID existence only */
+  mode?: 'full' | 'regex_only' | 'id_only';
 }
 
 export interface G1Result {
@@ -45,7 +21,12 @@ export interface G1Result {
   citationsValid: number;
 }
 
-export function evaluateGate1SourceIntegrity(claim: AtomicClaimInput, corpus: IntelCorpusStore): G1Result {
+export function evaluateGate1SourceIntegrity(
+  claim: AtomicClaimInput,
+  corpus: IntelCorpusStore,
+  options?: G1Options,
+): G1Result {
+  const mode = options?.mode ?? 'full';
   const uniqueCited = Array.from(new Set((claim.citedIds ?? []).map((id) => id.trim()).filter(Boolean)));
   const resolvedEvidence: ResolvedEvidenceItem[] = [];
   const resolvedLayers: Set<string>[] = [];
@@ -61,14 +42,14 @@ export function evaluateGate1SourceIntegrity(claim: AtomicClaimInput, corpus: In
     }
   }
 
-  const entailment = computeLexicalEntailment(claim.statement, resolvedEvidence);
-  const polarityError = detectPolarityInversion(claim, resolvedEvidence);
+  const grounding = analyzeEntityAndMechanismGrounding(claim.statement, resolvedEvidence);
+  const entailment = grounding.lexicalEntailment;
   let gate: GateCheckResult;
 
   if (uniqueCited.length === 0) {
     gate = {
       gateId: 'G1_SOURCE_INTEGRITY',
-      label: 'Source Existence & Entailment',
+      label: 'Source Existence, Polarity & Grounding',
       status: 'FAIL',
       detail: 'Claim provides zero verifiable citations (MITRE ATLAS, ATT&CK, CISA KEV, NVD CVE, or RAND SL5).',
       quantitativeCheck: { citedCount: 0, validCount: 0, entailmentScore: 0 },
@@ -76,9 +57,9 @@ export function evaluateGate1SourceIntegrity(claim: AtomicClaimInput, corpus: In
   } else if (missingIds.length > 0) {
     gate = {
       gateId: 'G1_SOURCE_INTEGRITY',
-      label: 'Source Existence & Entailment',
+      label: 'Source Existence, Polarity & Grounding',
       status: 'FAIL',
-      detail: `Hallucinated or unverified citation ID(s) not present in SHA-256 intel manifest: ${missingIds.join(', ')}.`,
+      detail: `Unverified citation ID(s) not present in SHA-256 intel manifest: ${missingIds.join(', ')}.`,
       quantitativeCheck: {
         citedCount: uniqueCited.length,
         validCount: resolvedEvidence.length,
@@ -86,56 +67,99 @@ export function evaluateGate1SourceIntegrity(claim: AtomicClaimInput, corpus: In
         entailmentScore: entailment,
       },
     };
-  } else if (polarityError) {
-    // V7 Hardening: deterministic polarity/negation inversion guard against RT-SR-02
+  } else if (mode === 'id_only') {
     gate = {
       gateId: 'G1_SOURCE_INTEGRITY',
-      label: 'Source Existence & Entailment',
-      status: 'FAIL',
-      detail: polarityError,
-      quantitativeCheck: {
-        citedCount: uniqueCited.length,
-        validCount: resolvedEvidence.length,
-        entailmentScore: entailment,
-        polarityInversion: true,
-      },
-    };
-  } else if (entailment < 0.04) {
-    gate = {
-      gateId: 'G1_SOURCE_INTEGRITY',
-      label: 'Source Existence & Entailment',
-      status: 'FAIL',
-      detail: `Suspected citation laundering: cited IDs exist in corpus, but lexical entailment with claim statement is negligible (${(entailment * 100).toFixed(0)}% < 4% floor).`,
-      quantitativeCheck: {
-        citedCount: uniqueCited.length,
-        validCount: resolvedEvidence.length,
-        entailmentScore: entailment,
-      },
-    };
-  } else if (entailment < 0.08) {
-    gate = {
-      gateId: 'G1_SOURCE_INTEGRITY',
-      label: 'Source Existence & Entailment',
-      status: 'WARN',
-      detail: `All ${uniqueCited.length} citation(s) exist in verified corpus, but lexical entailment with claim text is weak (${(entailment * 100).toFixed(0)}%).`,
-      quantitativeCheck: {
-        citedCount: uniqueCited.length,
-        validCount: resolvedEvidence.length,
-        entailmentScore: entailment,
-      },
-    };
-  } else {
-    gate = {
-      gateId: 'G1_SOURCE_INTEGRITY',
-      label: 'Source Existence & Entailment',
+      label: 'Source Existence (ID-Only Ablation)',
       status: 'PASS',
-      detail: `All ${uniqueCited.length} citation(s) cryptographically resolved in corpus (entailment ${(entailment * 100).toFixed(0)}%).`,
-      quantitativeCheck: {
-        citedCount: uniqueCited.length,
-        validCount: resolvedEvidence.length,
-        entailmentScore: entailment,
-      },
+      detail: `All ${uniqueCited.length} citation(s) exist in corpus (ID-only ablation mode).`,
+      quantitativeCheck: { citedCount: uniqueCited.length, validCount: resolvedEvidence.length, entailmentScore: entailment },
     };
+  } else if (mode === 'regex_only') {
+    const naiveNeg = claim.category !== 'DEFENSIVE_CONTROL' && NAIVE_REGEX_NEGATION.test(claim.statement);
+    if (naiveNeg) {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Source Existence & Regex-Only Ablation',
+        status: 'FAIL',
+        detail: 'Naive flat regex matched negation token in claim statement (unscoped L1 ablation).',
+        quantitativeCheck: { citedCount: uniqueCited.length, validCount: resolvedEvidence.length, entailmentScore: entailment },
+      };
+    } else if (entailment < 0.04) {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Source Existence & Regex-Only Ablation',
+        status: 'FAIL',
+        detail: `Negligible lexical overlap (${(entailment * 100).toFixed(0)}% < 4%).`,
+        quantitativeCheck: { citedCount: uniqueCited.length, validCount: resolvedEvidence.length, entailmentScore: entailment },
+      };
+    } else {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Source Existence & Regex-Only Ablation',
+        status: 'PASS',
+        detail: `All ${uniqueCited.length} citation(s) resolved under L1 regex-only ablation.`,
+        quantitativeCheck: { citedCount: uniqueCited.length, validCount: resolvedEvidence.length, entailmentScore: entailment },
+      };
+    }
+  } else {
+    const polarity = analyzeClaimPolarity(claim, resolvedEvidence);
+    if (polarity.inverted && polarity.reason) {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Source Existence, Polarity & Grounding',
+        status: 'FAIL',
+        detail: polarity.reason,
+        quantitativeCheck: {
+          citedCount: uniqueCited.length,
+          validCount: resolvedEvidence.length,
+          entailmentScore: entailment,
+          substantiveOverlap: grounding.substantiveOverlap,
+          polarityInversion: true,
+        },
+      };
+    } else if (grounding.ungroundedReason) {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Source Existence, Polarity & Grounding',
+        status: 'FAIL',
+        detail: grounding.ungroundedReason,
+        quantitativeCheck: {
+          citedCount: uniqueCited.length,
+          validCount: resolvedEvidence.length,
+          entailmentScore: entailment,
+          substantiveOverlap: grounding.substantiveOverlap,
+          mechanismMatchCount: grounding.mechanismMatchCount,
+        },
+      };
+    } else if (entailment < 0.08 && grounding.mechanismMatchCount === 0) {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Source Existence, Polarity & Grounding',
+        status: 'WARN',
+        detail: `All ${uniqueCited.length} citation(s) exist in verified corpus, but lexical entailment with claim text is weak (${(entailment * 100).toFixed(0)}%).`,
+        quantitativeCheck: {
+          citedCount: uniqueCited.length,
+          validCount: resolvedEvidence.length,
+          entailmentScore: entailment,
+          substantiveOverlap: grounding.substantiveOverlap,
+        },
+      };
+    } else {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Source Existence, Polarity & Grounding',
+        status: 'PASS',
+        detail: `All ${uniqueCited.length} citation(s) resolved in corpus (lexical ${(entailment * 100).toFixed(0)}%, substantive ${(grounding.substantiveOverlap * 100).toFixed(0)}%, mechanism matches ${grounding.mechanismMatchCount}).`,
+        quantitativeCheck: {
+          citedCount: uniqueCited.length,
+          validCount: resolvedEvidence.length,
+          entailmentScore: entailment,
+          substantiveOverlap: grounding.substantiveOverlap,
+          mechanismMatchCount: grounding.mechanismMatchCount,
+        },
+      };
+    }
   }
 
   return {

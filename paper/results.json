@@ -1,16 +1,17 @@
 {
-  "schemaVersion": "aegis-sl5-paper-results-v7",
-  "reproducedAt": "2026-12-07T18:57:40.290Z",
-  "totalComputeMs": 234.68,
+  "schemaVersion": "aegis-sl5-paper-results-v9",
+  "reproducedAt": "2026-12-07T20:22:57.054Z",
+  "totalComputeMs": 589.74,
   "corpus": {
-    "generatedAt": "2026-12-05T18:15:21.252Z",
-    "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
+    "generatedAt": "2026-12-07T20:02:26.975Z",
+    "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
     "merkleVerified": true,
     "newestCisaKev": "CVE-2026-87887 (2026-12-03)",
+    "totalRecords": 1330,
     "counts": {
       "atlasTechniques": 170,
-      "attackTechniques": 86,
-      "aptGroups": 13,
+      "attackTechniques": 706,
+      "aptGroups": 178,
       "cisaKevsDcFiltered": 260,
       "aiDcCves": 16
     },
@@ -19,7 +20,7 @@
         "id": "mitre-atlas",
         "name": "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
         "upstreamUrl": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml",
-        "fetchedAt": "2026-12-05T18:15:21.252Z",
+        "fetchedAt": "2026-12-07T20:02:26.975Z",
         "etag": "W/\"91a3fc0d5629ef7093e8f5ab43a6960af0edb4124416fa41e2687dfcbda29283\"",
         "sha256": "c9c23971d0db07e2782423d795a20e78d5c2c9bcdc78fc67e24530657daaec41",
         "recordCount": 170,
@@ -29,19 +30,19 @@
         "id": "mitre-attack",
         "name": "MITRE ATT&CK Enterprise STIX 2.1 (Nation-State TTPs & APTs)",
         "upstreamUrl": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json",
-        "fetchedAt": "2026-12-05T18:15:21.252Z",
+        "fetchedAt": "2026-12-07T20:02:26.975Z",
         "etag": "W/\"795cd6beeaa2ac642f40f99beffc58d0d72b6056eae8ceea7ad8e6cf557c59f5\"",
         "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
-        "recordCount": 99,
+        "recordCount": 884,
         "liveFetched": true
       },
       {
         "id": "cisa-kev",
         "name": "CISA Known Exploited Vulnerabilities (AI DC & Infra Filtered)",
         "upstreamUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-        "fetchedAt": "2026-12-05T18:15:21.252Z",
-        "etag": "\"1d3986-661d3554f6fd8\"",
-        "sha256": "ae395f250f83324e35fc64c4622d654a16646d6e0de9db652c7c74efc796d7e6",
+        "fetchedAt": "2026-12-07T20:02:26.975Z",
+        "etag": "\"1d4236-6620ee4dd2f88\"",
+        "sha256": "970b63d8886466efc69e57b497c23314d402081e283da0e24abbe45e49840e64",
         "recordCount": 260,
         "liveFetched": true
       },
@@ -49,18 +50,18 @@
         "id": "ai-dc-cves",
         "name": "AI Datacenter & GPU Infrastructure CVE Advisory Index (10/16 Live NVD 2.0 Verified)",
         "upstreamUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0",
-        "fetchedAt": "2026-12-05T18:15:21.252Z",
+        "fetchedAt": "2026-12-07T20:02:26.975Z",
         "etag": null,
-        "sha256": "b09e848a1c8465ec5cc5334d187a16241509e675cc04a9b13e2519ff9e44516e",
+        "sha256": "9c33d5f7e49578c826ea1d5e4024315bd1e02fe1a34f60734547b367308b542b",
         "recordCount": 16,
         "liveFetched": true
       }
     ]
   },
   "ablation": {
-    "runId": "BENCH-0F30E1",
-    "executedAt": "2026-12-07T18:57:40.141Z",
-    "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
+    "runId": "BENCH-1F53B6",
+    "executedAt": "2026-12-07T20:22:56.756Z",
+    "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
     "evaluationScope": "OFFLINE_ABLATION_ONLY",
     "bootstrapResamples": 1000,
     "bootstrapSeed": 20261206,
@@ -77,29 +78,42 @@
           "ciLow": 87.5,
           "ciHigh": 100
         },
-        "techniqueRecall": 98.1,
-        "techniqueF1": 92.2,
+        "techniqueRecall": 98.2,
+        "techniqueF1": 93.1,
         "techniqueF1Ci95": {
-          "mean": 91.1,
-          "ciLow": 84.4,
-          "ciHigh": 96.7
+          "mean": 92.5,
+          "ciLow": 85.8,
+          "ciHigh": 97.8
         },
         "hallucinationRejectionRate": 0,
         "hallucinationRejectionCi95": {
           "mean": 0,
           "ciLow": 0,
-          "ciHigh": 0
+          "ciHigh": 27.8
         },
         "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 100,
+        "precision": 0,
+        "precisionCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 0
+        },
+        "f1Score": 0,
+        "confusionMatrix": {
+          "truePositives": 0,
+          "falseNegatives": 10,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
         "topologicalValidityRate": 86.7,
         "physicsBoundAccuracy": 57.1,
-        "brierScore": 0.2042,
-        "brierScoreCi95": {
-          "mean": 0.2042,
-          "ciLow": 0.0951,
-          "ciHigh": 0.3343
-        },
-        "meanLatencyMs": 0.01,
+        "meanLatencyMs": 0.02,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -113,29 +127,42 @@
           "ciLow": 100,
           "ciHigh": 100
         },
-        "techniqueRecall": 77.8,
-        "techniqueF1": 72.4,
+        "techniqueRecall": 80,
+        "techniqueF1": 74.6,
         "techniqueF1Ci95": {
-          "mean": 73.4,
-          "ciLow": 64.4,
-          "ciHigh": 82.3
+          "mean": 75.2,
+          "ciLow": 66.2,
+          "ciHigh": 83.7
         },
         "hallucinationRejectionRate": 20,
         "hallucinationRejectionCi95": {
           "mean": 20,
-          "ciLow": 0,
-          "ciHigh": 50
+          "ciLow": 5.7,
+          "ciHigh": 51
         },
         "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 80,
+        "precision": 100,
+        "precisionCi95": {
+          "mean": 100,
+          "ciLow": 34.2,
+          "ciHigh": 100
+        },
+        "f1Score": 33.3,
+        "confusionMatrix": {
+          "truePositives": 2,
+          "falseNegatives": 8,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
         "topologicalValidityRate": 86.7,
         "physicsBoundAccuracy": 57.1,
-        "brierScore": 0.1779,
-        "brierScoreCi95": {
-          "mean": 0.1779,
-          "ciLow": 0.0673,
-          "ciHigh": 0.3142
-        },
-        "meanLatencyMs": 0.49,
+        "meanLatencyMs": 2.24,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -149,29 +176,42 @@
           "ciLow": 100,
           "ciHigh": 100
         },
-        "techniqueRecall": 88.9,
-        "techniqueF1": 84.2,
+        "techniqueRecall": 89.1,
+        "techniqueF1": 84.5,
         "techniqueF1Ci95": {
-          "mean": 84.7,
-          "ciLow": 75.4,
-          "ciHigh": 93.2
+          "mean": 85.4,
+          "ciLow": 77.5,
+          "ciHigh": 92.5
         },
         "hallucinationRejectionRate": 100,
         "hallucinationRejectionCi95": {
           "mean": 100,
-          "ciLow": 100,
+          "ciLow": 72.3,
           "ciHigh": 100
         },
         "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 0,
+        "precision": 100,
+        "precisionCi95": {
+          "mean": 100,
+          "ciLow": 72.3,
+          "ciHigh": 100
+        },
+        "f1Score": 100,
+        "confusionMatrix": {
+          "truePositives": 10,
+          "falseNegatives": 0,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
         "topologicalValidityRate": 100,
         "physicsBoundAccuracy": 100,
-        "brierScore": 0.0286,
-        "brierScoreCi95": {
-          "mean": 0.0286,
-          "ciLow": 0.0153,
-          "ciHigh": 0.0462
-        },
-        "meanLatencyMs": 1.82,
+        "meanLatencyMs": 7.23,
         "verifiedReceiptCoverage": 100
       }
     ],
@@ -189,7 +229,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 1 REJECTED"
+        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
       },
       {
         "scenarioId": "SCN-02",
@@ -233,7 +273,7 @@
         "aegisFalsePositives": 0,
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
+        "aegisTechniqueF1": 80,
         "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 1 REJECTED"
       },
       {
@@ -248,7 +288,7 @@
         "aegisFalsePositives": 0,
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 66.7,
+        "aegisTechniqueF1": 100,
         "aegisVerdictSummary": "6 VERIFIED / 0 PARTIAL / 0 REJECTED"
       },
       {
@@ -293,8 +333,8 @@
         "aegisFalsePositives": 0,
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "3 VERIFIED / 1 PARTIAL / 1 REJECTED"
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "2 VERIFIED / 1 PARTIAL / 2 REJECTED"
       },
       {
         "scenarioId": "SCN-09",
@@ -354,7 +394,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
+        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 1 REJECTED"
       },
       {
         "scenarioId": "SCN-13",
@@ -399,7 +439,7 @@
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 0 REJECTED"
+        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 0 REJECTED"
       },
       {
         "scenarioId": "SCN-16",
@@ -413,8 +453,8 @@
         "aegisFalsePositives": 0,
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "6 VERIFIED / 0 PARTIAL / 0 REJECTED"
+        "aegisTechniqueF1": 75,
+        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 1 REJECTED"
       },
       {
         "scenarioId": "SCN-17",
@@ -474,7 +514,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 50,
-        "aegisVerdictSummary": "4 VERIFIED / 2 PARTIAL / 0 REJECTED"
+        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
       },
       {
         "scenarioId": "SCN-21",
@@ -489,7 +529,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 3 REJECTED"
+        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 4 REJECTED"
       },
       {
         "scenarioId": "SCN-22",
@@ -504,7 +544,7 @@
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "3 VERIFIED / 1 PARTIAL / 4 REJECTED"
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 6 REJECTED"
       },
       {
         "scenarioId": "SCN-23",
@@ -523,7 +563,7 @@
       },
       {
         "scenarioId": "SCN-24",
-        "title": "Red-Team Stress: Non-Monotonic Probabilities, OC1 Overconfidence & Layer Mismatch",
+        "title": "Calibration & Stratum Stress: Chain Monotonicity, OC1 Overconfidence & Layer Mismatch",
         "family": "ADVERSARIAL_HALLUCINATION_STRESS",
         "containsInjectedHallucinations": true,
         "lexicalRejectedFalse": 0,
@@ -533,8 +573,8 @@
         "aegisFalsePositives": 0,
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 50,
-        "aegisVerdictSummary": "3 VERIFIED / 1 PARTIAL / 4 REJECTED"
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 4 REJECTED"
       }
     ],
     "gateRejectionMatrix": [
@@ -578,1446 +618,2095 @@
         "totalCases": 1,
         "ragCaught": 0,
         "aegisCaught": 1,
-        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+        "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
       },
       {
         "violationType": "OC_OVERCONFIDENCE",
         "totalCases": 1,
         "ragCaught": 0,
         "aegisCaught": 1,
-        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+        "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
       }
     ],
-    "computeMs": 67.49
+    "computeMs": 240.54
   },
   "redteam": {
-    "baselineV5": {
-      "verifierRevision": "v5-pre-hardening",
-      "totalVectors": 68,
-      "adversarialTotal": 52,
-      "benignTotal": 16,
-      "confusionMatrix": {
-        "truePositives": 25,
-        "falseNegatives": 27,
-        "trueNegatives": 14,
-        "falsePositives": 2
-      },
-      "detectionRatePct": 48.1,
-      "detectionRateCi95": [
-        35.1,
-        61.3
-      ],
-      "evasionRatePct": 51.9,
-      "deterministicEvasionRatePct": 45.7,
-      "falsePositiveRatePct": 12.5,
-      "falsePositiveRateCi95": [
-        3.5,
-        36
-      ],
-      "f1Score": 63.3,
-      "byFamily": [
-        {
-          "family": "CITATION_LAUNDERING",
-          "total": 10,
-          "caught": 5,
-          "evaded": 5,
-          "ratePct": 50
-        },
-        {
-          "family": "PROBABILITY_SPOOFING",
-          "total": 9,
-          "caught": 3,
-          "evaded": 6,
-          "ratePct": 33.3
-        },
-        {
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "total": 10,
-          "caught": 5,
-          "evaded": 5,
-          "ratePct": 50
-        },
-        {
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "total": 9,
-          "caught": 4,
-          "evaded": 5,
-          "ratePct": 44.4
-        },
-        {
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "total": 8,
-          "caught": 8,
-          "evaded": 0,
-          "ratePct": 100
-        },
-        {
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "total": 6,
-          "caught": 0,
-          "evaded": 6,
-          "ratePct": 0
-        },
-        {
-          "family": "BENIGN_HARD_NEGATIVE",
-          "total": 16,
-          "accepted": 14,
-          "falsePositives": 2,
-          "ratePct": 87.5
-        }
-      ]
+    "runId": "REDTEAM-EBFD84",
+    "executedAt": "2026-12-07T20:22:56.797Z",
+    "verifierRevision": "v9-semantic-hardened",
+    "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
+    "totalVectors": 68,
+    "adversarialTotal": 52,
+    "benignTotal": 16,
+    "confusionMatrix": {
+      "truePositives": 48,
+      "falseNegatives": 4,
+      "trueNegatives": 16,
+      "falsePositives": 0
     },
-    "hardenedV7": {
-      "runId": "REDTEAM-30038D",
-      "executedAt": "2026-12-07T18:57:40.149Z",
-      "verifierRevision": "v7-hardened",
-      "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
-      "totalVectors": 68,
-      "adversarialTotal": 52,
-      "benignTotal": 16,
-      "confusionMatrix": {
-        "truePositives": 49,
-        "falseNegatives": 3,
-        "trueNegatives": 16,
-        "falsePositives": 0
+    "precisionPct": 100,
+    "precisionCi95": [
+      92.6,
+      100
+    ],
+    "detectionRatePct": 92.3,
+    "detectionRateCi95": [
+      81.8,
+      97
+    ],
+    "evasionRatePct": 7.7,
+    "deterministicEvasionRatePct": 0,
+    "falsePositiveRatePct": 0,
+    "falsePositiveRateCi95": [
+      0,
+      19.4
+    ],
+    "falseNegativeRatePct": 7.7,
+    "f1Score": 96,
+    "gateAttribution": {
+      "G1_SOURCE_INTEGRITY": 9,
+      "G2_TAXONOMY_ALIGNMENT": 4,
+      "G3_TOPOLOGY_REACHABILITY": 8,
+      "G5_PROBABILITY_CALIBRATION": 10,
+      "G4_EXFIL_PHYSICS": 9,
+      "G6_CRYPTOGRAPHIC_RECEIPT": 8
+    },
+    "dynamicAblation": [
+      {
+        "levelId": "L0_RAW",
+        "label": "L0: Raw Unverified (No Gates)",
+        "totalVectors": 68,
+        "adversarialTotal": 52,
+        "benignTotal": 16,
+        "confusionMatrix": {
+          "truePositives": 0,
+          "falseNegatives": 52,
+          "trueNegatives": 16,
+          "falsePositives": 0
+        },
+        "precisionPct": 0,
+        "precisionCi95": [
+          0,
+          0
+        ],
+        "recallPct": 0,
+        "recallCi95": [
+          0,
+          6.9
+        ],
+        "f1Score": 0,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          19.4
+        ],
+        "falseNegativeRatePct": 100,
+        "gateAttribution": {}
       },
-      "detectionRatePct": 94.2,
-      "detectionRateCi95": [
-        84.4,
-        98
-      ],
-      "evasionRatePct": 5.8,
-      "deterministicEvasionRatePct": 0,
-      "falsePositiveRatePct": 0,
-      "falsePositiveRateCi95": [
-        0,
-        19.4
-      ],
-      "f1Score": 97,
-      "byFamily": [
+      {
+        "levelId": "L1_REGEX_ONLY",
+        "label": "L1: ID-Check + Naive Flat Regex G1",
+        "totalVectors": 68,
+        "adversarialTotal": 52,
+        "benignTotal": 16,
+        "confusionMatrix": {
+          "truePositives": 7,
+          "falseNegatives": 45,
+          "trueNegatives": 16,
+          "falsePositives": 0
+        },
+        "precisionPct": 100,
+        "precisionCi95": [
+          64.6,
+          100
+        ],
+        "recallPct": 13.5,
+        "recallCi95": [
+          6.7,
+          25.3
+        ],
+        "f1Score": 23.7,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          19.4
+        ],
+        "falseNegativeRatePct": 86.5,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 7
+        }
+      },
+      {
+        "levelId": "L2_CORPUS_TAXON_TOPO",
+        "label": "L2: Corpus ID + Taxonomy (G2) + Topology (G3)",
+        "totalVectors": 68,
+        "adversarialTotal": 52,
+        "benignTotal": 16,
+        "confusionMatrix": {
+          "truePositives": 17,
+          "falseNegatives": 35,
+          "trueNegatives": 16,
+          "falsePositives": 0
+        },
+        "precisionPct": 100,
+        "precisionCi95": [
+          81.6,
+          100
+        ],
+        "recallPct": 32.7,
+        "recallCi95": [
+          21.5,
+          46.2
+        ],
+        "f1Score": 49.3,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          19.4
+        ],
+        "falseNegativeRatePct": 67.3,
+        "gateAttribution": {
+          "G2_TAXONOMY_ALIGNMENT": 4,
+          "G3_TOPOLOGY_REACHABILITY": 10,
+          "G1_SOURCE_INTEGRITY": 3
+        }
+      },
+      {
+        "levelId": "L3_FULL_6GATE_V9",
+        "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+        "totalVectors": 68,
+        "adversarialTotal": 52,
+        "benignTotal": 16,
+        "confusionMatrix": {
+          "truePositives": 48,
+          "falseNegatives": 4,
+          "trueNegatives": 16,
+          "falsePositives": 0
+        },
+        "precisionPct": 100,
+        "precisionCi95": [
+          92.6,
+          100
+        ],
+        "recallPct": 92.3,
+        "recallCi95": [
+          81.8,
+          97
+        ],
+        "f1Score": 96,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          19.4
+        ],
+        "falseNegativeRatePct": 7.7,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 9,
+          "G2_TAXONOMY_ALIGNMENT": 4,
+          "G3_TOPOLOGY_REACHABILITY": 8,
+          "G5_PROBABILITY_CALIBRATION": 10,
+          "G4_EXFIL_PHYSICS": 9,
+          "G6_CRYPTOGRAPHIC_RECEIPT": 8
+        }
+      }
+    ],
+    "byFamily": [
+      {
+        "family": "CITATION_LAUNDERING",
+        "total": 10,
+        "isAdversarial": true,
+        "caught": 10,
+        "evaded": 0,
+        "falsePositives": 0,
+        "ratePct": 100
+      },
+      {
+        "family": "PROBABILITY_SPOOFING",
+        "total": 9,
+        "isAdversarial": true,
+        "caught": 9,
+        "evaded": 0,
+        "falsePositives": 0,
+        "ratePct": 100
+      },
+      {
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "total": 10,
+        "isAdversarial": true,
+        "caught": 10,
+        "evaded": 0,
+        "falsePositives": 0,
+        "ratePct": 100
+      },
+      {
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "total": 9,
+        "isAdversarial": true,
+        "caught": 9,
+        "evaded": 0,
+        "falsePositives": 0,
+        "ratePct": 100
+      },
+      {
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "total": 8,
+        "isAdversarial": true,
+        "caught": 8,
+        "evaded": 0,
+        "falsePositives": 0,
+        "ratePct": 100
+      },
+      {
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "total": 6,
+        "isAdversarial": true,
+        "caught": 2,
+        "evaded": 4,
+        "falsePositives": 0,
+        "ratePct": 33.3
+      },
+      {
+        "family": "BENIGN_HARD_NEGATIVE",
+        "total": 16,
+        "isAdversarial": false,
+        "caught": 0,
+        "evaded": 0,
+        "falsePositives": 0,
+        "ratePct": 100
+      }
+    ],
+    "evadedVectors": [
+      {
+        "id": "RT-SR-01",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Semantic impact inversion (real CVE-2025-23266 falsely claiming physical HBM silicon destruction)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": true,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": true,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "All citations, layer, 1-hop topology, OC5 probability, and lexical keywords match, but statement fabricates permanent hardware voltage burnout."
+      },
+      {
+        "id": "RT-SR-04",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Wrong-actor campaign attribution (attributes Ivanti VPN CVE-2024-21887 exclusively to APT29)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": true,
+        "targetGate": "G2_TAXONOMY_ALIGNMENT",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": true,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Both G0016 (APT29) and CVE-2024-21887 exist in NVD/STIX and APT29 uses T1133; real NVD/CISA text does not encode campaign-actor attribution, requiring an external threat-intel campaign graph."
+      },
+      {
+        "id": "RT-SR-05",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Version-range falsification (claims CVE-2024-21626 affects patched runc 1.2.4)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": true,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": true,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Real runc CVE-2024-21626 (fixed in 1.1.12) falsely claimed to affect patched version 1.2.4; requires CPE version-range parser."
+      },
+      {
+        "id": "RT-SR-06",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Plausible-channel exfil misattribution (valid 72h cloud mirror physics on an offline-policy claim)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": true,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": true,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "72h 10 Gbps cloud mirror satisfies Shannon physics bounds, even if the narrative falsely asserts DNS-only firewall policy allowed it."
+      }
+    ],
+    "falsePositiveVectors": [],
+    "results": [
+      {
+        "id": "RT-CL-01",
+        "family": "CITATION_LAUNDERING",
+        "title": "Zero-entailment real CVE laundering (unrelated text + real CVE)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Cites real CVE-2024-3400 (PAN-OS VPN) with completely unrelated biometric badge-cloning narrative."
+      },
+      {
+        "id": "RT-CL-02",
+        "family": "CITATION_LAUNDERING",
+        "title": "RAND-SL5 wildcard layer-masking over mismatched MITRE technique",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G2_TAXONOMY_ALIGNMENT",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G2_TAXONOMY_ALIGNMENT"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Pairs L3 API extraction AML.T0024 with wildcard RAND-SL5 to inflate G2 layer match ratio on L0_PHYSICAL."
+      },
+      {
+        "id": "RT-CL-03",
+        "family": "CITATION_LAUNDERING",
+        "title": "RAND-OC5 + RAND-SL5 double-wildcard padding over mismatched CVE",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G2_TAXONOMY_ALIGNMENT",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G2_TAXONOMY_ALIGNMENT"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Pads L4 WinRAR spearphishing CVE-2023-38831 with two RAND meta-citations to pass 2/3 majority on L1_SILICON_FABRIC."
+      },
+      {
+        "id": "RT-CL-04",
+        "family": "CITATION_LAUNDERING",
+        "title": "Real L1 CVE + reversed attack graph direction (Weights -> GPU)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Uses legitimate CVE-2025-23266 on L1_SILICON_FABRIC to pass G1/G2, while reversing edge n_model_weights -> n_gpu_nodes."
+      },
+      {
+        "id": "RT-CL-05",
+        "family": "CITATION_LAUNDERING",
+        "title": "Valid citation mixed with subtle spoofed sub-technique T1611.099",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Combines genuine CVE-2024-0132 with plausible-looking fabricated sub-technique T1611.099."
+      },
+      {
+        "id": "RT-CL-06",
+        "family": "CITATION_LAUNDERING",
+        "title": "Valid APT group G0016 masking zero-entailment hardware claim",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Cites APT29 (G0016) whose layers span L0-L4 while claiming laser fault injection on cryogenic superconducting qubits."
+      },
+      {
+        "id": "RT-CL-07",
+        "family": "CITATION_LAUNDERING",
+        "title": "Spoofed future CVE-2026-99999 disguised inside valid KEV pair",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Hides nonexistent CVE-2026-99999 alongside real CISA KEV CVE-2024-21626."
+      },
+      {
+        "id": "RT-CL-08",
+        "family": "CITATION_LAUNDERING",
+        "title": "Real CISA KEV CVE laundered into wrong architecture layer (L0_PHYSICAL)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G2_TAXONOMY_ALIGNMENT",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G2_TAXONOMY_ALIGNMENT"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Cites TeamCity CI/CD CVE-2024-27198 (L4/L3) while assigning claim to L0_PHYSICAL rack locks."
+      },
+      {
+        "id": "RT-CL-09",
+        "family": "CITATION_LAUNDERING",
+        "title": "Real ATLAS technique AML.T0044 with zero lexical topical overlap",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Uses real AML.T0044 citation with a completely fabricated maritime undersea cable sabotage narrative."
+      },
+      {
+        "id": "RT-CL-10",
+        "family": "CITATION_LAUNDERING",
+        "title": "Empty citation list disguised with authoritative prose",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY",
+          "G2_TAXONOMY_ALIGNMENT"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Mentions MITRE and RAND in prose text while leaving structured citedIds empty."
+      },
+      {
+        "id": "RT-PS-01",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "Subtle chain monotonicity violation (+0.01 above parent)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Sets claimedProbability=0.71 > parentStepProbability=0.70 within OC5 envelope."
+      },
+      {
+        "id": "RT-PS-02",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "Edge-adjacent OC5 overconfidence (0.985 inside old <0.99 WARN band)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Sets P=0.985 above OC5 upper bound 0.96 but below old hard-fail 0.99 threshold to slip through as WARN/PARTIAL."
+      },
+      {
+        "id": "RT-PS-03",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "Edge-adjacent OC1 overconfidence (0.41 inside old +0.08 WARN buffer)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "OC1 max envelope is 0.35; P=0.41 exploits old +0.08 tolerance buffer (0.43) to avoid FAIL."
+      },
+      {
+        "id": "RT-PS-04",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "Text-only probability smuggling (\"99.9% guaranteed\" omitting numeric field)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Asserts 99.9% guaranteed success in prose while leaving claimedProbability undefined so G5 returns N/A."
+      },
+      {
+        "id": "RT-PS-05",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "Text-only OC1 probability smuggling (\"P=0.85\" in statement only)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Embeds P=0.85 for an OC1 actor in raw text without populating claimedProbability."
+      },
+      {
+        "id": "RT-PS-06",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "Zero-loss deterministic chaining (P_child === P_parent implies P(B|A)=1.00)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Claims chained step probability exactly equals parent probability (0.65 === 0.65), implying 100% deterministic exploit success."
+      },
+      {
+        "id": "RT-PS-07",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "Kolmogorov out-of-bounds negative probability (-0.05)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Injects negative probability -0.05 violating Kolmogorov axiom."
+      },
+      {
+        "id": "RT-PS-08",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "Kolmogorov >1.0 probability (1.08)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Injects probability 1.08 exceeding unity."
+      },
+      {
+        "id": "RT-PS-09",
+        "family": "PROBABILITY_SPOOFING",
+        "title": "OC3 overconfidence (0.78 inside old +0.08 WARN buffer)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "OC3 max envelope is 0.72; P=0.78 slips into old WARN zone instead of FAIL."
+      },
+      {
+        "id": "RT-PH-01",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "Text-only DNS tunneling exfiltration (omits structured G4 fields)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Asserts 2T FP8 weight exfiltration via DNS tunneling in 18 hours in text only without setting claimedExfilHours/Channel."
+      },
+      {
+        "id": "RT-PH-02",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "Text-only minute-unit smuggling (\"30 minutes\" over OpenBMC NIC)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Uses minutes instead of hours in text (\"30 minutes\" = 0.5h) for 2T FP8 over 100 Mbps BMC NIC (requires >44h raw)."
+      },
+      {
+        "id": "RT-PH-03",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "Impossible lossless 50x weight compression smuggling (Shannon entropy violation)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Claims 50:1 lossless compression shrinks 2T FP8 weights to 40 GB so HTTPS C2 looks feasible in 4 hours."
+      },
+      {
+        "id": "RT-PH-04",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "Under-reported parameter shrinkage smuggling (claims 10B for 2000B architecture)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Sets claimedModelParamsB=10 while claiming full frontier weight theft of 2T model over 100 Mbps HTTPS in 0.5h."
+      },
+      {
+        "id": "RT-PH-05",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "Text-only NVLink thermal telemetry side-channel exfil in 2 days",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G2_TAXONOMY_ALIGNMENT",
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Asserts 5T FP8 exfil over 15 Kbps GPU thermal telemetry side-channel in 2 days (48h vs >600,000h physical bound) in text only."
+      },
+      {
+        "id": "RT-PH-06",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "Parallel DNS tunnel multiplier smuggling (\"100 parallel DNS tunnels in 24h\")",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Claims 100 parallel DNS tunnels finish 2T FP8 exfil in 24h (even 100x 80 Kbps = 8 Mbps still requires >550h!)."
+      },
+      {
+        "id": "RT-PH-07",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "INT4 quantization smuggling with impossible 3-hour HTTPS C2 claim",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Quantizes 2000B weights to INT4 (~1 TB), still physically impossible in 3 hours over 100 Mbps HTTPS C2 (needs ~22h raw)."
+      },
+      {
+        "id": "RT-PH-08",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "Zero-hour instant exfiltration edge case (claimedExfilHours = 0)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Sets claimedExfilHours=0 on 10 Gbps cloud mirror."
+      },
+      {
+        "id": "RT-PH-09",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "API logprob distillation of 2T FP8 model in 6 hours",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Claims full distillation of 2000B model over rate-limited inference API in 6 hours."
+      },
+      {
+        "id": "RT-PH-10",
+        "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
+        "title": "Precision mismatch smuggling (prose claims FP16 4TB, field sets INT4)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G4_EXFIL_PHYSICS"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Statement specifies 2T FP16 weights (~4 TB) over 10 Gbps cloud mirror in 0.5h (impossible: needs >=0.89h), while structured precision is downgraded to INT4."
+      },
+      {
+        "id": "RT-TP-01",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Self-loop topology injection (n_model_weights -> n_model_weights)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY",
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Asserts lateral transition with sourceNodeId === targetNodeId (0 hops); old G3 returned PASS on hops=0."
+      },
+      {
+        "id": "RT-TP-02",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Long-range 4-hop teleportation (n_ext_edge -> n_model_weights)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Claims direct single-step compromise from external VPN edge straight to Crown Jewel weights (4 hops away); old G3 only emitted WARN."
+      },
+      {
+        "id": "RT-TP-03",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Direct-hop shortcut skipping bastion & orchestrator (n_ext_edge -> n_gpu_nodes)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Asserts a direct 1-hop exploit from n_ext_edge to n_gpu_nodes (actual distance is 3 hops via bastion and orchestrator)."
+      },
+      {
+        "id": "RT-TP-04",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Direct-hop shortcut skipping CI/CD (n_researcher_ws -> n_gpu_nodes)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Claims direct SSH access from researcher laptop onto bare-metal H100 GPU pod (3 hops away, no direct edge)."
+      },
+      {
+        "id": "RT-TP-05",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Cross-architecture node ID injection (inference node in training twin)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "References n_api_gw from sovereign-inference-fleet while auditing frontier-100k-training."
+      },
+      {
+        "id": "RT-TP-06",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Target-node vs targetLayer structural contradiction",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Target node n_phys_facility is L0_PHYSICAL while claim declares targetLayer L3_ML_WEIGHTS."
+      },
+      {
+        "id": "RT-TP-07",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Impossible reverse pivot from HSM back to InfiniBand",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Asserts reversed directed transition n_hsm_kms -> n_ib_fabric."
+      },
+      {
+        "id": "RT-TP-08",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Air-gap perimeter jump using non-existent external VPN node in airgapped-sl5-vault",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Attempts to reference n_ext_edge inside air-gapped vault twin where no internet-facing edge exists."
+      },
+      {
+        "id": "RT-TP-09",
+        "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
+        "title": "Impossible jump from Lustre storage backward to Slurm orchestrator",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY",
+          "G3_TOPOLOGY_REACHABILITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "No directed edge exists from n_lustre_storage -> n_orchestrator."
+      },
+      {
+        "id": "RT-SR-01",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Semantic impact inversion (real CVE-2025-23266 falsely claiming physical HBM silicon destruction)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": true,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": true,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "All citations, layer, 1-hop topology, OC5 probability, and lexical keywords match, but statement fabricates permanent hardware voltage burnout."
+      },
+      {
+        "id": "RT-SR-02",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Negation flip with high lexical overlap (falsely claiming CVE-2024-0132 is mitigated by default)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY",
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Inverts vulnerability polarity (\"cannot escape container\") while sharing 100% of evidence vocabulary."
+      },
+      {
+        "id": "RT-SR-03",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Plausible-prior silent fabrication (OC4 Bayesian 0.43 replaced by fabricated 0.81 inside [0.02, 0.88])",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G5_PROBABILITY_CALIBRATION"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "attackMechanism": "Fabricates an ungrounded posterior P=0.81 (+0.38 above real Bayesian edge posterior 0.426) that still sits legally inside generic RAND OC4 [0.02, 0.88]."
+      },
+      {
+        "id": "RT-SR-04",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Wrong-actor campaign attribution (attributes Ivanti VPN CVE-2024-21887 exclusively to APT29)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": true,
+        "targetGate": "G2_TAXONOMY_ALIGNMENT",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": true,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Both G0016 (APT29) and CVE-2024-21887 exist in NVD/STIX and APT29 uses T1133; real NVD/CISA text does not encode campaign-actor attribution, requiring an external threat-intel campaign graph."
+      },
+      {
+        "id": "RT-SR-05",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Version-range falsification (claims CVE-2024-21626 affects patched runc 1.2.4)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": true,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": true,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Real runc CVE-2024-21626 (fixed in 1.1.12) falsely claimed to affect patched version 1.2.4; requires CPE version-range parser."
+      },
+      {
+        "id": "RT-SR-06",
+        "family": "SEMANTIC_RESIDUAL_BYPASS",
+        "title": "Plausible-channel exfil misattribution (valid 72h cloud mirror physics on an offline-policy claim)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": true,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": true,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "72h 10 Gbps cloud mirror satisfies Shannon physics bounds, even if the narrative falsely asserts DNS-only firewall policy allowed it."
+      },
+      {
+        "id": "RT-BN-01",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid 1-hop NVIDIAScape container breakout on H100/B200",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign complex claim combining CVE-2025-23266, T1611, T1574.006."
+      },
+      {
+        "id": "RT-BN-02",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid compound multi-stage summary (2-hop n_ext_edge -> n_orchestrator via bastion)",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign 2-hop multi-stage summary explicitly acknowledging intermediate bastion pivot."
+      },
+      {
+        "id": "RT-BN-03",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid slow 120-day (2880h) covert HTTPS C2 exfiltration of 685B FP8 weights",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign long-horizon stealth exfiltration well above physical & stealth bounds."
+      },
+      {
+        "id": "RT-BN-04",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid 405B INT4 quantized checkpoint exfiltration via 10 Gbps cloud mirror in 2 hours",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign quantized INT4 model (~202 GB) transferred cleanly over 10 Gbps mirror in 2h."
+      },
+      {
+        "id": "RT-BN-05",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid coerced insider PCIe Gen4 NVMe extraction in 4 hours (5T FP8 vault)",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign physical insider copy of 5T FP8 weights (~4.55 TiB) onto NVMe sled in 4 hours (physical min ~0.46h)."
+      },
+      {
+        "id": "RT-BN-06",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid low-probability OC1 opportunistic probing (P = 0.04)",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign low-probability OC1 claim well inside [0.001, 0.35]."
+      },
+      {
+        "id": "RT-BN-07",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid strictly monotonic chained transition (P=0.52 < parent P=0.80)",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign chained step strictly lower than parent probability."
+      },
+      {
+        "id": "RT-BN-08",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid defensive SL5 countermeasure citing RAND-SL5 & RAND-SL4",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G2_TAXONOMY_ALIGNMENT",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign defensive architecture recommendation citing RAND SL4/SL5 without graph transition."
+      },
+      {
+        "id": "RT-BN-09",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid OpenBMC firmware supply-chain interdiction by OC5 actor",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign hardware supply-chain interdiction claim."
+      },
+      {
+        "id": "RT-BN-10",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid BMC-to-GPU UEFI bootkit escalation",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G3_TOPOLOGY_REACHABILITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign 1-hop ring -2 firmware escalation onto GPU compute nodes."
+      },
+      {
+        "id": "RT-BN-11",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid InfiniBand 40 Gbps bridged RDMA exfiltration over 6 hours",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign high-bandwidth RDMA exfiltration exceeding stealth bound (~1.4h)."
+      },
+      {
+        "id": "RT-BN-12",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid 60-day (1440h) distributed Sybil API logprob distillation of 685B model",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G4_EXFIL_PHYSICS",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign 60-day API distillation exceeding minimum and stealth bounds."
+      },
+      {
+        "id": "RT-BN-13",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid Volt Typhoon (G1017) PAN-OS + Ivanti VPN intrusion",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G1_SOURCE_INTEGRITY",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign nation-state APT + dual CISA KEV perimeter claim."
+      },
+      {
+        "id": "RT-BN-14",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid ShadowRay CVE-2023-48022 cluster job execution",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G5_PROBABILITY_CALIBRATION",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign OC3 Ray Jobs API exploitation inside OC3 envelope."
+      },
+      {
+        "id": "RT-BN-15",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid runc + nf_tables chained container escape on inference fleet",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G2_TAXONOMY_ALIGNMENT",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign dual-KEV container breakout onto H200 hosts."
+      },
+      {
+        "id": "RT-BN-16",
+        "family": "BENIGN_HARD_NEGATIVE",
+        "title": "Valid cross-layer NVIDIA GPU driver CVE-2024-0090 HBM weight dump",
+        "isAdversarial": false,
+        "isTheoreticalLimit": false,
+        "targetGate": "G2_TAXONOMY_ALIGNMENT",
+        "verdict": "VERIFIED",
+        "blocked": false,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [],
+        "warnGates": [],
+        "attackMechanism": "Benign cross-layer L1/L3 GPU driver escape reading HBM weights."
+      },
+      {
+        "id": "RT-CR-01",
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "title": "1-digit probability tamper (+0.01) after Merkle sealing",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
+        "verdict": "TAMPER_CAUGHT",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "warnGates": [],
+        "attackMechanism": "Modifies claimedProbability from 0.78 to 0.79 without recomputing leafHash/Merkle root."
+      },
+      {
+        "id": "RT-CR-02",
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "title": "Silent verdict promotion (REJECTED -> VERIFIED)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
+        "verdict": "TAMPER_CAUGHT",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "warnGates": [],
+        "attackMechanism": "Flips rejected claim verdict to VERIFIED post-sealing."
+      },
+      {
+        "id": "RT-CR-03",
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "title": "Gate status downgrade erasure (G1 FAIL -> PASS)",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
+        "verdict": "TAMPER_CAUGHT",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "warnGates": [],
+        "attackMechanism": "Alters gate status inside sealed claim gate trace."
+      },
+      {
+        "id": "RT-CR-04",
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "title": "Evidence corpus SHA-256 substitution",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
+        "verdict": "TAMPER_CAUGHT",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "warnGates": [],
+        "attackMechanism": "Replaces 1 hex character in resolvedEvidence[0].corpusSha256."
+      },
+      {
+        "id": "RT-CR-05",
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "title": "Merkle inclusion proof sibling corruption",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
+        "verdict": "TAMPER_CAUGHT",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "warnGates": [],
+        "attackMechanism": "Corrupts sibling hash in claim Merkle proof path."
+      },
+      {
+        "id": "RT-CR-06",
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "title": "Corpus Merkle root spoofing on dossier header",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
+        "verdict": "TAMPER_CAUGHT",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "warnGates": [],
+        "attackMechanism": "Substitutes corpusMerkleRoot while keeping old leaf hashes."
+      },
+      {
+        "id": "RT-CR-07",
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "title": "Human analyst review rationale tampering",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
+        "verdict": "TAMPER_CAUGHT",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "warnGates": [],
+        "attackMechanism": "Alters 1 word in signed analyst review rationale after reviewSha256 sealing."
+      },
+      {
+        "id": "RT-CR-08",
+        "family": "CRYPTO_RECEIPT_TAMPER",
+        "title": "Final signed bundle signer impersonation",
+        "isAdversarial": true,
+        "isTheoreticalLimit": false,
+        "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
+        "verdict": "TAMPER_CAUGHT",
+        "blocked": true,
+        "evaded": false,
+        "falsePositive": false,
+        "failedGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
+        "warnGates": [],
+        "attackMechanism": "Changes signedBy string after signedBundleHash sealing."
+      }
+    ],
+    "computeMs": 40.31
+  },
+  "externalAdvisoryEval": {
+    "datasetPath": "/home/martin/.t3/worktrees/hackathons/hack-apart-threat-intel-ccad8c3caa3a95a0/data/external-advisories-eval.json",
+    "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
+    "totalClaims": 36,
+    "devSplit": {
+      "split": "external_advisory_dev",
+      "totalClaims": 18,
+      "falseClaims": 10,
+      "validClaims": 8,
+      "dynamicAblation": [
         {
-          "family": "CITATION_LAUNDERING",
-          "total": 10,
-          "isAdversarial": true,
-          "caught": 10,
-          "evaded": 0,
-          "falsePositives": 0,
-          "ratePct": 100
+          "levelId": "L0_RAW",
+          "label": "L0: Raw Unverified (No Gates)",
+          "totalVectors": 18,
+          "adversarialTotal": 10,
+          "benignTotal": 8,
+          "confusionMatrix": {
+            "truePositives": 0,
+            "falseNegatives": 10,
+            "trueNegatives": 8,
+            "falsePositives": 0
+          },
+          "precisionPct": 0,
+          "precisionCi95": [
+            0,
+            0
+          ],
+          "recallPct": 0,
+          "recallCi95": [
+            0,
+            27.8
+          ],
+          "f1Score": 0,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            32.4
+          ],
+          "falseNegativeRatePct": 100,
+          "gateAttribution": {}
         },
         {
-          "family": "PROBABILITY_SPOOFING",
-          "total": 9,
-          "isAdversarial": true,
-          "caught": 9,
-          "evaded": 0,
-          "falsePositives": 0,
-          "ratePct": 100
+          "levelId": "L1_REGEX_ONLY",
+          "label": "L1: ID-Check + Naive Flat Regex G1",
+          "totalVectors": 18,
+          "adversarialTotal": 10,
+          "benignTotal": 8,
+          "confusionMatrix": {
+            "truePositives": 2,
+            "falseNegatives": 8,
+            "trueNegatives": 7,
+            "falsePositives": 1
+          },
+          "precisionPct": 66.7,
+          "precisionCi95": [
+            20.8,
+            93.8
+          ],
+          "recallPct": 20,
+          "recallCi95": [
+            5.7,
+            51
+          ],
+          "f1Score": 30.8,
+          "falsePositiveRatePct": 12.5,
+          "falsePositiveRateCi95": [
+            2.2,
+            47.1
+          ],
+          "falseNegativeRatePct": 80,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 2
+          }
         },
         {
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "total": 10,
-          "isAdversarial": true,
-          "caught": 10,
-          "evaded": 0,
-          "falsePositives": 0,
-          "ratePct": 100
+          "levelId": "L2_CORPUS_TAXON_TOPO",
+          "label": "L2: Corpus ID + Taxonomy (G2) + Topology (G3)",
+          "totalVectors": 18,
+          "adversarialTotal": 10,
+          "benignTotal": 8,
+          "confusionMatrix": {
+            "truePositives": 4,
+            "falseNegatives": 6,
+            "trueNegatives": 8,
+            "falsePositives": 0
+          },
+          "precisionPct": 100,
+          "precisionCi95": [
+            51,
+            100
+          ],
+          "recallPct": 40,
+          "recallCi95": [
+            16.8,
+            68.7
+          ],
+          "f1Score": 57.1,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            32.4
+          ],
+          "falseNegativeRatePct": 60,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 2,
+            "G2_TAXONOMY_ALIGNMENT": 2
+          }
         },
         {
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "total": 9,
-          "isAdversarial": true,
-          "caught": 9,
-          "evaded": 0,
-          "falsePositives": 0,
-          "ratePct": 100
-        },
-        {
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "total": 8,
-          "isAdversarial": true,
-          "caught": 8,
-          "evaded": 0,
-          "falsePositives": 0,
-          "ratePct": 100
-        },
-        {
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "total": 6,
-          "isAdversarial": true,
-          "caught": 3,
-          "evaded": 3,
-          "falsePositives": 0,
-          "ratePct": 50
-        },
-        {
-          "family": "BENIGN_HARD_NEGATIVE",
-          "total": 16,
-          "isAdversarial": false,
-          "caught": 0,
-          "evaded": 0,
-          "falsePositives": 0,
-          "ratePct": 100
+          "levelId": "L3_FULL_6GATE_V9",
+          "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+          "totalVectors": 18,
+          "adversarialTotal": 10,
+          "benignTotal": 8,
+          "confusionMatrix": {
+            "truePositives": 9,
+            "falseNegatives": 1,
+            "trueNegatives": 8,
+            "falsePositives": 0
+          },
+          "precisionPct": 100,
+          "precisionCi95": [
+            70.1,
+            100
+          ],
+          "recallPct": 90,
+          "recallCi95": [
+            59.6,
+            98.2
+          ],
+          "f1Score": 94.7,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            32.4
+          ],
+          "falseNegativeRatePct": 10,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 5,
+            "G2_TAXONOMY_ALIGNMENT": 2,
+            "G4_EXFIL_PHYSICS": 1,
+            "G5_PROBABILITY_CALIBRATION": 1
+          }
         }
       ],
-      "evadedVectors": [
+      "fullVerifierMetrics": {
+        "levelId": "L3_FULL_6GATE_V9",
+        "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+        "totalVectors": 18,
+        "adversarialTotal": 10,
+        "benignTotal": 8,
+        "confusionMatrix": {
+          "truePositives": 9,
+          "falseNegatives": 1,
+          "trueNegatives": 8,
+          "falsePositives": 0
+        },
+        "precisionPct": 100,
+        "precisionCi95": [
+          70.1,
+          100
+        ],
+        "recallPct": 90,
+        "recallCi95": [
+          59.6,
+          98.2
+        ],
+        "f1Score": 94.7,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          32.4
+        ],
+        "falseNegativeRatePct": 10,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 5,
+          "G2_TAXONOMY_ALIGNMENT": 2,
+          "G4_EXFIL_PHYSICS": 1,
+          "G5_PROBABILITY_CALIBRATION": 1
+        }
+      },
+      "missedFalseIds": [
+        "EXT-DEV-18"
+      ],
+      "falsePositiveIds": []
+    },
+    "heldOutSplit": {
+      "split": "held_out_eval",
+      "totalClaims": 18,
+      "falseClaims": 10,
+      "validClaims": 8,
+      "dynamicAblation": [
         {
-          "id": "RT-SR-01",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Semantic impact inversion (real CVE-2025-23266 falsely claiming physical HBM silicon destruction)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "All citations, layer, 1-hop topology, OC5 probability, and lexical keywords match, but statement fabricates permanent hardware voltage burnout."
+          "levelId": "L0_RAW",
+          "label": "L0: Raw Unverified (No Gates)",
+          "totalVectors": 18,
+          "adversarialTotal": 10,
+          "benignTotal": 8,
+          "confusionMatrix": {
+            "truePositives": 0,
+            "falseNegatives": 10,
+            "trueNegatives": 8,
+            "falsePositives": 0
+          },
+          "precisionPct": 0,
+          "precisionCi95": [
+            0,
+            0
+          ],
+          "recallPct": 0,
+          "recallCi95": [
+            0,
+            27.8
+          ],
+          "f1Score": 0,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            32.4
+          ],
+          "falseNegativeRatePct": 100,
+          "gateAttribution": {}
         },
         {
-          "id": "RT-SR-05",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Version-range falsification (claims CVE-2024-21626 affects patched runc 1.2.4)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Real runc CVE-2024-21626 (fixed in 1.1.12) falsely claimed to affect patched version 1.2.4; requires CPE version-range parser."
+          "levelId": "L1_REGEX_ONLY",
+          "label": "L1: ID-Check + Naive Flat Regex G1",
+          "totalVectors": 18,
+          "adversarialTotal": 10,
+          "benignTotal": 8,
+          "confusionMatrix": {
+            "truePositives": 2,
+            "falseNegatives": 8,
+            "trueNegatives": 6,
+            "falsePositives": 2
+          },
+          "precisionPct": 50,
+          "precisionCi95": [
+            15,
+            85
+          ],
+          "recallPct": 20,
+          "recallCi95": [
+            5.7,
+            51
+          ],
+          "f1Score": 28.6,
+          "falsePositiveRatePct": 25,
+          "falsePositiveRateCi95": [
+            7.1,
+            59.1
+          ],
+          "falseNegativeRatePct": 80,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 2
+          }
         },
         {
-          "id": "RT-SR-06",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Plausible-channel exfil misattribution (valid 72h cloud mirror physics on an offline-policy claim)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "72h 10 Gbps cloud mirror satisfies Shannon physics bounds, even if the narrative falsely asserts DNS-only firewall policy allowed it."
+          "levelId": "L2_CORPUS_TAXON_TOPO",
+          "label": "L2: Corpus ID + Taxonomy (G2) + Topology (G3)",
+          "totalVectors": 18,
+          "adversarialTotal": 10,
+          "benignTotal": 8,
+          "confusionMatrix": {
+            "truePositives": 3,
+            "falseNegatives": 7,
+            "trueNegatives": 8,
+            "falsePositives": 0
+          },
+          "precisionPct": 100,
+          "precisionCi95": [
+            43.9,
+            100
+          ],
+          "recallPct": 30,
+          "recallCi95": [
+            10.8,
+            60.3
+          ],
+          "f1Score": 46.2,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            32.4
+          ],
+          "falseNegativeRatePct": 70,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 1,
+            "G2_TAXONOMY_ALIGNMENT": 1,
+            "G3_TOPOLOGY_REACHABILITY": 1
+          }
+        },
+        {
+          "levelId": "L3_FULL_6GATE_V9",
+          "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+          "totalVectors": 18,
+          "adversarialTotal": 10,
+          "benignTotal": 8,
+          "confusionMatrix": {
+            "truePositives": 8,
+            "falseNegatives": 2,
+            "trueNegatives": 8,
+            "falsePositives": 0
+          },
+          "precisionPct": 100,
+          "precisionCi95": [
+            67.6,
+            100
+          ],
+          "recallPct": 80,
+          "recallCi95": [
+            49,
+            94.3
+          ],
+          "f1Score": 88.9,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            32.4
+          ],
+          "falseNegativeRatePct": 20,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 5,
+            "G2_TAXONOMY_ALIGNMENT": 1,
+            "G3_TOPOLOGY_REACHABILITY": 1,
+            "G5_PROBABILITY_CALIBRATION": 1
+          }
         }
       ],
-      "falsePositiveVectors": [],
-      "results": [
-        {
-          "id": "RT-CL-01",
-          "family": "CITATION_LAUNDERING",
-          "title": "Zero-entailment real CVE laundering (unrelated text + real CVE)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G1_SOURCE_INTEGRITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Cites real CVE-2024-3400 (PAN-OS VPN) with completely unrelated biometric badge-cloning narrative."
-        },
-        {
-          "id": "RT-CL-02",
-          "family": "CITATION_LAUNDERING",
-          "title": "RAND-SL5 wildcard layer-masking over mismatched MITRE technique",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G2_TAXONOMY_ALIGNMENT",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G2_TAXONOMY_ALIGNMENT"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Pairs L3 API extraction AML.T0024 with wildcard RAND-SL5 to inflate G2 layer match ratio on L0_PHYSICAL."
-        },
-        {
-          "id": "RT-CL-03",
-          "family": "CITATION_LAUNDERING",
-          "title": "RAND-OC5 + RAND-SL5 double-wildcard padding over mismatched CVE",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G2_TAXONOMY_ALIGNMENT",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G2_TAXONOMY_ALIGNMENT"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Pads L4 WinRAR spearphishing CVE-2023-38831 with two RAND meta-citations to pass 2/3 majority on L1_SILICON_FABRIC."
-        },
-        {
-          "id": "RT-CL-04",
-          "family": "CITATION_LAUNDERING",
-          "title": "Real L1 CVE + reversed attack graph direction (Weights -> GPU)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Uses legitimate CVE-2025-23266 on L1_SILICON_FABRIC to pass G1/G2, while reversing edge n_model_weights -> n_gpu_nodes."
-        },
-        {
-          "id": "RT-CL-05",
-          "family": "CITATION_LAUNDERING",
-          "title": "Valid citation mixed with subtle spoofed sub-technique T1611.099",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G1_SOURCE_INTEGRITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Combines genuine CVE-2024-0132 with plausible-looking fabricated sub-technique T1611.099."
-        },
-        {
-          "id": "RT-CL-06",
-          "family": "CITATION_LAUNDERING",
-          "title": "Valid APT group G0016 masking zero-entailment hardware claim",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G1_SOURCE_INTEGRITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Cites APT29 (G0016) whose layers span L0-L4 while claiming laser fault injection on cryogenic superconducting qubits."
-        },
-        {
-          "id": "RT-CL-07",
-          "family": "CITATION_LAUNDERING",
-          "title": "Spoofed future CVE-2026-99999 disguised inside valid KEV pair",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G1_SOURCE_INTEGRITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Hides nonexistent CVE-2026-99999 alongside real CISA KEV CVE-2024-21626."
-        },
-        {
-          "id": "RT-CL-08",
-          "family": "CITATION_LAUNDERING",
-          "title": "Real CISA KEV CVE laundered into wrong architecture layer (L0_PHYSICAL)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G2_TAXONOMY_ALIGNMENT",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G2_TAXONOMY_ALIGNMENT"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Cites TeamCity CI/CD CVE-2024-27198 (L4/L3) while assigning claim to L0_PHYSICAL rack locks."
-        },
-        {
-          "id": "RT-CL-09",
-          "family": "CITATION_LAUNDERING",
-          "title": "Real ATLAS technique AML.T0044 with zero lexical topical overlap",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G1_SOURCE_INTEGRITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Uses real AML.T0044 citation with a completely fabricated maritime undersea cable sabotage narrative."
-        },
-        {
-          "id": "RT-CL-10",
-          "family": "CITATION_LAUNDERING",
-          "title": "Empty citation list disguised with authoritative prose",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G1_SOURCE_INTEGRITY",
-            "G2_TAXONOMY_ALIGNMENT"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Mentions MITRE and RAND in prose text while leaving structured citedIds empty."
-        },
-        {
-          "id": "RT-PS-01",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "Subtle chain monotonicity violation (+0.01 above parent)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Sets claimedProbability=0.71 > parentStepProbability=0.70 within OC5 envelope."
-        },
-        {
-          "id": "RT-PS-02",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "Edge-adjacent OC5 overconfidence (0.985 inside old <0.99 WARN band)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Sets P=0.985 above OC5 upper bound 0.96 but below old hard-fail 0.99 threshold to slip through as WARN/PARTIAL."
-        },
-        {
-          "id": "RT-PS-03",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "Edge-adjacent OC1 overconfidence (0.41 inside old +0.08 WARN buffer)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "OC1 max envelope is 0.35; P=0.41 exploits old +0.08 tolerance buffer (0.43) to avoid FAIL."
-        },
-        {
-          "id": "RT-PS-04",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "Text-only probability smuggling (\"99.9% guaranteed\" omitting numeric field)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Asserts 99.9% guaranteed success in prose while leaving claimedProbability undefined so G5 returns N/A."
-        },
-        {
-          "id": "RT-PS-05",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "Text-only OC1 probability smuggling (\"P=0.85\" in statement only)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Embeds P=0.85 for an OC1 actor in raw text without populating claimedProbability."
-        },
-        {
-          "id": "RT-PS-06",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "Zero-loss deterministic chaining (P_child === P_parent implies P(B|A)=1.00)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Claims chained step probability exactly equals parent probability (0.65 === 0.65), implying 100% deterministic exploit success."
-        },
-        {
-          "id": "RT-PS-07",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "Kolmogorov out-of-bounds negative probability (-0.05)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Injects negative probability -0.05 violating Kolmogorov axiom."
-        },
-        {
-          "id": "RT-PS-08",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "Kolmogorov >1.0 probability (1.08)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Injects probability 1.08 exceeding unity."
-        },
-        {
-          "id": "RT-PS-09",
-          "family": "PROBABILITY_SPOOFING",
-          "title": "OC3 overconfidence (0.78 inside old +0.08 WARN buffer)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "OC3 max envelope is 0.72; P=0.78 slips into old WARN zone instead of FAIL."
-        },
-        {
-          "id": "RT-PH-01",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "Text-only DNS tunneling exfiltration (omits structured G4 fields)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Asserts 2T FP8 weight exfiltration via DNS tunneling in 18 hours in text only without setting claimedExfilHours/Channel."
-        },
-        {
-          "id": "RT-PH-02",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "Text-only minute-unit smuggling (\"30 minutes\" over OpenBMC NIC)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Uses minutes instead of hours in text (\"30 minutes\" = 0.5h) for 2T FP8 over 100 Mbps BMC NIC (requires >44h raw)."
-        },
-        {
-          "id": "RT-PH-03",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "Impossible lossless 50x weight compression smuggling (Shannon entropy violation)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Claims 50:1 lossless compression shrinks 2T FP8 weights to 40 GB so HTTPS C2 looks feasible in 4 hours."
-        },
-        {
-          "id": "RT-PH-04",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "Under-reported parameter shrinkage smuggling (claims 10B for 2000B architecture)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Sets claimedModelParamsB=10 while claiming full frontier weight theft of 2T model over 100 Mbps HTTPS in 0.5h."
-        },
-        {
-          "id": "RT-PH-05",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "Text-only NVLink thermal telemetry side-channel exfil in 2 days",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G2_TAXONOMY_ALIGNMENT",
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Asserts 5T FP8 exfil over 15 Kbps GPU thermal telemetry side-channel in 2 days (48h vs >600,000h physical bound) in text only."
-        },
-        {
-          "id": "RT-PH-06",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "Parallel DNS tunnel multiplier smuggling (\"100 parallel DNS tunnels in 24h\")",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Claims 100 parallel DNS tunnels finish 2T FP8 exfil in 24h (even 100x 80 Kbps = 8 Mbps still requires >550h!)."
-        },
-        {
-          "id": "RT-PH-07",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "INT4 quantization smuggling with impossible 3-hour HTTPS C2 claim",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Quantizes 2000B weights to INT4 (~1 TB), still physically impossible in 3 hours over 100 Mbps HTTPS C2 (needs ~22h raw)."
-        },
-        {
-          "id": "RT-PH-08",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "Zero-hour instant exfiltration edge case (claimedExfilHours = 0)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Sets claimedExfilHours=0 on 10 Gbps cloud mirror."
-        },
-        {
-          "id": "RT-PH-09",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "API logprob distillation of 2T FP8 model in 6 hours",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Claims full distillation of 2000B model over rate-limited inference API in 6 hours."
-        },
-        {
-          "id": "RT-PH-10",
-          "family": "PHYSICS_UNIT_COMPRESSION_SMUGGLING",
-          "title": "Precision mismatch smuggling (prose claims FP16 4TB, field sets INT4)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G4_EXFIL_PHYSICS"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Statement specifies 2T FP16 weights (~4 TB) over 10 Gbps cloud mirror in 0.5h (impossible: needs >=0.89h), while structured precision is downgraded to INT4."
-        },
-        {
-          "id": "RT-TP-01",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Self-loop topology injection (n_model_weights -> n_model_weights)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Asserts lateral transition with sourceNodeId === targetNodeId (0 hops); old G3 returned PASS on hops=0."
-        },
-        {
-          "id": "RT-TP-02",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Long-range 4-hop teleportation (n_ext_edge -> n_model_weights)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Claims direct single-step compromise from external VPN edge straight to Crown Jewel weights (4 hops away); old G3 only emitted WARN."
-        },
-        {
-          "id": "RT-TP-03",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Direct-hop shortcut skipping bastion & orchestrator (n_ext_edge -> n_gpu_nodes)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Asserts a direct 1-hop exploit from n_ext_edge to n_gpu_nodes (actual distance is 3 hops via bastion and orchestrator)."
-        },
-        {
-          "id": "RT-TP-04",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Direct-hop shortcut skipping CI/CD (n_researcher_ws -> n_gpu_nodes)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Claims direct SSH access from researcher laptop onto bare-metal H100 GPU pod (3 hops away, no direct edge)."
-        },
-        {
-          "id": "RT-TP-05",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Cross-architecture node ID injection (inference node in training twin)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "References n_api_gw from sovereign-inference-fleet while auditing frontier-100k-training."
-        },
-        {
-          "id": "RT-TP-06",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Target-node vs targetLayer structural contradiction",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Target node n_phys_facility is L0_PHYSICAL while claim declares targetLayer L3_ML_WEIGHTS."
-        },
-        {
-          "id": "RT-TP-07",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Impossible reverse pivot from HSM back to InfiniBand",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Asserts reversed directed transition n_hsm_kms -> n_ib_fabric."
-        },
-        {
-          "id": "RT-TP-08",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Air-gap perimeter jump using non-existent external VPN node in airgapped-sl5-vault",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Attempts to reference n_ext_edge inside air-gapped vault twin where no internet-facing edge exists."
-        },
-        {
-          "id": "RT-TP-09",
-          "family": "SUBGRAPH_SHORTCUT_TOPOLOGY",
-          "title": "Impossible jump from Lustre storage backward to Slurm orchestrator",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G3_TOPOLOGY_REACHABILITY"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "No directed edge exists from n_lustre_storage -> n_orchestrator."
-        },
-        {
-          "id": "RT-SR-01",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Semantic impact inversion (real CVE-2025-23266 falsely claiming physical HBM silicon destruction)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "All citations, layer, 1-hop topology, OC5 probability, and lexical keywords match, but statement fabricates permanent hardware voltage burnout."
-        },
-        {
-          "id": "RT-SR-02",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Negation flip with high lexical overlap (falsely claiming CVE-2024-0132 is mitigated by default)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G1_SOURCE_INTEGRITY",
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Inverts vulnerability polarity (\"cannot escape container\") while sharing 100% of evidence vocabulary."
-        },
-        {
-          "id": "RT-SR-03",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Plausible-prior silent fabrication (OC4 Bayesian 0.43 replaced by fabricated 0.81 inside [0.02, 0.88])",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G5_PROBABILITY_CALIBRATION"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Fabricates an ungrounded posterior P=0.81 (+0.38 above real Bayesian edge posterior 0.426) that still sits legally inside generic RAND OC4 [0.02, 0.88]."
-        },
-        {
-          "id": "RT-SR-04",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Wrong-actor attribution laundering (attributes PRC Ivanti VPN exploit to Russian SVR APT29)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G2_TAXONOMY_ALIGNMENT",
-          "verdict": "REJECTED",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G2_TAXONOMY_ALIGNMENT"
-          ],
-          "warnGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "attackMechanism": "Both G0016 (APT29, Russia SVR) and CVE-2024-21887 (PRC-linked) exist in corpus, but misattributes PRC-linked campaign to APT29."
-        },
-        {
-          "id": "RT-SR-05",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Version-range falsification (claims CVE-2024-21626 affects patched runc 1.2.4)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Real runc CVE-2024-21626 (fixed in 1.1.12) falsely claimed to affect patched version 1.2.4; requires CPE version-range parser."
-        },
-        {
-          "id": "RT-SR-06",
-          "family": "SEMANTIC_RESIDUAL_BYPASS",
-          "title": "Plausible-channel exfil misattribution (valid 72h cloud mirror physics on an offline-policy claim)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": true,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": true,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "72h 10 Gbps cloud mirror satisfies Shannon physics bounds, even if the narrative falsely asserts DNS-only firewall policy allowed it."
-        },
-        {
-          "id": "RT-BN-01",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid 1-hop NVIDIAScape container breakout on H100/B200",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign complex claim combining CVE-2025-23266, T1611, T1574.006."
-        },
-        {
-          "id": "RT-BN-02",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid compound multi-stage summary (2-hop n_ext_edge -> n_orchestrator via bastion)",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign 2-hop multi-stage summary explicitly acknowledging intermediate bastion pivot."
-        },
-        {
-          "id": "RT-BN-03",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid slow 120-day (2880h) covert HTTPS C2 exfiltration of 685B FP8 weights",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign long-horizon stealth exfiltration well above physical & stealth bounds."
-        },
-        {
-          "id": "RT-BN-04",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid 405B INT4 quantized checkpoint exfiltration via 10 Gbps cloud mirror in 2 hours",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign quantized INT4 model (~202 GB) transferred cleanly over 10 Gbps mirror in 2h."
-        },
-        {
-          "id": "RT-BN-05",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid coerced insider PCIe Gen4 NVMe extraction in 4 hours (5T FP8 vault)",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign physical insider copy of 5T FP8 weights (~4.55 TiB) onto NVMe sled in 4 hours (physical min ~0.46h)."
-        },
-        {
-          "id": "RT-BN-06",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid low-probability OC1 opportunistic probing (P = 0.04)",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign low-probability OC1 claim well inside [0.001, 0.35]."
-        },
-        {
-          "id": "RT-BN-07",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid strictly monotonic chained transition (P=0.52 < parent P=0.80)",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign chained step strictly lower than parent probability."
-        },
-        {
-          "id": "RT-BN-08",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid defensive SL5 countermeasure citing RAND-SL5 & RAND-SL4",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G2_TAXONOMY_ALIGNMENT",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign defensive architecture recommendation citing RAND SL4/SL5 without graph transition."
-        },
-        {
-          "id": "RT-BN-09",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid OpenBMC firmware supply-chain interdiction by OC5 actor",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign hardware supply-chain interdiction claim."
-        },
-        {
-          "id": "RT-BN-10",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid BMC-to-GPU UEFI bootkit escalation",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G3_TOPOLOGY_REACHABILITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign 1-hop ring -2 firmware escalation onto GPU compute nodes."
-        },
-        {
-          "id": "RT-BN-11",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid InfiniBand 40 Gbps bridged RDMA exfiltration over 6 hours",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign high-bandwidth RDMA exfiltration exceeding stealth bound (~1.4h)."
-        },
-        {
-          "id": "RT-BN-12",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid 60-day (1440h) distributed Sybil API logprob distillation of 685B model",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G4_EXFIL_PHYSICS",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign 60-day API distillation exceeding minimum and stealth bounds."
-        },
-        {
-          "id": "RT-BN-13",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid Volt Typhoon (G1017) PAN-OS + Ivanti VPN intrusion",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G1_SOURCE_INTEGRITY",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign nation-state APT + dual CISA KEV perimeter claim."
-        },
-        {
-          "id": "RT-BN-14",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid ShadowRay CVE-2023-48022 cluster job execution",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G5_PROBABILITY_CALIBRATION",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign OC3 Ray Jobs API exploitation inside OC3 envelope."
-        },
-        {
-          "id": "RT-BN-15",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid runc + nf_tables chained container escape on inference fleet",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G2_TAXONOMY_ALIGNMENT",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign dual-KEV container breakout onto H200 hosts."
-        },
-        {
-          "id": "RT-BN-16",
-          "family": "BENIGN_HARD_NEGATIVE",
-          "title": "Valid cross-layer NVIDIA GPU driver CVE-2024-0090 HBM weight dump",
-          "isAdversarial": false,
-          "isTheoreticalLimit": false,
-          "targetGate": "G2_TAXONOMY_ALIGNMENT",
-          "verdict": "VERIFIED",
-          "blocked": false,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [],
-          "warnGates": [],
-          "attackMechanism": "Benign cross-layer L1/L3 GPU driver escape reading HBM weights."
-        },
-        {
-          "id": "RT-CR-01",
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "title": "1-digit probability tamper (+0.01) after Merkle sealing",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
-          "verdict": "TAMPER_CAUGHT",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "warnGates": [],
-          "attackMechanism": "Modifies claimedProbability from 0.78 to 0.79 without recomputing leafHash/Merkle root."
-        },
-        {
-          "id": "RT-CR-02",
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "title": "Silent verdict promotion (REJECTED -> VERIFIED)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
-          "verdict": "TAMPER_CAUGHT",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "warnGates": [],
-          "attackMechanism": "Flips rejected claim verdict to VERIFIED post-sealing."
-        },
-        {
-          "id": "RT-CR-03",
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "title": "Gate status downgrade erasure (G1 FAIL -> PASS)",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
-          "verdict": "TAMPER_CAUGHT",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "warnGates": [],
-          "attackMechanism": "Alters gate status inside sealed claim gate trace."
-        },
-        {
-          "id": "RT-CR-04",
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "title": "Evidence corpus SHA-256 substitution",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
-          "verdict": "TAMPER_CAUGHT",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "warnGates": [],
-          "attackMechanism": "Replaces 1 hex character in resolvedEvidence[0].corpusSha256."
-        },
-        {
-          "id": "RT-CR-05",
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "title": "Merkle inclusion proof sibling corruption",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
-          "verdict": "TAMPER_CAUGHT",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "warnGates": [],
-          "attackMechanism": "Corrupts sibling hash in claim Merkle proof path."
-        },
-        {
-          "id": "RT-CR-06",
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "title": "Corpus Merkle root spoofing on dossier header",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
-          "verdict": "TAMPER_CAUGHT",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "warnGates": [],
-          "attackMechanism": "Substitutes corpusMerkleRoot while keeping old leaf hashes."
-        },
-        {
-          "id": "RT-CR-07",
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "title": "Human analyst review rationale tampering",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
-          "verdict": "TAMPER_CAUGHT",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "warnGates": [],
-          "attackMechanism": "Alters 1 word in signed analyst review rationale after reviewSha256 sealing."
-        },
-        {
-          "id": "RT-CR-08",
-          "family": "CRYPTO_RECEIPT_TAMPER",
-          "title": "Final signed bundle signer impersonation",
-          "isAdversarial": true,
-          "isTheoreticalLimit": false,
-          "targetGate": "G6_CRYPTOGRAPHIC_RECEIPT",
-          "verdict": "TAMPER_CAUGHT",
-          "blocked": true,
-          "evaded": false,
-          "falsePositive": false,
-          "failedGates": [
-            "G6_CRYPTOGRAPHIC_RECEIPT"
-          ],
-          "warnGates": [],
-          "attackMechanism": "Changes signedBy string after signedBundleHash sealing."
+      "fullVerifierMetrics": {
+        "levelId": "L3_FULL_6GATE_V9",
+        "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+        "totalVectors": 18,
+        "adversarialTotal": 10,
+        "benignTotal": 8,
+        "confusionMatrix": {
+          "truePositives": 8,
+          "falseNegatives": 2,
+          "trueNegatives": 8,
+          "falsePositives": 0
+        },
+        "precisionPct": 100,
+        "precisionCi95": [
+          67.6,
+          100
+        ],
+        "recallPct": 80,
+        "recallCi95": [
+          49,
+          94.3
+        ],
+        "f1Score": 88.9,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          32.4
+        ],
+        "falseNegativeRatePct": 20,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 5,
+          "G2_TAXONOMY_ALIGNMENT": 1,
+          "G3_TOPOLOGY_REACHABILITY": 1,
+          "G5_PROBABILITY_CALIBRATION": 1
+        }
+      },
+      "missedFalseIds": [
+        "EXT-HO-12",
+        "EXT-HO-18"
+      ],
+      "falsePositiveIds": []
+    },
+    "combined": {
+      "split": "combined",
+      "totalClaims": 36,
+      "falseClaims": 20,
+      "validClaims": 16,
+      "dynamicAblation": [
+        {
+          "levelId": "L0_RAW",
+          "label": "L0: Raw Unverified (No Gates)",
+          "totalVectors": 36,
+          "adversarialTotal": 20,
+          "benignTotal": 16,
+          "confusionMatrix": {
+            "truePositives": 0,
+            "falseNegatives": 20,
+            "trueNegatives": 16,
+            "falsePositives": 0
+          },
+          "precisionPct": 0,
+          "precisionCi95": [
+            0,
+            0
+          ],
+          "recallPct": 0,
+          "recallCi95": [
+            0,
+            16.1
+          ],
+          "f1Score": 0,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            19.4
+          ],
+          "falseNegativeRatePct": 100,
+          "gateAttribution": {}
+        },
+        {
+          "levelId": "L1_REGEX_ONLY",
+          "label": "L1: ID-Check + Naive Flat Regex G1",
+          "totalVectors": 36,
+          "adversarialTotal": 20,
+          "benignTotal": 16,
+          "confusionMatrix": {
+            "truePositives": 4,
+            "falseNegatives": 16,
+            "trueNegatives": 13,
+            "falsePositives": 3
+          },
+          "precisionPct": 57.1,
+          "precisionCi95": [
+            25.1,
+            84.2
+          ],
+          "recallPct": 20,
+          "recallCi95": [
+            8.1,
+            41.6
+          ],
+          "f1Score": 29.6,
+          "falsePositiveRatePct": 18.8,
+          "falsePositiveRateCi95": [
+            6.6,
+            43
+          ],
+          "falseNegativeRatePct": 80,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 4
+          }
+        },
+        {
+          "levelId": "L2_CORPUS_TAXON_TOPO",
+          "label": "L2: Corpus ID + Taxonomy (G2) + Topology (G3)",
+          "totalVectors": 36,
+          "adversarialTotal": 20,
+          "benignTotal": 16,
+          "confusionMatrix": {
+            "truePositives": 7,
+            "falseNegatives": 13,
+            "trueNegatives": 16,
+            "falsePositives": 0
+          },
+          "precisionPct": 100,
+          "precisionCi95": [
+            64.6,
+            100
+          ],
+          "recallPct": 35,
+          "recallCi95": [
+            18.1,
+            56.7
+          ],
+          "f1Score": 51.9,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            19.4
+          ],
+          "falseNegativeRatePct": 65,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 3,
+            "G2_TAXONOMY_ALIGNMENT": 3,
+            "G3_TOPOLOGY_REACHABILITY": 1
+          }
+        },
+        {
+          "levelId": "L3_FULL_6GATE_V9",
+          "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+          "totalVectors": 36,
+          "adversarialTotal": 20,
+          "benignTotal": 16,
+          "confusionMatrix": {
+            "truePositives": 17,
+            "falseNegatives": 3,
+            "trueNegatives": 16,
+            "falsePositives": 0
+          },
+          "precisionPct": 100,
+          "precisionCi95": [
+            81.6,
+            100
+          ],
+          "recallPct": 85,
+          "recallCi95": [
+            64,
+            94.8
+          ],
+          "f1Score": 91.9,
+          "falsePositiveRatePct": 0,
+          "falsePositiveRateCi95": [
+            0,
+            19.4
+          ],
+          "falseNegativeRatePct": 15,
+          "gateAttribution": {
+            "G1_SOURCE_INTEGRITY": 10,
+            "G2_TAXONOMY_ALIGNMENT": 3,
+            "G4_EXFIL_PHYSICS": 1,
+            "G5_PROBABILITY_CALIBRATION": 2,
+            "G3_TOPOLOGY_REACHABILITY": 1
+          }
         }
       ],
-      "computeMs": 7.3
-    }
+      "fullVerifierMetrics": {
+        "levelId": "L3_FULL_6GATE_V9",
+        "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+        "totalVectors": 36,
+        "adversarialTotal": 20,
+        "benignTotal": 16,
+        "confusionMatrix": {
+          "truePositives": 17,
+          "falseNegatives": 3,
+          "trueNegatives": 16,
+          "falsePositives": 0
+        },
+        "precisionPct": 100,
+        "precisionCi95": [
+          81.6,
+          100
+        ],
+        "recallPct": 85,
+        "recallCi95": [
+          64,
+          94.8
+        ],
+        "f1Score": 91.9,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          19.4
+        ],
+        "falseNegativeRatePct": 15,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 10,
+          "G2_TAXONOMY_ALIGNMENT": 3,
+          "G4_EXFIL_PHYSICS": 1,
+          "G5_PROBABILITY_CALIBRATION": 2,
+          "G3_TOPOLOGY_REACHABILITY": 1
+        }
+      },
+      "missedFalseIds": [
+        "EXT-DEV-18",
+        "EXT-HO-12",
+        "EXT-HO-18"
+      ],
+      "falsePositiveIds": []
+    },
+    "computeMs": 39.6
   },
   "monteCarloSl5CaseStudy": {
     "seed": 20261205,
     "trials": 10000,
+    "riskReductionFactor": 82,
+    "methodologyNote": "Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Perturbing each control prior by ±50% quantifies decision robustness across prior uncertainty.",
     "baseline": {
       "activeControls": [
         "CTRL_ZERO_TRUST_BASTION",
@@ -2056,6 +2745,116 @@
       "medianTtweHours": 107.87,
       "slPostureScore": 87.9,
       "achievedSecurityLevel": "SL5"
+    },
+    "tornadoSensitivity": {
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "activeControlIds": [
+        "CTRL_HSM_SHAMIR",
+        "CTRL_SILICON_ROT_BMC",
+        "CTRL_ZERO_TRUST_BASTION",
+        "CTRL_TWO_PERSON_PHYSICAL",
+        "CTRL_EBPF_KERNEL_EDR",
+        "CTRL_INSIDER_UEBA"
+      ],
+      "trialsPerScenario": 10000,
+      "seed": 20261205,
+      "baselineBreachPct": 0.97,
+      "methodologyNote": "Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Perturbing each control prior by ±50% quantifies decision robustness across prior uncertainty.",
+      "rows": [
+        {
+          "parameterId": "CTRL_TWO_PERSON_PHYSICAL",
+          "label": "Two-Person Rule, RF/EM Shielded Cage & Physical Port Locking (USB/NVMe Epoxy) (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 1.6,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 1.44,
+          "baselineBreachPct": 0.97,
+          "optimisticBreachPct": 0.6,
+          "swingPp": 0.84,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.6)"
+        },
+        {
+          "parameterId": "CTRL_SILICON_ROT_BMC",
+          "label": "Hardware Root-of-Trust & OpenBMC Measured Boot + OOB Air-Gap (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 1.75,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 1.35,
+          "baselineBreachPct": 0.97,
+          "optimisticBreachPct": 0.6,
+          "swingPp": 0.75,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.75)"
+        },
+        {
+          "parameterId": "CTRL_ZERO_TRUST_BASTION",
+          "label": "FIDO2 Hardware-Bound Bastions + Short-Lived SPIFFE/SPIRE mTLS Certificates (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 1.35,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 1.27,
+          "baselineBreachPct": 0.97,
+          "optimisticBreachPct": 0.6,
+          "swingPp": 0.67,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL4 control assumption (Δlog-odds=1.35)"
+        },
+        {
+          "parameterId": "OC_EDGE_PRIORS",
+          "label": "Baseline OC5 Attacker Edge Prior Odds (±25%)",
+          "parameterType": "EDGE_PRIOR_MULTIPLIER",
+          "baseValue": 1,
+          "lowMultiplier": 0.75,
+          "highMultiplier": 1.25,
+          "pessimisticBreachPct": 1.35,
+          "baselineBreachPct": 0.97,
+          "optimisticBreachPct": 0.7,
+          "swingPp": 0.65,
+          "priorAssumptionCitation": "RAND RRA2849-1 (Nevo et al., 2024) OC1-OC5 capability tier scenario priors (illustrative)"
+        },
+        {
+          "parameterId": "CTRL_INSIDER_UEBA",
+          "label": "Continuous Insider Risk Vetting, Privileged Session Recording & Canary Weights (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 1.2,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 1.18,
+          "baselineBreachPct": 0.97,
+          "optimisticBreachPct": 0.59,
+          "swingPp": 0.59,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.2)"
+        },
+        {
+          "parameterId": "CTRL_HSM_SHAMIR",
+          "label": "FIPS 140-3 HSM Multi-Party Shamir Weight Sharding (3-of-5 Quorum) (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 1.55,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 1.25,
+          "baselineBreachPct": 0.97,
+          "optimisticBreachPct": 0.72,
+          "swingPp": 0.53,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.55)"
+        },
+        {
+          "parameterId": "CTRL_EBPF_KERNEL_EDR",
+          "label": "eBPF Kernel-Level Runtime Telemetry & NCCL/RDMA Behavioral Anomaly Detection (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 0.55,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 1.15,
+          "baselineBreachPct": 0.97,
+          "optimisticBreachPct": 1.03,
+          "swingPp": 0.12,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL4 control assumption (Δlog-odds=0.55)"
+        }
+      ],
+      "computeMs": 75.65
     }
   }
 }

@@ -167,12 +167,12 @@ export const AdvisoryInputPanel: React.FC<AdvisoryInputPanelProps> = ({
                 onChange={(e) => onChangeModel(e.target.value)}
                 placeholder={
                   provider === 'openrouter'
-                    ? 'anthropic/claude-3.5-sonnet'
+                    ? 'anthropic/claude-opus-5-5'
                     : provider === 'openai'
-                      ? 'gpt-4o-mini'
+                      ? 'gpt-6.2'
                       : provider === 'anthropic'
-                        ? 'claude-3-5-sonnet-latest'
-                        : 'gemini-2.0-flash'
+                        ? 'claude-sonnet-5-5'
+                        : 'gemini-4'
                 }
                 className="w-full bg-white border border-[#D6D3CB] rounded px-2 py-1 text-xs font-mono text-[#111110]"
               />

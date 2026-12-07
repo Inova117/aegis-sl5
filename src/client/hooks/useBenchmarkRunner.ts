@@ -5,10 +5,10 @@ import { api, type BenchmarkApiResponse, type RedTeamApiResponse } from '../api'
 export type LiveBenchProvider = 'openrouter' | 'openai' | 'anthropic' | 'gemini';
 
 const DEFAULT_MODELS: Record<LiveBenchProvider, string> = {
-  openrouter: 'anthropic/claude-3.5-sonnet',
-  openai: 'gpt-4o-mini',
-  anthropic: 'claude-3-5-sonnet-latest',
-  gemini: 'gemini-2.0-flash',
+  openrouter: 'anthropic/claude-opus-5-5',
+  openai: 'gpt-6.2',
+  anthropic: 'claude-sonnet-5-5',
+  gemini: 'gemini-4',
 };
 
 export function useBenchmarkRunner() {

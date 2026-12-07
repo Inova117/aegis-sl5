@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { BenchmarkReport, RedTeamFuzzerReport } from '../src/shared/types.js';
+import type { TornadoSensitivityReport } from '../src/engine/sensitivity.js';
+import type {
+  BenchmarkReport,
+  ExternalAdvisoryEvalReport,
+  RedTeamFuzzerReport,
+} from '../src/shared/types.js';
 
 interface PaperResultsArtifact {
   schemaVersion: string;
@@ -9,18 +14,14 @@ interface PaperResultsArtifact {
     generatedAt: string;
     corpusMerkleRoot: string;
     newestCisaKev: string;
+    totalRecords: number;
     counts: Record<string, number>;
   };
   ablation: BenchmarkReport;
-  redteam: {
-    baselineV5: {
-      detectionRatePct: number;
-      evasionRatePct: number;
-      falsePositiveRatePct: number;
-      f1Score: number;
-      byFamily: Array<{ family: string; total: number; ratePct: number }>;
-    };
-    hardenedV7: RedTeamFuzzerReport;
+  redteam: RedTeamFuzzerReport;
+  externalAdvisoryEval: ExternalAdvisoryEvalReport;
+  monteCarloSl5CaseStudy: {
+    tornadoSensitivity: TornadoSensitivityReport;
   };
 }
 
@@ -204,11 +205,11 @@ function buildFig1AblationSvg(ablation: BenchmarkReport): string {
       }),
     },
     {
-      label: '1−Brier Skill',
+      label: 'Detect F1',
       get: (p: BenchmarkReport['pipelines'][number]) => ({
-        v: Number(((1 - p.brierScore) * 100).toFixed(1)),
-        lo: Number(((1 - p.brierScoreCi95.ciHigh) * 100).toFixed(1)),
-        hi: Number(((1 - p.brierScoreCi95.ciLow) * 100).toFixed(1)),
+        v: p.f1Score,
+        lo: p.hallucinationRejectionCi95.ciLow,
+        hi: p.hallucinationRejectionCi95.ciHigh,
       }),
     },
   ];
@@ -256,68 +257,98 @@ function buildFig1AblationSvg(ablation: BenchmarkReport): string {
   </svg>`;
 }
 
-function buildFig2ForestSvg(ablation: BenchmarkReport): string {
-  const pipes = ablation.pipelines.slice(0, 3);
-  const maxScale = Math.max(0.38, ...pipes.map((p) => p.brierScoreCi95.ciHigh + 0.03));
-  const ticks = [0, 0.1, 0.2, 0.3, 0.38]
+function buildFig2HeldOutDynamicSvg(ext: ExternalAdvisoryEvalReport): string {
+  const rowsData = ext.heldOutSplit.dynamicAblation;
+  const ticks = [0, 25, 50, 75, 100]
     .map((t) => {
-      const x = 165 + (t / maxScale) * 400;
-      return `<line x1="${x}" y1="12" x2="${x}" y2="96" stroke="#E3E0D8" stroke-dasharray="2 3"/><text x="${x}" y="112" text-anchor="middle" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#78716C">${t.toFixed(2)}</text>`;
+      const x = 195 + (t / 100) * 340;
+      return `<line x1="${x}" y1="16" x2="${x}" y2="148" stroke="#E3E0D8" stroke-dasharray="2 3"/><text x="${x}" y="164" text-anchor="middle" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#78716C">${t}%</text>`;
     })
     .join('');
 
-  const rows = pipes
-    .map((p, i) => {
-      const y = 26 + i * 28;
-      const xM = 165 + (p.brierScore / maxScale) * 400;
-      const xL = 165 + (p.brierScoreCi95.ciLow / maxScale) * 400;
-      const xH = 165 + (p.brierScoreCi95.ciHigh / maxScale) * 400;
-      const col = p.pipelineId.includes('aegis') ? '#166534' : p.pipelineId === 'bm25_rag_id_check' ? '#B45309' : '#57534E';
-      const lbl = p.pipelineId === 'lexical_no_gates' ? 'L1: Lexical (No Gates)' : p.pipelineId === 'bm25_rag_id_check' ? 'L2: BM25 RAG + ID' : 'L3: AEGIS 6-Gate';
-      return `<text x="156" y="${y + 3.5}" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="${col}" font-weight="${p.pipelineId.includes('aegis') ? '600' : '400'}">${lbl}</text>
-        <line x1="${xL}" y1="${y}" x2="${xH}" y2="${y}" stroke="${col}" stroke-width="2"/>
-        <line x1="${xL}" y1="${y - 5}" x2="${xL}" y2="${y + 5}" stroke="${col}" stroke-width="1.5"/>
-        <line x1="${xH}" y1="${y - 5}" x2="${xH}" y2="${y + 5}" stroke="${col}" stroke-width="1.5"/>
-        <circle cx="${xM}" cy="${y}" r="4.2" fill="${col}" stroke="#FFFFFF" stroke-width="1.2"/>
-        <text x="${xH + 8}" y="${y + 3}" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#111110">${p.brierScore.toFixed(4)}</text>`;
+  const rows = rowsData
+    .map((r, i) => {
+      const y = 34 + i * 31;
+      const wRec = (r.recallPct / 100) * 340;
+      const wFpr = (r.falsePositiveRatePct / 100) * 340;
+      const col = r.levelId === 'L3_FULL_6GATE_V9' ? '#166534' : r.levelId === 'L2_CORPUS_TAXON_TOPO' ? '#1E3A5F' : '#B45309';
+      const shortLbl =
+        r.levelId === 'L0_RAW'
+          ? 'L0: Raw (No Gates)'
+          : r.levelId === 'L1_REGEX_ONLY'
+            ? 'L1: ID + Flat Regex'
+            : r.levelId === 'L2_CORPUS_TAXON_TOPO'
+              ? 'L2: Corpus+Taxon+Topo'
+              : 'L3: Full 6-Gate V9';
+      return `<text x="186" y="${y + 4}" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="${col}" font-weight="${r.levelId === 'L3_FULL_6GATE_V9' ? '600' : '400'}">${shortLbl}</text>
+        <rect x="195" y="${y - 8}" width="${Math.max(2, wRec)}" height="8" rx="1" fill="${col}"/>
+        <rect x="195" y="${y + 2}" width="${Math.max(1.5, wFpr)}" height="6" rx="1" fill="#B91C1C"/>
+        <text x="${202 + Math.max(wRec, wFpr)}" y="${y + 3}" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec ${r.recallPct}% · F1 ${r.f1Score}% · FPR ${r.falsePositiveRatePct}%</text>`;
     })
     .join('');
 
-  return `<svg viewBox="0 0 600 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 2 Brier Calibration Error 95% CI Forest Plot">${ticks}${rows}</svg>`;
+  return `<svg viewBox="0 0 640 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 2 Dynamic Gate-Subset Ablation on Strictly Held-Out External Advisories">
+    <g transform="translate(195, 10)" font-family="ui-monospace, Menlo, monospace" font-size="8.5">
+      <rect x="0" y="-6" width="9" height="7" rx="1" fill="#166534"/><text x="13" y="0" fill="#166534">Recall (Held-Out N=18)</text>
+      <rect x="160" y="-6" width="9" height="7" rx="1" fill="#B91C1C"/><text x="173" y="0" fill="#B91C1C">False Positive Rate (FPR ↓)</text>
+    </g>
+    ${ticks}${rows}
+  </svg>`;
 }
 
 function buildFig3RedTeamSvg(artifact: PaperResultsArtifact): string {
-  const { baselineV5, hardenedV7 } = artifact.redteam;
+  const rt = artifact.redteam;
   const labels: Record<string, string> = {
     CITATION_LAUNDERING: 'Citation Laundering (10)',
     PROBABILITY_SPOOFING: 'Probability Spoofing (9)',
     PHYSICS_UNIT_COMPRESSION_SMUGGLING: 'Physics / Unit Smuggling (10)',
     SUBGRAPH_SHORTCUT_TOPOLOGY: 'Topology Shortcuts (9)',
     CRYPTO_RECEIPT_TAMPER: 'Merkle Receipt Tamper (8)',
-    SEMANTIC_RESIDUAL_BYPASS: 'Semantic Limits (6)',
+    SEMANTIC_RESIDUAL_BYPASS: 'External-Oracle Limits (6)',
     BENIGN_HARD_NEGATIVE: 'Benign Hard Negatives (16)',
   };
 
-  const rows = hardenedV7.byFamily
+  const rows = rt.byFamily
     .map((f, idx) => {
       const y = 34 + idx * 28;
-      const v5 = baselineV5.byFamily.find((b) => b.family === f.family)?.ratePct ?? 0;
-      const w5 = (v5 / 100) * 320;
-      const w7 = (f.ratePct / 100) * 320;
+      const w = (f.ratePct / 100) * 320;
       const barCol = f.family === 'SEMANTIC_RESIDUAL_BYPASS' ? '#B91C1C' : '#166534';
+      const detail = f.isAdversarial ? `${f.caught}/${f.total} caught` : `${f.total - f.falsePositives}/${f.total} accepted`;
       return `<text x="192" y="${y + 4}" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">${labels[f.family] ?? f.family}</text>
-        <rect x="202" y="${y - 8}" width="${Math.max(2, w5)}" height="7" rx="1" fill="#C4BFB6"/>
-        <rect x="202" y="${y + 1}" width="${Math.max(2, w7)}" height="8" rx="1" fill="${barCol}"/>
-        <text x="${208 + Math.max(w5, w7)}" y="${y + 6}" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="${barCol}" font-weight="600">${v5.toFixed(0)}% → ${f.ratePct.toFixed(0)}%</text>`;
+        <rect x="202" y="${y - 5}" width="${Math.max(2, w)}" height="11" rx="1" fill="${barCol}"/>
+        <text x="${209 + w}" y="${y + 4}" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="${barCol}" font-weight="600">${f.ratePct.toFixed(0)}% (${detail})</text>`;
     })
     .join('');
 
-  return `<svg viewBox="0 0 620 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3 68-Vector Red-Team Audit V5 vs V7">
-    <g transform="translate(202, 14)" font-family="ui-monospace, Menlo, monospace" font-size="9">
-      <rect x="0" y="-7" width="10" height="8" rx="1" fill="#C4BFB6"/><text x="14" y="0" fill="#57534E">V5 Pre-Hardening (48.1% det.)</text>
-      <rect x="195" y="-7" width="10" height="8" rx="1" fill="#166534"/><text x="209" y="0" fill="#166534" font-weight="600">V7 Hardened (${hardenedV7.detectionRatePct}% det. · 0% FP)</text>
-    </g>
+  return `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3 68-Vector Red-Team Family Breakdown">
+    <text x="202" y="14" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#166534" font-weight="600">V9 Full 6-Gate: Recall ${rt.detectionRatePct}% [95% CI ${rt.detectionRateCi95[0]}–${rt.detectionRateCi95[1]}%] · F1 ${rt.f1Score}% · FPR ${rt.falsePositiveRatePct}%</text>
     <line x1="202" y1="24" x2="202" y2="225" stroke="#111110" stroke-width="1"/>
+    ${rows}
+  </svg>`;
+}
+
+function buildFig4TornadoSvg(tornado: TornadoSensitivityReport): string {
+  const maxPct = Math.max(2.0, ...tornado.rows.map((r) => Math.max(r.pessimisticBreachPct, r.optimisticBreachPct))) * 1.15;
+  const xBase = 230 + (tornado.baselineBreachPct / maxPct) * 320;
+  const rows = tornado.rows
+    .slice(0, 7)
+    .map((r, i) => {
+      const y = 34 + i * 26;
+      const xOpt = 230 + (r.optimisticBreachPct / maxPct) * 320;
+      const xPes = 230 + (r.pessimisticBreachPct / maxPct) * 320;
+      const left = Math.min(xOpt, xPes);
+      const width = Math.max(3, Math.abs(xPes - xOpt));
+      const shortLbl = r.label.replace(/\s*\([^)]*\)\s*/g, '').slice(0, 32);
+      return `<text x="222" y="${y + 4}" text-anchor="end" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#111110">${escapeHtml(shortLbl)}</text>
+        <rect x="${left}" y="${y - 5}" width="${Math.max(1, xBase - left)}" height="10" fill="#166534"/>
+        <rect x="${xBase}" y="${y - 5}" width="${Math.max(1, left + width - xBase)}" height="10" fill="#B45309"/>
+        <text x="${left + width + 6}" y="${y + 4}" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#57534E">${r.optimisticBreachPct.toFixed(2)}%–${r.pessimisticBreachPct.toFixed(2)}% (${r.swingPp.toFixed(2)}pp)</text>`;
+    })
+    .join('');
+
+  return `<svg viewBox="0 0 650 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4 Tornado One-Way Sensitivity Analysis">
+    <text x="230" y="14" font-family="ui-monospace, Menlo, monospace" font-size="8.8" fill="#57534E">SL5 Portfolio Baseline P(Exfil) = ${tornado.baselineBreachPct.toFixed(2)}% · ±50% Control Log-Odds &amp; ±25% Edge Priors</text>
+    <line x1="${xBase}" y1="22" x2="${xBase}" y2="212" stroke="#111110" stroke-width="1.2" stroke-dasharray="3 2"/>
     ${rows}
   </svg>`;
 }
@@ -333,8 +364,9 @@ function main(): void {
 
   const bodyHtml = markdownToHtml(md);
   const fig1 = buildFig1AblationSvg(artifact.ablation);
-  const fig2 = buildFig2ForestSvg(artifact.ablation);
+  const fig2 = buildFig2HeldOutDynamicSvg(artifact.externalAdvisoryEval);
   const fig3 = buildFig3RedTeamSvg(artifact);
+  const fig4 = buildFig4TornadoSvg(artifact.monteCarloSl5CaseStudy.tornadoSensitivity);
 
   const html = `<!doctype html>
 <html lang="en">
@@ -501,16 +533,20 @@ function main(): void {
       <h2>Appendix A — Inline Reproducible Vector Figures (Compiled from paper/results.json)</h2>
       <div class="fig-grid">
         <figure>
-          <figcaption>Figure 1 · 24-Scenario Structural Ablation with 95% Seeded Bootstrap CI Whiskers</figcaption>
+          <figcaption>Figure 1 · 24-Scenario Non-Circular Structural Ablation with Wilson/Bootstrap 95% CI Whiskers</figcaption>
           ${fig1}
         </figure>
         <figure>
-          <figcaption>Figure 2 · Brier Calibration Error (Lower is Better) — 95% Bootstrap CI Forest Plot</figcaption>
+          <figcaption>Figure 2 · Dynamic L0–L3 Gate-Subset Ablation on Strictly Held-Out Real Public Advisories (N=18)</figcaption>
           ${fig2}
         </figure>
         <figure>
-          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Gate Audit (V5 Pre-Hardening vs. V7 Hardened)</figcaption>
+          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V9 Full 6-Gate Verifier)</figcaption>
           ${fig3}
+        </figure>
+        <figure>
+          <figcaption>Figure 4 · Tornado One-Way Prior Sensitivity Analysis on SL5 Portfolio (±50% Control Log-Odds)</figcaption>
+          ${fig4}
         </figure>
       </div>
     </section>
@@ -532,7 +568,7 @@ function main(): void {
       outPath,
       bytes: Buffer.byteLength(html, 'utf-8'),
       externalNetworkDeps: 0,
-      inlineSvgFigures: 3,
+      inlineSvgFigures: 4,
       corpusMerkleRoot: artifact.corpus.corpusMerkleRoot,
     })}\n`,
   );

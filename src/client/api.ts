@@ -12,7 +12,9 @@ import type {
   DefensiveControl,
   DossierIntegrityReport,
   DossierListItem,
+  DynamicAblationRow,
   ExfilChannelId,
+  ExternalAdvisoryEvalReport,
   IntelSourceManifest,
   OperationalCapacity,
   OptimizationRequest,
@@ -91,29 +93,10 @@ export interface CorpusResponse {
   aiDcCves?: AiDcCveRecord[];
 }
 
-export interface RedTeamBaselineSnapshot {
-  verifierRevision: string;
-  totalVectors: number;
-  adversarialTotal: number;
-  benignTotal: number;
-  confusionMatrix: {
-    truePositives: number;
-    falseNegatives: number;
-    trueNegatives: number;
-    falsePositives: number;
-  };
-  detectionRatePct: number;
-  detectionRateCi95: [number, number];
-  evasionRatePct: number;
-  deterministicEvasionRatePct: number;
-  falsePositiveRatePct: number;
-  falsePositiveRateCi95: [number, number];
-  f1Score: number;
-}
-
 export interface RedTeamApiResponse {
-  baseline: RedTeamBaselineSnapshot;
   current: RedTeamFuzzerReport;
+  dynamicAblation: DynamicAblationRow[];
+  externalEval: ExternalAdvisoryEvalReport;
 }
 
 export interface BenchmarkApiResponse {

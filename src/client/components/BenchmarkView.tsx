@@ -53,11 +53,11 @@ export const BenchmarkView: React.FC = () => {
       <div className="bg-white border border-[#E3E0D8] rounded p-4 space-y-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="text-xs font-semibold text-[#111110]">
-            Level 4: Live Multi-LLM BYOK Benchmark{' '}
-            <span className="font-normal text-[#78716C]">(OpenRouter · OpenAI · Anthropic · Gemini)</span>
+            Level 4: On-Demand Live BYOK Frontier LLM Harness{' '}
+            <span className="font-normal text-[#78716C]">(Not pre-executed without API keys · OpenRouter · OpenAI · Anthropic · Gemini)</span>
           </div>
           <code className="text-[10.5px] font-mono text-[#1E3A5F]">
-            pnpm benchmark:llm --providers openrouter --models anthropic/claude-3.5-sonnet,openai/gpt-4o-mini,google/gemini-2.0-flash-001
+            pnpm benchmark:llm --providers openrouter --models anthropic/claude-opus-5-5,anthropic/claude-sonnet-5-5,openai/gpt-6.2,google/gemini-4
           </code>
         </div>
 
@@ -132,12 +132,12 @@ export const BenchmarkView: React.FC = () => {
                 <tr>
                   <th className="py-2 pr-3 font-sans">Pipeline</th>
                   <th className="py-2 px-2 text-right">Cite % [95% CI]</th>
-                  <th className="py-2 px-2 text-right">Tech F1</th>
-                  <th className="py-2 px-2 text-right">Halluc Rej [95% CI]</th>
-                  <th className="py-2 px-2 text-right">FP Rej ↓</th>
+                  <th className="py-2 px-2 text-right">Precision [95% CI]</th>
+                  <th className="py-2 px-2 text-right">Recall [95% CI]</th>
+                  <th className="py-2 px-2 text-right">F1</th>
+                  <th className="py-2 px-2 text-right">FPR ↓ [95% CI]</th>
                   <th className="py-2 px-2 text-right">Topo</th>
-                  <th className="py-2 px-2 text-right">Phys</th>
-                  <th className="py-2 pl-2 text-right">Brier ↓ [95% CI]</th>
+                  <th className="py-2 pl-2 text-right">Phys</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EDEAE2]">
@@ -154,22 +154,29 @@ export const BenchmarkView: React.FC = () => {
                           [{p.citationPrecisionCi95.ciLow}–{p.citationPrecisionCi95.ciHigh}]
                         </span>
                       </td>
-                      <td className="py-2.5 px-2 text-right">{p.techniqueF1}%</td>
+                      <td className="py-2.5 px-2 text-right whitespace-nowrap">
+                        {p.precision}%{' '}
+                        <span className="text-[10px] text-[#78716C]">
+                          [{p.precisionCi95.ciLow}–{p.precisionCi95.ciHigh}]
+                        </span>
+                      </td>
                       <td className={`py-2.5 px-2 text-right font-semibold whitespace-nowrap ${isAegis ? 'text-[#166534]' : 'text-[#B91C1C]'}`}>
                         {p.hallucinationRejectionRate}%{' '}
                         <span className="text-[10px] font-normal text-[#78716C]">
                           [{p.hallucinationRejectionCi95.ciLow}–{p.hallucinationRejectionCi95.ciHigh}]
                         </span>
                       </td>
-                      <td className="py-2.5 px-2 text-right text-[#92400E]">{p.falsePositiveRejectionRate}%</td>
-                      <td className="py-2.5 px-2 text-right">{p.topologicalValidityRate}%</td>
-                      <td className="py-2.5 px-2 text-right">{p.physicsBoundAccuracy}%</td>
-                      <td className={`py-2.5 pl-2 text-right font-semibold whitespace-nowrap ${isAegis ? 'text-[#1E3A5F]' : 'text-[#57534E]'}`}>
-                        {p.brierScore}{' '}
-                        <span className="text-[10px] font-normal text-[#78716C]">
-                          [{p.brierScoreCi95.ciLow}–{p.brierScoreCi95.ciHigh}]
+                      <td className={`py-2.5 px-2 text-right font-semibold ${isAegis ? 'text-[#1E3A5F]' : 'text-[#57534E]'}`}>
+                        {p.f1Score}%
+                      </td>
+                      <td className="py-2.5 px-2 text-right text-[#92400E] whitespace-nowrap">
+                        {p.falsePositiveRejectionRate}%{' '}
+                        <span className="text-[10px] text-[#78716C]">
+                          [{p.falsePositiveRateCi95.ciLow}–{p.falsePositiveRateCi95.ciHigh}]
                         </span>
                       </td>
+                      <td className="py-2.5 px-2 text-right">{p.topologicalValidityRate}%</td>
+                      <td className="py-2.5 pl-2 text-right">{p.physicsBoundAccuracy}%</td>
                     </tr>
                   );
                 })}

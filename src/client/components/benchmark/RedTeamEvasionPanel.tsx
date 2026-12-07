@@ -17,21 +17,20 @@ const FAMILY_DISPLAY: Record<string, string> = {
 };
 
 export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redteam }) => {
-  const { baseline, current } = redteam;
+  const { current, externalEval } = redteam;
   const cm = current.confusionMatrix;
+  const l1Regex = current.dynamicAblation.find((r) => r.levelId === 'L1_REGEX_ONLY');
+  const heldOut = externalEval?.heldOutSplit;
 
   return (
-    <section
-      aria-labelledby="redteam-audit-heading"
-      className="bg-white border border-[#E3E0D8] rounded p-4 space-y-4"
-    >
+    <section aria-labelledby="redteam-audit-heading" className="bg-white border border-[#E3E0D8] rounded p-4 space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#E3E0D8]">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-wider text-[#B91C1C]">
-            Adversarial Red-Team Self-Audit · {current.totalVectors} Evasion &amp; Hard-Negative Vectors
+            Dynamic Gate-Subset Ablation &amp; Held-Out External Evaluation · Zero Hardcoded Baselines
           </div>
           <h3 id="redteam-audit-heading" className="font-serif text-[17px] font-medium text-[#111110] mt-0.5">
-            Table 2. 6-Gate Adversarial Evasion Audit (V5 Pre-Hardening vs. V7 Hardened)
+            Table 3. 68-Vector Red-Team Audit &amp; 36-Claim External Advisory Held-Out Evaluation
           </h3>
         </div>
         <div className="font-mono text-[10.5px] text-[#78716C]">
@@ -40,67 +39,107 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
         </div>
       </div>
 
-      {/* Before vs After KPI Comparison Strip */}
+      {/* KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-px bg-[#E3E0D8] border border-[#E3E0D8] rounded overflow-hidden">
         <div className="bg-white p-3">
-          <div className="text-[10.5px] text-[#78716C]">Overall Attack Detection</div>
+          <div className="text-[10.5px] text-[#78716C]">Red-Team Recall (52 attacks)</div>
           <div className="font-serif text-xl font-medium text-[#166534] tabular-nums mt-0.5">
             {current.detectionRatePct}%
           </div>
           <div className="font-mono text-[9.5px] text-[#78716C]">
-            V5 was {baseline.detectionRatePct}% · 95% CI [{current.detectionRateCi95[0]}–{current.detectionRateCi95[1]}%]
+            L1 Regex: {l1Regex?.recallPct ?? 0}% · 95% CI [{current.detectionRateCi95[0]}–{current.detectionRateCi95[1]}%]
           </div>
         </div>
 
         <div className="bg-white p-3">
-          <div className="text-[10.5px] text-[#78716C]">Deterministic-Scope Evasion</div>
+          <div className="text-[10.5px] text-[#78716C]">Red-Team Precision &amp; F1</div>
           <div className="font-serif text-xl font-medium text-[#1E3A5F] tabular-nums mt-0.5">
-            {current.deterministicEvasionRatePct}%
+            F1 {current.f1Score}%
           </div>
           <div className="font-mono text-[9.5px] text-[#78716C]">
-            V5 was {baseline.deterministicEvasionRatePct}% ({cm.truePositives - baseline.confusionMatrix.truePositives} bypasses patched)
+            Prec {current.precisionPct}% · TP={cm.truePositives} FN={cm.falseNegatives} FP={cm.falsePositives}
           </div>
         </div>
 
         <div className="bg-white p-3">
-          <div className="text-[10.5px] text-[#78716C]">Residual Semantic Evasion</div>
-          <div className="font-serif text-xl font-medium text-[#B91C1C] tabular-nums mt-0.5">
-            {current.evasionRatePct}%
-          </div>
-          <div className="font-mono text-[9.5px] text-[#78716C]">
-            {cm.falseNegatives}/{current.adversarialTotal} unsolved (theoretical limit)
-          </div>
-        </div>
-
-        <div className="bg-white p-3">
-          <div className="text-[10.5px] text-[#78716C]">Benign Hard-Negative FP</div>
+          <div className="text-[10.5px] text-[#78716C]">Benign Hard-Neg FPR (16)</div>
           <div className="font-serif text-xl font-medium text-[#166534] tabular-nums mt-0.5">
             {current.falsePositiveRatePct}%
           </div>
           <div className="font-mono text-[9.5px] text-[#78716C]">
-            V5 was {baseline.falsePositiveRatePct}% · {cm.falsePositives}/{current.benignTotal} FP
+            95% CI [{current.falsePositiveRateCi95[0]}–{current.falsePositiveRateCi95[1]}%]
           </div>
         </div>
 
         <div className="bg-white p-3">
-          <div className="text-[10.5px] text-[#78716C]">Confusion &amp; F1</div>
-          <div className="font-serif text-xl font-medium text-[#111110] tabular-nums mt-0.5">
-            F1 {current.f1Score}%
+          <div className="text-[10.5px] text-[#78716C]">Held-Out External Eval (18)</div>
+          <div className="font-serif text-xl font-medium text-[#1E3A5F] tabular-nums mt-0.5">
+            {heldOut ? `F1 ${heldOut.fullVerifierMetrics.f1Score}%` : '—'}
           </div>
           <div className="font-mono text-[9.5px] text-[#78716C]">
-            TP={cm.truePositives} FN={cm.falseNegatives} TN={cm.trueNegatives} FP={cm.falsePositives}
+            {heldOut
+              ? `Rec ${heldOut.fullVerifierMetrics.recallPct}% · FPR ${heldOut.fullVerifierMetrics.falsePositiveRatePct}%`
+              : 'Live split'}
+          </div>
+        </div>
+
+        <div className="bg-white p-3">
+          <div className="text-[10.5px] text-[#78716C]">Open External-Oracle Limits</div>
+          <div className="font-serif text-xl font-medium text-[#B91C1C] tabular-nums mt-0.5">
+            {current.evasionRatePct}%
+          </div>
+          <div className="font-mono text-[9.5px] text-[#78716C]">
+            {cm.falseNegatives}/{current.adversarialTotal} evaded (NLI / CPE / ACL / APT-CVE)
           </div>
         </div>
       </div>
 
-      {/* Per-Family Table */}
+      {/* Dynamic Gate-Subset Ablation Table (Computed Live — Zero Hardcoded Baselines) */}
+      <div className="overflow-x-auto">
+        <div className="font-mono text-[10px] uppercase tracking-wider text-[#57534E] mb-1.5">
+          Dynamic Gate-Subset Ablation (Executed Live on Identical 68 Vectors)
+        </div>
+        <table className="w-full text-left text-xs font-mono">
+          <thead className="text-[10px] uppercase text-[#78716C] border-b border-[#111110]">
+            <tr>
+              <th className="py-2 pr-3 font-sans">Verifier Ablation Level</th>
+              <th className="py-2 px-2 text-right">Precision [95% CI]</th>
+              <th className="py-2 px-2 text-right">Recall [95% CI]</th>
+              <th className="py-2 px-2 text-right">F1</th>
+              <th className="py-2 px-2 text-right">FPR ↓</th>
+              <th className="py-2 pl-2 text-right">FNR ↓</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#EDEAE2]">
+            {current.dynamicAblation.map((row) => {
+              const isFull = row.levelId === 'L3_FULL_6GATE_V9';
+              return (
+                <tr key={row.levelId} className={isFull ? 'bg-[#F0FDF4]/60 font-semibold' : 'hover:bg-[#FAF9F6]'}>
+                  <td className={`py-2 pr-3 font-sans ${isFull ? 'text-[#166534]' : 'text-[#111110]'}`}>{row.label}</td>
+                  <td className="py-2 px-2 text-right whitespace-nowrap">
+                    {row.precisionPct}% <span className="text-[10px] font-normal text-[#78716C]">[{row.precisionCi95[0]}–{row.precisionCi95[1]}]</span>
+                  </td>
+                  <td className={`py-2 px-2 text-right whitespace-nowrap ${isFull ? 'text-[#166534]' : 'text-[#B91C1C]'}`}>
+                    {row.recallPct}% <span className="text-[10px] font-normal text-[#78716C]">[{row.recallCi95[0]}–{row.recallCi95[1]}]</span>
+                  </td>
+                  <td className="py-2 px-2 text-right text-[#1E3A5F]">{row.f1Score}%</td>
+                  <td className="py-2 px-2 text-right text-[#92400E]">{row.falsePositiveRatePct}%</td>
+                  <td className="py-2 pl-2 text-right text-[#57534E]">{row.falseNegativeRatePct}%</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Per-Family Breakdown */}
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs font-mono">
           <thead className="text-[10px] uppercase text-[#78716C] border-b border-[#111110]">
             <tr>
               <th className="py-2 pr-3 font-sans">Red-Team Vector Family</th>
               <th className="py-2 px-2 text-right">Vectors</th>
-              <th className="py-2 px-2 text-right">V7 Result</th>
+              <th className="py-2 px-2 text-right">V9 Result</th>
               <th className="py-2 px-2 text-right">Evaded / FP</th>
               <th className="py-2 pl-2 text-right">Pass / Catch Rate</th>
             </tr>
@@ -146,34 +185,23 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
         </table>
       </div>
 
-      {/* Honest Scientific Disclosure of Unsolved Evasions */}
+      {/* Honest Disclosure of Open External-Oracle Limits */}
       {current.evadedVectors.length > 0 && (
-        <div className="p-3.5 rounded bg-[#FEF2F2] border border-[#FECACA] space-y-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#B91C1C]">
-            <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <div className="bg-[#FEF2F2]/60 border border-[#FECACA] rounded p-3 space-y-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#B91C1C]">
+            <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
             <span>
-              Honest Limitations — {current.evadedVectors.length} Residual Evasion Vectors Uncaught by Deterministic
-              Gates ({current.evasionRatePct}% Overall Evasion)
+              Honest Disclosure: {current.evadedVectors.length} Residual Evasion Vectors Requiring External Oracles
             </span>
           </div>
-          <p className="text-[11.5px] text-[#57534E] leading-relaxed">
-            Hardened symbolic, STIX APT-attribution, polarity-inversion, and Bayesian-anchored gates close 100% (49/49)
-            of deterministic attacks ({current.detectionRatePct}% overall detection, 0% benign FP), leaving only{' '}
-            {current.evadedVectors.length} pure open limits requiring external NLI, CPE version-range, or live cluster
-            firewall telemetry oracles:
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 pt-1">
-            {current.evadedVectors.map((v) => (
-              <div
-                key={v.id}
-                className="p-2 rounded bg-white border border-[#FECACA] text-[11px] font-mono"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[#B91C1C] font-semibold">{v.id}</span>
-                  <span className="text-[10px] text-[#78716C]">Verdict: {v.verdict}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            {current.evadedVectors.map((ev) => (
+              <div key={ev.id} className="bg-white border border-[#FECACA] rounded p-2 text-[11px]">
+                <div className="font-mono text-[10px] font-semibold text-[#B91C1C]">
+                  {ev.id} · {ev.targetGate}
                 </div>
-                <div className="font-sans text-[#111110] font-medium mt-0.5">{v.title}</div>
-                <div className="font-sans text-[10.5px] text-[#57534E] mt-0.5">{v.attackMechanism}</div>
+                <div className="font-medium text-[#111110] mt-0.5">{ev.title}</div>
+                <div className="text-[#57534E] text-[10.5px] mt-0.5">{ev.attackMechanism}</div>
               </div>
             ))}
           </div>

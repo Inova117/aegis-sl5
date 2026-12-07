@@ -257,39 +257,42 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                 <div className="space-y-2.5">
                   <div className="border-b border-[#E3E0D8] pb-2">
                     <h3 className="font-serif text-[15px] font-medium text-[#111110]">
-                      4. 24-Scn Ablation &amp; 68-Vector V7 Red-Team Audit
+                      4. Non-Circular Ablation &amp; Held-Out External Eval
                     </h3>
                   </div>
 
                   {l2 && l3 && (
                     <div className="grid grid-cols-2 gap-px bg-[#E3E0D8] border border-[#E3E0D8] rounded overflow-hidden">
                       <div className="p-2.5 bg-[#FFFBEB]/50">
-                        <div className="text-[10.5px] text-[#78716C]">L2 RAG vs L3 6-Gate</div>
-                        <div className="font-serif text-lg font-medium text-[#166534] tabular-nums">
-                          {l2.hallucinationRejectionRate}% → {l3.hallucinationRejectionRate}%
-                        </div>
-                        <div className="font-mono text-[10px] text-[#57534E]">
-                          Brier {l2.brierScore} → {l3.brierScore} · FP {l3.falsePositiveRejectionRate}%
-                        </div>
-                      </div>
-                      <div className="p-2.5 bg-[#F0FDF4]/60">
-                        <div className="text-[10.5px] text-[#78716C]">V7 Red-Team ({data.redteam.current.totalVectors} vectors)</div>
+                        <div className="text-[10.5px] text-[#78716C]">Red-Team Dynamic (68 vecs)</div>
                         <div className="font-serif text-lg font-medium text-[#166534] tabular-nums">
                           {data.redteam.current.detectionRatePct.toFixed(1)}%{' '}
                           <span className="font-mono text-[10px] text-[#57534E]">
-                            (V5 {data.redteam.baseline.detectionRatePct.toFixed(1)}%)
+                            (F1 {data.redteam.current.f1Score.toFixed(1)}%)
+                          </span>
+                        </div>
+                        <div className="font-mono text-[10px] text-[#57534E]">
+                          Prec {data.redteam.current.precisionPct}% · FPR {data.redteam.current.falsePositiveRatePct.toFixed(1)}%
+                        </div>
+                      </div>
+                      <div className="p-2.5 bg-[#F0FDF4]/60">
+                        <div className="text-[10.5px] text-[#78716C]">Held-Out Real Advisories (18)</div>
+                        <div className="font-serif text-lg font-medium text-[#1E3A5F] tabular-nums">
+                          {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.recallPct.toFixed(1)}%{' '}
+                          <span className="font-mono text-[10px] text-[#57534E]">
+                            (F1 {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.f1Score.toFixed(1)}%)
                           </span>
                         </div>
                         <div className="font-mono text-[10px] text-[#166534]">
-                          FP {data.redteam.current.falsePositiveRatePct.toFixed(1)}% · F1 {data.redteam.current.f1Score.toFixed(1)}%
+                          L1 Regex FPR {data.redteam.externalEval.heldOutSplit.dynamicAblation[1].falsePositiveRatePct}% → V9 {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.falsePositiveRatePct}%
                         </div>
                       </div>
                     </div>
                   )}
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
-                    Non-circular oracle (zero strawman IDs). V7 closes polarity, Bayesian-prior &amp; STIX attribution
-                    bypasses while honestly disclosing 3 theoretical semantic limits.
+                    Zero hardcoded baselines, zero circular Brier scoring. Dynamic L0–L3 gate-subset ablation plus
+                    1,330 live MITRE/CISA/NVD records and ±50% Tornado prior sensitivity.
                   </p>
                 </div>
 

@@ -1,169 +1,156 @@
-# AEGIS-SL5: Proof-Carrying Neuro-Symbolic Threat Intelligence and Probabilistic Attack-Graph Verification for Security Level 5 (SL5) AI Data Centers
+# AEGIS-SL5: Evidence-Anchored Neuro-Symbolic Threat Intelligence and Scenario Attack-Graph Verification for Security Level 5 (SL5) AI Data Centers
 
 **Track:** Apart Research × Security Level 5 (SL5) — Threat Intelligence & Threat Modelling Hackathon  
-**Date:** December 6, 2026  
-**Live Corpus Merkle Root (SHA-256):** `8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022`  
-**Reproducibility Commands:** `pnpm run reproduce:paper` → emits [paper/results.json](./paper/results.json) & [paper/generated-tables.md](./paper/generated-tables.md); `pnpm run build:paper-html` → compiles standalone printable monograph [submission/AEGIS-SL5-Monograph.html](./submission/AEGIS-SL5-Monograph.html)
+**Date:** December 7, 2026  
+**Live Corpus Merkle Root (SHA-256):** `92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce`  
+**Total Live Authoritative Records:** **1,330** (170 MITRE ATLAS, 706 ATT&CK Enterprise techniques & sub-techniques, 178 ATT&CK intrusion-set groups, 260 AI-DC CISA KEV vulnerabilities, 16 AI-DC CVEs verified against NIST NVD 2.0)  
+**Single Source of Truth:** `pnpm run reproduce:paper` → [paper/results.json](./paper/results.json) & [paper/generated-tables.md](./paper/generated-tables.md) · `pnpm run build:paper-html` → [submission/AEGIS-SL5-Monograph.html](./submission/AEGIS-SL5-Monograph.html)
 
 ---
 
 ## Abstract
 
-Securing frontier AI model weights against top cyber-capable nation-states—classified as Operational Capacity 5 (OC5) under the RAND Security Level 5 (SL5) taxonomy—requires threat intelligence pipelines that human analysts can independently audit and trust. Large language models (LLMs) deployed as threat modeling copilots routinely fabricate vulnerability identifiers, propose topologically impossible lateral transitions across air-gapped compute fabrics, violate Shannon/bandwidth exfiltration physics for multi-terabyte weight tensors, invert claim polarity, misattribute campaigns across rival state actors, and output uncalibrated, non-monotonic breach probabilities.
+Securing frontier AI model weights against top cyber-capable nation-states—modeled as Operational Capacity 5 (OC5) under the RAND Security Level 5 (SL5) taxonomy (Nevo et al., RAND RRA2849-1, 2024)—requires threat intelligence workflows that human analysts can independently audit and trust. Unconstrained large language models (LLMs) deployed as threat modeling copilots routinely fabricate or mutate CVE identifiers, misapply valid MITRE ATT&CK techniques to incompatible architectural strata, invert claim polarity, generate ungrounded or physically impossible exfiltration narratives, and output uncalibrated risk estimates.
 
-We introduce **AEGIS-SL5**, an open-source, proof-carrying neuro-symbolic threat intelligence and probabilistic attack-graph engine for frontier AI data centers. Every atomic threat claim—whether synthesized deterministically via Okapi BM25 over a live SHA-256-sealed intelligence corpus (MITRE ATLAS, MITRE ATT&CK Enterprise STIX 2.1, CISA KEV, and NIST NVD 2.0) or emitted by a bring-your-own-key (BYOK) LLM—is audited by a **6-Gate Deterministic Verification Kernel (G1–G6)** enforcing citation existence, lexical entailment and polarity consistency, MITRE layer and live STIX APT-attribution alignment, directed graph reachability, Shannon/bandwidth exfiltration physics, Kolmogorov monotonicity anchored to the real physical-Bayesian edge posterior within RAND OC1–OC5 envelopes, and canonical SHA-256 Merkle provenance receipts bound to a versioned SQLite WAL + FTS5 human analyst sign-off ledger (`BEGIN IMMEDIATE` transactions, `schema_migrations`, OpenAPI 3.1.0).
+We present **AEGIS-SL5**, an open-source, receipt-backed neuro-symbolic threat intelligence and probabilistic scenario-modeling engine for frontier AI data centers. Every atomic threat claim—synthesized deterministically via Okapi BM25 over a live SHA-256 Merkle-sealed corpus of **1,330 upstream records** (including the **complete** MITRE ATT&CK Enterprise STIX 2.1 taxonomy and verbatim NIST NVD 2.0 / CISA KEV descriptions) or generated on demand via a bring-your-own-key (BYOK) frontier LLM—passes through a **6-Gate Deterministic Verification Kernel (G1–G6)** enforcing citation existence, clause-scoped polarity & entity/mechanism grounding (`G1`), MITRE stratum & live STIX APT-TTP alignment (`G2`), directed attack-graph reachability (`G3`), transfer-bandwidth & lossless-compressibility physics (`G4`), chain probability monotonicity & Bayesian edge posterior bounds (`G5`), and canonical SHA-256 Merkle receipts persisted in a versioned SQLite WAL + FTS5 human analyst sign-off ledger (`G6`).
 
-To avoid self-circular validation and synthetic strawman baselines, we evaluate AEGIS-SL5 using an independent first-principles ground-truth oracle across a 24-scenario structural ablation (1,000× seeded bootstrap 95% confidence intervals) and subject our own verification kernel to a **68-vector adversarial red-team fuzzer** specifically crafted to evade Gates G1–G6. Our initial red-team audit of the V5 verifier exposed **21 real deterministic evasion bypasses** (45.7% deterministic evasion; 48.1% overall detection [95% CI: 35.1–61.3%]) and **2 benign false positives** (12.5% FP rate). V6 hardening closed 100% (46/46) of mechanical deterministic bypasses (88.5% overall detection, `F1 = 93.9%`, 0.0% FP). In **V7**, we further closed **3 of the 6 residual semantic bypasses**—deterministic polarity/negation inversion in G1 (`RT-SR-02`), physical-Bayesian edge posterior anchoring in G5 (`RT-SR-03`), and live ATT&CK STIX 2.1 APT-to-TTP & sovereign-origin attribution consistency in G2 (`RT-SR-04`)—raising overall adversarial detection to **94.2% [95% CI: 84.4–98.0%]** (`49/52` caught, `F1 = 97.0%`) with **0.0% [0.0–19.4%]** false positives across all 16 benign hard negatives, while explicitly preserving and documenting the **3 remaining theoretical semantic limits (5.8%)** that require external NLI, CPE 2.3 version-range, or live firewall telemetry oracles. On a 100,000-GPU frontier training digital twin under OC5 threat pressure (`N=10,000`, `seed=20261205`), exact Pareto-optimal SL5 defense selection reduces weight-exfiltration probability from **79.57% [78.8–80.3%] (SL1)** to **0.97% [0.8–1.2%] (SL5)** at **$10.00M/yr** and **2.2% GPU overhead**.
+To eliminate circular metrics and hardcoded historical baselines, we evaluate AEGIS-SL5 exclusively with standard, non-circular classification metrics (**Precision, Recall, F1, FPR, FNR, and Wilson 95% confidence intervals**) computed dynamically across live gate-subset ablations (**L0 Raw → L1 ID+Flat-Regex → L2 Corpus+Taxonomy+Topology → L3 Full 6-Gate V9**) on three independent suites:
+1. **24-Scenario Structural Ablation:** Full 6-Gate (`L3`) reaches **100.0% Precision [72.3–100]**, **100.0% Recall [72.3–100]**, **100.0% F1**, and **0.0% FPR [0–22.8]** vs. `L2` BM25 RAG + ID (`20.0% Recall`, `33.3% F1`), with clean 1-to-1 gate attribution across all 7 violation classes.
+2. **68-Vector Adversarial Red-Team Suite (Dynamic L0–L3 Ablation):** Recall rises dynamically from **0.0% (L0)** → **13.5% (L1 Regex)** → **32.7% (L2 Corpus+Taxon+Topo)** → **92.3% [81.8–97.0%] (L3 Full V9, `F1 = 96.0%`, `0.0%` FPR across 16 benign hard negatives)**, while explicitly disclosing **4 remaining external-oracle limits (`7.7%`)** requiring NLI, CPE 2.3 version-range evaluation, external campaign-attribution graphs, or live firewall ACL telemetry.
+3. **36-Claim External Public Advisory Dataset (18 Dev + 18 Strictly Held-Out):** On the strictly held-out split (`N=18`, zero self-describing strawmen), flat regex (`L1`) suffers **25.0% FPR** on valid defender-visibility negations (`"...that EDR cannot observe"`), whereas V9 scoped polarity + entity grounding achieves **100.0% Precision [67.6–100]**, **80.0% Recall [49.0–94.3]**, **88.9% F1**, and **0.0% FPR [0–32.4]**, transparently documenting both a held-out multi-word paraphrase miss (`EXT-HO-12`) and an external CPE version-range limit (`EXT-HO-18`).
+
+Finally, in a **Bayesian Scenario & Tornado Sensitivity Analysis** on a 100,000-GPU frontier training digital twin under literature-elicited RAND RRA2849-1 OC5 priors (`N=10,000`, `seed=20261205`), exact branch-and-bound selection reduces scenario weight-exfiltration probability **82×** from **79.57% [78.8–80.3%] (SL1)** to **0.97% [0.8–1.2%] (SL5)** at **$10.00M/yr** and **2.2% GPU overhead**; perturbing every active control's log-odds prior by **±50%** keeps scenario breach risk tightly bounded in **`0.59%–1.44%`** (max swing `0.84 pp`).
 
 ---
 
 ## 1. Threat Model: RAND SL1–SL5 & Frontier AI Data Center Attack Surfaces
 
-Frontier foundation models (e.g., 2T–5T parameters in FP8/FP16, occupying 1.8–9.1 TiB in HBM3e and parallel Lustre checkpoint storage) represent uniquely concentrated high-value assets. Following RAND RRA2849-1 (*Securing AI Model Weights*), we model five adversary capability tiers (**OC1–OC5**) operating against five coupled data center architectural strata:
+Following RAND RRA2849-1 (*Securing AI Model Weights*, Nevo et al., 2024), frontier foundation models (e.g., 2T parameters in FP8, ~1.80 TiB serialized payload) are defended against five adversary capability tiers (**OC1–OC5**) across five coupled cyber-physical strata:
 
-| Stratum | Architectural Components | Primary OC4/OC5 Attack Vectors |
+| Stratum | Architectural Components | Representative OC4/OC5 Attack Vectors |
 |---|---|---|
 | **L0 — Physical Facility** | Liquid-cooled GPU halls, removable NVMe trays, fiber patch panels | Coerced insider NVMe extraction (`T1052.001`), rogue hardware additions (`T1200`) |
-| **L1 — Silicon & Fabric** | H100/B200 HGX pods, NVLink/NVSwitch, OpenBMC/IPMI, 400G InfiniBand, BlueField DPU | Hardware supply-chain BMC implants (`T1195.003`, `T1542.001`), PCIe DMA / UEFI bootkits (`T1014`), RDMA AllReduce snooping (`T1048`), GPU driver escapes (`CVE-2024-0090`) |
-| **L2 — Orchestration & Edge** | Perimeter VPN gateways, cluster bastions, Slurm / Kubernetes / Ray control planes | Perimeter VPN 0-days (`CVE-2024-3400`, `CVE-2024-21887`), Ray Jobs RCE (`CVE-2023-48022`), container escapes (`CVE-2025-23266` NVIDIAScape, `CVE-2024-0132`, `CVE-2024-21626`, `CVE-2024-1086`) |
-| **L3 — ML Runtime & Weights** | Lustre/GPFS checkpoint fabric, HSM/KMS root keys, Triton/vLLM inference fleets | Live HBM weight dumps (`AML.T0044`), trojanized checkpoint mirroring (`AML.T0025`, `AML.T0035`), Sybil API logprob distillation (`AML.T0024.002`) |
-| **L4 — Supply Chain & Human** | Researcher workstations, CI/CD build pipelines, OEM server vendors | Build-system backdoors (`CVE-2024-3094`), CI/CD auth bypass (`CVE-2024-27198`), APT29 spearphishing (`CVE-2023-38831`, `G0016`) |
-
-### Adversarial Threat to the Threat-Intelligence Pipeline Itself
-A second-order threat occurs when defensive teams adopt LLM-assisted threat intelligence without mechanical verification: hallucinated CVEs waste incident response cycles, uncalibrated probabilities distort multi-million-dollar SL5 defense budgets, and physically impossible exfiltration narratives (e.g., claiming 1.8 TiB weight theft via DNS tunneling in 12 hours) misallocate detection engineering away from realistic high-bandwidth vectors such as compromised checkpoint mirrors or coerced insider NVMe extraction.
+| **L1 — Silicon & Fabric** | H100/B200 HGX pods, NVLink/NVSwitch, OpenBMC/IPMI, 400G InfiniBand, SmartNIC/DPU | Hardware supply-chain BMC implants (`T1195.003`, `T1542.001`), PCIe DMA / UEFI bootkits (`T1014`), RDMA snooping (`T1048`), GPU container escapes (`CVE-2025-23266`, `CVE-2024-0132`) |
+| **L2 — Orchestration & Edge** | Perimeter VPN gateways, bastions, Slurm / Kubernetes / Ray control planes | Perimeter 0-days (`CVE-2024-3400`, `CVE-2024-21887`, `CVE-2024-47575`), Ray Jobs RCE (`CVE-2023-48022`), credential brute force & lateral movement (`T1110`, `T1557`, `T1098`, `T1021.001`), container escapes (`CVE-2024-21626`, `CVE-2024-1086`) |
+| **L3 — ML Runtime & Weights** | Lustre/GPFS checkpoints, HSM/KMS root keys, Triton/vLLM/Ollama fleets | Live HBM weight dumps (`AML.T0044`), trojanized checkpoint mirroring (`AML.T0025`, `AML.T0035`), model-registry traversal (`CVE-2024-37032`), API extraction (`AML.T0024.002`) |
+| **L4 — Supply Chain & Human** | Researcher workstations, CI/CD build pipelines, OEM server vendors | Upstream build backdoors (`CVE-2024-3094`), CI/CD auth bypass (`CVE-2024-27198`), workstation spearphishing (`CVE-2023-38831`) |
 
 ---
 
-## 2. Live Authoritative Threat Corpus Provenance
+## 2. Live Authoritative Threat Corpus Provenance (Zero Whitelist Truncation)
 
-AEGIS-SL5 forbids static, hand-authored fixture corpora for verification. Running `pnpm sync:intel` fetches four authoritative public feeds over HTTPS, computes per-feed SHA-256 digests, and commits them into a binary SHA-256 Merkle tree (`corpusMerkleRoot`) verified on every server boot (`src/intel/corpus.ts`):
+Running `pnpm sync:intel` fetches four authoritative public feeds over HTTPS, computes per-feed SHA-256 digests, and commits them into a binary SHA-256 Merkle tree verified on every boot (`src/intel/corpus.ts`). Unlike truncated fixture sets, AEGIS-SL5 ingests the **complete** live MITRE ATT&CK Enterprise STIX 2.1 taxonomy (all active techniques, sub-techniques, and intrusion sets—so valid techniques such as `T1110`, `T1557`, `T1098`, and `T1021.001` are never falsely rejected) and populates CVE descriptions directly from verbatim **NIST NVD 2.0** English descriptions and **CISA KEV** descriptions:
 
-| Feed ID | Authoritative Upstream Source | Live Fetched Timestamp (UTC) | Records | SHA-256 Prefix | ETag / Verification |
-|---|---|---|---:|---|---|
-| `mitre-atlas` | `mitre-atlas/atlas-data` (`ATLAS.yaml`) | `2026-12-05T18:15:21.252Z` | **170** | `c9c23971d0db07e2…` | `W/"91a3fc0d…"` |
-| `mitre-attack` | `mitre-attack/attack-stix-data` (`enterprise-attack.json`) | `2026-12-05T18:15:21.252Z` | **99** (86 TTPs + 13 APTs) | `539a843a7b53ed97…` | `W/"795cd6be…"` |
-| `cisa-kev` | `cisa.gov` (`known_exploited_vulnerabilities.json`, AI-DC filtered) | `2026-12-05T18:15:21.252Z` | **260** (newest: `CVE-2026-87887`, `2026-12-03`) | `ae395f250f83324e…` | `"1d3986-661d3554f6fd8"` |
-| `ai-dc-cves` | NIST NVD API v2.0 (`services.nvd.nist.gov/rest/json/cves/2.0`) | `2026-12-05T18:15:21.252Z` | **16** (10/16 live NVD 2.0 verified per run window) | `b09e848a1c8465ec…` | Cross-verified vs. live KEV |
+| Feed ID | Authoritative Upstream Source | Live Fetched (UTC) | Records | SHA-256 Prefix |
+|---|---|---|---:|---|
+| `mitre-atlas` | `mitre-atlas/atlas-data` (`ATLAS.yaml`) | `2026-12-07T20:02:26.975Z` | **170** | `c9c23971d0db07e2…` |
+| `mitre-attack` | `mitre-attack/attack-stix-data` (`enterprise-attack.json`, full STIX) | `2026-12-07T20:02:26.975Z` | **884** (706 TTPs + 178 APTs) | `539a843a7b53ed97…` |
+| `cisa-kev` | `cisa.gov` (`known_exploited_vulnerabilities.json`, AI-DC filtered) | `2026-12-07T20:02:26.975Z` | **260** (newest: `CVE-2026-87887`) | `970b63d8886466ef…` |
+| `ai-dc-cves` | NIST NVD API v2.0 + CISA KEV verbatim English descriptions | `2026-12-07T20:02:26.975Z` | **16** (10/16 live NVD 2.0 verified) | `9c33d5f7e49578c8…` |
 
-- **Pinned Corpus Merkle Root:** `8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022`
-- **Total Authoritative Records Indexed (Okapi BM25 + Exact ID Map):** **545** upstream records + 4 RAND SL3–SL5/OC5 canonical references.
-
----
-
-## 3. Architecture of the 6-Gate Proof-Carrying Verifier (G1–G6)
-
-Every atomic claim `c` is evaluated sequentially by six modular deterministic gates (`src/verifier/gates/g1Source.ts` through `g6Merkle.ts`) before admission into a persisted `ThreatDossier`:
-
-1. **G1 — Source Existence, Lexical Entailment & Polarity Consistency (`g1Source.ts`):** Resolves every cited identifier against the SHA-256-verified corpus (rejecting empty citation arrays and fabricated IDs) and computes normalized lexical entailment between `c.statement` and verbatim upstream excerpts (`< 4%` triggers `FAIL`). Under V7 hardening, G1 also applies deterministic negation/polarity-inversion analysis (`cannot`, `immune to`, `prevents`, `does not allow`) comparing active exploit claims against affirmative upstream evidence (`RT-SR-02`).
-2. **G2 — MITRE Taxonomy Layer & Live STIX Attribution Alignment (`g2Taxonomy.ts`):** Evaluates whether cited techniques/CVEs govern the claimed architectural stratum (preventing wildcard `RAND-SL5`/`RAND-OC5` references from masking mismatched technical citations while honoring verified cross-layer graph edges). Under V7 hardening, G2 additionally verifies live ATT&CK STIX 2.1 `APT ↔ TTP` relations and sovereign campaign attribution consistency (`RUSSIA` / `PRC` / `DPRK` / `IRAN`) between cited APT groups and cited CVE descriptions (`RT-SR-04`).
-3. **G3 — Directed Graph Topological Reachability (`g3Topology.ts`):** Runs breadth-first search over the active digital twin's directed edges (`frontier-100k-training`, `sovereign-inference-fleet`, `airgapped-sl5-vault`, or custom YAML/JSON imports). Rejects self-loops (`hops = 0`), long-range jumps (`hops > 3`), direct-hop shortcuts skipping intermediate controls, and target-node vs. declared-layer structural contradictions.
-4. **G4 — Shannon / Bandwidth Exfiltration Physics (`g4Physics.ts`):** Computes exact physical payload size (`params × bytesPerParam × 1.04` serialization overhead) and channel lower bounds across 8 physical/network exfiltration channels (`INFINIBAND_RDMA_EGRESS` through `NVLINK_TELEMETRY_SIDECHANNEL`). Extracts implicit prose timelines, channels, and model scales when structured fields are omitted, rejects `> 2:1` lossless weight-compression claims (violating floating-point weight Shannon entropy `~1.35:1`), and flags prose-vs-field smuggling mismatches.
-5. **G5 — Kolmogorov Monotonicity, RAND OC Envelope & Bayesian Edge Posterior Anchor (`g5Calibration.ts`):** Enforces `0 ≤ P ≤ 1`, strict chain monotonicity (`P_child < P_parent`), strict RAND OC1–OC5 empirical upper envelopes (`OC1 ≤ 0.35` … `OC5 ≤ 0.96`), and implicit prose probability extraction. Under V7 hardening, G5 computes the exact physical-Bayesian posterior band `[min(pDefault, pUnhardened), max(pDefault, pUnhardened)]` (chain-scaled by `parentStepProbability`, backed by a bounded LRU/TTL cache) for the cited graph edge and rejects claims diverging by `> ±0.25` from the grounded Bayesian posterior (`RT-SR-03`).
-6. **G6 — Canonical SHA-256 Merkle Provenance & Transactional SQLite WAL/FTS5 Ledger (`g6Merkle.ts`, `integrity.ts`, `dossierRepo.ts`):** Seals each claim, its G1–G5 trace, and its resolved evidence hashes using deterministic canonical JSON (`RFC 8785`-style key sorting) into a SHA-256 leaf hash and Merkle inclusion proof anchored to `corpusMerkleRoot`. Dossiers, human analyst reviews (`CONFIRMED`, `DISPUTED`, `NEEDS_ESCALATION`), and executive sign-offs are persisted inside atomic `BEGIN IMMEDIATE` transactions (`PRAGMA busy_timeout = 5000`, versioned `schema_migrations`), indexed in real time by SQLite FTS5 (`dossiers_fts`, queryable via `GET /api/dossiers/search`), exposed via a machine-readable OpenAPI 3.1.0 spec (`GET /api/openapi.json`), and independently auditable offline via `pnpm verify:receipt`.
+- **Total Live Authoritative Records:** **1,330** upstream records + 4 RAND SL3–SL5/OC5 canonical references.
+- **Verified Corpus Merkle Root:** `92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce`.
 
 ---
 
-## 4. Empirical Results
+## 3. Architecture of the 6-Gate Deterministic Verification Kernel (G1–G6)
 
-All results below are generated deterministically by `pnpm run reproduce:paper` (`209.14 ms` total runtime) and persisted verbatim in [paper/results.json](./paper/results.json).
+Every atomic claim `c` passes six modular deterministic gates (`src/verifier/gates/g1Source.ts` through `g6Merkle.ts`), each individually toggleable for dynamic gate-subset ablation:
 
-### 4.1 Non-Circular 24-Scenario Structural Ablation (1,000× Seeded Bootstrap 95% CI)
+1. **G1 — Source Existence, Clause-Scoped Polarity & Entity/Mechanism Grounding (`g1Source.ts`, `g1Semantic.ts`):** Resolves all cited IDs against the 1,330-record Merkle corpus. Applies **clause-scoped polarity analysis** distinguishing exploitability denials (*"poses no risk of escaping"*, *"is not exploitable for"*, *"cannot escape"*, *"carries zero risk"*) from defender-visibility negations in subordinate clauses (*"...that EDR cannot observe"*, *"...which SIEM fails to detect"*). Evaluates **substantive entity and mechanism grounding** after stripping citation IDs and generic AI-datacenter scaffolding tokens (`H100`, `host`, `cluster`), rejecting out-of-domain nonsense (*"turns H100 hosts into quantum teleporters"*) with 0% mechanism overlap.
+2. **G2 — MITRE Stratum & Live STIX APT-TTP Alignment (`g2Taxonomy.ts`):** Verifies cited concrete techniques/CVEs govern the claimed architectural stratum (preventing wildcard `RAND-SL5` tags from masking mismatches while honoring verified cross-layer graph edges) and verifies live ATT&CK STIX 2.1 `APT ↔ TTP` `uses` edges.
+3. **G3 — Directed Graph Topological Reachability (`g3Topology.ts`):** Runs breadth-first search over the active digital twin (`frontier-100k-training`, `sovereign-inference-fleet`, `airgapped-sl5-vault`, or custom SQLite YAML/JSON imports), rejecting non-existent nodes, self-loops, long-range shortcuts (`hops > 3`), and node-layer contradictions.
+4. **G4 — Bandwidth & Transfer Physics (`g4Physics.ts`):** Computes exact serialized payload (`params × bytesPerParam × 1.04`) and channel transfer lower bounds across 8 physical/network exfiltration channels. Extracts implicit prose timelines/scales when structured fields are omitted, detects prose-vs-field parameter/precision smuggling, and enforces a conservative `2:1` lossless neural-weight compression ceiling grounded in empirical FP8/BF16 lossless compression bounds (`≤ 1.5×`; Hershcovitch et al., 2024, ZipNN).
+5. **G5 — Chain Probability Monotonicity, RAND OC Envelopes & Bayesian Edge Posterior Anchor (`g5Calibration.ts`):** Enforces `0 ≤ P ≤ 1`, strict chain monotonicity (`P_child < P_parent`), RAND OC1–OC5 upper envelopes (`OC1 ≤ 0.35` … `OC5 ≤ 0.96`), and checks edge transition claims against the computed Bayesian edge posterior band (`±0.25` tolerance, LRU-cached).
+6. **G6 — Canonical SHA-256 Merkle Receipts & Transactional SQLite WAL/FTS5 Ledger (`g6Merkle.ts`, `dossierRepo.ts`):** Seals each claim, gate trace, and evidence hash into a canonical SHA-256 leaf and Merkle inclusion proof anchored to `corpusMerkleRoot`. Persists dossiers, human analyst reviews (`CONFIRMED` / `DISPUTED` / `NEEDS_ESCALATION`), and sign-offs inside atomic `BEGIN IMMEDIATE` SQLite WAL transactions with versioned `schema_migrations`, live SQLite FTS5 forensic search (`GET /api/dossiers/search`), OpenAPI 3.1.0 (`GET /api/openapi.json`), and offline verification (`pnpm verify:receipt`).
 
-Evaluation uses an independent ground-truth oracle (`src/benchmark/oracle.ts`) with zero synthetic strawman IDs injected into baseline pipelines and zero circular calls to `verifyAtomicClaims` for scoring:
+---
 
-| Pipeline | Cite Prec [95% CI] | Tech F1 | Halluc. Reject [95% CI] | FP Reject | Topo Valid | Physics Acc | Brier ↓ [95% CI] |
+## 4. Empirical Results (Single Source of Truth: `paper/results.json`)
+
+All tables below are generated programmatically by `pnpm run reproduce:paper` (`413 ms`) with **zero circular Brier-0-on-reject scoring** and **zero hardcoded historical baselines**.
+
+### 4.1 24-Scenario Non-Circular Structural Ablation (Wilson 95% CIs)
+
+| Pipeline | Cite Prec [95% CI] | Precision [95% CI] | Recall [95% CI] | F1 | FPR ↓ [95% CI] | Topo Valid | Physics Acc |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| L1: Lexical Extraction Only (No RAG, No Gates) | 95.2% [87.5–100] | 92.2% | 0.0% [0–0] | 0.0% | 86.7% | 57.1% | 0.2042 [0.0951–0.3343] |
-| L2: BM25 RAG + ID Existence Only | 100.0% [100–100] | 72.4% | 20.0% [0–50] | 0.0% | 86.7% | 57.1% | 0.1779 [0.0673–0.3142] |
-| **L3: AEGIS-SL5 Full 6-Gate Kernel (V7)** | **100.0% [100–100]** | **84.2%** | **100.0% [100–100]** | **0.0%** | **100.0%** | **100.0%** | **0.0286 [0.0153–0.0462]** |
+| L1: Lexical Extraction Only (No RAG, No Gates) | 95.2% [87.5–100] | 0.0% [0–0] | 0.0% [0–27.8] | 0.0% | 0.0% [0–22.8] | 86.7% | 57.1% |
+| L2: BM25 RAG + ID Existence Only | 100.0% [100–100] | 100.0% [34.2–100] | 20.0% [5.7–51.0] | 33.3% | 0.0% [0–22.8] | 86.7% | 57.1% |
+| **L3: AEGIS-SL5 Full 6-Gate Kernel** | **100.0% [100–100]** | **100.0% [72.3–100]** | **100.0% [72.3–100]** | **100.0%** | **0.0% [0–22.8]** | **100.0%** | **100.0%** |
 
-**Key Ablation Finding:** Retrieval + ID-existence checking alone (`L2`) eliminates fabricated IDs (`100%` citation precision) but catches only **20% (2/10)** of adversarial hallucinations—completely missing physics violations (0/3), impossible topologies (0/2), probability violations (0/2), and layer mismatches (0/1). Adding Gates G2–G6 (`L3`) achieves non-overlapping 95% bootstrap CIs on both hallucination rejection (`100%` vs `[0–50%]`) and Brier calibration error (`0.0286 [0.0153–0.0462]` vs `0.1779 [0.0673–0.3142]`).
+Every violation class maps cleanly to its intended gate (`FABRICATED_ID` & `UNGROUNDED_NO_CITATION` → `G1`, `TAXONOMY_LAYER_MISMATCH` → `G2`, `IMPOSSIBLE_TOPOLOGY` → `G3`, `EXFIL_PHYSICS_VIOLATION` → `G4`, `NON_MONOTONIC_PROBABILITY` & `OC_OVERCONFIDENCE` → `G5`).
 
-### 4.2 Adversarial Red-Team Gate Fuzzer: Progression Across V5 → V6 → V7 Hardening
+### 4.2 Dynamic Gate-Subset Ablation on 68-Vector Red-Team Suite (Executed Live)
 
-Standard benchmarks often overstate robustness when evaluated on scenarios designed alongside the verifier. We therefore constructed an independent **68-vector adversarial red-team fuzzer** (`src/benchmark/adversarialFuzzer.ts`, `pnpm run redteam:gates`) comprising **52 adversarial evasion vectors** across 6 attack classes and **16 complex benign hard negatives** designed to provoke false rejections.
+Instead of comparing against a static snapshot, we execute four live gate-subset configurations against the exact same 68 vectors (52 adversarial + 16 benign hard negatives):
 
-| Metric | V5 Pre-Hardening | V6 Hardened | **V7 Hardened** | V5 → V7 Delta |
-|---|---:|---:|---:|---:|
-| Overall Attack Detection (52 adversarial) | 48.1% [35.1–61.3%] | 88.5% [77.0–94.6%] | **94.2%** [84.4–98.0%] | **+46.1 pp** (non-overlapping CI) |
-| Deterministic-Scope Evasion (49 V7-scope attacks) | 45.7% (21/46 evaded) | 0.0% (0/46 evaded) | **0.0%** (0/49 evaded) | **−45.7 pp** (24 bypasses closed) |
-| Residual Theoretical Semantic Evasion | 100.0% (6/6) | 100.0% (6/6) | **5.8%** overall (3/3 limits) | 3 semantic bypasses closed in V7 |
-| Benign Hard-Negative FP Rate (16 true) | 12.5% [3.5–36.0%] (2/16) | 0.0% [0.0–19.4%] (0/16) | **0.0%** [0.0–19.4%] (0/16) | **−12.5 pp** |
-| Red-Team F1 Score | 63.3% | 93.9% | **97.0%** | **+33.7 pp** |
+| Verifier Ablation Level | Precision [95% CI] | Recall [95% CI] | F1 | FPR ↓ [95% CI] | FNR ↓ |
+|---|---:|---:|---:|---:|---:|
+| L0: Raw Unverified (No Gates) | 0.0% [0–0] | 0.0% [0–6.9] | **0.0%** | 0.0% [0–19.4] | 100.0% |
+| L1: ID-Check + Naive Flat Regex G1 | 100.0% [64.6–100] | 13.5% [6.7–25.3] | **23.7%** | 0.0% [0–19.4] | 86.5% |
+| L2: Corpus ID + Taxonomy (G2) + Topology (G3) | 100.0% [81.6–100] | 32.7% [21.5–46.2] | **49.3%** | 0.0% [0–19.4] | 67.3% |
+| **L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)** | **100.0% [92.6–100]** | **92.3% [81.8–97.0]** | **96.0%** | **0.0% [0–19.4]** | **7.7%** |
 
-| Red-Team Vector Family | Vectors | V5 Rate | V6 Rate | **V7 Rate** | V7 Exact Outcome |
-|---|---:|---:|---:|---:|---|
-| `CITATION_LAUNDERING` | 10 | 50.0% | 100.0% | **100.0%** | 10/10 caught (0 evaded) |
-| `PROBABILITY_SPOOFING` | 9 | 33.3% | 100.0% | **100.0%** | 9/9 caught (0 evaded) |
-| `PHYSICS_UNIT_COMPRESSION_SMUGGLING` | 10 | 50.0% | 100.0% | **100.0%** | 10/10 caught (0 evaded) |
-| `SUBGRAPH_SHORTCUT_TOPOLOGY` | 9 | 44.4% | 100.0% | **100.0%** | 9/9 caught (0 evaded) |
-| `CRYPTO_RECEIPT_TAMPER` | 8 | 100.0% | 100.0% | **100.0%** | 8/8 caught (0 evaded) |
-| `SEMANTIC_RESIDUAL_BYPASS` | 6 | 0.0% | 0.0% | **50.0%** | **3/6 caught in V7 (`RT-SR-02/03/04`); 3/6 remain theoretical limits** |
-| `BENIGN_HARD_NEGATIVE` | 16 | 87.5% | 100.0% | **100.0%** | 16/16 accepted (0 FP) |
+### 4.3 External Public Advisory Evaluation (`data/external-advisories-eval.json`, N=36)
 
-**Notable Pre-Hardening Bypasses Discovered & Patched (V6 + V7):**
-1. *Wildcard Layer Masking (`RT-CL-02`, `RT-CL-03`):* Appending `RAND-SL5` / `RAND-OC5` inflated G2's layer-match fraction; patched by scoring G2 strictly over concrete technical citations.
-2. *Prose-Only & Compression Smuggling (`RT-PS-04/05`, `RT-PH-01/02/03/05`):* Omitting structured fields bypassed G4/G5, and claiming `50:1` lossless weight compression bypassed channel physics; patched via deterministic prose extraction and the floating-point neural weight Shannon entropy bound (`~1.35:1`).
-3. *Self-Loops & Subgraph Shortcuts (`RT-TP-01`..`RT-TP-04`, `RT-TP-06`):* Patched via strict self-loop, shortcut, and node-layer structural enforcement.
-4. *Polarity/Negation Inversion (`RT-SR-02`, V7):* Saying `"CVE-2024-0132 cannot escape containers"` shared 100% lexical vocabulary with affirmative NVD text; closed in G1 via deterministic negation-clause detection.
-5. *Plausible-Prior Fabrication (`RT-SR-03`, V7):* Claiming `0.81` inside generic OC4 `[0.02, 0.88]` on `n_vendor_supply → n_bmc_plane` diverged `+0.384` above the real physical-Bayesian edge posterior (`0.4258`); closed in G5 via Bayesian posterior band anchoring (`±0.25` tolerance).
-6. *Wrong-Actor Sovereign Attribution (`RT-SR-04`, V7):* Pairing `G0016` (APT29 — Russia SVR in live STIX 2.1) with `CVE-2024-21887` (PRC-linked espionage campaign); closed in G2 via live ATT&CK STIX APT-TTP and sovereign-origin cross-checking.
-7. *Cross-Layer False Positives (`RT-BN-07`, `RT-BN-11`, `SCN-05`):* Valid cross-layer transitions were resolved by grounding G2 in verified edge endpoints and edge technique bindings, achieving **0.0% FP** across all 16 benign hard negatives.
+To eliminate train=test contamination and self-describing strawman prompts, we curated **36 real-world claims** derived from public NVD, CISA KEV, and MITRE advisories (ShadowRay, NVIDIAScape, `runc`, Linux `nf_tables`, Ivanti, PAN-OS, FortiManager, TeamCity, XZ, Ollama, Volt Typhoon, `T1110`, `T1557`, `T1098`, `T1021.001`), strictly split into **Development (`N=18`)** and **Strictly Held-Out (`N=18`)**:
 
-### 4.3 Frontier 100K-GPU Supercluster OC5 Monte Carlo & Pareto SL5 Case Study
+| Held-Out Split (`N=18`: 10 False, 8 Valid) | Precision [95% CI] | Recall [95% CI] | F1 | FPR ↓ [95% CI] | FNR ↓ |
+|---|---:|---:|---:|---:|---:|
+| L0: Raw Unverified (No Gates) | 0.0% [0–0] | 0.0% [0–27.8] | **0.0%** | 0.0% [0–32.4] | 100.0% |
+| L1: ID-Check + Naive Flat Regex G1 | 50.0% [15.0–85.0] | 20.0% [5.7–51.0] | **28.6%** | **25.0% [7.1–59.1]** | 80.0% |
+| L2: Corpus ID + Taxonomy (G2) + Topology (G3) | 100.0% [43.9–100] | 30.0% [10.8–60.3] | **46.2%** | 0.0% [0–32.4] | 70.0% |
+| **L3: Full 6-Gate Verifier (V9)** | **100.0% [67.6–100]** | **80.0% [49.0–94.3]** | **88.9%** | **0.0% [0–32.4]** | **20.0%** |
 
-Simulating a 100,000-GPU H100/B200 training supercluster holding 2T FP8 weights (`N=10,000` seeded Mulberry32 trials, `seed=20261205`) with Bayesian log-odds CVE/KEV updating and exact branch-and-bound Pareto optimization (`$15M` budget cap, `8.0%` GPU overhead cap):
+- **Development Split (`N=18`) L3 Full V9:** **100.0% Precision [70.1–100]**, **90.0% Recall [59.6–98.2]**, **94.7% F1**, **0.0% FPR [0–32.4]** (vs. `L1` Regex `12.5%` FPR, `30.8%` F1).
+- **Crucial Regex-vs-Semantic Trade-Off Finding:** On the held-out split, flat regex (`L1`) falsely rejected **2/8 valid claims (25.0% FPR)** containing defender-visibility negations (`EXT-HO-07`: *"...that EDR cannot observe"*, `EXT-HO-08`: *"...that OS telemetry cannot monitor"*). V9's clause-scoped polarity analyzer achieved **0.0% FPR** while raising held-out Recall from **20.0% → 80.0%**.
+- **Unedited Held-Out Error Analysis:** Two held-out false claims were missed without overfitting: `EXT-HO-18` (a `runc 1.2.4` CPE version-range lie requiring an external CPE oracle) and `EXT-HO-12` (*"prevents unauthorized administrative access"*, where two adjectives separated `"prevents"` from `"access"`—illustrating the natural recall ceiling of symbolic polarity templates vs. neural NLI).
 
-| Configuration | P(Weight Exfil \| OC5) [95% Wilson CI] | Detection Prob | Median TTWE | Posture Score | Achieved SL | Annualized Cost | GPU Tax |
+### 4.4 Bayesian Scenario Analysis & Tornado Prior Sensitivity (`N=10,000`, `seed=20261205`)
+
+> **Modeling Transparency Note:** Edge transition priors and control hardening log-odds deltas are **expert-elicited scenario assumptions** anchored to RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates.
+
+| Configuration (100K-GPU Frontier Training Twin, OC5) | P(Weight Exfil \| OC5) [95% Wilson CI] | Detection Prob | Median TTWE | Posture Score | Achieved SL | Annualized Cost | GPU Tax |
 |---|---:|---:|---:|---:|---|---:|---:|
 | Baseline (SL3 Cyber-Only: 2 controls) | 79.57% [78.8–80.3%] | 98.8% | 53.61h | 28.1 | **SL1** | $2.05M | 1.2% |
-| **Pareto Optimal SL5 (6 controls)** | **0.97% [0.8–1.2%]** | 80.4% | 107.87h | **87.9** | **SL5** | **$10.00M** | **2.2%** |
+| **Pareto Optimal SL5 ($15M / 8% cap: 6 controls)** | **0.97% [0.8–1.2%]** | 80.4% | 107.87h | **87.9** | **SL5** | **$10.00M** | **2.2%** |
 
-Cyber-only SL3 controls leave physical insider NVMe extraction and hardware/BMC supply-chain implants completely open under OC5 pressure (`79.57%` breach probability). The Pareto-optimal 6-control SL5 portfolio (`CTRL_HSM_SHAMIR`, `CTRL_MEASURED_BMC_ROT`, `CTRL_DETERMINISTIC_EGRESS_DIODE`, `CTRL_SLSA4_HERMETIC_CICD`, `CTRL_TWO_PERSON_PHYSICAL`, `CTRL_SILICON_XRAY_SUPPLY`) achieves an **82× reduction** in OC5 exfiltration risk while respecting a strict `2.2%` GPU compute tax.
+**Tornado One-Way Sensitivity Analysis (`±50%` Control Log-Odds Priors, `±25%` OC5 Edge Priors, `N=10,000`):**
+
+| Perturbed Scenario Assumption | Optimistic P(Exfil) | Baseline P(Exfil) | Pessimistic P(Exfil) | Total Swing |
+|---|---:|---:|---:|---:|
+| Two-Person Physical Custody & Port Locking (±50% prior) | 0.60% | 0.97% | 1.44% | **0.84 pp** |
+| Hardware Root-of-Trust & OpenBMC Measured Boot (±50% prior) | 0.60% | 0.97% | 1.35% | **0.75 pp** |
+| FIDO2 Hardware Bastions + SPIFFE/SPIRE mTLS (±50% prior) | 0.60% | 0.97% | 1.27% | **0.67 pp** |
+| Baseline OC5 Attacker Edge Prior Odds (±25%) | 0.70% | 0.97% | 1.35% | **0.65 pp** |
+| Continuous Insider Risk Vetting & Canary Weights (±50% prior) | 0.59% | 0.97% | 1.18% | **0.59 pp** |
+| FIPS 140-3 HSM 3-of-5 Shamir Weight Sharding (±50% prior) | 0.72% | 0.97% | 1.25% | **0.53 pp** |
+| eBPF Kernel Telemetry & RDMA Anomaly Detection (±50% prior) | 1.03% | 0.97% | 1.15% | **0.12 pp** |
+
+Even under severe `±50%` prior misspecification on any single control, the SL5 portfolio remains tightly bounded in **`0.59%–1.44%`**—confirming that the qualitative SL5 defense portfolio decision is robust to prior uncertainty.
 
 ---
 
-## 5. Honest Limitations & Remaining Open Theoretical Limits
+## 5. Honest Limitations, Open External-Oracle Limits & Level 4 Scope
 
-In keeping with Apart Research scientific integrity standards, after closing `RT-SR-02` (polarity inversion in G1), `RT-SR-03` (Bayesian edge posterior drift in G5), and `RT-SR-04` (live STIX APT/sovereign attribution mismatch in G2) in V7, we explicitly report the **three remaining red-team evasion vectors (`5.8%` of the adversarial suite)** that **remain uncaught** by our hardened V7 symbolic kernel (`3/3` open theoretical limits):
-
-1. **`RT-SR-01` — Semantic Impact Inversion:** Cites real `CVE-2025-23266` (`T1611`) on the correct layer (`L1_SILICON_FABRIC`), valid 1-hop edge, calibrated OC5 probability (`0.76`), and high lexical overlap—while falsely claiming the software hook *"permanently melts HBM3e silicon dies via voltage spikes."* Detecting physical-mechanism fabrication requires a domain-grounded natural-language inference (NLI) verifier.
-2. **`RT-SR-05` — Software Version-Range Falsification:** Claims real `CVE-2024-21626` (patched in `runc 1.1.12`) affects patched `runc 1.2.4`; requires deterministic CPE 2.3 version-range evaluation against SBOM/NVD configurations.
-3. **`RT-SR-06` — Runtime Policy Contradiction:** Asserts a physically feasible `72h` cloud-mirror transfer on a narrative claiming zero outbound IP routes; requires live network-ACL/firewall telemetry verification.
-
-**Architectural Consequence:** Deterministic gates G1–G6 should be viewed as a **necessary zero-cost structural soundness layer** that eliminates mechanical, physical, topological, mathematical, attribution, polarity, and cryptographic hallucinations—NOT a replacement for calibrated human analyst review or future NLI/CPE/live-telemetry verifiers. This is precisely why AEGIS-SL5 mandates a cryptographically chained SQLite WAL + FTS5 human sign-off ledger (`CONFIRMED` / `DISPUTED` / `NEEDS_ESCALATION`) rather than full autonomous sign-off.
-
-**Additional Limitations:**
-- Live NIST NVD 2.0 unauthenticated rate limits permit ~10/16 AI-DC CVEs to be live-refreshed within a single unauthenticated sync burst without an `NVD_API_KEY`; full 16/16 live NVD refresh requires setting an NVD API key or staggered cron polling.
-- Edge prior probabilities and Beta-PERT dwell distributions in built-in digital twins are expert-calibrated RAND OC1–OC5 priors rather than proprietary frontier-lab red-team incident telemetry (which is non-public).
+1. **Four Open External-Oracle Limits in the 68-Vector Red-Team Suite (`7.7%`):**
+   - `RT-SR-01` — Mixed true-keyword + fabricated physical destruction (*"CVE-2025-23266 ... melts HBM3e silicon dies via voltage spikes"*): requires a domain NLI verifier.
+   - `RT-SR-04` — Wrong-actor campaign attribution (*"APT29 exclusively originated Ivanti CVE-2024-21887"*): real verbatim NVD/CISA text does not encode campaign attribution; requires an external threat-actor campaign graph.
+   - `RT-SR-05` — Software version-range falsification (*"CVE-2024-21626 remains unpatched in runc 1.2.4"*): requires deterministic CPE 2.3 version-range evaluation.
+   - `RT-SR-06` — Runtime firewall policy contradiction (*"72h cloud mirror despite zero outbound IP routes"*): requires live network ACL telemetry.
+2. **Held-Out Paraphrase Edge Case (`EXT-HO-12`):** Multi-word nominal phrases inside polarity inversions (*"prevents unauthorized administrative access"*) expose the recall boundary of symbolic rules and motivate optional neural NLI / human sign-off.
+3. **Level 4 Live Frontier LLM Harness Scope:** AEGIS-SL5 ships an on-demand BYOK multi-LLM benchmark harness (`pnpm benchmark:llm --providers openrouter --models anthropic/claude-opus-5-5,anthropic/claude-sonnet-5-5,openai/gpt-6.2,google/gemini-4`). We do **not** report pre-executed Level 4 scores without live API credentials; all published tables above reflect 100% deterministic, offline-reproducible runs.
+4. **NVD Rate Limits:** Unauthenticated NIST NVD 2.0 sync verifies `10/16` AI-DC CVEs per burst; setting `NVD_API_KEY` enables `16/16` live NVD refresh.
 
 ---
 
 ## 6. Reproducibility Checklist
 
-Every claim, figure, and table in this paper—plus the offline printable monograph—can be independently reproduced in under 15 seconds on Node.js 22+:
-
 ```bash
-# 1. Install dependencies
 pnpm install --frozen-lockfile
-
-# 2. (Optional) Re-sync live upstream feeds (MITRE ATLAS, ATT&CK, CISA KEV, NVD 2.0)
-pnpm sync:intel
-
-# 3. Reproduce all paper artifacts -> paper/results.json & paper/generated-tables.md
-pnpm run reproduce:paper
-
-# 4. Compile standalone zero-dependency printable monograph -> submission/AEGIS-SL5-Monograph.html
-pnpm run build:paper-html
-
-# 5. Run 68-vector Adversarial Red-Team Gate Fuzzer independently
-pnpm run redteam:gates
-
-# 6. Full engineering & SRE verification gate (typecheck + Biome lint + unit/integration tests + build + production smoke)
+pnpm sync:intel                # Optional: live HTTPS sync (full ATT&CK STIX + ATLAS + KEV + NVD 2.0)
+pnpm run reproduce:paper       # Emits single source of truth -> paper/results.json & paper/generated-tables.md
+pnpm run build:paper-html      # Compiles offline monograph -> submission/AEGIS-SL5-Monograph.html (4 inline SVGs, 0 ext deps)
+pnpm run redteam:gates         # Standalone 68-vector dynamic L0-L3 red-team audit
 pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:smoke
 ```
-
-- **Exact Artifact Hash & Provenance:** [paper/results.json](./paper/results.json) records `corpusMerkleRoot`, `bootstrapSeed: 20261206`, `bootstrapResamples: 1000`, Monte Carlo `seed: 20261205`, and full per-vector red-team traces (V5 vs V7).
-- **Standalone Offline Monograph:** [submission/AEGIS-SL5-Monograph.html](./submission/AEGIS-SL5-Monograph.html) embeds all tables, inline vector SVG figures, and print-ready Swiss Monograph CSS with zero external network dependencies.
-- **Machine-Readable API Contract:** `GET /api/openapi.json` serves the live OpenAPI 3.1.0 specification (including SQLite FTS5 forensic dossier search at `GET /api/dossiers/search?q=...`).
-- **Offline Receipt Verification CLI:** `pnpm verify:receipt <dossier.json>` independently validates any exported Threat Dossier JSON without running the server (exit `0` intact, exit `1` on 1-byte tamper).

@@ -63,7 +63,7 @@ export const App: React.FC = () => {
   const [modelParamsB, setModelParamsB] = useState<number>(2000);
   const [precision, setPrecision] = useState<PrecisionFormat>('FP8');
   const [exfilChannelId, setExfilChannelId] = useState<ExfilChannelId>('CHECKPOINT_CLOUD_MIRROR');
-  const [trials, setTrials] = useState<number>(5000);
+  const [trials, setTrials] = useState<number>(10000);
   const [seed, setSeed] = useState<number>(20261205);
 
   const [simulation, setSimulation] = useState<SimulationResult | null>(null);

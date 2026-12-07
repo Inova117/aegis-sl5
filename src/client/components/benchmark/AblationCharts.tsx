@@ -63,16 +63,14 @@ export const AblationCharts: React.FC<AblationChartsProps> = ({ report }) => {
       }),
     },
     {
-      label: '1−Brier Skill',
+      label: 'Detect F1',
       getVal: (p: BenchmarkReport['pipelines'][number]) => ({
-        val: Number(((1 - p.brierScore) * 100).toFixed(1)),
-        low: Number(((1 - p.brierScoreCi95.ciHigh) * 100).toFixed(1)),
-        high: Number(((1 - p.brierScoreCi95.ciLow) * 100).toFixed(1)),
+        val: p.f1Score,
+        low: p.hallucinationRejectionCi95.ciLow,
+        high: p.hallucinationRejectionCi95.ciHigh,
       }),
     },
   ];
-
-  const maxBrierScale = Math.max(0.38, ...pipelines.map((p) => p.brierScoreCi95.ciHigh + 0.03));
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
@@ -197,20 +195,20 @@ export const AblationCharts: React.FC<AblationChartsProps> = ({ report }) => {
             <div>
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">Figure 2</span>
               <h3 className="font-serif text-[15px] font-medium text-[#111110]">
-                Brier Calibration Error (Lower ↓ is Better) — 95% CI Forest Plot
+                Hallucination Detection Recall (Higher ↑ is Better) — Wilson 95% CI Forest Plot
               </h3>
             </div>
             <div className="flex items-center gap-1.5 font-mono text-[10px]">
               <button
                 type="button"
-                onClick={() => exportMonographSvg(brierSvgRef.current, 'aegis-fig2-brier-ci95', 'svg')}
+                onClick={() => exportMonographSvg(brierSvgRef.current, 'aegis-fig2-recall-ci95', 'svg')}
                 className="px-2 py-0.5 rounded border border-[#E3E0D8] bg-[#FAF9F6] hover:border-[#111110] text-[#44403C] flex items-center gap-1"
               >
                 <Download className="w-2.5 h-2.5" /> SVG
               </button>
               <button
                 type="button"
-                onClick={() => exportMonographSvg(brierSvgRef.current, 'aegis-fig2-brier-ci95', 'png')}
+                onClick={() => exportMonographSvg(brierSvgRef.current, 'aegis-fig2-recall-ci95', 'png')}
                 className="px-2 py-0.5 rounded border border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#1E3A5F] hover:text-white flex items-center gap-1 transition"
               >
                 <Download className="w-2.5 h-2.5" /> PNG 2×
@@ -219,13 +217,13 @@ export const AblationCharts: React.FC<AblationChartsProps> = ({ report }) => {
           </div>
 
           <svg ref={brierSvgRef} viewBox="0 0 600 130" className="w-full h-32">
-            {[0, 0.1, 0.2, 0.3, 0.38].map((tick) => {
-              const x = 165 + (tick / maxBrierScale) * 400;
+            {[0, 25, 50, 75, 100].map((tick) => {
+              const x = 165 + (tick / 100) * 370;
               return (
                 <g key={tick}>
                   <line x1={x} y1={12} x2={x} y2={102} stroke="#E3E0D8" strokeDasharray="2 3" />
                   <text x={x} y={118} textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono" fill="#78716C">
-                    {tick.toFixed(2)}
+                    {tick}%
                   </text>
                 </g>
               );
@@ -233,9 +231,9 @@ export const AblationCharts: React.FC<AblationChartsProps> = ({ report }) => {
 
             {pipelines.slice(0, 5).map((p, idx) => {
               const y = 26 + idx * 27;
-              const xMean = 165 + (p.brierScore / maxBrierScale) * 400;
-              const xLow = 165 + (p.brierScoreCi95.ciLow / maxBrierScale) * 400;
-              const xHigh = 165 + (p.brierScoreCi95.ciHigh / maxBrierScale) * 400;
+              const xMean = 165 + (p.hallucinationRejectionRate / 100) * 370;
+              const xLow = 165 + (p.hallucinationRejectionCi95.ciLow / 100) * 370;
+              const xHigh = 165 + (p.hallucinationRejectionCi95.ciHigh / 100) * 370;
               const color = p.pipelineId.includes('aegis')
                 ? '#166534'
                 : p.pipelineId === 'bm25_rag_id_check'
@@ -259,8 +257,8 @@ export const AblationCharts: React.FC<AblationChartsProps> = ({ report }) => {
                   <line x1={xLow} y1={y - 5} x2={xLow} y2={y + 5} stroke={color} strokeWidth={1.5} />
                   <line x1={xHigh} y1={y - 5} x2={xHigh} y2={y + 5} stroke={color} strokeWidth={1.5} />
                   <circle cx={xMean} cy={y} r={4.2} fill={color} stroke="#FFFFFF" strokeWidth={1.2} />
-                  <text x={xHigh + 8} y={y + 3} fontSize="8.8" fontFamily="JetBrains Mono" fill="#111110">
-                    {p.brierScore.toFixed(4)}
+                  <text x={Math.min(542, xHigh + 7)} y={y + 3} fontSize="8.5" fontFamily="JetBrains Mono" fill="#111110">
+                    {p.hallucinationRejectionRate}% (F1 {p.f1Score}%)
                   </text>
                 </g>
               );

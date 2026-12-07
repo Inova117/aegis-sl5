@@ -3,6 +3,7 @@ import { FileText, Play, RefreshCw } from 'lucide-react';
 import { type LiveBenchProvider, useBenchmarkRunner } from '../hooks/useBenchmarkRunner';
 import { AblationCharts } from './benchmark/AblationCharts';
 import { RedTeamEvasionPanel } from './benchmark/RedTeamEvasionPanel';
+import { V11PrimaryBenchmarkPanel } from './benchmark/V11PrimaryBenchmarkPanel';
 
 export const BenchmarkView: React.FC = () => {
   const bench = useBenchmarkRunner();
@@ -15,14 +16,14 @@ export const BenchmarkView: React.FC = () => {
       <div className="bg-white border border-[#E3E0D8] rounded p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-wider text-[#78716C]">
-            Empirical Evaluation · Non-Circular Ground-Truth Oracle
+            Empirical Evaluation · Sentence-Level DeBERTa-v3-base FEVER/ANLI NLI + NVD CVSS/CPE
           </div>
           <h2 className="font-serif text-xl font-medium text-[#111110] mt-0.5">
-            24-Scenario Structural Ablation &amp; Multi-LLM Benchmark
+            Benchmark &amp; NLI Ablation Suite
           </h2>
           <p className="text-xs text-[#57534E] mt-1 max-w-3xl">
-            Zero synthetic strawman IDs, zero self-circular verifier scoring. Reports 1,000-resample seeded 95%
-            Bootstrap confidence intervals alongside measured false-positive over-rejection rates.
+            Primary n=224 Structured Stress &amp; Paraphrase Ablation (L0–L4), 36-probe Production Generalization Suite,
+            68-vector Red-Team Audit, and 36-claim External Public Advisory Held-Out Evaluation.
           </p>
         </div>
 
@@ -44,10 +45,21 @@ export const BenchmarkView: React.FC = () => {
             className="px-3.5 py-2 rounded bg-[#111110] hover:bg-[#292524] text-[#F7F6F2] text-xs font-medium flex items-center gap-1.5 disabled:opacity-50 transition"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${bench.loading ? 'animate-spin' : ''}`} />
-            {bench.loading ? 'Running 24 Scenarios…' : 'Re-Run Offline Ablation'}
+            {bench.loading ? 'Running Benchmarks…' : 'Re-Run Evaluation'}
           </button>
         </div>
       </div>
+
+      {/* Primary Table 1: n=224 Structured Stress & Paraphrase Ablation + 36-Probe Generalization Suite */}
+      {bench.redteam?.v10Benchmark && (
+        <V11PrimaryBenchmarkPanel
+          v10={bench.redteam.v10Benchmark}
+          generalization={bench.redteam.generalizationSuite}
+        />
+      )}
+
+      {/* Table 2: 68-Vector Red-Team Audit & Held-Out External Advisories */}
+      {bench.redteam && <RedTeamEvasionPanel redteam={bench.redteam} />}
 
       {/* Level 4 Live Multi-LLM BYOK Evaluation Strip */}
       <div className="bg-white border border-[#E3E0D8] rounded p-4 space-y-2.5">
@@ -120,7 +132,7 @@ export const BenchmarkView: React.FC = () => {
           <div className="bg-white border border-[#E3E0D8] rounded p-4 overflow-x-auto">
             <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 mb-2 border-b border-[#111110]">
               <h3 className="font-serif text-[16px] font-medium text-[#111110]">
-                Table 1. Comparative Metrics with 95% Bootstrap Confidence Intervals
+                Appendix B (Sanity Check). 24-Scenario Internal Structural Ablation (95% Bootstrap CIs)
               </h3>
               <span className="font-mono text-[10.5px] text-[#78716C]">
                 Run {report.runId} · {report.bootstrapResamples}× resamples · {report.computeMs} ms
@@ -188,7 +200,7 @@ export const BenchmarkView: React.FC = () => {
           <div className="bg-white border border-[#E3E0D8] rounded p-4">
             <div className="flex items-baseline justify-between pb-2 mb-2 border-b border-[#E3E0D8]">
               <h3 className="font-serif text-[15px] font-medium text-[#111110]">
-                Table 2. Per-Scenario Ground-Truth Audit Ledger (24 Scenarios)
+                Appendix B.2 — Per-Scenario Internal Audit Ledger (24 Scenarios)
               </h3>
               {bench.data?.history && (
                 <span className="font-mono text-[10px] text-[#78716C]">
@@ -244,8 +256,6 @@ export const BenchmarkView: React.FC = () => {
               </table>
             </div>
           </div>
-
-          {bench.redteam && <RedTeamEvasionPanel redteam={bench.redteam} />}
         </>
       )}
     </div>

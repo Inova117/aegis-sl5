@@ -30,7 +30,7 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             Dynamic Gate-Subset Ablation &amp; Held-Out External Evaluation · Zero Hardcoded Baselines
           </div>
           <h3 id="redteam-audit-heading" className="font-serif text-[17px] font-medium text-[#111110] mt-0.5">
-            Table 3. 68-Vector Red-Team Audit &amp; 36-Claim External Advisory Held-Out Evaluation
+            Table 2. 68-Vector Red-Team Audit &amp; 36-Claim External Advisory Held-Out Evaluation
           </h3>
         </div>
         <div className="font-mono text-[10.5px] text-[#78716C]">
@@ -139,7 +139,7 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             <tr>
               <th className="py-2 pr-3 font-sans">Red-Team Vector Family</th>
               <th className="py-2 px-2 text-right">Vectors</th>
-              <th className="py-2 px-2 text-right">V10 Result</th>
+              <th className="py-2 px-2 text-right">V11 Result</th>
               <th className="py-2 px-2 text-right">Evaded / FP</th>
               <th className="py-2 pl-2 text-right">Pass / Catch Rate</th>
             </tr>

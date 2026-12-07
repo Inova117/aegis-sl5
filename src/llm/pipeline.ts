@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { AnalyzeRequest, AtomicClaimInput, ThreatDossier } from '../shared/types.js';
-import { verifyAtomicClaims } from '../verifier/claimVerifier.js';
+import { verifyAtomicClaimsWithLocalNli } from '../verifier/claimVerifier.js';
 import { synthesizeClaimsDeterministic } from './deterministicSynthesizer.js';
 import { buildGroundedLlmPrompt, callByokLlm } from './providers.js';
 import { AtomicClaimSchema } from './schemas.js';
@@ -59,7 +59,9 @@ export async function runThreatIntelligencePipeline(req: AnalyzeRequest): Promis
     candidateClaims = synthesizeClaimsDeterministic(req.rawText, req.architectureId, req.ocTier);
   }
 
-  const verified = verifyAtomicClaims(candidateClaims, req.architectureId, req.ocTier);
+  const verified = await verifyAtomicClaimsWithLocalNli(candidateClaims, req.architectureId, req.ocTier, {
+    g1Mode: 'hybrid_nli',
+  });
 
   return {
     dossierId: `AEGIS-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,

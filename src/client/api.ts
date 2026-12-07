@@ -93,10 +93,57 @@ export interface CorpusResponse {
   aiDcCves?: AiDcCveRecord[];
 }
 
+export interface V10AblationModeView {
+  modeId: string;
+  label: string;
+  precisionPct: number;
+  precisionCi95: [number, number];
+  recallPct: number;
+  recallCi95: [number, number];
+  f1Score: number;
+  falsePositiveRatePct: number;
+  falsePositiveRateCi95: [number, number];
+  falseNegativeRatePct: number;
+  meanLatencyMs: number;
+  confusionMatrix: {
+    truePositives: number;
+    falseNegatives: number;
+    trueNegatives: number;
+    falsePositives: number;
+  };
+}
+
+export interface V10BenchmarkViewData {
+  datasetSha256: string;
+  localNliModelId: string;
+  totalClaims: number;
+  trueClaims: number;
+  falseClaims: number;
+  ablationModes: V10AblationModeView[];
+  hybridMissedFalseIds: string[];
+  hybridFalsePositiveIds: string[];
+}
+
+export interface GeneralizationSuiteViewData {
+  suiteId: string;
+  productionPipelineMode: string;
+  totalProbes: number;
+  trueProbes: number;
+  falseProbes: number;
+  precisionPct: number;
+  recallPct: number;
+  f1Score: number;
+  falsePositiveRatePct: number;
+  byFamily: Array<{ family: string; total: number; isFalseFamily: boolean; passed: number; ratePct: number }>;
+  computeMs: number;
+}
+
 export interface RedTeamApiResponse {
   current: RedTeamFuzzerReport;
   dynamicAblation: DynamicAblationRow[];
   externalEval: ExternalAdvisoryEvalReport;
+  v10Benchmark?: V10BenchmarkViewData;
+  generalizationSuite?: GeneralizationSuiteViewData | null;
 }
 
 export interface BenchmarkApiResponse {

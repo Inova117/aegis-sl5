@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import { runProductionGeneralizationSuite } from '../src/benchmark/generalizationSuite.js';
 import { loadFrozenV10Benchmark, runV10FullBenchmark } from '../src/benchmark/v10Benchmark.js';
 import { optimizeDefensivePortfolio } from '../src/engine/optimizer.js';
 import { runTornadoSensitivity } from '../src/engine/sensitivity.js';
 import { getIntelCorpusStore } from '../src/intel/corpus.js';
 import { verifyAtomicClaims, verifyAtomicClaimsWithLocalNli } from '../src/verifier/claimVerifier.js';
 
-describe('AEGIS-SL5 V10 Fundamental Closure: Corpus Integrity, Compositional G1, Local DeBERTa-v3 NLI & Frozen n=224 Benchmark', () => {
-  it('verifies 100% live NIST NVD 2.0 descriptions, live FIRST.org EPSS, and zero corpus data errors', () => {
+describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-FEVER-ANLI in Production & Paired-World MC', () => {
+  it('verifies 100% live NIST NVD 2.0 descriptions, 16/16 live CVSS 3.1 vectors, live FIRST.org EPSS, and zero editorialized titles', () => {
     const corpus = getIntelCorpusStore().getCorpus();
 
-    // 16/16 live NIST NVD 2.0 verified descriptions
+    // 16/16 live NIST NVD 2.0 verified descriptions + CVSS 3.1 vectors
     expect(corpus.aiDcCves.length).toBe(16);
     for (const cve of corpus.aiDcCves) {
       expect(cve.nvdVerified, `${cve.cveID} must be live NVD verified`).toBe(true);
+      expect(cve.cvssVector, `${cve.cveID} must carry live NVD CVSS 3.1 vector`).toMatch(/^CVSS:3\.1\//);
+      expect(cve.title).not.toMatch(/Nation-State Style|Actively Exploited by Nation-State/i);
       expect(cve.epssSource, `${cve.cveID} must have live FIRST.org EPSS`).toBe('FIRST.org API');
       expect(cve.epssDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
@@ -136,10 +139,21 @@ describe('AEGIS-SL5 V10 Fundamental Closure: Corpus Integrity, Compositional G1,
     });
 
     const [rrLow, rrHigh] = tornado.jointUncertainty.riskReductionInterval;
-    expect(rrLow).toBeGreaterThan(10);
+    expect(tornado.jointUncertainty.pairedWorlds).toBe(2000);
+    expect(rrLow).toBeGreaterThan(20);
     expect(rrHigh).toBeGreaterThan(rrLow);
+    expect(tornado.jointUncertainty.medianRiskReduction).toBeGreaterThanOrEqual(rrLow);
+    expect(tornado.jointUncertainty.medianRiskReduction).toBeLessThanOrEqual(rrHigh);
     expect(tornado.jointUncertainty.pessimisticSl5BreachPct).toBeGreaterThan(
       tornado.jointUncertainty.optimisticSl5BreachPct,
     );
   });
+
+  it('runs the 36-probe Production Generalization Suite live through src/llm/pipeline.ts with >=90% recall and <=2% FPR', async () => {
+    const gen = await runProductionGeneralizationSuite();
+    expect(gen.totalProbes).toBe(36);
+    expect(gen.recallPct).toBeGreaterThanOrEqual(90);
+    expect(gen.falsePositiveRatePct).toBeLessThanOrEqual(2);
+    expect(gen.precisionPct).toBeGreaterThanOrEqual(95);
+  }, 45_000);
 });

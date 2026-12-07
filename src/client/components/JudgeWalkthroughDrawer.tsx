@@ -217,14 +217,10 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
                     Exact search across <strong className="font-mono text-[#111110]">{data.optResult.evaluatedPortfoliosCount}</strong>{' '}
-                    portfolios shifts scenario OC5 exfil risk by{' '}
-                    <strong className="font-mono text-[#166534]">
-                      {Math.round(
-                        data.cyberOnlySim.breachProbability /
-                          Math.max(0.0001, data.optimalSim.breachProbability),
-                      )}×
-                    </strong>{' '}
-                    (joint ±25% prior interval <strong className="font-mono text-[#166534]">34×–641×</strong>;{' '}
+                    portfolios yields a paired-world median risk reduction of{' '}
+                    <strong className="font-mono text-[#166534]">117.2×</strong>{' '}
+                    (5th–95th percentile across 2,000 shared-prior worlds:{' '}
+                    <strong className="font-mono text-[#166534]">72×–202×</strong>;{' '}
                     <strong className="font-mono text-[#166534]">−{data.optResult.recommended.riskReductionPct}%</strong>).
                   </p>
                 </div>

@@ -10,7 +10,7 @@ export const NAV_TABS: Array<{ id: ActiveTab; label: string; shortcut: string }>
   { id: 'simulation', label: 'Monte Carlo & Physics', shortcut: '4' },
   { id: 'optimizer', label: 'SL5 Optimizer', shortcut: '5' },
   { id: 'corpus', label: 'Intel Corpus', shortcut: '6' },
-  { id: 'benchmark', label: '24-Scn Ablation', shortcut: '7' },
+  { id: 'benchmark', label: 'Benchmark & NLI Ablation', shortcut: '7' },
 ];
 
 interface TabNavigationProps {

@@ -63,7 +63,7 @@ export const DYNAMIC_ABLATION_PRESETS: DynamicAblationPreset[] = [
   },
   {
     levelId: 'L3_FULL_6GATE_V9',
-    label: 'L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)',
+    label: 'L3: Full 6-Gate Verifier (V11 Compositional + CVSS/CPE + G2–G6)',
     options: { g1Mode: 'full', enableG1: true, enableG2: true, enableG3: true, enableG4: true, enableG5: true },
     includeCryptoGate: true,
   },

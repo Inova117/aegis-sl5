@@ -166,9 +166,16 @@ const OPENAPI_31_SPEC = {
     '/api/benchmark/v10': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Run hash-frozen n=224 unseen paraphrase & adversarial benchmark across 5 verifier tiers (L0 Raw, L1 Regex, L2 Compositional, L3 Local DeBERTa-v3 NLI, L4 Hybrid NLI)',
+        summary: 'Run Structured Stress & Paraphrase Ablation Suite (n=224) across 5 verifier tiers (L0 Raw, L1 Regex, L2 Compositional + CVSS/CPE, L3 Local DeBERTa-FEVER-ANLI, L4 Production Hybrid)',
         parameters: [{ name: 'nli', in: 'query', schema: { type: 'string', enum: ['0', '1'] } }],
         responses: { '200': { description: 'V10BenchmarkReport with 5-way ablation and Wilson 95% CIs' } },
+      },
+    },
+    '/api/benchmark/generalization': {
+      get: {
+        tags: ['Empirical Benchmarks'],
+        summary: 'Run 36-probe Production Generalization Suite live through src/llm/pipeline.ts (DeBERTa-FEVER-ANLI + NVD CVSS/CPE + Compositional Parity)',
+        responses: { '200': { description: 'GeneralizationSuiteReport with precision, recall, F1, FPR and family breakdown' } },
       },
     },
     '/api/redteam': {

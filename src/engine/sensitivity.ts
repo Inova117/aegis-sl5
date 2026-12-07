@@ -6,8 +6,11 @@ import type {
 } from '../shared/types.js';
 import { computeEffectiveEdges } from './graphAnalysis.js';
 import { createSeededRng, samplePertHours } from './math.js';
+import { type JointUncertaintyInterval, runPairedWorldMonteCarlo } from './pairedWorldUncertainty.js';
 import { calculateChannelPhysics } from './physics.js';
 import { DEFENSIVE_CONTROLS, getArchitectureById } from './topology.js';
+
+export type { JointUncertaintyInterval };
 
 export interface TornadoParameterRow {
   parameterId: string;
@@ -25,18 +28,6 @@ export interface TornadoParameterRow {
   /** Total swing in percentage points (pessimistic - optimistic) */
   swingPp: number;
   priorAssumptionCitation: string;
-}
-
-export interface JointUncertaintyInterval {
-  /** Pessimistic SL5 portfolio breach % (all control log-odds -25% AND attacker edge priors +25%) */
-  pessimisticSl5BreachPct: number;
-  /** Optimistic SL5 portfolio breach % (all control log-odds +25% AND attacker edge priors -25%) */
-  optimisticSl5BreachPct: number;
-  /** Baseline cyber-only breach % under the same joint prior shifts */
-  pessimisticBaselineBreachPct: number;
-  optimisticBaselineBreachPct: number;
-  /** Risk-reduction factor interval [lowerBound, upperBound] (e.g. ~55x - 133x) */
-  riskReductionInterval: [number, number];
 }
 
 export interface TornadoSensitivityReport {
@@ -268,60 +259,20 @@ export function runTornadoSensitivity(params: {
 
   rows.sort((a, b) => b.swingPp - a.swingPp);
 
-  // 3. Joint Monte Carlo Uncertainty Interval: simultaneously vary baseline OC edge priors (±25%)
-  //    AND all active control log-odds deltas (±25%) to report an honest risk-reduction interval
-  const cyberOnlyIds = ['CTRL_ZERO_TRUST_BASTION', 'CTRL_EBPF_KERNEL_EDR'];
-  const pessimisticSl5 = runPerturbedMonteCarlo({
+  // 3. TRUE Paired-World Monte Carlo (N = 2,000 independent worlds):
+  //    In each world w, sample ONE shared baseline edge-prior scale (Uniform[0.75, 1.25]) and ONE
+  //    shared vector of control log-odds scales (Uniform[0.75, 1.25]), compute BOTH P_baseline(w)
+  //    and P_sl5(w) in that same world, and report the median and 5th-95th percentile of R(w).
+  const jointUncertainty = runPairedWorldMonteCarlo({
     arch,
     ocTier: params.ocTier,
     activeControlIds: params.activeControlIds,
     modelParamsB,
     precision,
     exfilChannelId,
-    trials,
     seed,
-    edgePriorScale: 1.25,
-    allControlsMultiplier: 0.75,
+    worlds: 2000,
   });
-  const optimisticSl5 = runPerturbedMonteCarlo({
-    arch,
-    ocTier: params.ocTier,
-    activeControlIds: params.activeControlIds,
-    modelParamsB,
-    precision,
-    exfilChannelId,
-    trials,
-    seed,
-    edgePriorScale: 0.75,
-    allControlsMultiplier: 1.25,
-  });
-  const pessimisticBase = runPerturbedMonteCarlo({
-    arch,
-    ocTier: params.ocTier,
-    activeControlIds: cyberOnlyIds,
-    modelParamsB,
-    precision,
-    exfilChannelId,
-    trials,
-    seed,
-    edgePriorScale: 1.25,
-    allControlsMultiplier: 0.75,
-  });
-  const optimisticBase = runPerturbedMonteCarlo({
-    arch,
-    ocTier: params.ocTier,
-    activeControlIds: cyberOnlyIds,
-    modelParamsB,
-    precision,
-    exfilChannelId,
-    trials,
-    seed,
-    edgePriorScale: 0.75,
-    allControlsMultiplier: 1.25,
-  });
-
-  const rrLow = Math.round(optimisticBase / Math.max(0.1, pessimisticSl5));
-  const rrHigh = Math.round(pessimisticBase / Math.max(0.1, optimisticSl5));
 
   return {
     architectureId: arch.id,
@@ -330,15 +281,9 @@ export function runTornadoSensitivity(params: {
     trialsPerScenario: trials,
     seed,
     baselineBreachPct,
-    jointUncertainty: {
-      pessimisticSl5BreachPct: pessimisticSl5,
-      optimisticSl5BreachPct: optimisticSl5,
-      pessimisticBaselineBreachPct: pessimisticBase,
-      optimisticBaselineBreachPct: optimisticBase,
-      riskReductionInterval: [Math.min(rrLow, rrHigh), Math.max(rrLow, rrHigh)],
-    },
+    jointUncertainty,
     methodologyNote:
-      'Joint Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Both one-way (±50% per control) and joint (±25% edge priors + ±25% all controls) sweeps report an honest risk-reduction interval.',
+      'Paired-World Bayesian scenario (N=2,000 shared-prior worlds) & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Paired-world Monte Carlo computes R(w)=P_baseline(w)/P_sl5(w) within identical parameter worlds and reports the median and 5th-95th percentile interval.',
     rows,
     computeMs: Number((performance.now() - started).toFixed(2)),
   };

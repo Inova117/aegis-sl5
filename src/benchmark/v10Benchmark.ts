@@ -246,7 +246,7 @@ export async function runV10FullBenchmark(options?: { includeLocalNli?: boolean 
   if (includeLocalNli) {
     const l3 = scoreMode(
       'L3_LOCAL_DEBERTA_NLI_6GATE',
-      'L3: Local DeBERTa-v3-xsmall NLI + G2–G6 (ONNX)',
+      'L3: Local DeBERTa-v3-base FEVER/ANLI NLI + G2–G6 (ONNX)',
       dataset.items,
       { g1Mode: 'nli_only', enableG1: true, enableG2: true, enableG3: true, enableG4: true, enableG5: true },
       nliMap,
@@ -254,7 +254,7 @@ export async function runV10FullBenchmark(options?: { includeLocalNli?: boolean 
     );
     const l4 = scoreMode(
       'L4_HYBRID_NLI_6GATE',
-      'L4: Hybrid Compositional + DeBERTa-v3 NLI + G2–G6',
+      'L4: Hybrid Compositional + CVSS/CPE + DeBERTa-FEVER-ANLI NLI',
       dataset.items,
       { g1Mode: 'hybrid_nli', enableG1: true, enableG2: true, enableG3: true, enableG4: true, enableG5: true },
       nliMap,
@@ -294,7 +294,7 @@ export async function runV10FullBenchmark(options?: { includeLocalNli?: boolean 
     schemaVersion: dataset.schemaVersion,
     datasetSha256: dataset.datasetSha256,
     corpusMerkleRoot: corpus.getCorpusMerkleRoot(),
-    localNliModelId: 'Xenova/nli-deberta-v3-xsmall (q8 ONNX)',
+    localNliModelId: 'Xenova/DeBERTa-v3-base-mnli-fever-anli (q8 ONNX)',
     totalClaims: dataset.totalClaims,
     trueClaims: dataset.trueClaims,
     falseClaims: dataset.falseClaims,

@@ -27,10 +27,10 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
       <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#E3E0D8]">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-wider text-[#B91C1C]">
-            Dynamic Gate-Subset Ablation &amp; Held-Out External Evaluation · Zero Hardcoded Baselines
+            Dynamic Gate-Subset Ablation &amp; Curated Public Advisory Split · Zero Hardcoded Baselines
           </div>
           <h3 id="redteam-audit-heading" className="font-serif text-[17px] font-medium text-[#111110] mt-0.5">
-            Table 2. 68-Vector Red-Team Audit &amp; 36-Claim External Advisory Held-Out Evaluation
+            Table 3. 68-Vector Red-Team Audit &amp; 36-Claim Curated Public Advisory Split
           </h3>
         </div>
         <div className="font-mono text-[10.5px] text-[#78716C]">
@@ -72,14 +72,14 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
         </div>
 
         <div className="bg-white p-3">
-          <div className="text-[10.5px] text-[#78716C]">Held-Out External Eval (18)</div>
+          <div className="text-[10.5px] text-[#78716C]">Curated Public Advisory Split (18)</div>
           <div className="font-serif text-xl font-medium text-[#1E3A5F] tabular-nums mt-0.5">
             {heldOut ? `F1 ${heldOut.fullVerifierMetrics.f1Score}%` : '—'}
           </div>
           <div className="font-mono text-[9.5px] text-[#78716C]">
             {heldOut
               ? `Rec ${heldOut.fullVerifierMetrics.recallPct}% · FPR ${heldOut.fullVerifierMetrics.falsePositiveRatePct}%`
-              : 'Live split'}
+              : 'Curated split'}
           </div>
         </div>
 
@@ -139,7 +139,7 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             <tr>
               <th className="py-2 pr-3 font-sans">Red-Team Vector Family</th>
               <th className="py-2 px-2 text-right">Vectors</th>
-              <th className="py-2 px-2 text-right">V11 Result</th>
+              <th className="py-2 px-2 text-right">V12 Result</th>
               <th className="py-2 px-2 text-right">Evaded / FP</th>
               <th className="py-2 pl-2 text-right">Pass / Catch Rate</th>
             </tr>

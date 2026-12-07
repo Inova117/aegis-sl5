@@ -218,9 +218,9 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                   <p className="text-xs text-[#57534E] leading-relaxed">
                     Exact search across <strong className="font-mono text-[#111110]">{data.optResult.evaluatedPortfoliosCount}</strong>{' '}
                     portfolios yields a paired-world median risk reduction of{' '}
-                    <strong className="font-mono text-[#166534]">117.2×</strong>{' '}
-                    (5th–95th percentile across 2,000 shared-prior worlds:{' '}
-                    <strong className="font-mono text-[#166534]">72×–202×</strong>;{' '}
+                    <strong className="font-mono text-[#166534]">119.6×</strong>{' '}
+                    (5th–95th percentile across 2,000 shared-prior + Beta-exfil worlds:{' '}
+                    <strong className="font-mono text-[#166534]">74×–197×</strong>;{' '}
                     <strong className="font-mono text-[#166534]">−{data.optResult.recommended.riskReductionPct}%</strong>).
                   </p>
                 </div>
@@ -254,26 +254,26 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                 <div className="space-y-2.5">
                   <div className="border-b border-[#E3E0D8] pb-2">
                     <h3 className="font-serif text-[15px] font-medium text-[#111110]">
-                      4. Non-Circular Ablation &amp; Held-Out External Eval
+                      4. Blind Unseen Eval &amp; Neuro-Symbolic Ablation
                     </h3>
                   </div>
 
                   {l2 && l3 && (
                     <div className="grid grid-cols-2 gap-px bg-[#E3E0D8] border border-[#E3E0D8] rounded overflow-hidden">
-                      <div className="p-2.5 bg-[#FFFBEB]/50">
-                        <div className="text-[10.5px] text-[#78716C]">Red-Team Dynamic (68 vecs)</div>
+                      <div className="p-2.5 bg-[#F0FDF4]/60">
+                        <div className="text-[10.5px] text-[#78716C]">Blind Unseen KEV/ATT&amp;CK (140)</div>
                         <div className="font-serif text-lg font-medium text-[#166534] tabular-nums">
-                          {data.redteam.current.detectionRatePct.toFixed(1)}%{' '}
+                          {data.redteam.blindEval ? `${data.redteam.blindEval.recallPct.toFixed(1)}%` : '77.1%'}{' '}
                           <span className="font-mono text-[10px] text-[#57534E]">
-                            (F1 {data.redteam.current.f1Score.toFixed(1)}%)
+                            (F1 {data.redteam.blindEval ? data.redteam.blindEval.f1Score.toFixed(1) : '87.1'}%)
                           </span>
                         </div>
-                        <div className="font-mono text-[10px] text-[#57534E]">
-                          Prec {data.redteam.current.precisionPct}% · FPR {data.redteam.current.falsePositiveRatePct.toFixed(1)}%
+                        <div className="font-mono text-[10px] text-[#166534]">
+                          Zero overlap · Prec {data.redteam.blindEval?.precisionPct ?? 100}% · FPR {data.redteam.blindEval?.falsePositiveRatePct ?? 0}%
                         </div>
                       </div>
-                      <div className="p-2.5 bg-[#F0FDF4]/60">
-                        <div className="text-[10.5px] text-[#78716C]">Held-Out Real Advisories (18)</div>
+                      <div className="p-2.5 bg-[#FFFBEB]/50">
+                        <div className="text-[10.5px] text-[#78716C]">Curated Public Advisories (18)</div>
                         <div className="font-serif text-lg font-medium text-[#1E3A5F] tabular-nums">
                           {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.recallPct.toFixed(1)}%{' '}
                           <span className="font-mono text-[10px] text-[#57534E]">
@@ -281,15 +281,15 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                           </span>
                         </div>
                         <div className="font-mono text-[10px] text-[#166534]">
-                          L1 Regex FPR {data.redteam.externalEval.heldOutSplit.dynamicAblation[1].falsePositiveRatePct}% → V10 {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.falsePositiveRatePct}%
+                          L1 Regex FPR {data.redteam.externalEval.heldOutSplit.dynamicAblation[1].falsePositiveRatePct}% → V12 {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.falsePositiveRatePct}%
                         </div>
                       </div>
                     </div>
                   )}
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
-                    Hash-frozen n=224 unseen paraphrase benchmark (Compositional vs. Local DeBERTa-v3 NLI vs. Hybrid),
-                    dynamic L0–L3 red-team ablation, 1,330 live NVD/FIRST.org EPSS records, and joint ±25% prior sensitivity.
+                    Untuned blind n=140 unseen KEV/ATT&amp;CK eval (0 overlap), developer-authored n=224 structured
+                    stress suite (99.3% recall, 0% FPR), 1,330 live NVD/FIRST.org EPSS records, and paired-world Beta MC.
                   </p>
                 </div>
 

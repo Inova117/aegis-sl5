@@ -126,6 +126,8 @@ export interface V10BenchmarkViewData {
 
 export interface GeneralizationSuiteViewData {
   suiteId: string;
+  suiteLabel?: string;
+  provenanceDisclosure?: string;
   productionPipelineMode: string;
   totalProbes: number;
   trueProbes: number;
@@ -138,12 +140,47 @@ export interface GeneralizationSuiteViewData {
   computeMs: number;
 }
 
+export interface BlindEvalViewData {
+  schemaVersion: string;
+  datasetSha256: string;
+  hashVerified: boolean;
+  seed: number;
+  overlapWithCuratedAiDcCves: number;
+  overlapWithDeveloperBenchmarks: number;
+  unseenKevCount: number;
+  unseenAttackCount: number;
+  productionPipelineMode: string;
+  methodology: string;
+  totalClaims: number;
+  trueClaims: number;
+  falseClaims: number;
+  confusionMatrix: {
+    truePositives: number;
+    falseNegatives: number;
+    trueNegatives: number;
+    falsePositives: number;
+  };
+  precisionPct: number;
+  precisionCi95: [number, number];
+  recallPct: number;
+  recallCi95: [number, number];
+  f1Score: number;
+  falsePositiveRatePct: number;
+  falsePositiveRateCi95: [number, number];
+  missedFalseIds: string[];
+  falsePositiveIds: string[];
+  byFamily: Array<{ family: string; total: number; isFalseFamily: boolean; passed: number; ratePct: number }>;
+  computeMs: number;
+}
+
 export interface RedTeamApiResponse {
   current: RedTeamFuzzerReport;
   dynamicAblation: DynamicAblationRow[];
   externalEval: ExternalAdvisoryEvalReport;
   v10Benchmark?: V10BenchmarkViewData;
   generalizationSuite?: GeneralizationSuiteViewData | null;
+  adversarialRegressionSuite?: GeneralizationSuiteViewData | null;
+  blindEval?: BlindEvalViewData | null;
 }
 
 export interface BenchmarkApiResponse {

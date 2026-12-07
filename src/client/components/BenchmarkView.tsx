@@ -22,8 +22,9 @@ export const BenchmarkView: React.FC = () => {
             Benchmark &amp; NLI Ablation Suite
           </h2>
           <p className="text-xs text-[#57534E] mt-1 max-w-3xl">
-            Primary n=224 Structured Stress &amp; Paraphrase Ablation (L0–L4), 36-probe Production Generalization Suite,
-            68-vector Red-Team Audit, and 36-claim External Public Advisory Held-Out Evaluation.
+            Headline n=140 Blind Auto-Generated Unseen KEV/ATT&amp;CK Evaluation (zero overlap, untuned), n=224
+            Structured Adversarial Stress Suite (L0–L4), 36-probe Adversarial Regression Suite, 68-vector Red-Team Audit,
+            and 36-claim Curated Public Advisory Split.
           </p>
         </div>
 
@@ -50,11 +51,12 @@ export const BenchmarkView: React.FC = () => {
         </div>
       </div>
 
-      {/* Primary Table 1: n=224 Structured Stress & Paraphrase Ablation + 36-Probe Generalization Suite */}
+      {/* Primary Tables 1 & 2: Blind Auto-Generated Unseen Eval (n=140) + Structured Adversarial Stress Suite (n=224) */}
       {bench.redteam?.v10Benchmark && (
         <V11PrimaryBenchmarkPanel
           v10={bench.redteam.v10Benchmark}
           generalization={bench.redteam.generalizationSuite}
+          blindEval={bench.redteam.blindEval}
         />
       )}
 

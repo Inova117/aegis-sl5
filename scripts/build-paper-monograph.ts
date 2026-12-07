@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import type { V10BenchmarkReport } from '../src/benchmark/v10Benchmark.js';
 import type { TornadoSensitivityReport } from '../src/engine/sensitivity.js';
 import type {
   BenchmarkReport,
@@ -17,10 +18,12 @@ interface PaperResultsArtifact {
     totalRecords: number;
     counts: Record<string, number>;
   };
+  v10Benchmark: V10BenchmarkReport;
   ablation: BenchmarkReport;
   redteam: RedTeamFuzzerReport;
   externalAdvisoryEval: ExternalAdvisoryEvalReport;
   monteCarloSl5CaseStudy: {
+    riskReductionInterval: [number, number];
     tornadoSensitivity: TornadoSensitivityReport;
   };
 }
@@ -168,92 +171,50 @@ function markdownToHtml(md: string): string {
   return out.join('\n');
 }
 
-function buildFig1AblationSvg(ablation: BenchmarkReport): string {
-  const pipes = ablation.pipelines.slice(0, 3);
-  const colors = ['#C4BFB6', '#B45309', '#1E3A5F'];
-  const groups = [
-    {
-      label: 'Citation Prec.',
-      get: (p: BenchmarkReport['pipelines'][number]) => ({
-        v: p.citationPrecision,
-        lo: p.citationPrecisionCi95.ciLow,
-        hi: p.citationPrecisionCi95.ciHigh,
-      }),
-    },
-    {
-      label: 'Halluc. Catch',
-      get: (p: BenchmarkReport['pipelines'][number]) => ({
-        v: p.hallucinationRejectionRate,
-        lo: p.hallucinationRejectionCi95.ciLow,
-        hi: p.hallucinationRejectionCi95.ciHigh,
-      }),
-    },
-    {
-      label: 'Topo Valid',
-      get: (p: BenchmarkReport['pipelines'][number]) => ({
-        v: p.topologicalValidityRate,
-        lo: p.topologicalValidityRate,
-        hi: p.topologicalValidityRate,
-      }),
-    },
-    {
-      label: 'Physics Acc',
-      get: (p: BenchmarkReport['pipelines'][number]) => ({
-        v: p.physicsBoundAccuracy,
-        lo: p.physicsBoundAccuracy,
-        hi: p.physicsBoundAccuracy,
-      }),
-    },
-    {
-      label: 'Detect F1',
-      get: (p: BenchmarkReport['pipelines'][number]) => ({
-        v: p.f1Score,
-        lo: p.hallucinationRejectionCi95.ciLow,
-        hi: p.hallucinationRejectionCi95.ciHigh,
-      }),
-    },
-  ];
+function buildFig1V10AblationSvg(v10: V10BenchmarkReport): string {
+  const shortLabels: Record<string, string> = {
+    L0_RAW: 'L0: Raw Unverified',
+    L1_REGEX_ONLY: 'L1: Flat Regex G1 Only',
+    L2_COMPOSITIONAL_6GATE: 'L2: Compositional G1–G6',
+    L3_LOCAL_DEBERTA_NLI_6GATE: 'L3: Local DeBERTa-v3 NLI',
+    L4_HYBRID_NLI_6GATE: 'L4: Hybrid Comp. + NLI',
+  };
+  const colors: Record<string, string> = {
+    L0_RAW: '#A8A29E',
+    L1_REGEX_ONLY: '#B45309',
+    L2_COMPOSITIONAL_6GATE: '#1E3A5F',
+    L3_LOCAL_DEBERTA_NLI_6GATE: '#0F766E',
+    L4_HYBRID_NLI_6GATE: '#166534',
+  };
 
-  const gridLines = [0, 25, 50, 75, 100]
-    .map((v) => {
-      const y = 232 - (v / 100) * 168;
-      return `<line x1="44" y1="${y}" x2="602" y2="${y}" stroke="${v === 0 ? '#111110' : '#E3E0D8'}" ${v === 0 ? '' : 'stroke-dasharray="2 3"'} />
-        <text x="37" y="${y + 3}" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#78716C">${v}%</text>`;
+  const ticks = [0, 25, 50, 75, 100]
+    .map((t) => {
+      const x = 195 + (t / 100) * 325;
+      return `<line x1="${x}" y1="22" x2="${x}" y2="196" stroke="#E3E0D8" stroke-dasharray="2 3"/><text x="${x}" y="212" text-anchor="middle" font-size="9" font-family="ui-monospace, Menlo, monospace" fill="#78716C">${t}%</text>`;
     })
     .join('');
 
-  const bars = groups
-    .map((grp, gIdx) => {
-      const gx = 62 + gIdx * 108;
-      const inner = pipes
-        .map((p, pIdx) => {
-          const { v, lo, hi } = grp.get(p);
-          const h = (v / 100) * 168;
-          const x = gx + pIdx * 26;
-          const y = 232 - h;
-          const yLo = 232 - (lo / 100) * 168;
-          const yHi = 232 - (hi / 100) * 168;
-          const hasW = hi - lo > 0.5;
-          const labelY = Math.max(42, (hasW ? Math.min(y, yHi) : y) - 8);
-          const whisker = hasW
-            ? `<g stroke="#111110" stroke-width="1.3"><line x1="${x + 10.5}" y1="${yHi}" x2="${x + 10.5}" y2="${yLo}"/><line x1="${x + 6}" y1="${yHi}" x2="${x + 15}" y2="${yHi}"/><line x1="${x + 6}" y1="${yLo}" x2="${x + 15}" y2="${yLo}"/></g>`
-            : '';
-          return `<rect x="${x}" y="${y}" width="21" height="${Math.max(1.5, h)}" rx="1.5" fill="${colors[pIdx]}"/>${whisker}<text x="${x + 10.5}" y="${labelY}" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#111110">${Math.round(v)}</text>`;
-        })
-        .join('');
-      return `${inner}<text x="${gx + 36}" y="252" text-anchor="middle" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="#57534E">${grp.label}</text>`;
+  const rows = v10.ablationModes
+    .map((m, idx) => {
+      const y = 40 + idx * 33;
+      const wRec = (m.recallPct / 100) * 325;
+      const wFpr = (m.falsePositiveRatePct / 100) * 325;
+      const col = colors[m.modeId] ?? '#1E3A5F';
+      const bold = m.modeId === 'L4_HYBRID_NLI_6GATE' ? '600' : '400';
+      return `<text x="186" y="${y + 4}" text-anchor="end" font-size="9.2" font-family="ui-monospace, Menlo, monospace" fill="${col}" font-weight="${bold}">${shortLabels[m.modeId] ?? m.modeId}</text>
+        <rect x="195" y="${y - 8}" width="${Math.max(2, wRec)}" height="9" rx="1" fill="${col}"/>
+        <rect x="195" y="${y + 3}" width="${Math.max(1.5, wFpr)}" height="6" rx="1" fill="#B91C1C"/>
+        <text x="${202 + Math.max(wRec, wFpr)}" y="${y + 3}" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">Rec ${m.recallPct}% · F1 ${m.f1Score}% · FPR ${m.falsePositiveRatePct}%</text>`;
     })
     .join('');
 
-  return `<svg viewBox="0 0 620 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1 Structural Ablation with 95% Bootstrap CI Whiskers">
-    <g transform="translate(46, 16)" font-family="ui-monospace, Menlo, monospace" font-size="9.5">
-      <rect x="0" y="-7" width="10" height="10" rx="1" fill="#C4BFB6"/><text x="15" y="1" fill="#57534E">L1: Lexical</text>
-      <rect x="115" y="-7" width="10" height="10" rx="1" fill="#B45309"/><text x="130" y="1" fill="#92400E">L2: BM25 RAG + ID</text>
-      <rect x="275" y="-7" width="10" height="10" rx="1" fill="#1E3A5F"/><text x="290" y="1" fill="#1E3A5F" font-weight="600">L3: AEGIS-SL5 6-Gate</text>
-      <line x1="455" y1="-2" x2="475" y2="-2" stroke="#111110" stroke-width="1.5"/><text x="480" y="1" fill="#57534E">95% CI</text>
+  return `<svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1 V10 Hash-Frozen 224-Claim 5-Way Head-to-Head Ablation">
+    <g transform="translate(195, 13)" font-family="ui-monospace, Menlo, monospace" font-size="8.5">
+      <rect x="0" y="-6" width="9" height="7" rx="1" fill="#166534"/><text x="13" y="0" fill="#166534">Hallucination Recall (n=152 false)</text>
+      <rect x="215" y="-6" width="9" height="7" rx="1" fill="#B91C1C"/><text x="228" y="0" fill="#B91C1C">False Positive Rate (n=72 true)</text>
     </g>
-    ${gridLines}${bars}
-    <text x="320" y="274" text-anchor="middle" font-size="8.5" font-family="ui-monospace, Menlo, monospace" fill="#78716C">N = 24 Scenarios · 1,000x Seeded Percentile Bootstrap 95% CI (Non-Circular Ground-Truth Oracle)</text>
+    ${ticks}${rows}
+    <text x="340" y="226" text-anchor="middle" font-size="8.3" font-family="ui-monospace, Menlo, monospace" fill="#78716C">Hash-Frozen n=${v10.totalClaims} Benchmark (SHA-256 ${v10.datasetSha256.slice(0, 12)}…) · Local ONNX ${v10.localNliModelId}</text>
   </svg>`;
 }
 
@@ -279,7 +240,7 @@ function buildFig2HeldOutDynamicSvg(ext: ExternalAdvisoryEvalReport): string {
             ? 'L1: ID + Flat Regex'
             : r.levelId === 'L2_CORPUS_TAXON_TOPO'
               ? 'L2: Corpus+Taxon+Topo'
-              : 'L3: Full 6-Gate V9';
+              : 'L3: Full 6-Gate V10';
       return `<text x="186" y="${y + 4}" text-anchor="end" font-size="9.5" font-family="ui-monospace, Menlo, monospace" fill="${col}" font-weight="${r.levelId === 'L3_FULL_6GATE_V9' ? '600' : '400'}">${shortLbl}</text>
         <rect x="195" y="${y - 8}" width="${Math.max(2, wRec)}" height="8" rx="1" fill="${col}"/>
         <rect x="195" y="${y + 2}" width="${Math.max(1.5, wFpr)}" height="6" rx="1" fill="#B91C1C"/>
@@ -321,7 +282,7 @@ function buildFig3RedTeamSvg(artifact: PaperResultsArtifact): string {
     .join('');
 
   return `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 3 68-Vector Red-Team Family Breakdown">
-    <text x="202" y="14" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#166534" font-weight="600">V9 Full 6-Gate: Recall ${rt.detectionRatePct}% [95% CI ${rt.detectionRateCi95[0]}–${rt.detectionRateCi95[1]}%] · F1 ${rt.f1Score}% · FPR ${rt.falsePositiveRatePct}%</text>
+    <text x="202" y="14" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#166534" font-weight="600">V10 Full 6-Gate: Recall ${rt.detectionRatePct}% [95% CI ${rt.detectionRateCi95[0]}–${rt.detectionRateCi95[1]}%] · F1 ${rt.f1Score}% · FPR ${rt.falsePositiveRatePct}%</text>
     <line x1="202" y1="24" x2="202" y2="225" stroke="#111110" stroke-width="1"/>
     ${rows}
   </svg>`;
@@ -330,6 +291,7 @@ function buildFig3RedTeamSvg(artifact: PaperResultsArtifact): string {
 function buildFig4TornadoSvg(tornado: TornadoSensitivityReport): string {
   const maxPct = Math.max(2.0, ...tornado.rows.map((r) => Math.max(r.pessimisticBreachPct, r.optimisticBreachPct))) * 1.15;
   const xBase = 230 + (tornado.baselineBreachPct / maxPct) * 320;
+  const [rrLow, rrHigh] = tornado.jointUncertainty.riskReductionInterval;
   const rows = tornado.rows
     .slice(0, 7)
     .map((r, i) => {
@@ -346,8 +308,8 @@ function buildFig4TornadoSvg(tornado: TornadoSensitivityReport): string {
     })
     .join('');
 
-  return `<svg viewBox="0 0 650 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4 Tornado One-Way Sensitivity Analysis">
-    <text x="230" y="14" font-family="ui-monospace, Menlo, monospace" font-size="8.8" fill="#57534E">SL5 Portfolio Baseline P(Exfil) = ${tornado.baselineBreachPct.toFixed(2)}% · ±50% Control Log-Odds &amp; ±25% Edge Priors</text>
+  return `<svg viewBox="0 0 650 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 4 Tornado &amp; Joint Prior Sensitivity Analysis">
+    <text x="230" y="14" font-family="ui-monospace, Menlo, monospace" font-size="8.6" fill="#57534E">SL5 P(Exfil) = ${tornado.baselineBreachPct.toFixed(2)}% · Joint ±25% Risk-Reduction Interval: ${rrLow}×–${rrHigh}×</text>
     <line x1="${xBase}" y1="22" x2="${xBase}" y2="212" stroke="#111110" stroke-width="1.2" stroke-dasharray="3 2"/>
     ${rows}
   </svg>`;
@@ -363,7 +325,7 @@ function main(): void {
   const artifact = JSON.parse(fs.readFileSync(resultsPath, 'utf-8')) as PaperResultsArtifact;
 
   const bodyHtml = markdownToHtml(md);
-  const fig1 = buildFig1AblationSvg(artifact.ablation);
+  const fig1 = buildFig1V10AblationSvg(artifact.v10Benchmark);
   const fig2 = buildFig2HeldOutDynamicSvg(artifact.externalAdvisoryEval);
   const fig3 = buildFig3RedTeamSvg(artifact);
   const fig4 = buildFig4TornadoSvg(artifact.monteCarloSl5CaseStudy.tornadoSensitivity);
@@ -533,7 +495,7 @@ function main(): void {
       <h2>Appendix A — Inline Reproducible Vector Figures (Compiled from paper/results.json)</h2>
       <div class="fig-grid">
         <figure>
-          <figcaption>Figure 1 · 24-Scenario Non-Circular Structural Ablation with Wilson/Bootstrap 95% CI Whiskers</figcaption>
+          <figcaption>Figure 1 · Primary Hash-Frozen n=224 Unseen Paraphrase Benchmark — 5-Way Ablation (Symbolic vs. Local DeBERTa-v3 NLI vs. Hybrid)</figcaption>
           ${fig1}
         </figure>
         <figure>
@@ -541,11 +503,11 @@ function main(): void {
           ${fig2}
         </figure>
         <figure>
-          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V9 Full 6-Gate Verifier)</figcaption>
+          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V10 Full 6-Gate Compositional Verifier)</figcaption>
           ${fig3}
         </figure>
         <figure>
-          <figcaption>Figure 4 · Tornado One-Way Prior Sensitivity Analysis on SL5 Portfolio (±50% Control Log-Odds)</figcaption>
+          <figcaption>Figure 4 · Tornado One-Way &amp; Joint ±25% Prior Sensitivity Analysis on SL5 Portfolio</figcaption>
           ${fig4}
         </figure>
       </div>

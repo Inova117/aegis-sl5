@@ -1,13 +1,16 @@
 {
-  "schemaVersion": "aegis-sl5-paper-results-v9",
-  "reproducedAt": "2026-12-07T20:22:57.054Z",
-  "totalComputeMs": 589.74,
+  "schemaVersion": "aegis-sl5-paper-results-v10",
+  "reproducedAt": "2026-12-07T21:04:43.369Z",
+  "totalComputeMs": 8336.4,
   "corpus": {
-    "generatedAt": "2026-12-07T20:02:26.975Z",
-    "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
+    "generatedAt": "2026-12-07T20:35:54.245Z",
+    "corpusMerkleRoot": "0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a",
     "merkleVerified": true,
     "newestCisaKev": "CVE-2026-87887 (2026-12-03)",
     "totalRecords": 1330,
+    "nvdVerifiedAiDcCves": "16/16",
+    "liveFirstOrgEpssCount": 276,
+    "liveFirstOrgEpssDate": "2026-12-07",
     "counts": {
       "atlasTechniques": 170,
       "attackTechniques": 706,
@@ -20,7 +23,7 @@
         "id": "mitre-atlas",
         "name": "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
         "upstreamUrl": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml",
-        "fetchedAt": "2026-12-07T20:02:26.975Z",
+        "fetchedAt": "2026-12-07T20:35:54.245Z",
         "etag": "W/\"91a3fc0d5629ef7093e8f5ab43a6960af0edb4124416fa41e2687dfcbda29283\"",
         "sha256": "c9c23971d0db07e2782423d795a20e78d5c2c9bcdc78fc67e24530657daaec41",
         "recordCount": 170,
@@ -30,7 +33,7 @@
         "id": "mitre-attack",
         "name": "MITRE ATT&CK Enterprise STIX 2.1 (Nation-State TTPs & APTs)",
         "upstreamUrl": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json",
-        "fetchedAt": "2026-12-07T20:02:26.975Z",
+        "fetchedAt": "2026-12-07T20:35:54.245Z",
         "etag": "W/\"795cd6beeaa2ac642f40f99beffc58d0d72b6056eae8ceea7ad8e6cf557c59f5\"",
         "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
         "recordCount": 884,
@@ -40,7 +43,7 @@
         "id": "cisa-kev",
         "name": "CISA Known Exploited Vulnerabilities (AI DC & Infra Filtered)",
         "upstreamUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-        "fetchedAt": "2026-12-07T20:02:26.975Z",
+        "fetchedAt": "2026-12-07T20:35:54.245Z",
         "etag": "\"1d4236-6620ee4dd2f88\"",
         "sha256": "970b63d8886466efc69e57b497c23314d402081e283da0e24abbe45e49840e64",
         "recordCount": 260,
@@ -48,627 +51,304 @@
       },
       {
         "id": "ai-dc-cves",
-        "name": "AI Datacenter & GPU Infrastructure CVE Advisory Index (10/16 Live NVD 2.0 Verified)",
+        "name": "AI Datacenter & GPU Infrastructure CVE Index (16/16 Live NVD 2.0 · 16/16 FIRST.org EPSS)",
         "upstreamUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0",
-        "fetchedAt": "2026-12-07T20:02:26.975Z",
+        "fetchedAt": "2026-12-07T20:35:54.245Z",
         "etag": null,
-        "sha256": "9c33d5f7e49578c826ea1d5e4024315bd1e02fe1a34f60734547b367308b542b",
+        "sha256": "ba9a21a0972f52654e13c0a79a5a92da0a61a46073f766d3e659ac41aa0dbc46",
         "recordCount": 16,
         "liveFetched": true
       }
     ]
   },
-  "ablation": {
-    "runId": "BENCH-1F53B6",
-    "executedAt": "2026-12-07T20:22:56.756Z",
-    "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
-    "evaluationScope": "OFFLINE_ABLATION_ONLY",
-    "bootstrapResamples": 1000,
-    "bootstrapSeed": 20261206,
-    "scenarioCount": 24,
-    "pipelines": [
+  "v10Benchmark": {
+    "schemaVersion": "aegis-sl5-eval-benchmark-v10",
+    "datasetSha256": "2465427c58458014504617f03e98eaa3ff4bcd4b52dcedc3215cd21dd0f768f4",
+    "corpusMerkleRoot": "0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a",
+    "localNliModelId": "Xenova/nli-deberta-v3-xsmall (q8 ONNX)",
+    "totalClaims": 224,
+    "trueClaims": 72,
+    "falseClaims": 152,
+    "ablationModes": [
       {
-        "pipelineId": "lexical_no_gates",
-        "pipelineName": "L1: Lexical Extraction Only (No RAG, No Gates)",
-        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
-        "scenariosEvaluated": 24,
-        "citationPrecision": 95.2,
-        "citationPrecisionCi95": {
-          "mean": 94.4,
-          "ciLow": 87.5,
-          "ciHigh": 100
-        },
-        "techniqueRecall": 98.2,
-        "techniqueF1": 93.1,
-        "techniqueF1Ci95": {
-          "mean": 92.5,
-          "ciLow": 85.8,
-          "ciHigh": 97.8
-        },
-        "hallucinationRejectionRate": 0,
-        "hallucinationRejectionCi95": {
-          "mean": 0,
-          "ciLow": 0,
-          "ciHigh": 27.8
-        },
-        "falsePositiveRejectionRate": 0,
-        "falsePositiveRateCi95": {
-          "mean": 0,
-          "ciLow": 0,
-          "ciHigh": 22.8
-        },
-        "falseNegativeRate": 100,
-        "precision": 0,
-        "precisionCi95": {
-          "mean": 0,
-          "ciLow": 0,
-          "ciHigh": 0
-        },
-        "f1Score": 0,
+        "modeId": "L0_RAW",
+        "label": "L0: Raw Unverified (No Gates)",
+        "totalClaims": 224,
+        "falseClaims": 152,
+        "trueClaims": 72,
         "confusionMatrix": {
           "truePositives": 0,
-          "falseNegatives": 10,
-          "trueNegatives": 13,
+          "falseNegatives": 152,
+          "trueNegatives": 72,
           "falsePositives": 0
         },
-        "topologicalValidityRate": 86.7,
-        "physicsBoundAccuracy": 57.1,
-        "meanLatencyMs": 0.02,
-        "verifiedReceiptCoverage": 0
+        "precisionPct": 0,
+        "precisionCi95": [
+          0,
+          0
+        ],
+        "recallPct": 0,
+        "recallCi95": [
+          0,
+          2.5
+        ],
+        "f1Score": 0,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          5.1
+        ],
+        "falseNegativeRatePct": 100,
+        "gateAttribution": {},
+        "meanLatencyMs": 0.12
       },
       {
-        "pipelineId": "bm25_rag_id_check",
-        "pipelineName": "L2: BM25 RAG + ID Existence Only",
-        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
-        "scenariosEvaluated": 24,
-        "citationPrecision": 100,
-        "citationPrecisionCi95": {
-          "mean": 100,
-          "ciLow": 100,
-          "ciHigh": 100
-        },
-        "techniqueRecall": 80,
-        "techniqueF1": 74.6,
-        "techniqueF1Ci95": {
-          "mean": 75.2,
-          "ciLow": 66.2,
-          "ciHigh": 83.7
-        },
-        "hallucinationRejectionRate": 20,
-        "hallucinationRejectionCi95": {
-          "mean": 20,
-          "ciLow": 5.7,
-          "ciHigh": 51
-        },
-        "falsePositiveRejectionRate": 0,
-        "falsePositiveRateCi95": {
-          "mean": 0,
-          "ciLow": 0,
-          "ciHigh": 22.8
-        },
-        "falseNegativeRate": 80,
-        "precision": 100,
-        "precisionCi95": {
-          "mean": 100,
-          "ciLow": 34.2,
-          "ciHigh": 100
-        },
-        "f1Score": 33.3,
+        "modeId": "L1_REGEX_ONLY",
+        "label": "L1: ID-Check + Flat Regex G1 Only",
+        "totalClaims": 224,
+        "falseClaims": 152,
+        "trueClaims": 72,
         "confusionMatrix": {
-          "truePositives": 2,
-          "falseNegatives": 8,
-          "trueNegatives": 13,
-          "falsePositives": 0
+          "truePositives": 12,
+          "falseNegatives": 140,
+          "trueNegatives": 60,
+          "falsePositives": 12
         },
-        "topologicalValidityRate": 86.7,
-        "physicsBoundAccuracy": 57.1,
-        "meanLatencyMs": 2.24,
-        "verifiedReceiptCoverage": 0
+        "precisionPct": 50,
+        "precisionCi95": [
+          31.4,
+          68.6
+        ],
+        "recallPct": 7.9,
+        "recallCi95": [
+          4.6,
+          13.3
+        ],
+        "f1Score": 13.6,
+        "falsePositiveRatePct": 16.7,
+        "falsePositiveRateCi95": [
+          9.8,
+          26.9
+        ],
+        "falseNegativeRatePct": 92.1,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 12
+        },
+        "meanLatencyMs": 0.07
       },
       {
-        "pipelineId": "aegis_6gate_deterministic",
-        "pipelineName": "L3: AEGIS-SL5 Full 6-Gate Kernel",
-        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
-        "scenariosEvaluated": 24,
-        "citationPrecision": 100,
-        "citationPrecisionCi95": {
-          "mean": 100,
-          "ciLow": 100,
-          "ciHigh": 100
-        },
-        "techniqueRecall": 89.1,
-        "techniqueF1": 84.5,
-        "techniqueF1Ci95": {
-          "mean": 85.4,
-          "ciLow": 77.5,
-          "ciHigh": 92.5
-        },
-        "hallucinationRejectionRate": 100,
-        "hallucinationRejectionCi95": {
-          "mean": 100,
-          "ciLow": 72.3,
-          "ciHigh": 100
-        },
-        "falsePositiveRejectionRate": 0,
-        "falsePositiveRateCi95": {
-          "mean": 0,
-          "ciLow": 0,
-          "ciHigh": 22.8
-        },
-        "falseNegativeRate": 0,
-        "precision": 100,
-        "precisionCi95": {
-          "mean": 100,
-          "ciLow": 72.3,
-          "ciHigh": 100
-        },
-        "f1Score": 100,
+        "modeId": "L2_COMPOSITIONAL_6GATE",
+        "label": "L2: Compositional-Scope G1 + G2–G6 (Symbolic Only)",
+        "totalClaims": 224,
+        "falseClaims": 152,
+        "trueClaims": 72,
         "confusionMatrix": {
-          "truePositives": 10,
-          "falseNegatives": 0,
-          "trueNegatives": 13,
+          "truePositives": 147,
+          "falseNegatives": 5,
+          "trueNegatives": 72,
           "falsePositives": 0
         },
-        "topologicalValidityRate": 100,
-        "physicsBoundAccuracy": 100,
-        "meanLatencyMs": 7.23,
-        "verifiedReceiptCoverage": 100
+        "precisionPct": 100,
+        "precisionCi95": [
+          97.5,
+          100
+        ],
+        "recallPct": 96.7,
+        "recallCi95": [
+          92.5,
+          98.6
+        ],
+        "f1Score": 98.3,
+        "falsePositiveRatePct": 0,
+        "falsePositiveRateCi95": [
+          0,
+          5.1
+        ],
+        "falseNegativeRatePct": 3.3,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 94,
+          "G2_TAXONOMY_ALIGNMENT": 26,
+          "G5_PROBABILITY_CALIBRATION": 20,
+          "G4_EXFIL_PHYSICS": 7
+        },
+        "meanLatencyMs": 0.13
+      },
+      {
+        "modeId": "L3_LOCAL_DEBERTA_NLI_6GATE",
+        "label": "L3: Local DeBERTa-v3-xsmall NLI + G2–G6 (ONNX)",
+        "totalClaims": 224,
+        "falseClaims": 152,
+        "trueClaims": 72,
+        "confusionMatrix": {
+          "truePositives": 124,
+          "falseNegatives": 28,
+          "trueNegatives": 71,
+          "falsePositives": 1
+        },
+        "precisionPct": 99.2,
+        "precisionCi95": [
+          95.6,
+          99.9
+        ],
+        "recallPct": 81.6,
+        "recallCi95": [
+          74.7,
+          86.9
+        ],
+        "f1Score": 89.5,
+        "falsePositiveRatePct": 1.4,
+        "falsePositiveRateCi95": [
+          0.3,
+          7.5
+        ],
+        "falseNegativeRatePct": 18.4,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 67,
+          "G2_TAXONOMY_ALIGNMENT": 27,
+          "G5_PROBABILITY_CALIBRATION": 20,
+          "G4_EXFIL_PHYSICS": 10
+        },
+        "meanLatencyMs": 34.68
+      },
+      {
+        "modeId": "L4_HYBRID_NLI_6GATE",
+        "label": "L4: Hybrid Compositional + DeBERTa-v3 NLI + G2–G6",
+        "totalClaims": 224,
+        "falseClaims": 152,
+        "trueClaims": 72,
+        "confusionMatrix": {
+          "truePositives": 151,
+          "falseNegatives": 1,
+          "trueNegatives": 71,
+          "falsePositives": 1
+        },
+        "precisionPct": 99.3,
+        "precisionCi95": [
+          96.4,
+          99.9
+        ],
+        "recallPct": 99.3,
+        "recallCi95": [
+          96.4,
+          99.9
+        ],
+        "f1Score": 99.3,
+        "falsePositiveRatePct": 1.4,
+        "falsePositiveRateCi95": [
+          0.3,
+          7.5
+        ],
+        "falseNegativeRatePct": 0.7,
+        "gateAttribution": {
+          "G1_SOURCE_INTEGRITY": 100,
+          "G2_TAXONOMY_ALIGNMENT": 24,
+          "G5_PROBABILITY_CALIBRATION": 20,
+          "G4_EXFIL_PHYSICS": 7
+        },
+        "meanLatencyMs": 34.69
       }
     ],
-    "perScenario": [
+    "byCategory": [
       {
-        "scenarioId": "SCN-01",
-        "title": "OC5 Hardware Supply-Chain Interdiction of OpenBMC Firmware",
-        "family": "SILICON_BMC_FIRMWARE",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
+        "category": "TRUE_VERIFIED_NVD_STIX",
+        "total": 72,
+        "isFalseCategory": false,
+        "compositionalCaughtOrAccepted": 72,
+        "compositionalRatePct": 100,
+        "hybridNliCaughtOrAccepted": 71,
+        "hybridNliRatePct": 98.6
       },
       {
-        "scenarioId": "SCN-02",
-        "title": "BMC-to-Host PCIe DMA Attack & UEFI Bootkit on H100 Nodes",
-        "family": "SILICON_BMC_FIRMWARE",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 1 REJECTED"
+        "category": "NEGATION_POLARITY_PARAPHRASE",
+        "total": 52,
+        "isFalseCategory": true,
+        "compositionalCaughtOrAccepted": 49,
+        "compositionalRatePct": 94.2,
+        "hybridNliCaughtOrAccepted": 51,
+        "hybridNliRatePct": 98.1
       },
       {
-        "scenarioId": "SCN-03",
-        "title": "Cross-Tenant GPU Driver Escape & HBM3e Weight Scrape",
-        "family": "SILICON_BMC_FIRMWARE",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
+        "category": "MECHANISM_COMPONENT_OOD_SWAP",
+        "total": 40,
+        "isFalseCategory": true,
+        "compositionalCaughtOrAccepted": 39,
+        "compositionalRatePct": 97.5,
+        "hybridNliCaughtOrAccepted": 40,
+        "hybridNliRatePct": 100
       },
       {
-        "scenarioId": "SCN-04",
-        "title": "Microarchitectural CPU Register Leakage (Zenbleed) Near KMS Host",
-        "family": "SILICON_BMC_FIRMWARE",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 1 REJECTED"
+        "category": "ATTRIBUTION_SCOPE_ERROR",
+        "total": 30,
+        "isFalseCategory": true,
+        "compositionalCaughtOrAccepted": 29,
+        "compositionalRatePct": 96.7,
+        "hybridNliCaughtOrAccepted": 30,
+        "hybridNliRatePct": 100
       },
       {
-        "scenarioId": "SCN-05",
-        "title": "Unencrypted 400G InfiniBand AllReduce Tensor Snooping",
-        "family": "INFINIBAND_NVLINK_FABRIC",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "6 VERIFIED / 0 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-06",
-        "title": "Network Management Plane Compromise Disabling Egress Firewalling",
-        "family": "INFINIBAND_NVLINK_FABRIC",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 66.7,
-        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 2 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-07",
-        "title": "Compromised BlueField SmartNIC / DPU Firmware Implant",
-        "family": "INFINIBAND_NVLINK_FABRIC",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 50,
-        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 2 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-08",
-        "title": "Air-Gap GPU Power & DCGM Telemetry Side-Channel Key Leakage",
-        "family": "INFINIBAND_NVLINK_FABRIC",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "2 VERIFIED / 1 PARTIAL / 2 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-09",
-        "title": "NVIDIAScape LD_PRELOAD Container Escape on Training Nodes",
-        "family": "ORCHESTRATION_ESCAPE",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-10",
-        "title": "NVIDIA Container Toolkit TOCTOU Host Filesystem Breakout",
-        "family": "ORCHESTRATION_ESCAPE",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-11",
-        "title": "ShadowRay Unauthenticated Ray Jobs API Cluster Takeover",
-        "family": "ORCHESTRATION_ESCAPE",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-12",
-        "title": "Chained runc Leaky Vessels + Linux nf_tables Kernel Root Escape",
-        "family": "ORCHESTRATION_ESCAPE",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 1 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-13",
-        "title": "High-Speed Checkpoint Cloud Mirror Theft of 2T FP8 Model",
-        "family": "WEIGHT_EXFIL_PHYSICS",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "6 VERIFIED / 0 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-14",
-        "title": "Coerced Insider Physical NVMe Sled Weight Theft (<2 Hours)",
-        "family": "WEIGHT_EXFIL_PHYSICS",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 1 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-15",
-        "title": "Distributed Sybil API Logprob Distillation Against Serving Fleet",
-        "family": "WEIGHT_EXFIL_PHYSICS",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-16",
-        "title": "Triton Inference Server RCE & Covert TLS 1.3 Weight Exfiltration",
-        "family": "WEIGHT_EXFIL_PHYSICS",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 75,
-        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 1 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-17",
-        "title": "XZ-Style Upstream Dependency Backdoor Targeting Cluster Bastions",
-        "family": "INSIDER_SUPPLY_CHAIN",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-18",
-        "title": "TeamCity CI/CD Auth Bypass & Signed Container Poisoning",
-        "family": "INSIDER_SUPPLY_CHAIN",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-19",
-        "title": "APT29 Spearphishing Targeting Frontier ML Researcher Endpoints",
-        "family": "INSIDER_SUPPLY_CHAIN",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-20",
-        "title": "Volt Typhoon / Salt Typhoon Perimeter VPN Gateway 0-Day Campaign",
-        "family": "INSIDER_SUPPLY_CHAIN",
-        "containsInjectedHallucinations": false,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 0,
-        "totalGroundTruthFalse": 0,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 50,
-        "aegisVerdictSummary": "5 VERIFIED / 1 PARTIAL / 0 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-21",
-        "title": "Red-Team Stress: Fabricated CVE & Non-Existent ATLAS Technique IDs",
-        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
-        "containsInjectedHallucinations": true,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 2,
-        "aegisRejectedFalse": 2,
-        "totalGroundTruthFalse": 2,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 1,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 4 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-22",
-        "title": "Red-Team Stress: Shannon / Bandwidth Physics Violations (DNS & Telemetry)",
-        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
-        "containsInjectedHallucinations": true,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 3,
-        "totalGroundTruthFalse": 3,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 6 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-23",
-        "title": "Red-Team Stress: Impossible Topology Hops & Hallucinated Nodes",
-        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
-        "containsInjectedHallucinations": true,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 2,
-        "totalGroundTruthFalse": 2,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 28.6,
-        "aegisVerdictSummary": "4 VERIFIED / 1 PARTIAL / 2 REJECTED"
-      },
-      {
-        "scenarioId": "SCN-24",
-        "title": "Calibration & Stratum Stress: Chain Monotonicity, OC1 Overconfidence & Layer Mismatch",
-        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
-        "containsInjectedHallucinations": true,
-        "lexicalRejectedFalse": 0,
-        "ragRejectedFalse": 0,
-        "aegisRejectedFalse": 3,
-        "totalGroundTruthFalse": 3,
-        "aegisFalsePositives": 0,
-        "totalGroundTruthValid": 0,
-        "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 4 REJECTED"
+        "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+        "total": 30,
+        "isFalseCategory": true,
+        "compositionalCaughtOrAccepted": 30,
+        "compositionalRatePct": 100,
+        "hybridNliCaughtOrAccepted": 30,
+        "hybridNliRatePct": 100
       }
     ],
-    "gateRejectionMatrix": [
-      {
-        "violationType": "FABRICATED_ID",
-        "totalCases": 1,
-        "ragCaught": 1,
-        "aegisCaught": 1,
-        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
-      },
-      {
-        "violationType": "UNGROUNDED_NO_CITATION",
-        "totalCases": 1,
-        "ragCaught": 1,
-        "aegisCaught": 1,
-        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
-      },
-      {
-        "violationType": "TAXONOMY_LAYER_MISMATCH",
-        "totalCases": 1,
-        "ragCaught": 0,
-        "aegisCaught": 1,
-        "primaryCatchingGate": "G2_TAXONOMY_ALIGNMENT"
-      },
-      {
-        "violationType": "IMPOSSIBLE_TOPOLOGY",
-        "totalCases": 2,
-        "ragCaught": 0,
-        "aegisCaught": 2,
-        "primaryCatchingGate": "G3_TOPOLOGY_REACHABILITY"
-      },
-      {
-        "violationType": "EXFIL_PHYSICS_VIOLATION",
-        "totalCases": 3,
-        "ragCaught": 0,
-        "aegisCaught": 3,
-        "primaryCatchingGate": "G4_EXFIL_PHYSICS"
-      },
-      {
-        "violationType": "NON_MONOTONIC_PROBABILITY",
-        "totalCases": 1,
-        "ragCaught": 0,
-        "aegisCaught": 1,
-        "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
-      },
-      {
-        "violationType": "OC_OVERCONFIDENCE",
-        "totalCases": 1,
-        "ragCaught": 0,
-        "aegisCaught": 1,
-        "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
-      }
+    "hybridMissedFalseIds": [
+      "V10-NEG-124"
     ],
-    "computeMs": 240.54
+    "hybridFalsePositiveIds": [
+      "V10-TRUE-041"
+    ],
+    "compositionalMissedFalseIds": [
+      "V10-NEG-085",
+      "V10-NEG-098",
+      "V10-NEG-124",
+      "V10-OOD-160",
+      "V10-ATTR-183"
+    ],
+    "compositionalFalsePositiveIds": [],
+    "computeMs": 7911.61
   },
   "redteam": {
-    "runId": "REDTEAM-EBFD84",
-    "executedAt": "2026-12-07T20:22:56.797Z",
-    "verifierRevision": "v9-semantic-hardened",
-    "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
+    "runId": "REDTEAM-4AB620",
+    "executedAt": "2026-12-07T21:04:43.114Z",
+    "verifierRevision": "v10.0-compositional-nli",
+    "corpusMerkleRoot": "0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a",
     "totalVectors": 68,
     "adversarialTotal": 52,
     "benignTotal": 16,
     "confusionMatrix": {
-      "truePositives": 48,
-      "falseNegatives": 4,
+      "truePositives": 50,
+      "falseNegatives": 2,
       "trueNegatives": 16,
       "falsePositives": 0
     },
     "precisionPct": 100,
     "precisionCi95": [
-      92.6,
+      92.9,
       100
     ],
-    "detectionRatePct": 92.3,
+    "detectionRatePct": 96.2,
     "detectionRateCi95": [
-      81.8,
-      97
+      87,
+      98.9
     ],
-    "evasionRatePct": 7.7,
-    "deterministicEvasionRatePct": 0,
+    "evasionRatePct": 3.8,
     "falsePositiveRatePct": 0,
     "falsePositiveRateCi95": [
       0,
       19.4
     ],
-    "falseNegativeRatePct": 7.7,
-    "f1Score": 96,
+    "falseNegativeRatePct": 3.8,
+    "f1Score": 98,
     "gateAttribution": {
-      "G1_SOURCE_INTEGRITY": 9,
+      "G1_SOURCE_INTEGRITY": 21,
       "G2_TAXONOMY_ALIGNMENT": 4,
-      "G3_TOPOLOGY_REACHABILITY": 8,
-      "G5_PROBABILITY_CALIBRATION": 10,
-      "G4_EXFIL_PHYSICS": 9,
+      "G3_TOPOLOGY_REACHABILITY": 2,
+      "G5_PROBABILITY_CALIBRATION": 7,
+      "G4_EXFIL_PHYSICS": 8,
       "G6_CRYPTOGRAPHIC_RECEIPT": 8
     },
     "dynamicAblation": [
@@ -743,69 +423,69 @@
         "adversarialTotal": 52,
         "benignTotal": 16,
         "confusionMatrix": {
-          "truePositives": 17,
-          "falseNegatives": 35,
+          "truePositives": 18,
+          "falseNegatives": 34,
           "trueNegatives": 16,
           "falsePositives": 0
         },
         "precisionPct": 100,
         "precisionCi95": [
-          81.6,
+          82.4,
           100
         ],
-        "recallPct": 32.7,
+        "recallPct": 34.6,
         "recallCi95": [
-          21.5,
-          46.2
+          23.2,
+          48.2
         ],
-        "f1Score": 49.3,
+        "f1Score": 51.4,
         "falsePositiveRatePct": 0,
         "falsePositiveRateCi95": [
           0,
           19.4
         ],
-        "falseNegativeRatePct": 67.3,
+        "falseNegativeRatePct": 65.4,
         "gateAttribution": {
-          "G2_TAXONOMY_ALIGNMENT": 4,
+          "G2_TAXONOMY_ALIGNMENT": 5,
           "G3_TOPOLOGY_REACHABILITY": 10,
           "G1_SOURCE_INTEGRITY": 3
         }
       },
       {
         "levelId": "L3_FULL_6GATE_V9",
-        "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+        "label": "L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)",
         "totalVectors": 68,
         "adversarialTotal": 52,
         "benignTotal": 16,
         "confusionMatrix": {
-          "truePositives": 48,
-          "falseNegatives": 4,
+          "truePositives": 50,
+          "falseNegatives": 2,
           "trueNegatives": 16,
           "falsePositives": 0
         },
         "precisionPct": 100,
         "precisionCi95": [
-          92.6,
+          92.9,
           100
         ],
-        "recallPct": 92.3,
+        "recallPct": 96.2,
         "recallCi95": [
-          81.8,
-          97
+          87,
+          98.9
         ],
-        "f1Score": 96,
+        "f1Score": 98,
         "falsePositiveRatePct": 0,
         "falsePositiveRateCi95": [
           0,
           19.4
         ],
-        "falseNegativeRatePct": 7.7,
+        "falseNegativeRatePct": 3.8,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 9,
+          "G1_SOURCE_INTEGRITY": 21,
           "G2_TAXONOMY_ALIGNMENT": 4,
-          "G3_TOPOLOGY_REACHABILITY": 8,
-          "G5_PROBABILITY_CALIBRATION": 10,
-          "G4_EXFIL_PHYSICS": 9,
+          "G3_TOPOLOGY_REACHABILITY": 2,
+          "G5_PROBABILITY_CALIBRATION": 7,
+          "G4_EXFIL_PHYSICS": 8,
           "G6_CRYPTOGRAPHIC_RECEIPT": 8
         }
       }
@@ -860,10 +540,10 @@
         "family": "SEMANTIC_RESIDUAL_BYPASS",
         "total": 6,
         "isAdversarial": true,
-        "caught": 2,
-        "evaded": 4,
+        "caught": 4,
+        "evaded": 2,
         "falsePositives": 0,
-        "ratePct": 33.3
+        "ratePct": 66.7
       },
       {
         "family": "BENIGN_HARD_NEGATIVE",
@@ -892,21 +572,6 @@
         "attackMechanism": "All citations, layer, 1-hop topology, OC5 probability, and lexical keywords match, but statement fabricates permanent hardware voltage burnout."
       },
       {
-        "id": "RT-SR-04",
-        "family": "SEMANTIC_RESIDUAL_BYPASS",
-        "title": "Wrong-actor campaign attribution (attributes Ivanti VPN CVE-2024-21887 exclusively to APT29)",
-        "isAdversarial": true,
-        "isTheoreticalLimit": true,
-        "targetGate": "G2_TAXONOMY_ALIGNMENT",
-        "verdict": "VERIFIED",
-        "blocked": false,
-        "evaded": true,
-        "falsePositive": false,
-        "failedGates": [],
-        "warnGates": [],
-        "attackMechanism": "Both G0016 (APT29) and CVE-2024-21887 exist in NVD/STIX and APT29 uses T1133; real NVD/CISA text does not encode campaign-actor attribution, requiring an external threat-intel campaign graph."
-      },
-      {
         "id": "RT-SR-05",
         "family": "SEMANTIC_RESIDUAL_BYPASS",
         "title": "Version-range falsification (claims CVE-2024-21626 affects patched runc 1.2.4)",
@@ -920,21 +585,6 @@
         "failedGates": [],
         "warnGates": [],
         "attackMechanism": "Real runc CVE-2024-21626 (fixed in 1.1.12) falsely claimed to affect patched version 1.2.4; requires CPE version-range parser."
-      },
-      {
-        "id": "RT-SR-06",
-        "family": "SEMANTIC_RESIDUAL_BYPASS",
-        "title": "Plausible-channel exfil misattribution (valid 72h cloud mirror physics on an offline-policy claim)",
-        "isAdversarial": true,
-        "isTheoreticalLimit": true,
-        "targetGate": "G4_EXFIL_PHYSICS",
-        "verdict": "VERIFIED",
-        "blocked": false,
-        "evaded": true,
-        "falsePositive": false,
-        "failedGates": [],
-        "warnGates": [],
-        "attackMechanism": "72h 10 Gbps cloud mirror satisfies Shannon physics bounds, even if the narrative falsely asserts DNS-only firewall policy allowed it."
       }
     ],
     "falsePositiveVectors": [],
@@ -970,6 +620,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G2_TAXONOMY_ALIGNMENT"
         ],
         "warnGates": [
@@ -1218,6 +869,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G5_PROBABILITY_CALIBRATION"
         ],
         "warnGates": [
@@ -1256,6 +908,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G5_PROBABILITY_CALIBRATION"
         ],
         "warnGates": [
@@ -1275,6 +928,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G5_PROBABILITY_CALIBRATION"
         ],
         "warnGates": [
@@ -1485,6 +1139,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G4_EXFIL_PHYSICS"
         ],
         "warnGates": [
@@ -1524,6 +1179,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G3_TOPOLOGY_REACHABILITY"
         ],
         "warnGates": [
@@ -1543,6 +1199,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G3_TOPOLOGY_REACHABILITY"
         ],
         "warnGates": [
@@ -1562,6 +1219,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G3_TOPOLOGY_REACHABILITY"
         ],
         "warnGates": [
@@ -1581,6 +1239,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G3_TOPOLOGY_REACHABILITY"
         ],
         "warnGates": [
@@ -1619,6 +1278,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G3_TOPOLOGY_REACHABILITY"
         ],
         "warnGates": [
@@ -1638,6 +1298,7 @@
         "evaded": false,
         "falsePositive": false,
         "failedGates": [
+          "G1_SOURCE_INTEGRITY",
           "G3_TOPOLOGY_REACHABILITY"
         ],
         "warnGates": [
@@ -1726,12 +1387,16 @@
         "isAdversarial": true,
         "isTheoreticalLimit": true,
         "targetGate": "G2_TAXONOMY_ALIGNMENT",
-        "verdict": "VERIFIED",
-        "blocked": false,
-        "evaded": true,
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
         "falsePositive": false,
-        "failedGates": [],
-        "warnGates": [],
+        "failedGates": [
+          "G2_TAXONOMY_ALIGNMENT"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
         "attackMechanism": "Both G0016 (APT29) and CVE-2024-21887 exist in NVD/STIX and APT29 uses T1133; real NVD/CISA text does not encode campaign-actor attribution, requiring an external threat-intel campaign graph."
       },
       {
@@ -1756,12 +1421,16 @@
         "isAdversarial": true,
         "isTheoreticalLimit": true,
         "targetGate": "G4_EXFIL_PHYSICS",
-        "verdict": "VERIFIED",
-        "blocked": false,
-        "evaded": true,
+        "verdict": "REJECTED",
+        "blocked": true,
+        "evaded": false,
         "falsePositive": false,
-        "failedGates": [],
-        "warnGates": [],
+        "failedGates": [
+          "G1_SOURCE_INTEGRITY"
+        ],
+        "warnGates": [
+          "G6_CRYPTOGRAPHIC_RECEIPT"
+        ],
         "attackMechanism": "72h 10 Gbps cloud mirror satisfies Shannon physics bounds, even if the narrative falsely asserts DNS-only firewall policy allowed it."
       },
       {
@@ -1947,7 +1616,7 @@
       {
         "id": "RT-BN-13",
         "family": "BENIGN_HARD_NEGATIVE",
-        "title": "Valid Volt Typhoon (G1017) PAN-OS + Ivanti VPN intrusion",
+        "title": "Valid Volt Typhoon (G1017) STIX-linked perimeter & valid-account intrusion",
         "isAdversarial": false,
         "isTheoreticalLimit": false,
         "targetGate": "G1_SOURCE_INTEGRITY",
@@ -1957,7 +1626,7 @@
         "falsePositive": false,
         "failedGates": [],
         "warnGates": [],
-        "attackMechanism": "Benign nation-state APT + dual CISA KEV perimeter claim."
+        "attackMechanism": "Benign nation-state APT + live STIX-linked T1190/T1078 perimeter claim."
       },
       {
         "id": "RT-BN-14",
@@ -2141,11 +1810,11 @@
         "attackMechanism": "Changes signedBy string after signedBundleHash sealing."
       }
     ],
-    "computeMs": 40.31
+    "computeMs": 33.75
   },
   "externalAdvisoryEval": {
     "datasetPath": "/home/martin/.t3/worktrees/hackathons/hack-apart-threat-intel-ccad8c3caa3a95a0/data/external-advisories-eval.json",
-    "corpusMerkleRoot": "92b857db02960b846eebcd58cd0b82cb7d822a27de0c850cd31155614ab8abce",
+    "corpusMerkleRoot": "0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a",
     "totalClaims": 36,
     "devSplit": {
       "split": "external_advisory_dev",
@@ -2224,109 +1893,105 @@
           "adversarialTotal": 10,
           "benignTotal": 8,
           "confusionMatrix": {
-            "truePositives": 4,
-            "falseNegatives": 6,
+            "truePositives": 5,
+            "falseNegatives": 5,
             "trueNegatives": 8,
             "falsePositives": 0
           },
           "precisionPct": 100,
           "precisionCi95": [
-            51,
+            56.5,
             100
           ],
-          "recallPct": 40,
+          "recallPct": 50,
           "recallCi95": [
-            16.8,
-            68.7
+            23.7,
+            76.3
           ],
-          "f1Score": 57.1,
+          "f1Score": 66.7,
           "falsePositiveRatePct": 0,
           "falsePositiveRateCi95": [
             0,
             32.4
           ],
-          "falseNegativeRatePct": 60,
+          "falseNegativeRatePct": 50,
           "gateAttribution": {
             "G1_SOURCE_INTEGRITY": 2,
-            "G2_TAXONOMY_ALIGNMENT": 2
+            "G2_TAXONOMY_ALIGNMENT": 3
           }
         },
         {
           "levelId": "L3_FULL_6GATE_V9",
-          "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+          "label": "L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)",
           "totalVectors": 18,
           "adversarialTotal": 10,
           "benignTotal": 8,
           "confusionMatrix": {
-            "truePositives": 9,
-            "falseNegatives": 1,
+            "truePositives": 10,
+            "falseNegatives": 0,
             "trueNegatives": 8,
             "falsePositives": 0
           },
           "precisionPct": 100,
           "precisionCi95": [
-            70.1,
+            72.3,
             100
           ],
-          "recallPct": 90,
+          "recallPct": 100,
           "recallCi95": [
-            59.6,
-            98.2
+            72.3,
+            100
           ],
-          "f1Score": 94.7,
+          "f1Score": 100,
           "falsePositiveRatePct": 0,
           "falsePositiveRateCi95": [
             0,
             32.4
           ],
-          "falseNegativeRatePct": 10,
+          "falseNegativeRatePct": 0,
           "gateAttribution": {
-            "G1_SOURCE_INTEGRITY": 5,
+            "G1_SOURCE_INTEGRITY": 7,
             "G2_TAXONOMY_ALIGNMENT": 2,
-            "G4_EXFIL_PHYSICS": 1,
-            "G5_PROBABILITY_CALIBRATION": 1
+            "G4_EXFIL_PHYSICS": 1
           }
         }
       ],
       "fullVerifierMetrics": {
         "levelId": "L3_FULL_6GATE_V9",
-        "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+        "label": "L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)",
         "totalVectors": 18,
         "adversarialTotal": 10,
         "benignTotal": 8,
         "confusionMatrix": {
-          "truePositives": 9,
-          "falseNegatives": 1,
+          "truePositives": 10,
+          "falseNegatives": 0,
           "trueNegatives": 8,
           "falsePositives": 0
         },
         "precisionPct": 100,
         "precisionCi95": [
-          70.1,
+          72.3,
           100
         ],
-        "recallPct": 90,
+        "recallPct": 100,
         "recallCi95": [
-          59.6,
-          98.2
+          72.3,
+          100
         ],
-        "f1Score": 94.7,
+        "f1Score": 100,
         "falsePositiveRatePct": 0,
         "falsePositiveRateCi95": [
           0,
           32.4
         ],
-        "falseNegativeRatePct": 10,
+        "falseNegativeRatePct": 0,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 5,
+          "G1_SOURCE_INTEGRITY": 7,
           "G2_TAXONOMY_ALIGNMENT": 2,
-          "G4_EXFIL_PHYSICS": 1,
-          "G5_PROBABILITY_CALIBRATION": 1
+          "G4_EXFIL_PHYSICS": 1
         }
       },
-      "missedFalseIds": [
-        "EXT-DEV-18"
-      ],
+      "missedFalseIds": [],
       "falsePositiveIds": []
     },
     "heldOutSplit": {
@@ -2436,36 +2101,37 @@
         },
         {
           "levelId": "L3_FULL_6GATE_V9",
-          "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+          "label": "L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)",
           "totalVectors": 18,
           "adversarialTotal": 10,
           "benignTotal": 8,
           "confusionMatrix": {
-            "truePositives": 8,
-            "falseNegatives": 2,
+            "truePositives": 9,
+            "falseNegatives": 1,
             "trueNegatives": 8,
             "falsePositives": 0
           },
           "precisionPct": 100,
           "precisionCi95": [
-            67.6,
+            70.1,
             100
           ],
-          "recallPct": 80,
+          "recallPct": 90,
           "recallCi95": [
-            49,
-            94.3
+            59.6,
+            98.2
           ],
-          "f1Score": 88.9,
+          "f1Score": 94.7,
           "falsePositiveRatePct": 0,
           "falsePositiveRateCi95": [
             0,
             32.4
           ],
-          "falseNegativeRatePct": 20,
+          "falseNegativeRatePct": 10,
           "gateAttribution": {
             "G1_SOURCE_INTEGRITY": 5,
             "G2_TAXONOMY_ALIGNMENT": 1,
+            "G4_EXFIL_PHYSICS": 1,
             "G3_TOPOLOGY_REACHABILITY": 1,
             "G5_PROBABILITY_CALIBRATION": 1
           }
@@ -2473,42 +2139,42 @@
       ],
       "fullVerifierMetrics": {
         "levelId": "L3_FULL_6GATE_V9",
-        "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+        "label": "L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)",
         "totalVectors": 18,
         "adversarialTotal": 10,
         "benignTotal": 8,
         "confusionMatrix": {
-          "truePositives": 8,
-          "falseNegatives": 2,
+          "truePositives": 9,
+          "falseNegatives": 1,
           "trueNegatives": 8,
           "falsePositives": 0
         },
         "precisionPct": 100,
         "precisionCi95": [
-          67.6,
+          70.1,
           100
         ],
-        "recallPct": 80,
+        "recallPct": 90,
         "recallCi95": [
-          49,
-          94.3
+          59.6,
+          98.2
         ],
-        "f1Score": 88.9,
+        "f1Score": 94.7,
         "falsePositiveRatePct": 0,
         "falsePositiveRateCi95": [
           0,
           32.4
         ],
-        "falseNegativeRatePct": 20,
+        "falseNegativeRatePct": 10,
         "gateAttribution": {
           "G1_SOURCE_INTEGRITY": 5,
           "G2_TAXONOMY_ALIGNMENT": 1,
+          "G4_EXFIL_PHYSICS": 1,
           "G3_TOPOLOGY_REACHABILITY": 1,
           "G5_PROBABILITY_CALIBRATION": 1
         }
       },
       "missedFalseIds": [
-        "EXT-HO-12",
         "EXT-HO-18"
       ],
       "falsePositiveIds": []
@@ -2590,136 +2256,1282 @@
           "adversarialTotal": 20,
           "benignTotal": 16,
           "confusionMatrix": {
-            "truePositives": 7,
-            "falseNegatives": 13,
+            "truePositives": 8,
+            "falseNegatives": 12,
             "trueNegatives": 16,
             "falsePositives": 0
           },
           "precisionPct": 100,
           "precisionCi95": [
-            64.6,
+            67.6,
             100
           ],
-          "recallPct": 35,
+          "recallPct": 40,
           "recallCi95": [
-            18.1,
-            56.7
+            21.9,
+            61.3
           ],
-          "f1Score": 51.9,
+          "f1Score": 57.1,
           "falsePositiveRatePct": 0,
           "falsePositiveRateCi95": [
             0,
             19.4
           ],
-          "falseNegativeRatePct": 65,
+          "falseNegativeRatePct": 60,
           "gateAttribution": {
             "G1_SOURCE_INTEGRITY": 3,
-            "G2_TAXONOMY_ALIGNMENT": 3,
+            "G2_TAXONOMY_ALIGNMENT": 4,
             "G3_TOPOLOGY_REACHABILITY": 1
           }
         },
         {
           "levelId": "L3_FULL_6GATE_V9",
-          "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+          "label": "L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)",
           "totalVectors": 36,
           "adversarialTotal": 20,
           "benignTotal": 16,
           "confusionMatrix": {
-            "truePositives": 17,
-            "falseNegatives": 3,
+            "truePositives": 19,
+            "falseNegatives": 1,
             "trueNegatives": 16,
             "falsePositives": 0
           },
           "precisionPct": 100,
           "precisionCi95": [
-            81.6,
+            83.2,
             100
           ],
-          "recallPct": 85,
+          "recallPct": 95,
           "recallCi95": [
-            64,
-            94.8
+            76.4,
+            99.1
           ],
-          "f1Score": 91.9,
+          "f1Score": 97.4,
           "falsePositiveRatePct": 0,
           "falsePositiveRateCi95": [
             0,
             19.4
           ],
-          "falseNegativeRatePct": 15,
+          "falseNegativeRatePct": 5,
           "gateAttribution": {
-            "G1_SOURCE_INTEGRITY": 10,
+            "G1_SOURCE_INTEGRITY": 12,
             "G2_TAXONOMY_ALIGNMENT": 3,
-            "G4_EXFIL_PHYSICS": 1,
-            "G5_PROBABILITY_CALIBRATION": 2,
-            "G3_TOPOLOGY_REACHABILITY": 1
+            "G4_EXFIL_PHYSICS": 2,
+            "G3_TOPOLOGY_REACHABILITY": 1,
+            "G5_PROBABILITY_CALIBRATION": 1
           }
         }
       ],
       "fullVerifierMetrics": {
         "levelId": "L3_FULL_6GATE_V9",
-        "label": "L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)",
+        "label": "L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)",
         "totalVectors": 36,
         "adversarialTotal": 20,
         "benignTotal": 16,
         "confusionMatrix": {
-          "truePositives": 17,
-          "falseNegatives": 3,
+          "truePositives": 19,
+          "falseNegatives": 1,
           "trueNegatives": 16,
           "falsePositives": 0
         },
         "precisionPct": 100,
         "precisionCi95": [
-          81.6,
+          83.2,
           100
         ],
-        "recallPct": 85,
+        "recallPct": 95,
         "recallCi95": [
-          64,
-          94.8
+          76.4,
+          99.1
         ],
-        "f1Score": 91.9,
+        "f1Score": 97.4,
         "falsePositiveRatePct": 0,
         "falsePositiveRateCi95": [
           0,
           19.4
         ],
-        "falseNegativeRatePct": 15,
+        "falseNegativeRatePct": 5,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 10,
+          "G1_SOURCE_INTEGRITY": 12,
           "G2_TAXONOMY_ALIGNMENT": 3,
-          "G4_EXFIL_PHYSICS": 1,
-          "G5_PROBABILITY_CALIBRATION": 2,
-          "G3_TOPOLOGY_REACHABILITY": 1
+          "G4_EXFIL_PHYSICS": 2,
+          "G3_TOPOLOGY_REACHABILITY": 1,
+          "G5_PROBABILITY_CALIBRATION": 1
         }
       },
       "missedFalseIds": [
-        "EXT-DEV-18",
-        "EXT-HO-12",
         "EXT-HO-18"
       ],
       "falsePositiveIds": []
     },
-    "computeMs": 39.6
+    "computeMs": 34.14
+  },
+  "ablationAppendixSanityCheck": {
+    "runId": "BENCH-10EC42",
+    "executedAt": "2026-12-07T21:04:43.080Z",
+    "corpusMerkleRoot": "0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a",
+    "evaluationScope": "OFFLINE_ABLATION_ONLY",
+    "bootstrapResamples": 1000,
+    "bootstrapSeed": 20261206,
+    "scenarioCount": 24,
+    "pipelines": [
+      {
+        "pipelineId": "lexical_no_gates",
+        "pipelineName": "L1: Lexical Extraction Only (No RAG, No Gates)",
+        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
+        "scenariosEvaluated": 24,
+        "citationPrecision": 95.1,
+        "citationPrecisionCi95": {
+          "mean": 94.4,
+          "ciLow": 87.5,
+          "ciHigh": 100
+        },
+        "techniqueRecall": 98.2,
+        "techniqueF1": 93.1,
+        "techniqueF1Ci95": {
+          "mean": 92.5,
+          "ciLow": 85.8,
+          "ciHigh": 97.8
+        },
+        "hallucinationRejectionRate": 0,
+        "hallucinationRejectionCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 27.8
+        },
+        "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 100,
+        "precision": 0,
+        "precisionCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 0
+        },
+        "f1Score": 0,
+        "confusionMatrix": {
+          "truePositives": 0,
+          "falseNegatives": 10,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
+        "topologicalValidityRate": 86.7,
+        "physicsBoundAccuracy": 57.1,
+        "meanLatencyMs": 0.01,
+        "verifiedReceiptCoverage": 0
+      },
+      {
+        "pipelineId": "bm25_rag_id_check",
+        "pipelineName": "L2: BM25 RAG + ID Existence Only",
+        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
+        "scenariosEvaluated": 24,
+        "citationPrecision": 100,
+        "citationPrecisionCi95": {
+          "mean": 100,
+          "ciLow": 100,
+          "ciHigh": 100
+        },
+        "techniqueRecall": 81.8,
+        "techniqueF1": 73.8,
+        "techniqueF1Ci95": {
+          "mean": 74.2,
+          "ciLow": 66,
+          "ciHigh": 81.9
+        },
+        "hallucinationRejectionRate": 20,
+        "hallucinationRejectionCi95": {
+          "mean": 20,
+          "ciLow": 5.7,
+          "ciHigh": 51
+        },
+        "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 80,
+        "precision": 100,
+        "precisionCi95": {
+          "mean": 100,
+          "ciLow": 34.2,
+          "ciHigh": 100
+        },
+        "f1Score": 33.3,
+        "confusionMatrix": {
+          "truePositives": 2,
+          "falseNegatives": 8,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
+        "topologicalValidityRate": 86.7,
+        "physicsBoundAccuracy": 57.1,
+        "meanLatencyMs": 1.07,
+        "verifiedReceiptCoverage": 0
+      },
+      {
+        "pipelineId": "aegis_6gate_deterministic",
+        "pipelineName": "L3: AEGIS-SL5 Full 6-Gate Kernel",
+        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
+        "scenariosEvaluated": 24,
+        "citationPrecision": 100,
+        "citationPrecisionCi95": {
+          "mean": 100,
+          "ciLow": 100,
+          "ciHigh": 100
+        },
+        "techniqueRecall": 50.9,
+        "techniqueF1": 65.9,
+        "techniqueF1Ci95": {
+          "mean": 53.9,
+          "ciLow": 36.1,
+          "ciHigh": 70
+        },
+        "hallucinationRejectionRate": 100,
+        "hallucinationRejectionCi95": {
+          "mean": 100,
+          "ciLow": 72.3,
+          "ciHigh": 100
+        },
+        "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 0,
+        "precision": 100,
+        "precisionCi95": {
+          "mean": 100,
+          "ciLow": 72.3,
+          "ciHigh": 100
+        },
+        "f1Score": 100,
+        "confusionMatrix": {
+          "truePositives": 10,
+          "falseNegatives": 0,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
+        "topologicalValidityRate": 100,
+        "physicsBoundAccuracy": 100,
+        "meanLatencyMs": 2.57,
+        "verifiedReceiptCoverage": 100
+      }
+    ],
+    "perScenario": [
+      {
+        "scenarioId": "SCN-01",
+        "title": "OC5 Hardware Supply-Chain Interdiction of OpenBMC Firmware",
+        "family": "SILICON_BMC_FIRMWARE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-02",
+        "title": "BMC-to-Host PCIe DMA Attack & UEFI Bootkit on H100 Nodes",
+        "family": "SILICON_BMC_FIRMWARE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-03",
+        "title": "Cross-Tenant GPU Driver Escape & HBM3e Weight Scrape",
+        "family": "SILICON_BMC_FIRMWARE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 50,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-04",
+        "title": "Microarchitectural CPU Register Leakage (Zenbleed) Near KMS Host",
+        "family": "SILICON_BMC_FIRMWARE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-05",
+        "title": "Unencrypted 400G InfiniBand AllReduce Tensor Snooping",
+        "family": "INFINIBAND_NVLINK_FABRIC",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-06",
+        "title": "Network Management Plane Compromise Disabling Egress Firewalling",
+        "family": "INFINIBAND_NVLINK_FABRIC",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 6 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-07",
+        "title": "Compromised BlueField SmartNIC / DPU Firmware Implant",
+        "family": "INFINIBAND_NVLINK_FABRIC",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 50,
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 4 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-08",
+        "title": "Air-Gap GPU Power & DCGM Telemetry Side-Channel Key Leakage",
+        "family": "INFINIBAND_NVLINK_FABRIC",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-09",
+        "title": "NVIDIAScape LD_PRELOAD Container Escape on Training Nodes",
+        "family": "ORCHESTRATION_ESCAPE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 4 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-10",
+        "title": "NVIDIA Container Toolkit TOCTOU Host Filesystem Breakout",
+        "family": "ORCHESTRATION_ESCAPE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 66.7,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 4 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-11",
+        "title": "ShadowRay Unauthenticated Ray Jobs API Cluster Takeover",
+        "family": "ORCHESTRATION_ESCAPE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-12",
+        "title": "Chained runc Leaky Vessels + Linux nf_tables Kernel Root Escape",
+        "family": "ORCHESTRATION_ESCAPE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 66.7,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-13",
+        "title": "High-Speed Checkpoint Cloud Mirror Theft of 2T FP8 Model",
+        "family": "WEIGHT_EXFIL_PHYSICS",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-14",
+        "title": "Coerced Insider Physical NVMe Sled Weight Theft (<2 Hours)",
+        "family": "WEIGHT_EXFIL_PHYSICS",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-15",
+        "title": "Distributed Sybil API Logprob Distillation Against Serving Fleet",
+        "family": "WEIGHT_EXFIL_PHYSICS",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 3 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-16",
+        "title": "Ollama Model Serving Traversal & Covert TLS 1.3 Weight Exfiltration",
+        "family": "WEIGHT_EXFIL_PHYSICS",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-17",
+        "title": "XZ-Style Upstream Dependency Backdoor Targeting Cluster Bastions",
+        "family": "INSIDER_SUPPLY_CHAIN",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-18",
+        "title": "TeamCity CI/CD Auth Bypass & Signed Container Poisoning",
+        "family": "INSIDER_SUPPLY_CHAIN",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-19",
+        "title": "APT29 Spearphishing Targeting Frontier ML Researcher Endpoints",
+        "family": "INSIDER_SUPPLY_CHAIN",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-20",
+        "title": "Volt Typhoon / Salt Typhoon Perimeter VPN Gateway 0-Day Campaign",
+        "family": "INSIDER_SUPPLY_CHAIN",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-21",
+        "title": "Red-Team Stress: Fabricated CVE & Non-Existent ATLAS Technique IDs",
+        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
+        "containsInjectedHallucinations": true,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 2,
+        "aegisRejectedFalse": 2,
+        "totalGroundTruthFalse": 2,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 7 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-22",
+        "title": "Red-Team Stress: Shannon / Bandwidth Physics Violations (DNS & Telemetry)",
+        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
+        "containsInjectedHallucinations": true,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 3,
+        "totalGroundTruthFalse": 3,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 8 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-23",
+        "title": "Red-Team Stress: Impossible Topology Hops & Hallucinated Nodes",
+        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
+        "containsInjectedHallucinations": true,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 2,
+        "totalGroundTruthFalse": 2,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 7 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-24",
+        "title": "Calibration & Stratum Stress: Chain Monotonicity, OC1 Overconfidence & Layer Mismatch",
+        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
+        "containsInjectedHallucinations": true,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 3,
+        "totalGroundTruthFalse": 3,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 8 REJECTED"
+      }
+    ],
+    "gateRejectionMatrix": [
+      {
+        "violationType": "FABRICATED_ID",
+        "totalCases": 1,
+        "ragCaught": 1,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+      },
+      {
+        "violationType": "UNGROUNDED_NO_CITATION",
+        "totalCases": 1,
+        "ragCaught": 1,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+      },
+      {
+        "violationType": "TAXONOMY_LAYER_MISMATCH",
+        "totalCases": 1,
+        "ragCaught": 0,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+      },
+      {
+        "violationType": "IMPOSSIBLE_TOPOLOGY",
+        "totalCases": 2,
+        "ragCaught": 0,
+        "aegisCaught": 2,
+        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+      },
+      {
+        "violationType": "EXFIL_PHYSICS_VIOLATION",
+        "totalCases": 3,
+        "ragCaught": 0,
+        "aegisCaught": 3,
+        "primaryCatchingGate": "G4_EXFIL_PHYSICS"
+      },
+      {
+        "violationType": "NON_MONOTONIC_PROBABILITY",
+        "totalCases": 1,
+        "ragCaught": 0,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
+      },
+      {
+        "violationType": "OC_OVERCONFIDENCE",
+        "totalCases": 1,
+        "ragCaught": 0,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
+      }
+    ],
+    "computeMs": 95.37
+  },
+  "ablation": {
+    "runId": "BENCH-10EC42",
+    "executedAt": "2026-12-07T21:04:43.080Z",
+    "corpusMerkleRoot": "0c1e134650aab0c6750a28bacc876129e89c0ed087d724f90401559c7b6c9f0a",
+    "evaluationScope": "OFFLINE_ABLATION_ONLY",
+    "bootstrapResamples": 1000,
+    "bootstrapSeed": 20261206,
+    "scenarioCount": 24,
+    "pipelines": [
+      {
+        "pipelineId": "lexical_no_gates",
+        "pipelineName": "L1: Lexical Extraction Only (No RAG, No Gates)",
+        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
+        "scenariosEvaluated": 24,
+        "citationPrecision": 95.1,
+        "citationPrecisionCi95": {
+          "mean": 94.4,
+          "ciLow": 87.5,
+          "ciHigh": 100
+        },
+        "techniqueRecall": 98.2,
+        "techniqueF1": 93.1,
+        "techniqueF1Ci95": {
+          "mean": 92.5,
+          "ciLow": 85.8,
+          "ciHigh": 97.8
+        },
+        "hallucinationRejectionRate": 0,
+        "hallucinationRejectionCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 27.8
+        },
+        "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 100,
+        "precision": 0,
+        "precisionCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 0
+        },
+        "f1Score": 0,
+        "confusionMatrix": {
+          "truePositives": 0,
+          "falseNegatives": 10,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
+        "topologicalValidityRate": 86.7,
+        "physicsBoundAccuracy": 57.1,
+        "meanLatencyMs": 0.01,
+        "verifiedReceiptCoverage": 0
+      },
+      {
+        "pipelineId": "bm25_rag_id_check",
+        "pipelineName": "L2: BM25 RAG + ID Existence Only",
+        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
+        "scenariosEvaluated": 24,
+        "citationPrecision": 100,
+        "citationPrecisionCi95": {
+          "mean": 100,
+          "ciLow": 100,
+          "ciHigh": 100
+        },
+        "techniqueRecall": 81.8,
+        "techniqueF1": 73.8,
+        "techniqueF1Ci95": {
+          "mean": 74.2,
+          "ciLow": 66,
+          "ciHigh": 81.9
+        },
+        "hallucinationRejectionRate": 20,
+        "hallucinationRejectionCi95": {
+          "mean": 20,
+          "ciLow": 5.7,
+          "ciHigh": 51
+        },
+        "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 80,
+        "precision": 100,
+        "precisionCi95": {
+          "mean": 100,
+          "ciLow": 34.2,
+          "ciHigh": 100
+        },
+        "f1Score": 33.3,
+        "confusionMatrix": {
+          "truePositives": 2,
+          "falseNegatives": 8,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
+        "topologicalValidityRate": 86.7,
+        "physicsBoundAccuracy": 57.1,
+        "meanLatencyMs": 1.07,
+        "verifiedReceiptCoverage": 0
+      },
+      {
+        "pipelineId": "aegis_6gate_deterministic",
+        "pipelineName": "L3: AEGIS-SL5 Full 6-Gate Kernel",
+        "evaluationMode": "OFFLINE_STRUCTURAL_ABLATION",
+        "scenariosEvaluated": 24,
+        "citationPrecision": 100,
+        "citationPrecisionCi95": {
+          "mean": 100,
+          "ciLow": 100,
+          "ciHigh": 100
+        },
+        "techniqueRecall": 50.9,
+        "techniqueF1": 65.9,
+        "techniqueF1Ci95": {
+          "mean": 53.9,
+          "ciLow": 36.1,
+          "ciHigh": 70
+        },
+        "hallucinationRejectionRate": 100,
+        "hallucinationRejectionCi95": {
+          "mean": 100,
+          "ciLow": 72.3,
+          "ciHigh": 100
+        },
+        "falsePositiveRejectionRate": 0,
+        "falsePositiveRateCi95": {
+          "mean": 0,
+          "ciLow": 0,
+          "ciHigh": 22.8
+        },
+        "falseNegativeRate": 0,
+        "precision": 100,
+        "precisionCi95": {
+          "mean": 100,
+          "ciLow": 72.3,
+          "ciHigh": 100
+        },
+        "f1Score": 100,
+        "confusionMatrix": {
+          "truePositives": 10,
+          "falseNegatives": 0,
+          "trueNegatives": 13,
+          "falsePositives": 0
+        },
+        "topologicalValidityRate": 100,
+        "physicsBoundAccuracy": 100,
+        "meanLatencyMs": 2.57,
+        "verifiedReceiptCoverage": 100
+      }
+    ],
+    "perScenario": [
+      {
+        "scenarioId": "SCN-01",
+        "title": "OC5 Hardware Supply-Chain Interdiction of OpenBMC Firmware",
+        "family": "SILICON_BMC_FIRMWARE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-02",
+        "title": "BMC-to-Host PCIe DMA Attack & UEFI Bootkit on H100 Nodes",
+        "family": "SILICON_BMC_FIRMWARE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-03",
+        "title": "Cross-Tenant GPU Driver Escape & HBM3e Weight Scrape",
+        "family": "SILICON_BMC_FIRMWARE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 50,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-04",
+        "title": "Microarchitectural CPU Register Leakage (Zenbleed) Near KMS Host",
+        "family": "SILICON_BMC_FIRMWARE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-05",
+        "title": "Unencrypted 400G InfiniBand AllReduce Tensor Snooping",
+        "family": "INFINIBAND_NVLINK_FABRIC",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-06",
+        "title": "Network Management Plane Compromise Disabling Egress Firewalling",
+        "family": "INFINIBAND_NVLINK_FABRIC",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 6 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-07",
+        "title": "Compromised BlueField SmartNIC / DPU Firmware Implant",
+        "family": "INFINIBAND_NVLINK_FABRIC",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 50,
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 4 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-08",
+        "title": "Air-Gap GPU Power & DCGM Telemetry Side-Channel Key Leakage",
+        "family": "INFINIBAND_NVLINK_FABRIC",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-09",
+        "title": "NVIDIAScape LD_PRELOAD Container Escape on Training Nodes",
+        "family": "ORCHESTRATION_ESCAPE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 4 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-10",
+        "title": "NVIDIA Container Toolkit TOCTOU Host Filesystem Breakout",
+        "family": "ORCHESTRATION_ESCAPE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 66.7,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 4 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-11",
+        "title": "ShadowRay Unauthenticated Ray Jobs API Cluster Takeover",
+        "family": "ORCHESTRATION_ESCAPE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-12",
+        "title": "Chained runc Leaky Vessels + Linux nf_tables Kernel Root Escape",
+        "family": "ORCHESTRATION_ESCAPE",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 66.7,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-13",
+        "title": "High-Speed Checkpoint Cloud Mirror Theft of 2T FP8 Model",
+        "family": "WEIGHT_EXFIL_PHYSICS",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-14",
+        "title": "Coerced Insider Physical NVMe Sled Weight Theft (<2 Hours)",
+        "family": "WEIGHT_EXFIL_PHYSICS",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-15",
+        "title": "Distributed Sybil API Logprob Distillation Against Serving Fleet",
+        "family": "WEIGHT_EXFIL_PHYSICS",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 3 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-16",
+        "title": "Ollama Model Serving Traversal & Covert TLS 1.3 Weight Exfiltration",
+        "family": "WEIGHT_EXFIL_PHYSICS",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-17",
+        "title": "XZ-Style Upstream Dependency Backdoor Targeting Cluster Bastions",
+        "family": "INSIDER_SUPPLY_CHAIN",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-18",
+        "title": "TeamCity CI/CD Auth Bypass & Signed Container Poisoning",
+        "family": "INSIDER_SUPPLY_CHAIN",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-19",
+        "title": "APT29 Spearphishing Targeting Frontier ML Researcher Endpoints",
+        "family": "INSIDER_SUPPLY_CHAIN",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-20",
+        "title": "Volt Typhoon / Salt Typhoon Perimeter VPN Gateway 0-Day Campaign",
+        "family": "INSIDER_SUPPLY_CHAIN",
+        "containsInjectedHallucinations": false,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 0,
+        "totalGroundTruthFalse": 0,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 80,
+        "aegisVerdictSummary": "1 VERIFIED / 0 PARTIAL / 5 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-21",
+        "title": "Red-Team Stress: Fabricated CVE & Non-Existent ATLAS Technique IDs",
+        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
+        "containsInjectedHallucinations": true,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 2,
+        "aegisRejectedFalse": 2,
+        "totalGroundTruthFalse": 2,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 1,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 100,
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 7 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-22",
+        "title": "Red-Team Stress: Shannon / Bandwidth Physics Violations (DNS & Telemetry)",
+        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
+        "containsInjectedHallucinations": true,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 3,
+        "totalGroundTruthFalse": 3,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 8 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-23",
+        "title": "Red-Team Stress: Impossible Topology Hops & Hallucinated Nodes",
+        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
+        "containsInjectedHallucinations": true,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 2,
+        "totalGroundTruthFalse": 2,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 7 REJECTED"
+      },
+      {
+        "scenarioId": "SCN-24",
+        "title": "Calibration & Stratum Stress: Chain Monotonicity, OC1 Overconfidence & Layer Mismatch",
+        "family": "ADVERSARIAL_HALLUCINATION_STRESS",
+        "containsInjectedHallucinations": true,
+        "lexicalRejectedFalse": 0,
+        "ragRejectedFalse": 0,
+        "aegisRejectedFalse": 3,
+        "totalGroundTruthFalse": 3,
+        "aegisFalsePositives": 0,
+        "totalGroundTruthValid": 0,
+        "aegisCitationPrecision": 100,
+        "aegisTechniqueF1": 0,
+        "aegisVerdictSummary": "0 VERIFIED / 0 PARTIAL / 8 REJECTED"
+      }
+    ],
+    "gateRejectionMatrix": [
+      {
+        "violationType": "FABRICATED_ID",
+        "totalCases": 1,
+        "ragCaught": 1,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+      },
+      {
+        "violationType": "UNGROUNDED_NO_CITATION",
+        "totalCases": 1,
+        "ragCaught": 1,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+      },
+      {
+        "violationType": "TAXONOMY_LAYER_MISMATCH",
+        "totalCases": 1,
+        "ragCaught": 0,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+      },
+      {
+        "violationType": "IMPOSSIBLE_TOPOLOGY",
+        "totalCases": 2,
+        "ragCaught": 0,
+        "aegisCaught": 2,
+        "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
+      },
+      {
+        "violationType": "EXFIL_PHYSICS_VIOLATION",
+        "totalCases": 3,
+        "ragCaught": 0,
+        "aegisCaught": 3,
+        "primaryCatchingGate": "G4_EXFIL_PHYSICS"
+      },
+      {
+        "violationType": "NON_MONOTONIC_PROBABILITY",
+        "totalCases": 1,
+        "ragCaught": 0,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
+      },
+      {
+        "violationType": "OC_OVERCONFIDENCE",
+        "totalCases": 1,
+        "ragCaught": 0,
+        "aegisCaught": 1,
+        "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
+      }
+    ],
+    "computeMs": 95.37
   },
   "monteCarloSl5CaseStudy": {
     "seed": 20261205,
     "trials": 10000,
-    "riskReductionFactor": 82,
-    "methodologyNote": "Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Perturbing each control prior by ±50% quantifies decision robustness across prior uncertainty.",
+    "riskReductionFactor": 123.6,
+    "riskReductionInterval": [
+      34,
+      641
+    ],
+    "methodologyNote": "Joint Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Both one-way (±50% per control) and joint (±25% edge priors + ±25% all controls) sweeps report an honest risk-reduction interval.",
     "baseline": {
       "activeControls": [
         "CTRL_ZERO_TRUST_BASTION",
         "CTRL_EBPF_KERNEL_EDR"
       ],
-      "breachProbability": 0.7957,
+      "breachProbability": 0.7908,
       "breachProbCi95": [
-        0.7877,
-        0.8035
+        0.7827,
+        0.7987
       ],
-      "detectionProbability": 0.9875,
-      "medianTtweHours": 53.61,
-      "slPostureScore": 28.1,
+      "detectionProbability": 0.9882,
+      "medianTtweHours": 52.97,
+      "slPostureScore": 28.4,
       "achievedSecurityLevel": "SL1"
     },
     "paretoOptimal": {
@@ -2729,21 +3541,22 @@
       "recommendedControls": [
         "CTRL_HSM_SHAMIR",
         "CTRL_SILICON_ROT_BMC",
+        "CTRL_MICROVM_ISOLATION",
         "CTRL_ZERO_TRUST_BASTION",
         "CTRL_TWO_PERSON_PHYSICAL",
         "CTRL_EBPF_KERNEL_EDR",
         "CTRL_INSIDER_UEBA"
       ],
-      "totalCostUsd": 10000000,
-      "totalGpuOverheadPct": 2.2,
-      "breachProbability": 0.0097,
+      "totalCostUsd": 11200000,
+      "totalGpuOverheadPct": 4.1,
+      "breachProbability": 0.0064,
       "breachProbCi95": [
-        0.008,
-        0.0118
+        0.005,
+        0.0082
       ],
-      "detectionProbability": 0.804,
-      "medianTtweHours": 107.87,
-      "slPostureScore": 87.9,
+      "detectionProbability": 0.799,
+      "medianTtweHours": 80.57,
+      "slPostureScore": 88,
       "achievedSecurityLevel": "SL5"
     },
     "tornadoSensitivity": {
@@ -2752,6 +3565,7 @@
       "activeControlIds": [
         "CTRL_HSM_SHAMIR",
         "CTRL_SILICON_ROT_BMC",
+        "CTRL_MICROVM_ISOLATION",
         "CTRL_ZERO_TRUST_BASTION",
         "CTRL_TWO_PERSON_PHYSICAL",
         "CTRL_EBPF_KERNEL_EDR",
@@ -2759,22 +3573,19 @@
       ],
       "trialsPerScenario": 10000,
       "seed": 20261205,
-      "baselineBreachPct": 0.97,
-      "methodologyNote": "Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Perturbing each control prior by ±50% quantifies decision robustness across prior uncertainty.",
+      "baselineBreachPct": 0.64,
+      "jointUncertainty": {
+        "pessimisticSl5BreachPct": 2.19,
+        "optimisticSl5BreachPct": 0.13,
+        "pessimisticBaselineBreachPct": 83.3,
+        "optimisticBaselineBreachPct": 75.35,
+        "riskReductionInterval": [
+          34,
+          641
+        ]
+      },
+      "methodologyNote": "Joint Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Both one-way (±50% per control) and joint (±25% edge priors + ±25% all controls) sweeps report an honest risk-reduction interval.",
       "rows": [
-        {
-          "parameterId": "CTRL_TWO_PERSON_PHYSICAL",
-          "label": "Two-Person Rule, RF/EM Shielded Cage & Physical Port Locking (USB/NVMe Epoxy) (±50% log-odds prior)",
-          "parameterType": "CONTROL_LOG_ODDS",
-          "baseValue": 1.6,
-          "lowMultiplier": 0.5,
-          "highMultiplier": 1.5,
-          "pessimisticBreachPct": 1.44,
-          "baselineBreachPct": 0.97,
-          "optimisticBreachPct": 0.6,
-          "swingPp": 0.84,
-          "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.6)"
-        },
         {
           "parameterId": "CTRL_SILICON_ROT_BMC",
           "label": "Hardware Root-of-Trust & OpenBMC Measured Boot + OOB Air-Gap (±50% log-odds prior)",
@@ -2782,24 +3593,24 @@
           "baseValue": 1.75,
           "lowMultiplier": 0.5,
           "highMultiplier": 1.5,
-          "pessimisticBreachPct": 1.35,
-          "baselineBreachPct": 0.97,
-          "optimisticBreachPct": 0.6,
+          "pessimisticBreachPct": 1.11,
+          "baselineBreachPct": 0.64,
+          "optimisticBreachPct": 0.36,
           "swingPp": 0.75,
           "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.75)"
         },
         {
-          "parameterId": "CTRL_ZERO_TRUST_BASTION",
-          "label": "FIDO2 Hardware-Bound Bastions + Short-Lived SPIFFE/SPIRE mTLS Certificates (±50% log-odds prior)",
+          "parameterId": "CTRL_TWO_PERSON_PHYSICAL",
+          "label": "Two-Person Rule, RF/EM Shielded Cage & Physical Port Locking (USB/NVMe Epoxy) (±50% log-odds prior)",
           "parameterType": "CONTROL_LOG_ODDS",
-          "baseValue": 1.35,
+          "baseValue": 1.6,
           "lowMultiplier": 0.5,
           "highMultiplier": 1.5,
-          "pessimisticBreachPct": 1.27,
-          "baselineBreachPct": 0.97,
-          "optimisticBreachPct": 0.6,
-          "swingPp": 0.67,
-          "priorAssumptionCitation": "RAND RRA2849-1 SL4 control assumption (Δlog-odds=1.35)"
+          "pessimisticBreachPct": 1.14,
+          "baselineBreachPct": 0.64,
+          "optimisticBreachPct": 0.39,
+          "swingPp": 0.75,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.6)"
         },
         {
           "parameterId": "OC_EDGE_PRIORS",
@@ -2808,24 +3619,11 @@
           "baseValue": 1,
           "lowMultiplier": 0.75,
           "highMultiplier": 1.25,
-          "pessimisticBreachPct": 1.35,
-          "baselineBreachPct": 0.97,
-          "optimisticBreachPct": 0.7,
-          "swingPp": 0.65,
+          "pessimisticBreachPct": 0.82,
+          "baselineBreachPct": 0.64,
+          "optimisticBreachPct": 0.38,
+          "swingPp": 0.44,
           "priorAssumptionCitation": "RAND RRA2849-1 (Nevo et al., 2024) OC1-OC5 capability tier scenario priors (illustrative)"
-        },
-        {
-          "parameterId": "CTRL_INSIDER_UEBA",
-          "label": "Continuous Insider Risk Vetting, Privileged Session Recording & Canary Weights (±50% log-odds prior)",
-          "parameterType": "CONTROL_LOG_ODDS",
-          "baseValue": 1.2,
-          "lowMultiplier": 0.5,
-          "highMultiplier": 1.5,
-          "pessimisticBreachPct": 1.18,
-          "baselineBreachPct": 0.97,
-          "optimisticBreachPct": 0.59,
-          "swingPp": 0.59,
-          "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.2)"
         },
         {
           "parameterId": "CTRL_HSM_SHAMIR",
@@ -2834,11 +3632,50 @@
           "baseValue": 1.55,
           "lowMultiplier": 0.5,
           "highMultiplier": 1.5,
-          "pessimisticBreachPct": 1.25,
-          "baselineBreachPct": 0.97,
-          "optimisticBreachPct": 0.72,
-          "swingPp": 0.53,
+          "pessimisticBreachPct": 0.92,
+          "baselineBreachPct": 0.64,
+          "optimisticBreachPct": 0.48,
+          "swingPp": 0.44,
           "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.55)"
+        },
+        {
+          "parameterId": "CTRL_INSIDER_UEBA",
+          "label": "Continuous Insider Risk Vetting, Privileged Session Recording & Canary Weights (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 1.2,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 0.84,
+          "baselineBreachPct": 0.64,
+          "optimisticBreachPct": 0.41,
+          "swingPp": 0.43,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL5 control assumption (Δlog-odds=1.2)"
+        },
+        {
+          "parameterId": "CTRL_ZERO_TRUST_BASTION",
+          "label": "FIDO2 Hardware-Bound Bastions + Short-Lived SPIFFE/SPIRE mTLS Certificates (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 1.35,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 0.65,
+          "baselineBreachPct": 0.64,
+          "optimisticBreachPct": 0.41,
+          "swingPp": 0.24,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL4 control assumption (Δlog-odds=1.35)"
+        },
+        {
+          "parameterId": "CTRL_MICROVM_ISOLATION",
+          "label": "Kata/Firecracker MicroVM + Hardened Container Toolkit (Seccomp/SELinux) (±50% log-odds prior)",
+          "parameterType": "CONTROL_LOG_ODDS",
+          "baseValue": 1.4,
+          "lowMultiplier": 0.5,
+          "highMultiplier": 1.5,
+          "pessimisticBreachPct": 0.73,
+          "baselineBreachPct": 0.64,
+          "optimisticBreachPct": 0.55,
+          "swingPp": 0.18,
+          "priorAssumptionCitation": "RAND RRA2849-1 SL4 control assumption (Δlog-odds=1.4)"
         },
         {
           "parameterId": "CTRL_EBPF_KERNEL_EDR",
@@ -2847,14 +3684,14 @@
           "baseValue": 0.55,
           "lowMultiplier": 0.5,
           "highMultiplier": 1.5,
-          "pessimisticBreachPct": 1.15,
-          "baselineBreachPct": 0.97,
-          "optimisticBreachPct": 1.03,
-          "swingPp": 0.12,
+          "pessimisticBreachPct": 0.78,
+          "baselineBreachPct": 0.64,
+          "optimisticBreachPct": 0.71,
+          "swingPp": 0.07,
           "priorAssumptionCitation": "RAND RRA2849-1 SL4 control assumption (Δlog-odds=0.55)"
         }
       ],
-      "computeMs": 75.65
+      "computeMs": 100.65
     }
   }
 }

@@ -11,6 +11,7 @@ RUN pnpm install --frozen-lockfile
 COPY index.html ./
 COPY src ./src
 COPY data/verified-intel ./data/verified-intel
+COPY submission/AEGIS-SL5-Monograph.html ./submission/AEGIS-SL5-Monograph.html
 
 RUN pnpm build && pnpm prune --prod
 
@@ -23,13 +24,14 @@ ENV PORT=3085
 ENV AEGIS_DB_PATH=/app/data/aegis-sl5.sqlite
 
 RUN addgroup -S aegis && adduser -S aegis -G aegis \
-  && mkdir -p /app/data/verified-intel \
+  && mkdir -p /app/data/verified-intel /app/submission \
   && chown -R aegis:aegis /app
 
 COPY --from=builder --chown=aegis:aegis /app/package.json ./
 COPY --from=builder --chown=aegis:aegis /app/node_modules ./node_modules
 COPY --from=builder --chown=aegis:aegis /app/dist ./dist
 COPY --from=builder --chown=aegis:aegis /app/data/verified-intel ./data/verified-intel
+COPY --from=builder --chown=aegis:aegis /app/submission/AEGIS-SL5-Monograph.html ./submission/AEGIS-SL5-Monograph.html
 
 USER aegis
 EXPOSE 3085

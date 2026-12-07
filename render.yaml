@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: aegis-sl5
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "3085"
+      - key: AEGIS_DB_PATH
+        value: /app/data/aegis-sl5.sqlite
+    disk:
+      name: aegis-sl5-data
+      mountPath: /app/data
+      sizeGB: 1

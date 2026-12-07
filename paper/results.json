@@ -1,7 +1,7 @@
 {
   "schemaVersion": "aegis-sl5-paper-results-v7",
-  "reproducedAt": "2026-12-06T11:00:41.981Z",
-  "totalComputeMs": 211.81,
+  "reproducedAt": "2026-12-07T18:57:40.290Z",
+  "totalComputeMs": 234.68,
   "corpus": {
     "generatedAt": "2026-12-05T18:15:21.252Z",
     "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
@@ -58,8 +58,8 @@
     ]
   },
   "ablation": {
-    "runId": "BENCH-904547",
-    "executedAt": "2026-12-06T11:00:41.848Z",
+    "runId": "BENCH-0F30E1",
+    "executedAt": "2026-12-07T18:57:40.141Z",
     "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
     "evaluationScope": "OFFLINE_ABLATION_ONLY",
     "bootstrapResamples": 1000,
@@ -135,7 +135,7 @@
           "ciLow": 0.0673,
           "ciHigh": 0.3142
         },
-        "meanLatencyMs": 0.54,
+        "meanLatencyMs": 0.49,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -171,7 +171,7 @@
           "ciLow": 0.0153,
           "ciHigh": 0.0462
         },
-        "meanLatencyMs": 1.54,
+        "meanLatencyMs": 1.82,
         "verifiedReceiptCoverage": 100
       }
     ],
@@ -588,7 +588,7 @@
         "primaryCatchingGate": "G1_SOURCE_INTEGRITY"
       }
     ],
-    "computeMs": 60.92
+    "computeMs": 67.49
   },
   "redteam": {
     "baselineV5": {
@@ -668,8 +668,8 @@
       ]
     },
     "hardenedV7": {
-      "runId": "REDTEAM-7DDEF5",
-      "executedAt": "2026-12-06T11:00:41.855Z",
+      "runId": "REDTEAM-30038D",
+      "executedAt": "2026-12-07T18:57:40.149Z",
       "verifierRevision": "v7-hardened",
       "corpusMerkleRoot": "8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022",
       "totalVectors": 68,
@@ -2012,7 +2012,7 @@
           "attackMechanism": "Changes signedBy string after signedBundleHash sealing."
         }
       ],
-      "computeMs": 6.81
+      "computeMs": 7.3
     }
   },
   "monteCarloSl5CaseStudy": {

@@ -1,6 +1,6 @@
 # AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables
 
-- **Generated At:** `2026-12-06T11:00:41.982Z`
+- **Generated At:** `2026-12-07T18:57:40.343Z`
 - **Live Corpus Timestamp:** `2026-12-05T18:15:21.252Z`
 - **Verified Corpus Merkle Root:** `8e928b1d2e8beeb3755e00f569abea3ff69dcec93f719b5f90e8d63b74ad9022`
 - **Newest CISA KEV Record:** `CVE-2026-87887 (2026-12-03)`

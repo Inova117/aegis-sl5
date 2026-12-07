@@ -208,7 +208,7 @@ function buildFig1ThirdPartyBlindSvg(tp: ThirdPartyBlindEvalReport): string {
     <text x="224" y="14" font-family="ui-monospace, Menlo, monospace" font-size="8.4" fill="#166534" font-weight="600">3rd-Party Blind (n=${tp.totalClaims}, Untuned): Prec ${tp.precisionPct}% · Rec ${tp.recallPct}% · F1 ${tp.f1Score}% · FPR ${tp.falsePositiveRatePct}%</text>
     <line x1="224" y1="22" x2="224" y2="230" stroke="#111110" stroke-width="1"/>
     ${rows}
-    <text x="340" y="242" text-anchor="middle" font-size="8" font-family="ui-monospace, Menlo, monospace" fill="#78716C">Frozen ${tp.frozenCommit} → V13 ${tp.verifierCommit} · verifierInspected=false · SHA-256 ${tp.claimsSha256.slice(0, 12)}…</text>
+    <text x="340" y="242" text-anchor="middle" font-size="8" font-family="ui-monospace, Menlo, monospace" fill="#78716C">Frozen ${tp.frozenCommit} → V14 ${tp.verifierCommit} · verifierInspected=false · SHA-256 ${tp.claimsSha256.slice(0, 12)}…</text>
   </svg>`;
 }
 
@@ -497,7 +497,7 @@ function main(): void {
       <h2>Appendix A — Inline Reproducible Vector Figures (Compiled from paper/results.json)</h2>
       <div class="fig-grid">
         <figure>
-          <figcaption>Figure 1 · Headline Independent Third-Party Paraphrased Blind Benchmark (n=150, Frozen 6196c9d → V13 657a772, Untuned Single Pass)</figcaption>
+          <figcaption>Figure 1 · Headline Independent Third-Party Paraphrased Blind Benchmark (n=150, Frozen 6196c9d → V14 81b6114, Untuned Single Pass)</figcaption>
           ${fig1}
         </figure>
         <figure>
@@ -505,7 +505,7 @@ function main(): void {
           ${fig2}
         </figure>
         <figure>
-          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V13 Full 6-Gate Verifier)</figcaption>
+          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V14 Full 6-Gate Verifier)</figcaption>
           ${fig3}
         </figure>
         <figure>

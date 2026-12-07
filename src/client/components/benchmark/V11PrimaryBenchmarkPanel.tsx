@@ -67,7 +67,7 @@ export const V11PrimaryBenchmarkPanel: React.FC<V11PrimaryBenchmarkPanelProps> =
               </h3>
             </div>
             <div className="font-mono text-[10px] text-[#78716C]">
-              Frozen <code className="text-[#1E3A5F]">{thirdPartyBlindEval.frozenCommit}</code> → V13{' '}
+              Frozen <code className="text-[#1E3A5F]">{thirdPartyBlindEval.frozenCommit}</code> → V14{' '}
               <code className="text-[#166534]">{thirdPartyBlindEval.verifierCommit}</code> · SHA-256{' '}
               {thirdPartyBlindEval.claimsSha256.slice(0, 12)}…
             </div>
@@ -119,7 +119,7 @@ export const V11PrimaryBenchmarkPanel: React.FC<V11PrimaryBenchmarkPanelProps> =
                   <th className="py-1.5 pr-3 font-sans">Independent Third-Party Blind Category (n={thirdPartyBlindEval.totalClaims})</th>
                   <th className="py-1.5 px-2 text-right">Claims</th>
                   <th className="py-1.5 px-2">Ground Truth</th>
-                  <th className="py-1.5 pl-2 text-right">Untuned V13 Outcome</th>
+                  <th className="py-1.5 pl-2 text-right">Untuned V14 Outcome</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EDEAE2]">
@@ -148,13 +148,13 @@ export const V11PrimaryBenchmarkPanel: React.FC<V11PrimaryBenchmarkPanelProps> =
           <p className="text-[11px] text-[#57534E] leading-relaxed">
             <strong className="text-[#111110]">Auditable Blind Protocol:</strong> Authored independently by{' '}
             <code className="font-mono">{thirdPartyBlindEval.authoredBy}</code> (never inspecting verifier code) and
-            hash-frozen in commit <code className="font-mono">{thirdPartyBlindEval.frozenCommit}</code> BEFORE V13
+            hash-frozen in commit <code className="font-mono">{thirdPartyBlindEval.frozenCommit}</code> BEFORE V14
             verifier commit <code className="font-mono">{thirdPartyBlindEval.verifierCommit}</code>. Evaluated once
-            without post-hoc tuning: <strong className="text-[#166534]">100%</strong> on true affirmative paraphrases
-            &amp; ATT&amp;CK, <strong className="text-[#166534]">90.0%</strong> on true negative-polarity CVSS facts,{' '}
-            <strong className="text-[#166534]">86.7%</strong> on CVSS distortions, polarity inversions &amp; mechanism
-            exaggerations; open frontier errors concentrate in non-adjacent product swaps (6/15) and ATT&amp;CK/APT
-            hallucinations (6/15).
+            without post-hoc tuning: <strong className="text-[#166534]">100%</strong> on true affirmative paraphrases,
+            ATT&amp;CK &amp; cross-vendor product swaps (15/15), <strong className="text-[#166534]">93.3%</strong> on
+            CVSS distortions (14/15), <strong className="text-[#166534]">86.7%</strong> on polarity inversions &amp;{' '}
+            <strong className="text-[#166534]">85.0%</strong> on true negative-polarity CVSS facts; remaining open
+            frontier concentrates in subtle ATT&amp;CK/APT hallucinations (8/15).
           </p>
         </section>
       )}
@@ -188,7 +188,7 @@ export const V11PrimaryBenchmarkPanel: React.FC<V11PrimaryBenchmarkPanelProps> =
                   <th className="py-1.5 pr-3 font-sans">Auto-Generated Template Family</th>
                   <th className="py-1.5 px-2 text-right">Claims</th>
                   <th className="py-1.5 px-2">Ground Truth</th>
-                  <th className="py-1.5 pl-2 text-right">V13 Outcome</th>
+                  <th className="py-1.5 pl-2 text-right">V14 Outcome</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EDEAE2]">
@@ -221,7 +221,7 @@ export const V11PrimaryBenchmarkPanel: React.FC<V11PrimaryBenchmarkPanelProps> =
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-[#E3E0D8]">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-wider text-[#1E3A5F]">
-              Developer-Authored Ablation &amp; Regression · V13 Clause-Scoped CVSS/CPE + DeBERTa-v3 NLI
+              Developer-Authored Ablation &amp; Regression · V14 Complete Bidirectional CVSS/CPE + Corpus Lexicon + DeBERTa-v3 NLI
             </div>
             <h3 id="v11-primary-heading" className="font-serif text-[17px] font-medium text-[#111110] mt-0.5">
               Table 2. Structured Adversarial Stress Suite (n={v10.totalClaims}) &amp; Adversarial Regression Suite

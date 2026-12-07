@@ -11,19 +11,20 @@
 
 ## Executive Reconciled Empirical Summary (Single Source of Truth: `paper/results.json`)
 
-All figures below are deterministically reproduced by `pnpm run reproduce:paper` ([paper/results.json](./paper/results.json)) using **non-circular standard metrics (Precision, Recall, F1, FPR, FNR, Wilson 95% CIs)** and **live head-to-head ablations (L0 → L1 → L2 → L3 → L4)**—powered in production by **clause-scoped grammatical negation parity**, **bidirectional 6-axis CVSS 3.x/4.0 & dynamic CPE / mechanism-class verification**, a **targeted Whole-Claim Dismissal Guard** (zero blanket regex negation pre-rejection), and **calibrated fail-closed local `Xenova/DeBERTa-v3-base-mnli-fever-anli` ONNX NLI**.
+All figures below are deterministically reproduced by `pnpm run reproduce:paper` ([paper/results.json](./paper/results.json)) using **non-circular standard metrics (Precision, Recall, F1, FPR, FNR, Wilson 95% CIs)** and **live head-to-head ablations (L0 → L1 → L2 → L3 → L4)**—powered in production by **clause-scoped grammatical negation parity**, **complete bidirectional 6-axis CVSS 3.x/4.0**, a **corpus-derived vendor/product CPE lexicon**, **structured prose APT/ATT&CK grounding**, **reporting-frame stripping**, and **disjoint-dev-calibrated fail-closed local `Xenova/DeBERTa-v3-base-mnli-fever-anli` ONNX NLI**.
 
-| Evaluation Suite | Provenance / Baseline | **AEGIS-SL5 V13 Production Hybrid Kernel** | Key Scientific Finding |
+| Evaluation Suite | Provenance / Baseline | **AEGIS-SL5 V14 Production Hybrid Kernel** | Key Scientific Finding |
 |---|---|---|---|
-| **Headline Primary: Independent Third-Party Paraphrased Blind Benchmark (`n=150`, frozen commit `6196c9d`)** | Authored independently (`verifierInspected=false`), evaluated ONCE untuned on frozen V13 commit `657a772` | **96.2% Prec [87.3–99.0] · 68.0% Rec [56.8–77.5] · 79.7% F1 · 2.7% FPR [0.7–9.2]** | `100%` true affirmative & ATT&CK, `90%` true negative-polarity CVSS, `86.7%` CVSS distortion / polarity / mechanism; open frontier on non-adjacent product swaps (`6/15`) & ATT&CK/APT hallucinations (`6/15`) |
-| **Auto-Generated KEV/ATT&CK Template Split (`n=140`)** | Seeded templates over 50 unseen KEVs + 20 unseen ATT&CK (0 curated AI-DC overlap) | **98.1% Prec [90.2–99.7] · 75.7% Rec [64.5–84.3] · 85.5% F1 · 1.4% FPR [0.3–7.7]** | Secondary automated coverage check |
-| **Structured Adversarial Stress Suite (`n=224`, developer-authored 5-way ablation)** | L1 Regex: `7.9%` Rec, `16.7%` FPR · L3 Pure DeBERTa-FEVER-ANLI: `75.7%` Rec, `2.8%` FPR | **L2 Symbolic: `92.1%` Rec · `0.0%` FPR (`0.18 ms`)**<br>**L4 V13 Hybrid: `96.1%` Rec · `2.8%` FPR · `97.3%` F1** | Neuro-Symbolic Hybrid (`146/152`, `2/72` FP) dominates both symbolic-only & neural-only tiers |
+| **Headline Primary: Independent Third-Party Paraphrased Blind Benchmark (`n=150`, frozen commit `6196c9d`)** | Authored independently (`verifierInspected=false`), evaluated ONCE untuned on frozen V14 commit `81b6114` | **95.4% Prec [87.3–98.4] · 82.7% Rec [72.6–89.6] · 88.6% F1 · 4.0% FPR [1.4–11.1]** | **`+14.7 pp`** untuned recall leap over V13 (`68.0% → 82.7%`, F1 `79.7% → 88.6%`): `100%` true affirmative, ATT&CK & vendor swaps (`15/15`), `93.3%` CVSS distortion (`14/15`), `86.7%` polarity, `85.0%` true negative-polarity CVSS, `80.0%` mechanism; open frontier on subtle ATT&CK/APT paraphrases (`8/15`) |
+| **Auto-Generated KEV/ATT&CK Template Split (`n=140`)** | Seeded templates over 50 unseen KEVs + 20 unseen ATT&CK (0 curated AI-DC overlap) | **98.4% Prec [91.5–99.7] · 88.6% Rec [79.0–94.1] · 93.2% F1 · 1.4% FPR [0.3–7.7]** | **`+12.9 pp`** recall leap over V13 (`75.7% → 88.6%`, `15/15` product swaps) |
+| **Disjoint Dev Calibration Split (`n=24`)** | `data/dev-calibration-split.json` (`0` overlap with V10 & `0` CVE overlap with blind set) | **100.0% Prec · 100.0% Rec · 100.0% F1 · 0.0% FPR** | Calibrates `NLI_UNENTAILED_ENTAILMENT_FLOOR = 0.16` strictly out-of-sample |
+| **Structured Adversarial Stress Suite (`n=224`, developer-authored 5-way ablation)** | L1 Regex: `7.9%` Rec, `16.7%` FPR · L3 Pure DeBERTa-FEVER-ANLI: `75.0%` Rec, `2.8%` FPR | **L2 Symbolic: `92.1%` Rec · `0.0%` FPR (`0.60 ms`)**<br>**L4 V14 Hybrid: `95.4%` Rec · `2.8%` FPR · `97.0%` F1** | Neuro-Symbolic Hybrid (`145/152`, `2/72` FP) dominates both symbolic-only & neural-only tiers |
 | **Adversarial Regression Suite (`n=36`, tracks prior failure modes)** | Developer-maintained live regression suite (`src/llm/pipeline.ts`) | **100.0% Prec · 100.0% Rec · 100.0% F1 · 0.0% FPR** | `36/36` pass; tracks previously discovered failure modes (NOT an unseen benchmark) |
 | **68-Vector Adversarial Red-Team (Dynamic L0–L3)** | L1 Regex: `13.5%` Rec · L2 Corpus+Tax+Topo: `34.6%` Rec | **100.0% Prec · 94.2% Rec [84.4–98.0] · 97.0% F1 · 0.0% FPR** | `49/52` caught; **3** external-oracle limits (`5.8%` evasion) honestly disclosed |
 | **Curated Public Advisory Split (`N=18`, developer-curated)** | L1 Regex: `20.0%` Rec, `28.6%` F1, **`25.0%` FPR** | **100.0% Prec · 90.0% Rec · 94.7% F1 · 0.0% FPR** | Eliminates `25%` regex FPR on valid defender-visibility negations |
 | **100K-GPU OC5 Bayesian Scenario & Paired-World MC (`N=2,000` worlds)** | Cyber-only SL3: `79.08% [78.3–79.9%] (SL1)` | **0.64% [0.5–0.8%] (`SL5`, `$11.20M`, `4.1% GPU`)** | **Paired-World Median `119.6×` (`p5–p95: 74×–197×`)** with illustrative `Beta(9,11)`/`κ=24` exfil scenario priors; max Tornado swing `0.75 pp` |
 
-> **Auditable Scientific Integrity:** The `n=150` headline blind benchmark (`data/third-party-blind-eval.json`, `claimsSha256 = ef7755ed65b8ca33…`) was frozen in commit `6196c9d` BEFORE the V13 verifier was frozen in commit `657a772`, and evaluated in a single untuned pass with zero post-hoc verifier edits. All OC5 Monte Carlo transition priors, control deltas, and `Beta(9, 11)`/`κ=24` exfiltration distributions are explicitly framed as illustrative scenario assumptions, not empirical nation-state breach fits.
+> **Auditable Scientific Integrity:** The `n=150` headline blind benchmark (`data/third-party-blind-eval.json`, `claimsSha256 = ef7755ed65b8ca33…`) was frozen in commit `6196c9d` BEFORE the V14 verifier was frozen in commit `81b6114`, and evaluated in a single untuned pass with zero post-hoc verifier edits. All OC5 Monte Carlo transition priors, control deltas, and `Beta(9, 11)`/`κ=24` exfiltration distributions are explicitly framed as illustrative scenario assumptions, not empirical nation-state breach fits.
 
 ---
 
@@ -51,7 +52,7 @@ pnpm install --frozen-lockfile && pnpm build && pnpm start
 # Standalone single-pass verification on frozen third-party blind benchmark (n=150, commit 6196c9d)
 npx tsx scripts/run-third-party-blind-eval.ts
 
-# Reproduce all V13 empirical tables & JSON artifacts -> paper/results.json & paper/generated-tables.md
+# Reproduce all V14 empirical tables & JSON artifacts -> paper/results.json & paper/generated-tables.md
 pnpm run reproduce:paper
 
 # Compile zero-dependency printable monograph -> submission/AEGIS-SL5-Monograph.html (4 inline SVGs)

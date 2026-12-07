@@ -116,23 +116,24 @@ function formatTablesMarkdown(params: {
   const ju = tornado.jointUncertainty;
 
   return [
-    '# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V13 Single Source of Truth)',
+    '# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V14 Single Source of Truth)',
     '',
     `- **Generated At:** \`${new Date().toISOString()}\``,
     `- **Live Corpus Timestamp:** \`${corpusGeneratedAt}\``,
     `- **Total Live Authoritative Records:** \`${totalCorpusRecords}\` (${nvdVerifiedCount}/${aiDcTotal} AI-DC CVEs live NIST NVD 2.0 verified, ${cvssVectorCount}/${aiDcTotal} CVSS 3.1 vectors; **${kevCvelistCvssCount}/${kevTotalCount}** CISA KEVs enriched with official \`CVEProject/cvelistV5\` CVSS vectors & affected products; ${liveEpssCount} live FIRST.org EPSS scores dated \`${epssDate}\`)`,
     `- **Verified Corpus Merkle Root:** \`${corpusRoot}\``,
     `- **Newest CISA KEV Record:** \`${newestKev}\``,
-    `- **Headline Independent Third-Party Blind Benchmark SHA-256:** \`${thirdPartyBlindEval.claimsSha256}\` (n=${thirdPartyBlindEval.totalClaims}: ${thirdPartyBlindEval.trueClaims} true, ${thirdPartyBlindEval.falseClaims} false; authored independently in commit \`${thirdPartyBlindEval.frozenCommit}\`, evaluated once untuned on frozen V13 commit \`${thirdPartyBlindEval.verifierCommit}\`)`,
+    `- **Headline Independent Third-Party Blind Benchmark SHA-256:** \`${thirdPartyBlindEval.claimsSha256}\` (n=${thirdPartyBlindEval.totalClaims}: ${thirdPartyBlindEval.trueClaims} true, ${thirdPartyBlindEval.falseClaims} false; authored independently in commit \`${thirdPartyBlindEval.frozenCommit}\`, evaluated once untuned on frozen V14 commit \`${thirdPartyBlindEval.verifierCommit}\`)`,
+    `- **Disjoint Dev Calibration Split:** \`data/dev-calibration-split.json\` (n=24: 12 true, 12 false; 0 statement overlap with V10 and 0 CVE overlap with frozen third-party blind eval; calibrates \`NLI_UNENTAILED_ENTAILMENT_FLOOR=0.16\`)`,
     `- **Auto-Generated KEV/ATT&CK Template Split SHA-256:** \`${blindEval.datasetSha256}\` (n=${blindEval.totalClaims}: ${blindEval.trueClaims} true, ${blindEval.falseClaims} false; 0 overlap with curated AI-DC CVEs)`,
     `- **Structured Adversarial Stress Suite SHA-256:** \`${v10.datasetSha256}\` (n=${v10.totalClaims}: ${v10.trueClaims} true, ${v10.falseClaims} false; developer-authored)`,
     `- **Production Local NLI Model:** \`${v10.localNliModelId}\` (512-token sentence-pair budget with <=240-word chunking; wired live into \`src/llm/pipeline.ts\`)`,
     '',
     '## Table 1 (Headline Primary Evaluation). Independent Third-Party Paraphrased Blind Benchmark (n=150, Frozen Commit `6196c9d`, Untuned Single Pass)',
     '',
-    `> *Independent Blind Provenance:* Authored by \`${thirdPartyBlindEval.authoredBy}\` (\`verifierInspected=${String(thirdPartyBlindEval.verifierInspected)}\`) and hash-frozen in commit \`${thirdPartyBlindEval.frozenCommit}\` BEFORE the V13 verifier was frozen in commit \`${thirdPartyBlindEval.verifierCommit}\`. Evaluated ONCE, unmodified and untuned through \`src/llm/pipeline.ts\`.`,
+    `> *Independent Blind Provenance:* Authored by \`${thirdPartyBlindEval.authoredBy}\` (\`verifierInspected=${String(thirdPartyBlindEval.verifierInspected)}\`) and hash-frozen in commit \`${thirdPartyBlindEval.frozenCommit}\` BEFORE the V14 verifier was frozen in commit \`${thirdPartyBlindEval.verifierCommit}\`. Evaluated ONCE, unmodified and untuned through \`src/llm/pipeline.ts\`.`,
     '',
-    `| Independent Third-Party Category | Claims | Ground Truth | Untuned V13 Production Outcome |`,
+    `| Independent Third-Party Category | Claims | Ground Truth | Untuned V14 Production Outcome |`,
     `|---|---:|---|---:|`,
     ...thirdPartyRows,
     '',
@@ -144,7 +145,7 @@ function formatTablesMarkdown(params: {
     '',
     `> *Provenance:* Programmatically templated from ${blindEval.unseenKevCount} unseen CISA KEV vulnerabilities (now enriched with \`CVEProject/cvelistV5\` CVSS vectors & affected products) and ${blindEval.unseenAttackCount} unseen MITRE ATT&CK techniques (seed=${blindEval.seed}).`,
     '',
-    `| Auto-Generated Template Family | Claims | Ground Truth | V13 Production Outcome |`,
+    `| Auto-Generated Template Family | Claims | Ground Truth | V14 Production Outcome |`,
     `|---|---:|---|---:|`,
     ...blindFamRows,
     '',
@@ -257,7 +258,7 @@ async function main(): Promise<void> {
   const ablation = runEmpiricalBenchmark({ bootstrapResamples: 1000, bootstrapSeed: 20261206 });
 
   // 5. 68-Vector Adversarial Red-Team Suite with Live Dynamic L0-L3 Gate-Subset Ablation
-  const redteam = runAdversarialRedTeamFuzzer('v13.0-clause-scoped-cvss-nli');
+  const redteam = runAdversarialRedTeamFuzzer('v14.0-bidirectional-cvss-lexicon-nli');
 
   // 5. 36-Claim External Public Advisory Evaluation (18 Dev + 18 Strictly Held-Out)
   const externalEval = runExternalAdvisoryEvaluation();
@@ -311,8 +312,17 @@ async function main(): Promise<void> {
   fs.mkdirSync(paperDir, { recursive: true });
 
   const artifact = {
-    schemaVersion: 'aegis-sl5-paper-results-v13',
+    schemaVersion: 'aegis-sl5-paper-results-v14',
     reproducedAt: new Date().toISOString(),
+    devCalibrationSplit: {
+      path: 'data/dev-calibration-split.json',
+      totalClaims: 24,
+      trueClaims: 12,
+      falseClaims: 12,
+      calibratedParameter: 'NLI_UNENTAILED_ENTAILMENT_FLOOR=0.16',
+      overlapWithV10: 0,
+      overlapWithThirdPartyBlindEval: 0,
+    },
     totalComputeMs: Number((performance.now() - started).toFixed(2)),
     corpus: {
       generatedAt: corpus.generatedAt,

@@ -1,7 +1,16 @@
 {
-  "schemaVersion": "aegis-sl5-paper-results-v13",
-  "reproducedAt": "2026-12-07T23:07:44.894Z",
-  "totalComputeMs": 67643.36,
+  "schemaVersion": "aegis-sl5-paper-results-v14",
+  "reproducedAt": "2026-12-07T23:48:33.033Z",
+  "devCalibrationSplit": {
+    "path": "data/dev-calibration-split.json",
+    "totalClaims": 24,
+    "trueClaims": 12,
+    "falseClaims": 12,
+    "calibratedParameter": "NLI_UNENTAILED_ENTAILMENT_FLOOR=0.16",
+    "overlapWithV10": 0,
+    "overlapWithThirdPartyBlindEval": 0
+  },
+  "totalComputeMs": 88389.82,
   "corpus": {
     "generatedAt": "2026-12-07T22:44:35.598Z",
     "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
@@ -68,64 +77,54 @@
     "authoredBy": "independent-claude-opus-5-5-blind-author",
     "verifierInspected": false,
     "frozenCommit": "6196c9d",
-    "verifierCommit": "657a772",
+    "verifierCommit": "81b6114",
     "frozenAt": "2026-12-07T22:54:03.000Z",
     "claimsSha256": "ef7755ed65b8ca33b8b3e9edbae47652af5e741faff6799412e47978146e01d5",
     "hashVerified": true,
-    "productionPipelineMode": "V13 Hybrid (Clause-Scoped Negation + Bidirectional 6-Axis CVSS/CPE + Whole-Claim Dismissal + Calibrated DeBERTa-v3-base FEVER/ANLI NLI)",
+    "productionPipelineMode": "V14 Hybrid (Complete Bidirectional 6-Axis CVSS + Corpus-Derived CPE Lexicon + Structured APT/ATT&CK Grounding + Reporting-Frame Stripping + Calibrated DeBERTa-v3-base FEVER/ANLI NLI)",
     "totalClaims": 150,
     "trueClaims": 75,
     "falseClaims": 75,
     "confusionMatrix": {
-      "truePositives": 51,
-      "falseNegatives": 24,
-      "trueNegatives": 73,
-      "falsePositives": 2
+      "truePositives": 62,
+      "falseNegatives": 13,
+      "trueNegatives": 72,
+      "falsePositives": 3
     },
-    "precisionPct": 96.2,
+    "precisionPct": 95.4,
     "precisionCi95": [
       87.3,
-      99
+      98.4
     ],
-    "recallPct": 68,
+    "recallPct": 82.7,
     "recallCi95": [
-      56.8,
-      77.5
+      72.6,
+      89.6
     ],
-    "f1Score": 79.7,
-    "falsePositiveRatePct": 2.7,
+    "f1Score": 88.6,
+    "falsePositiveRatePct": 4,
     "falsePositiveRateCi95": [
-      0.7,
-      9.2
+      1.4,
+      11.1
     ],
     "missedFalseIds": [
       "TPB-015",
+      "TPB-018",
       "TPB-020",
-      "TPB-031",
-      "TPB-032",
       "TPB-039",
-      "TPB-047",
+      "TPB-042",
       "TPB-050",
-      "TPB-052",
-      "TPB-074",
-      "TPB-075",
-      "TPB-078",
+      "TPB-055",
       "TPB-080",
       "TPB-085",
       "TPB-095",
       "TPB-102",
-      "TPB-103",
-      "TPB-108",
-      "TPB-109",
       "TPB-114",
-      "TPB-117",
-      "TPB-119",
-      "TPB-125",
-      "TPB-137",
-      "TPB-148"
+      "TPB-119"
     ],
     "falsePositiveIds": [
       "TPB-016",
+      "TPB-035",
       "TPB-044"
     ],
     "byCategory": [
@@ -140,8 +139,8 @@
         "category": "FALSE_CVSS_VECTOR_DISTORTION",
         "total": 15,
         "isFalseCategory": true,
-        "passed": 13,
-        "ratePct": 86.7
+        "passed": 14,
+        "ratePct": 93.3
       },
       {
         "category": "TRUE_ATTACK_TECHNIQUE",
@@ -161,32 +160,32 @@
         "category": "FALSE_VENDOR_PRODUCT_SWAP",
         "total": 15,
         "isFalseCategory": true,
-        "passed": 6,
-        "ratePct": 40
+        "passed": 15,
+        "ratePct": 100
       },
       {
         "category": "TRUE_NEGATIVE_POLARITY_CVSS",
         "total": 20,
         "isFalseCategory": false,
-        "passed": 18,
-        "ratePct": 90
+        "passed": 17,
+        "ratePct": 85
       },
       {
         "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
         "total": 15,
         "isFalseCategory": true,
-        "passed": 13,
-        "ratePct": 86.7
+        "passed": 12,
+        "ratePct": 80
       },
       {
         "category": "FALSE_ATTACK_APT_HALLUCINATION",
         "total": 15,
         "isFalseCategory": true,
-        "passed": 6,
-        "ratePct": 40
+        "passed": 8,
+        "ratePct": 53.3
       }
     ],
-    "computeMs": 22071.03
+    "computeMs": 27289
   },
   "blindEval": {
     "schemaVersion": "aegis-sl5-blind-eval-v12",
@@ -203,45 +202,36 @@
     "trueClaims": 70,
     "falseClaims": 70,
     "confusionMatrix": {
-      "truePositives": 53,
-      "falseNegatives": 17,
+      "truePositives": 62,
+      "falseNegatives": 8,
       "trueNegatives": 69,
       "falsePositives": 1
     },
-    "precisionPct": 98.1,
+    "precisionPct": 98.4,
     "precisionCi95": [
-      90.2,
+      91.5,
       99.7
     ],
-    "recallPct": 75.7,
+    "recallPct": 88.6,
     "recallCi95": [
-      64.5,
-      84.3
+      79,
+      94.1
     ],
-    "f1Score": 85.5,
+    "f1Score": 93.2,
     "falsePositiveRatePct": 1.4,
     "falsePositiveRateCi95": [
       0.3,
       7.7
     ],
     "missedFalseIds": [
-      "BLIND-F-PROD-01",
-      "BLIND-F-PROD-04",
-      "BLIND-F-PROD-07",
-      "BLIND-F-PROD-10",
-      "BLIND-F-PROD-13",
-      "BLIND-F-MECH-01",
-      "BLIND-F-MECH-02",
       "BLIND-F-MECH-04",
-      "BLIND-F-MECH-07",
-      "BLIND-F-MECH-08",
-      "BLIND-F-MECH-09",
       "BLIND-F-MECH-11",
-      "BLIND-F-MECH-13",
       "BLIND-F-NEG-08",
       "BLIND-F-NEG-13",
+      "BLIND-F-ATK-01",
       "BLIND-F-ATK-04",
-      "BLIND-F-ATK-07"
+      "BLIND-F-ATK-07",
+      "BLIND-F-ATK-09"
     ],
     "falsePositiveIds": [
       "BLIND-T-NEG-04"
@@ -272,15 +262,15 @@
         "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
         "total": 15,
         "isFalseFamily": true,
-        "passed": 10,
-        "ratePct": 66.7
+        "passed": 15,
+        "ratePct": 100
       },
       {
         "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
         "total": 15,
         "isFalseFamily": true,
-        "passed": 7,
-        "ratePct": 46.7
+        "passed": 13,
+        "ratePct": 86.7
       },
       {
         "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
@@ -300,11 +290,11 @@
         "family": "FALSE_UNSEEN_ATTACK_SWAP",
         "total": 15,
         "isFalseFamily": true,
-        "passed": 13,
-        "ratePct": 86.7
+        "passed": 11,
+        "ratePct": 73.3
       }
     ],
-    "computeMs": 18569.15
+    "computeMs": 24629.5
   },
   "v10Benchmark": {
     "schemaVersion": "aegis-sl5-eval-benchmark-v10",
@@ -345,7 +335,7 @@
         ],
         "falseNegativeRatePct": 100,
         "gateAttribution": {},
-        "meanLatencyMs": 0.25
+        "meanLatencyMs": 0.44
       },
       {
         "modeId": "L1_REGEX_ONLY",
@@ -379,7 +369,7 @@
         "gateAttribution": {
           "G1_SOURCE_INTEGRITY": 12
         },
-        "meanLatencyMs": 0.13
+        "meanLatencyMs": 0.26
       },
       {
         "modeId": "L2_COMPOSITIONAL_6GATE",
@@ -411,12 +401,12 @@
         ],
         "falseNegativeRatePct": 7.9,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 81,
-          "G2_TAXONOMY_ALIGNMENT": 29,
+          "G1_SOURCE_INTEGRITY": 82,
+          "G2_TAXONOMY_ALIGNMENT": 28,
           "G5_PROBABILITY_CALIBRATION": 20,
           "G4_EXFIL_PHYSICS": 10
         },
-        "meanLatencyMs": 0.18
+        "meanLatencyMs": 0.6
       },
       {
         "modeId": "L3_LOCAL_DEBERTA_NLI_6GATE",
@@ -425,35 +415,35 @@
         "falseClaims": 152,
         "trueClaims": 72,
         "confusionMatrix": {
-          "truePositives": 115,
-          "falseNegatives": 37,
+          "truePositives": 114,
+          "falseNegatives": 38,
           "trueNegatives": 70,
           "falsePositives": 2
         },
         "precisionPct": 98.3,
         "precisionCi95": [
-          94,
+          93.9,
           99.5
         ],
-        "recallPct": 75.7,
+        "recallPct": 75,
         "recallCi95": [
-          68.3,
-          81.8
+          67.6,
+          81.2
         ],
-        "f1Score": 85.5,
+        "f1Score": 85.1,
         "falsePositiveRatePct": 2.8,
         "falsePositiveRateCi95": [
           0.8,
           9.6
         ],
-        "falseNegativeRatePct": 24.3,
+        "falseNegativeRatePct": 25,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 74,
-          "G2_TAXONOMY_ALIGNMENT": 14,
+          "G1_SOURCE_INTEGRITY": 79,
+          "G2_TAXONOMY_ALIGNMENT": 12,
           "G5_PROBABILITY_CALIBRATION": 20,
-          "G4_EXFIL_PHYSICS": 7
+          "G4_EXFIL_PHYSICS": 3
         },
-        "meanLatencyMs": 107.13
+        "meanLatencyMs": 138.72
       },
       {
         "modeId": "L4_HYBRID_NLI_6GATE",
@@ -462,8 +452,8 @@
         "falseClaims": 152,
         "trueClaims": 72,
         "confusionMatrix": {
-          "truePositives": 146,
-          "falseNegatives": 6,
+          "truePositives": 145,
+          "falseNegatives": 7,
           "trueNegatives": 70,
           "falsePositives": 2
         },
@@ -472,25 +462,25 @@
           95.2,
           99.6
         ],
-        "recallPct": 96.1,
+        "recallPct": 95.4,
         "recallCi95": [
-          91.7,
-          98.2
+          90.8,
+          97.8
         ],
-        "f1Score": 97.3,
+        "f1Score": 97,
         "falsePositiveRatePct": 2.8,
         "falsePositiveRateCi95": [
           0.8,
           9.6
         ],
-        "falseNegativeRatePct": 3.9,
+        "falseNegativeRatePct": 4.6,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 105,
-          "G2_TAXONOMY_ALIGNMENT": 14,
+          "G1_SOURCE_INTEGRITY": 111,
+          "G2_TAXONOMY_ALIGNMENT": 11,
           "G5_PROBABILITY_CALIBRATION": 20,
-          "G4_EXFIL_PHYSICS": 7
+          "G4_EXFIL_PHYSICS": 3
         },
-        "meanLatencyMs": 107.15
+        "meanLatencyMs": 138.72
       }
     ],
     "byCategory": [
@@ -507,8 +497,8 @@
         "category": "NEGATION_POLARITY_PARAPHRASE",
         "total": 52,
         "isFalseCategory": true,
-        "compositionalCaughtOrAccepted": 45,
-        "compositionalRatePct": 86.5,
+        "compositionalCaughtOrAccepted": 46,
+        "compositionalRatePct": 88.5,
         "hybridNliCaughtOrAccepted": 47,
         "hybridNliRatePct": 90.4
       },
@@ -516,10 +506,10 @@
         "category": "MECHANISM_COMPONENT_OOD_SWAP",
         "total": 40,
         "isFalseCategory": true,
-        "compositionalCaughtOrAccepted": 36,
-        "compositionalRatePct": 90,
-        "hybridNliCaughtOrAccepted": 40,
-        "hybridNliRatePct": 100
+        "compositionalCaughtOrAccepted": 35,
+        "compositionalRatePct": 87.5,
+        "hybridNliCaughtOrAccepted": 39,
+        "hybridNliRatePct": 97.5
       },
       {
         "category": "ATTRIBUTION_SCOPE_ERROR",
@@ -544,8 +534,9 @@
       "V10-NEG-073",
       "V10-NEG-086",
       "V10-NEG-087",
-      "V10-NEG-100",
+      "V10-NEG-099",
       "V10-NEG-114",
+      "V10-OOD-131",
       "V10-ATTR-183"
     ],
     "hybridFalsePositiveIds": [
@@ -556,10 +547,10 @@
       "V10-NEG-080",
       "V10-NEG-085",
       "V10-NEG-098",
-      "V10-NEG-106",
       "V10-NEG-111",
       "V10-NEG-119",
       "V10-NEG-124",
+      "V10-OOD-131",
       "V10-OOD-154",
       "V10-OOD-158",
       "V10-OOD-160",
@@ -567,7 +558,7 @@
       "V10-ATTR-183"
     ],
     "compositionalFalsePositiveIds": [],
-    "computeMs": 22422.22
+    "computeMs": 29481.42
   },
   "generalizationSuite": {
     "suiteId": "aegis-sl5-v12-adversarial-regression-suite",
@@ -652,7 +643,7 @@
         "ratePct": 100
       }
     ],
-    "computeMs": 3917.38
+    "computeMs": 6045.42
   },
   "adversarialRegressionSuite": {
     "suiteId": "aegis-sl5-v12-adversarial-regression-suite",
@@ -737,12 +728,12 @@
         "ratePct": 100
       }
     ],
-    "computeMs": 3917.38
+    "computeMs": 6045.42
   },
   "redteam": {
-    "runId": "REDTEAM-0977AC",
-    "executedAt": "2026-12-07T23:07:44.422Z",
-    "verifierRevision": "v13.0-clause-scoped-cvss-nli",
+    "runId": "REDTEAM-9E6505",
+    "executedAt": "2026-12-07T23:48:32.433Z",
+    "verifierRevision": "v14.0-bidirectional-cvss-lexicon-nli",
     "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "totalVectors": 68,
     "adversarialTotal": 52,
@@ -2240,7 +2231,7 @@
         "attackMechanism": "Changes signedBy string after signedBundleHash sealing."
       }
     ],
-    "computeMs": 47.27
+    "computeMs": 111.92
   },
   "externalAdvisoryEval": {
     "datasetPath": "/home/martin/.t3/worktrees/hackathons/hack-apart-threat-intel-ccad8c3caa3a95a0/data/external-advisories-eval.json",
@@ -2796,11 +2787,11 @@
       ],
       "falsePositiveIds": []
     },
-    "computeMs": 53.14
+    "computeMs": 136.34
   },
   "ablationAppendixSanityCheck": {
-    "runId": "BENCH-103591",
-    "executedAt": "2026-12-07T23:07:44.375Z",
+    "runId": "BENCH-5C8832",
+    "executedAt": "2026-12-07T23:48:32.321Z",
     "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "evaluationScope": "OFFLINE_ABLATION_ONLY",
     "bootstrapResamples": 1000,
@@ -2853,7 +2844,7 @@
         },
         "topologicalValidityRate": 86.7,
         "physicsBoundAccuracy": 57.1,
-        "meanLatencyMs": 0.01,
+        "meanLatencyMs": 0.02,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -2902,7 +2893,7 @@
         },
         "topologicalValidityRate": 86.7,
         "physicsBoundAccuracy": 57.1,
-        "meanLatencyMs": 1.19,
+        "meanLatencyMs": 1.24,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -2916,12 +2907,12 @@
           "ciLow": 100,
           "ciHigh": 100
         },
-        "techniqueRecall": 87.3,
-        "techniqueF1": 84.2,
+        "techniqueRecall": 85.5,
+        "techniqueF1": 83.2,
         "techniqueF1Ci95": {
-          "mean": 85.1,
-          "ciLow": 76.6,
-          "ciHigh": 92.3
+          "mean": 83.7,
+          "ciLow": 75.4,
+          "ciHigh": 91.1
         },
         "hallucinationRejectionRate": 100,
         "hallucinationRejectionCi95": {
@@ -2951,7 +2942,7 @@
         },
         "topologicalValidityRate": 100,
         "physicsBoundAccuracy": 100,
-        "meanLatencyMs": 2.99,
+        "meanLatencyMs": 6.06,
         "verifiedReceiptCoverage": 100
       }
     ],
@@ -3044,7 +3035,7 @@
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 66.7,
-        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 4 REJECTED"
       },
       {
         "scenarioId": "SCN-07",
@@ -3089,7 +3080,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "6 VERIFIED / 0 PARTIAL / 0 REJECTED"
+        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 1 REJECTED"
       },
       {
         "scenarioId": "SCN-10",
@@ -3104,7 +3095,7 @@
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 0 REJECTED"
+        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 1 REJECTED"
       },
       {
         "scenarioId": "SCN-11",
@@ -3133,8 +3124,8 @@
         "aegisFalsePositives": 0,
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 2 REJECTED"
+        "aegisTechniqueF1": 66.7,
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
       },
       {
         "scenarioId": "SCN-13",
@@ -3254,7 +3245,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 2 REJECTED"
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
       },
       {
         "scenarioId": "SCN-21",
@@ -3269,7 +3260,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "6 VERIFIED / 0 PARTIAL / 3 REJECTED"
+        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 5 REJECTED"
       },
       {
         "scenarioId": "SCN-22",
@@ -3368,11 +3359,11 @@
         "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
       }
     ],
-    "computeMs": 109.57
+    "computeMs": 186.29
   },
   "ablation": {
-    "runId": "BENCH-103591",
-    "executedAt": "2026-12-07T23:07:44.375Z",
+    "runId": "BENCH-5C8832",
+    "executedAt": "2026-12-07T23:48:32.321Z",
     "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "evaluationScope": "OFFLINE_ABLATION_ONLY",
     "bootstrapResamples": 1000,
@@ -3425,7 +3416,7 @@
         },
         "topologicalValidityRate": 86.7,
         "physicsBoundAccuracy": 57.1,
-        "meanLatencyMs": 0.01,
+        "meanLatencyMs": 0.02,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -3474,7 +3465,7 @@
         },
         "topologicalValidityRate": 86.7,
         "physicsBoundAccuracy": 57.1,
-        "meanLatencyMs": 1.19,
+        "meanLatencyMs": 1.24,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -3488,12 +3479,12 @@
           "ciLow": 100,
           "ciHigh": 100
         },
-        "techniqueRecall": 87.3,
-        "techniqueF1": 84.2,
+        "techniqueRecall": 85.5,
+        "techniqueF1": 83.2,
         "techniqueF1Ci95": {
-          "mean": 85.1,
-          "ciLow": 76.6,
-          "ciHigh": 92.3
+          "mean": 83.7,
+          "ciLow": 75.4,
+          "ciHigh": 91.1
         },
         "hallucinationRejectionRate": 100,
         "hallucinationRejectionCi95": {
@@ -3523,7 +3514,7 @@
         },
         "topologicalValidityRate": 100,
         "physicsBoundAccuracy": 100,
-        "meanLatencyMs": 2.99,
+        "meanLatencyMs": 6.06,
         "verifiedReceiptCoverage": 100
       }
     ],
@@ -3616,7 +3607,7 @@
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 66.7,
-        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
+        "aegisVerdictSummary": "2 VERIFIED / 0 PARTIAL / 4 REJECTED"
       },
       {
         "scenarioId": "SCN-07",
@@ -3661,7 +3652,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "6 VERIFIED / 0 PARTIAL / 0 REJECTED"
+        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 1 REJECTED"
       },
       {
         "scenarioId": "SCN-10",
@@ -3676,7 +3667,7 @@
         "totalGroundTruthValid": 0,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "5 VERIFIED / 0 PARTIAL / 0 REJECTED"
+        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 1 REJECTED"
       },
       {
         "scenarioId": "SCN-11",
@@ -3705,8 +3696,8 @@
         "aegisFalsePositives": 0,
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
-        "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 2 REJECTED"
+        "aegisTechniqueF1": 66.7,
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
       },
       {
         "scenarioId": "SCN-13",
@@ -3826,7 +3817,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 80,
-        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 2 REJECTED"
+        "aegisVerdictSummary": "3 VERIFIED / 0 PARTIAL / 3 REJECTED"
       },
       {
         "scenarioId": "SCN-21",
@@ -3841,7 +3832,7 @@
         "totalGroundTruthValid": 1,
         "aegisCitationPrecision": 100,
         "aegisTechniqueF1": 100,
-        "aegisVerdictSummary": "6 VERIFIED / 0 PARTIAL / 3 REJECTED"
+        "aegisVerdictSummary": "4 VERIFIED / 0 PARTIAL / 5 REJECTED"
       },
       {
         "scenarioId": "SCN-22",
@@ -3940,7 +3931,7 @@
         "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
       }
     ],
-    "computeMs": 109.57
+    "computeMs": 186.29
   },
   "monteCarloSl5CaseStudy": {
     "seed": 20261205,
@@ -4129,7 +4120,7 @@
           "priorAssumptionCitation": "RAND RRA2849-1 SL4 control assumption (Δlog-odds=0.55)"
         }
       ],
-      "computeMs": 299.08
+      "computeMs": 335.68
     }
   }
 }

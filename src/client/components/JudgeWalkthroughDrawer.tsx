@@ -263,13 +263,13 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                       <div className="p-2.5 bg-[#F0FDF4]/60">
                         <div className="text-[10.5px] text-[#78716C]">3rd-Party Blind Eval (150)</div>
                         <div className="font-serif text-lg font-medium text-[#166534] tabular-nums">
-                          {data.redteam.thirdPartyBlindEval ? `${data.redteam.thirdPartyBlindEval.recallPct.toFixed(1)}%` : '68.0%'}{' '}
+                          {data.redteam.thirdPartyBlindEval ? `${data.redteam.thirdPartyBlindEval.recallPct.toFixed(1)}%` : '82.7%'}{' '}
                           <span className="font-mono text-[10px] text-[#57534E]">
-                            (F1 {data.redteam.thirdPartyBlindEval ? data.redteam.thirdPartyBlindEval.f1Score.toFixed(1) : '79.7'}%)
+                            (F1 {data.redteam.thirdPartyBlindEval ? data.redteam.thirdPartyBlindEval.f1Score.toFixed(1) : '88.6'}%)
                           </span>
                         </div>
                         <div className="font-mono text-[10px] text-[#166534]">
-                          Frozen 6196c9d · Prec {data.redteam.thirdPartyBlindEval?.precisionPct ?? 96.2}% · FPR {data.redteam.thirdPartyBlindEval?.falsePositiveRatePct ?? 2.7}%
+                          Frozen 6196c9d · Prec {data.redteam.thirdPartyBlindEval?.precisionPct ?? 95.4}% · FPR {data.redteam.thirdPartyBlindEval?.falsePositiveRatePct ?? 4.0}%
                         </div>
                       </div>
                       <div className="p-2.5 bg-[#FFFBEB]/50">
@@ -281,15 +281,16 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                           </span>
                         </div>
                         <div className="font-mono text-[10px] text-[#166534]">
-                          L1 Regex FPR {data.redteam.externalEval.heldOutSplit.dynamicAblation[1].falsePositiveRatePct}% → V12 {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.falsePositiveRatePct}%
+                          L1 Regex FPR {data.redteam.externalEval.heldOutSplit.dynamicAblation[1].falsePositiveRatePct}% → V14 {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.falsePositiveRatePct}%
                         </div>
                       </div>
                     </div>
                   )}
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
-                    Untuned blind n=140 unseen KEV/ATT&amp;CK eval (0 overlap), developer-authored n=224 structured
-                    stress suite (99.3% recall, 0% FPR), 1,330 live NVD/FIRST.org EPSS records, and paired-world Beta MC.
+                    Single untuned third-party blind eval (n=150, 82.7% recall, 88.6% F1), auto-generated n=140
+                    unseen KEV/ATT&amp;CK split (88.6% recall, 1.4% FPR), n=224 structured stress suite (95.4% recall,
+                    97.0% F1), 1,330 live NVD/cvelistV5/EPSS records, and paired-world Beta MC.
                   </p>
                 </div>
 

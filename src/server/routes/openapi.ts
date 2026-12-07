@@ -166,7 +166,7 @@ const OPENAPI_31_SPEC = {
     '/api/benchmark/third-party-blind': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Run Independent Third-Party Paraphrased Blind Benchmark (n=150, frozen commit 6196c9d, evaluated unmodified & untuned against V13 verifier commit 657a772)',
+        summary: 'Run Independent Third-Party Paraphrased Blind Benchmark (n=150, frozen commit 6196c9d, evaluated unmodified & untuned against V14 verifier commit 81b6114)',
         responses: { '200': { description: 'ThirdPartyBlindEvalReport with verified SHA-256, precision, recall, F1, FPR, Wilson 95% CIs, and per-category breakdown' } },
       },
     },

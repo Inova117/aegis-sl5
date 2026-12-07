@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, RefreshCw } from 'lucide-react';
+import { FileText, Play, RefreshCw } from 'lucide-react';
 import { type LiveBenchProvider, useBenchmarkRunner } from '../hooks/useBenchmarkRunner';
 import { AblationCharts } from './benchmark/AblationCharts';
 import { RedTeamEvasionPanel } from './benchmark/RedTeamEvasionPanel';
@@ -26,15 +26,27 @@ export const BenchmarkView: React.FC = () => {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => void bench.runOffline()}
-          disabled={bench.loading}
-          className="px-3.5 py-2 rounded bg-[#111110] hover:bg-[#292524] text-[#F7F6F2] text-xs font-medium flex items-center gap-1.5 disabled:opacity-50 transition"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${bench.loading ? 'animate-spin' : ''}`} />
-          {bench.loading ? 'Running 24 Scenarios…' : 'Re-Run Offline Ablation'}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href="/monograph"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-2 rounded border border-[#D6D3CB] bg-white hover:border-[#111110] text-[#111110] text-xs font-medium inline-flex items-center gap-1.5 transition"
+          >
+            <FileText className="w-3.5 h-3.5 text-[#57534E]" aria-hidden="true" />
+            <span>Read Paper / PDF</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => void bench.runOffline()}
+            disabled={bench.loading}
+            className="px-3.5 py-2 rounded bg-[#111110] hover:bg-[#292524] text-[#F7F6F2] text-xs font-medium flex items-center gap-1.5 disabled:opacity-50 transition"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${bench.loading ? 'animate-spin' : ''}`} />
+            {bench.loading ? 'Running 24 Scenarios…' : 'Re-Run Offline Ablation'}
+          </button>
+        </div>
       </div>
 
       {/* Level 4 Live Multi-LLM BYOK Evaluation Strip */}

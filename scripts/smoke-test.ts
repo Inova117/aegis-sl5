@@ -118,6 +118,11 @@ async function runSmokeTest(): Promise<void> {
     assert.equal(fts.engine, 'sqlite-fts5');
     assert.ok(fts.totalHits >= 1, 'FTS5 search must find seeded NVIDIAScape dossier');
 
+    const monographRes = await fetch(`${baseUrl}/monograph`);
+    assert.equal(monographRes.status, 200, 'GET /monograph must return 200');
+    const monographHtml = await monographRes.text();
+    assert.ok(monographHtml.includes('AEGIS-SL5') && monographHtml.includes('94.2%'), 'Monograph must contain V7 metrics');
+
     // 4. 6-Gate Proof-Carrying Audit (valid + hallucinated claims)
     const analyzeRes = await fetch(`${baseUrl}/api/analyze`, {
       method: 'POST',

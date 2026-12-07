@@ -1,4 +1,24 @@
-import type { AtomicClaimInput } from '../../shared/types';
+import type {
+  AtomicClaimInput,
+  BenchmarkReport,
+  DossierIntegrityReport,
+  OptimizationResult,
+  SimulationResult,
+  ThreatDossier,
+} from '../../shared/types';
+import { type RedTeamApiResponse, api } from '../api';
+
+export interface WalkthroughData {
+  dossier: ThreatDossier;
+  intactCheck: DossierIntegrityReport;
+  tamperedCheck: DossierIntegrityReport;
+  cyberOnlySim: SimulationResult;
+  optimalSim: SimulationResult;
+  optResult: OptimizationResult;
+  benchmark: BenchmarkReport;
+  redteam: RedTeamApiResponse;
+  elapsedMs: number;
+}
 
 export const JUDGE_WALKTHROUGH_TITLE = '20s Judge Walkthrough — OC5 Adversarial Verification Proof';
 
@@ -53,3 +73,65 @@ export const JUDGE_WALKTHROUGH_CLAIMS: AtomicClaimInput[] = [
     claimedOcTier: 'OC5',
   },
 ];
+
+export async function runJudgeWalkthroughProof(architectureId: string): Promise<WalkthroughData> {
+  const t0 = performance.now();
+  const dossier = await api.analyze({
+    title: JUDGE_WALKTHROUGH_TITLE,
+    rawText: JUDGE_WALKTHROUGH_ADVISORY,
+    architectureId: 'frontier-100k-training',
+    ocTier: 'OC5',
+    provider: 'deterministic',
+    persist: false,
+    customClaims: JUDGE_WALKTHROUGH_CLAIMS,
+  });
+
+  const tamperedCopy: ThreatDossier = JSON.parse(JSON.stringify(dossier));
+  tamperedCopy.claims[0].claim.claimedProbability = 0.79;
+
+  const [intactCheck, tamperedCheck, cyberOnlySim, optResult, benchRes, redteam] = await Promise.all([
+    api.verifyDossier(dossier),
+    api.verifyDossier(tamperedCopy),
+    api.simulate({
+      architectureId,
+      ocTier: 'OC5',
+      activeControlIds: ['CTRL_ZERO_TRUST_BASTION', 'CTRL_EBPF_KERNEL_EDR'],
+      modelParamsB: 2000,
+      precision: 'FP8',
+      exfilChannelId: 'CHECKPOINT_CLOUD_MIRROR',
+      trials: 10000,
+      seed: 20261205,
+    }),
+    api.optimize({
+      architectureId,
+      ocTier: 'OC5',
+      maxBudgetUsd: 15_000_000,
+      maxGpuOverheadPct: 8.0,
+    }),
+    api.benchmark(),
+    api.redteam(),
+  ]);
+
+  const optimalSim = await api.simulate({
+    architectureId,
+    ocTier: 'OC5',
+    activeControlIds: optResult.recommended.controlIds,
+    modelParamsB: 2000,
+    precision: 'FP8',
+    exfilChannelId: 'CHECKPOINT_CLOUD_MIRROR',
+    trials: 10000,
+    seed: 20261205,
+  });
+
+  return {
+    dossier,
+    intactCheck,
+    tamperedCheck,
+    cyberOnlySim,
+    optimalSim,
+    optResult,
+    benchmark: benchRes.report,
+    redteam,
+    elapsedMs: Number((performance.now() - t0).toFixed(0)),
+  };
+}

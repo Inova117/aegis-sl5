@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trash2 } from 'lucide-react';
+import { FileText, Trash2 } from 'lucide-react';
 import type { DatacenterArchitecture, OperationalCapacity, SimulationResult } from '../../../shared/types';
 
 interface TopHeaderProps {
@@ -145,6 +145,17 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             </div>
           </div>
         )}
+
+        <a
+          href="/monograph"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open standalone printable AEGIS-SL5 research monograph and PDF print view"
+          className="px-2.5 py-1.5 rounded border border-[#D6D3CB] bg-white hover:border-[#111110] text-[#111110] text-xs font-medium shrink-0 inline-flex items-center gap-1.5 transition"
+        >
+          <FileText className="w-3.5 h-3.5 text-[#57534E]" aria-hidden="true" />
+          <span>Read Paper / PDF</span>
+        </a>
 
         <button
           type="button"

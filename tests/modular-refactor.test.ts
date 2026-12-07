@@ -118,6 +118,16 @@ describe('AEGIS-SL5 V4 Modular Architecture & Staff Hygiene', () => {
     expect(openapi.openapi).toBe('3.1.0');
     expect(openapi.paths['/api/dossiers/search']).toBeDefined();
     expect(openapi.paths['/api/redteam']).toBeDefined();
+    expect(openapi.paths['/monograph']).toBeDefined();
+
+    const monoRes = await app.request('/monograph');
+    expect(monoRes.status).toBe(200);
+    const monoHtml = await monoRes.text();
+    expect(monoHtml).toContain('AEGIS-SL5');
+    expect(monoHtml).toContain('94.2%');
+
+    const apiMonoRes = await app.request('/api/monograph');
+    expect(apiMonoRes.status).toBe(200);
   });
 
   it('V7: BoundedLruCache enforces strict maxEntries eviction and TTL expiration', () => {

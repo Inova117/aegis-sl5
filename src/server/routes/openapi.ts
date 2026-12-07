@@ -170,6 +170,13 @@ const OPENAPI_31_SPEC = {
         responses: { '200': { description: 'Baseline snapshot and current RedTeamFuzzerReport' } },
       },
     },
+    '/monograph': {
+      get: {
+        tags: ['Empirical Benchmarks'],
+        summary: 'Serve standalone zero-dependency printable Swiss Intelligence Monograph HTML (also available at /api/monograph)',
+        responses: { '200': { description: 'Printable HTML research monograph with inline vector SVG figures' } },
+      },
+    },
     '/api/benchmark/live': {
       post: {
         tags: ['Empirical Benchmarks'],

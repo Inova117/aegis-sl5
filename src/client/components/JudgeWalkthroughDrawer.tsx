@@ -1,34 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowRight, RefreshCw, X } from 'lucide-react';
-import type {
-  BenchmarkReport,
-  DossierIntegrityReport,
-  OptimizationResult,
-  SimulationResult,
-  ThreatDossier,
-} from '../../shared/types';
-import { api } from '../api';
-import {
-  JUDGE_WALKTHROUGH_ADVISORY,
-  JUDGE_WALKTHROUGH_CLAIMS,
-  JUDGE_WALKTHROUGH_TITLE,
-} from './walkthroughPreset';
+import { ArrowRight, FileText, RefreshCw, X } from 'lucide-react';
+import type { ThreatDossier } from '../../shared/types';
+import { type WalkthroughData, runJudgeWalkthroughProof } from './walkthroughPreset';
 
 interface JudgeWalkthroughDrawerProps {
   architectureId: string;
   onClose: () => void;
   onApplyOptimalControls: (controlIds: string[]) => void;
   onNavigateTab: (tab: 'ops' | 'auditor' | 'merkle' | 'optimizer' | 'benchmark', dossier?: ThreatDossier) => void;
-}
-
-interface WalkthroughData {
-  dossier: ThreatDossier;
-  intactCheck: DossierIntegrityReport;
-  tamperedCheck: DossierIntegrityReport;
-  cyberOnlySim: SimulationResult;
-  optResult: OptimizationResult;
-  benchmark: BenchmarkReport;
-  elapsedMs: number;
 }
 
 export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
@@ -44,52 +23,8 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
   const executeLiveWalkthrough = useCallback(async () => {
     setLoading(true);
     setError(null);
-    const t0 = performance.now();
     try {
-      const dossier = await api.analyze({
-        title: JUDGE_WALKTHROUGH_TITLE,
-        rawText: JUDGE_WALKTHROUGH_ADVISORY,
-        architectureId: 'frontier-100k-training',
-        ocTier: 'OC5',
-        provider: 'deterministic',
-        persist: false,
-        customClaims: JUDGE_WALKTHROUGH_CLAIMS,
-      });
-
-      const tamperedCopy: ThreatDossier = JSON.parse(JSON.stringify(dossier));
-      tamperedCopy.claims[0].claim.claimedProbability = 0.79;
-
-      const [intactCheck, tamperedCheck, cyberOnlySim, optResult, benchRes] = await Promise.all([
-        api.verifyDossier(dossier),
-        api.verifyDossier(tamperedCopy),
-        api.simulate({
-          architectureId,
-          ocTier: 'OC5',
-          activeControlIds: ['CTRL_ZERO_TRUST_BASTION', 'CTRL_EBPF_KERNEL_EDR'],
-          modelParamsB: 2000,
-          precision: 'FP8',
-          exfilChannelId: 'CHECKPOINT_CLOUD_MIRROR',
-          trials: 4000,
-          seed: 20261205,
-        }),
-        api.optimize({
-          architectureId,
-          ocTier: 'OC5',
-          maxBudgetUsd: 12_000_000,
-          maxGpuOverheadPct: 6.0,
-        }),
-        api.benchmark(),
-      ]);
-
-      setData({
-        dossier,
-        intactCheck,
-        tamperedCheck,
-        cyberOnlySim,
-        optResult,
-        benchmark: benchRes.report,
-        elapsedMs: Number((performance.now() - t0).toFixed(0)),
-      });
+      setData(await runJudgeWalkthroughProof(architectureId));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Walkthrough execution failed');
     } finally {
@@ -270,20 +205,26 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                       </div>
                     </div>
                     <div className="p-3 bg-[#F0FDF4]/60">
-                      <div className="text-[10.5px] text-[#78716C]">Pareto Optimal SL5 (≤$12M)</div>
+                      <div className="text-[10.5px] text-[#78716C]">Pareto Optimal SL5 (≤$15M)</div>
                       <div className="font-serif text-2xl font-medium text-[#166534] tabular-nums">
-                        {(data.optResult.recommended.monteCarloBreachProb * 100).toFixed(2)}%
+                        {(data.optimalSim.breachProbability * 100).toFixed(2)}%
                       </div>
                       <div className="font-mono text-[10px] text-[#166534]">
-                        {data.optResult.recommended.achievedSecurityLevel} · ${(data.optResult.recommended.totalCostUsd / 1e6).toFixed(2)}M · {data.optResult.recommended.totalGpuOverheadPct}% GPU
+                        {data.optimalSim.achievedSecurityLevel} · ${(data.optResult.recommended.totalCostUsd / 1e6).toFixed(2)}M · {data.optResult.recommended.totalGpuOverheadPct}% GPU
                       </div>
                     </div>
                   </div>
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
                     Exact search across <strong className="font-mono text-[#111110]">{data.optResult.evaluatedPortfoliosCount}</strong>{' '}
-                    feasible portfolios reduces OC5 breach risk by{' '}
-                    <strong className="font-mono text-[#166534]">−{data.optResult.recommended.riskReductionPct}%</strong>.
+                    portfolios cuts OC5 exfil risk{' '}
+                    <strong className="font-mono text-[#166534]">
+                      {Math.round(
+                        data.cyberOnlySim.breachProbability /
+                          Math.max(0.0001, data.optimalSim.breachProbability),
+                      )}×
+                    </strong>{' '}
+                    (<strong className="font-mono text-[#166534]">−{data.optResult.recommended.riskReductionPct}%</strong>).
                   </p>
                 </div>
 
@@ -313,54 +254,66 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
 
               {/* Step 4 */}
               <div className="bg-white border border-[#E3E0D8] rounded p-4 flex flex-col justify-between gap-3">
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <div className="border-b border-[#E3E0D8] pb-2">
                     <h3 className="font-serif text-[15px] font-medium text-[#111110]">
-                      4. Non-Circular 24-Scenario Ablation (95% CI)
+                      4. 24-Scn Ablation &amp; 68-Vector V7 Red-Team Audit
                     </h3>
                   </div>
 
                   {l2 && l3 && (
                     <div className="grid grid-cols-2 gap-px bg-[#E3E0D8] border border-[#E3E0D8] rounded overflow-hidden">
-                      <div className="p-3 bg-[#FFFBEB]/50">
-                        <div className="text-[10.5px] text-[#78716C]">L2: BM25 RAG + ID Only</div>
-                        <div className="font-serif text-xl font-medium text-[#92400E] tabular-nums">
-                          {l2.hallucinationRejectionRate}%{' '}
-                          <span className="font-mono text-[10px]">[{l2.hallucinationRejectionCi95.ciLow}–{l2.hallucinationRejectionCi95.ciHigh}]</span>
+                      <div className="p-2.5 bg-[#FFFBEB]/50">
+                        <div className="text-[10.5px] text-[#78716C]">L2 RAG vs L3 6-Gate</div>
+                        <div className="font-serif text-lg font-medium text-[#166534] tabular-nums">
+                          {l2.hallucinationRejectionRate}% → {l3.hallucinationRejectionRate}%
                         </div>
                         <div className="font-mono text-[10px] text-[#57534E]">
-                          Brier {l2.brierScore} · Phys {l2.physicsBoundAccuracy}%
+                          Brier {l2.brierScore} → {l3.brierScore} · FP {l3.falsePositiveRejectionRate}%
                         </div>
                       </div>
-                      <div className="p-3 bg-[#F0FDF4]/60">
-                        <div className="text-[10.5px] text-[#78716C]">L3: AEGIS 6-Gate Kernel</div>
-                        <div className="font-serif text-xl font-medium text-[#166534] tabular-nums">
-                          {l3.hallucinationRejectionRate}%{' '}
-                          <span className="font-mono text-[10px]">[{l3.hallucinationRejectionCi95.ciLow}–{l3.hallucinationRejectionCi95.ciHigh}]</span>
+                      <div className="p-2.5 bg-[#F0FDF4]/60">
+                        <div className="text-[10.5px] text-[#78716C]">V7 Red-Team ({data.redteam.current.totalVectors} vectors)</div>
+                        <div className="font-serif text-lg font-medium text-[#166534] tabular-nums">
+                          {data.redteam.current.detectionRatePct.toFixed(1)}%{' '}
+                          <span className="font-mono text-[10px] text-[#57534E]">
+                            (V5 {data.redteam.baseline.detectionRatePct.toFixed(1)}%)
+                          </span>
                         </div>
                         <div className="font-mono text-[10px] text-[#166534]">
-                          Brier {l3.brierScore} (6.5× ↓) · FP {l3.falsePositiveRejectionRate}%
+                          FP {data.redteam.current.falsePositiveRatePct.toFixed(1)}% · F1 {data.redteam.current.f1Score.toFixed(1)}%
                         </div>
                       </div>
                     </div>
                   )}
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
-                    Scored by an independent non-circular oracle (zero synthetic strawman IDs). Supports OpenRouter
-                    multi-LLM live evaluation and archival SVG/PNG figure export.
+                    Non-circular oracle (zero strawman IDs). V7 closes polarity, Bayesian-prior &amp; STIX attribution
+                    bypasses while honestly disclosing 3 theoretical semantic limits.
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    onNavigateTab('benchmark');
-                    onClose();
-                  }}
-                  className="text-xs font-medium text-[#1E3A5F] hover:underline flex items-center gap-1 self-end"
-                >
-                  Open publication figures &amp; multi-LLM lab <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href="/monograph"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-[#111110] hover:underline inline-flex items-center gap-1"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-[#57534E]" />
+                    Read Paper / PDF
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onNavigateTab('benchmark');
+                      onClose();
+                    }}
+                    className="text-xs font-medium text-[#1E3A5F] hover:underline flex items-center gap-1"
+                  >
+                    Open figures &amp; red-team audit <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
           )}

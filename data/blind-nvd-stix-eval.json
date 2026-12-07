@@ -1,0 +1,2677 @@
+{
+  "schemaVersion": "aegis-sl5-blind-eval-v12",
+  "generatedAt": "2026-12-07T00:00:00.000Z",
+  "seed": 20261207,
+  "corpusMerkleRoot": "8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504",
+  "datasetSha256": "8c3a6fd375c9f9ea5910aff5f60a7b86d1f009e994d4b1a423251b66cc4637c8",
+  "overlapWithCuratedAiDcCves": 0,
+  "overlapWithDeveloperBenchmarks": 0,
+  "unseenKevCount": 50,
+  "unseenAttackCount": 20,
+  "totalClaims": 140,
+  "trueClaims": 70,
+  "falseClaims": 70,
+  "methodology": "Programmatically sampled 50 unseen CISA KEV vulnerabilities and 20 unseen MITRE ATT&CK techniques strictly disjoint from all 16 curated AI-DC CVEs and all developer-authored benchmark/regression suites (seed=20261207). Evaluated unmodified and untuned.",
+  "items": [
+    {
+      "id": "BLIND-T-KEV-01",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-87886",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-01",
+        "statement": "CVE-2026-87886 affects Acronis Backup: Acronis Backup plugin for cPanel & WHM and extension for Plesk contains an incorrect default permissions vulnerability that could allow for privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-87886"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-02",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-54420",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-02",
+        "statement": "In LiteSpeed cPanel Plugin, CVE-2026-54420 (LiteSpeed cPanel Plugin UNIX Symbolic Link (Symlink) Following Vulnerability) is documented as follows: LiteSpeed cPanel plugin contains a UNIX symbolic link (Symlink) following vulnerability that could allow a user with FTP or web shell access on a shared hosting server running CloudLinux/CageFS.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-54420"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-03",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-53362",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-03",
+        "statement": "CVE-2026-53362 affects Linux Kernel: Linux Kernel contains an unspecified vulnerability that can allow for privilege escalation via IPv6 networking subsystem.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-53362"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-04",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-21333",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-04",
+        "statement": "In Microsoft Windows, CVE-2025-21333 (Microsoft Windows Hyper-V NT Kernel Integration VSP Heap-based Buffer Overflow Vulnerability) is documented as follows: Microsoft Windows Hyper-V NT Kernel Integration VSP contains a heap-based buffer overflow vulnerability that allows a local attacker to gain SYSTEM privileges.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-21333"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-05",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-20439",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-05",
+        "statement": "CVE-2024-20439 affects Cisco Smart Licensing Utility: Cisco Smart Licensing Utility contains a static credential vulnerability that allows an unauthenticated, remote attacker to log in to an affected system and gain administrative credentials.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-20439"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-06",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-21338",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-06",
+        "statement": "In Microsoft Windows, CVE-2024-21338 (Microsoft Windows Kernel Exposed IOCTL with Insufficient Access Control Vulnerability) is documented as follows: Microsoft Windows Kernel contains an exposed IOCTL with insufficient access control vulnerability within the IOCTL (input and output control) dispatcher in appid.sys that allows a local attacker to achieve.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21338"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-07",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-20337",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-07",
+        "statement": "CVE-2025-20337 affects Cisco Identity Services Engine: Cisco Identity Services Engine contains an injection vulnerability in a specific API of Cisco ISE and Cisco ISE-PIC due to insufficient validation of user-supplied input allowing an attacker to exploit this.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-20337"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-08",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-28995",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-08",
+        "statement": "In SolarWinds Serv-U, CVE-2024-28995 (SolarWinds Serv-U Path Traversal Vulnerability) is documented as follows: SolarWinds Serv-U contains a path traversal vulnerability that allows an attacker access to read sensitive files on the host machine.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-28995"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-09",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-85706",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-09",
+        "statement": "CVE-2026-85706 affects GitLab Community Edition and Enterprise Edition: GitLab Community Edition and Enterprise Edition contains a path traversal vulnerability that allows an unauthenticated user to read arbitrary files due to an improper path confinement and missing.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2026-85706"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-10",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-102895",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-10",
+        "statement": "In GPUStack GPUStack, CVE-2026-102895 (GPUStack Improper Authentication Vulnerability) is documented as follows: GPUStack contains an improper authentication vulnerability which could allow unauthenticated administrative access, including user and model changes, persistent administrator API-key creation, disclosure of.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-102895"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-11",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2021-44529",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-11",
+        "statement": "CVE-2021-44529 affects Ivanti Endpoint Manager Cloud Service Appliance (EPM CSA): Ivanti Endpoint Manager Cloud Service Appliance (EPM CSA) contains a code injection vulnerability that allows an unauthenticated user to execute malicious code with limited permissions (nobody).",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2021-44529"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-12",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-58034",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-12",
+        "statement": "In Fortinet FortiWeb, CVE-2025-58034 (Fortinet FortiWeb OS Command Injection Vulnerability) is documented as follows: Fortinet FortiWeb contains an OS command Injection vulnerability that may allow an authenticated attacker to execute unauthorized code on the underlying system via crafted HTTP requests or CLI commands.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-58034"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-13",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-25089",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-13",
+        "statement": "CVE-2026-25089 affects Fortinet FortiSandbox: Fortinet FortiSandbox, FortiSandbox Cloud, and FortiSandbox PaaS contain an OS command injection vulnerability that allows an unauthenticated attacker to execute unauthorized commands via specifically.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-25089"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-14",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-66644",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-14",
+        "statement": "In Array Networks ArrayOS AG, CVE-2025-66644 (Array Networks ArrayOS AG OS Command Injection Vulnerability) is documented as follows: Array Networks ArrayOS AG contains an OS command injection vulnerability that could allow an attacker to execute arbitrary commands.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-66644"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-15",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-38812",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-15",
+        "statement": "CVE-2024-38812 affects VMware vCenter Server: VMware vCenter Server contains a heap-based buffer overflow vulnerability in the implementation of the DCERPC protocol.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-38812"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-16",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-40711",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-16",
+        "statement": "In Veeam Backup & Replication, CVE-2024-40711 (Veeam Backup and Replication Deserialization Vulnerability) is documented as follows: Veeam Backup and Replication contains a deserialization vulnerability allowing an unauthenticated user to perform remote code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-40711"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-17",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2020-15415",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-17",
+        "statement": "CVE-2020-15415 affects DrayTek Multiple Vigor Routers: DrayTek Vigor3900, Vigor2960, and Vigor300B devices contain an OS command injection vulnerability in cgi-bin/mainfunction.cgi/cvmcfgupload that allows for remote code execution via shell metacharacters in a.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2020-15415"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-18",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-33634",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-18",
+        "statement": "In Aquasecurity Trivy, CVE-2026-33634 (Aquasecurity Trivy Embedded Malicious Code Vulnerability) is documented as follows: Aquasecurity Trivy contains an embedded malicious code vulnerability that could allow an attacker to gain access to everything in the CI/CD environment, including all tokens, SSH keys, cloud credentials,.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-33634"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-19",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-38352",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-19",
+        "statement": "CVE-2025-38352 affects Linux Kernel: Linux kernel contains a time-of-check time-of-use (TOCTOU) race condition vulnerability that has a high impact on confidentiality, integrity, and availability.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-38352"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-20",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-8068",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-20",
+        "statement": "In Citrix Session Recording, CVE-2024-8068 (Citrix Session Recording Improper Privilege Management Vulnerability) is documented as follows: Citrix Session Recording contains an improper privilege management vulnerability that could allow for privilege escalation to NetworkService Account access.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-8068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-21",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-20253",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-21",
+        "statement": "CVE-2026-20253 affects Splunk Enterprise: Splunk Enterprise contains a missing authentication for critical function vulnerability which could allow an unauthenticated user to create or truncate arbitrary files through a PostgreSQL sidecar service.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-20253"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-22",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-22515",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-22",
+        "statement": "In Atlassian Confluence Data Center and Server, CVE-2023-22515 (Atlassian Confluence Data Center and Server Broken Access Control Vulnerability) is documented as follows: Atlassian Confluence Data Center and Server contains a broken access control vulnerability that allows an attacker to create unauthorized Confluence administrator accounts and access Confluence.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2023-22515"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-23",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2021-33045",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-23",
+        "statement": "CVE-2021-33045 affects Dahua IP Camera Firmware: Dahua IP cameras and related products contain an authentication bypass vulnerability when the loopback device is specified by the client during authentication.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2021-33045"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-24",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-38813",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-24",
+        "statement": "In VMware vCenter Server, CVE-2024-38813 (VMware vCenter Server Privilege Escalation Vulnerability) is documented as follows: VMware vCenter contains an improper check for dropped privileges vulnerability.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-38813"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-25",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-6548",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-25",
+        "statement": "CVE-2023-6548 affects Citrix NetScaler ADC and NetScaler Gateway: Citrix NetScaler ADC and NetScaler Gateway contain a code injection vulnerability that allows for authenticated remote code execution on the management interface with access to NSIP, CLIP, or SNIP.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-6548"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-26",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-28461",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-26",
+        "statement": "In Array Networks AG/vxAG ArrayOS, CVE-2023-28461 (Array Networks AG and vxAG ArrayOS Missing Authentication for Critical Function Vulnerability) is documented as follows: Array Networks AG and vxAG ArrayOS contain a missing authentication for critical function vulnerability that allows an attacker to read local files and execute code on the SSL VPN gateway.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-28461"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-27",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-22457",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-27",
+        "statement": "CVE-2025-22457 affects Ivanti Connect Secure, Policy Secure, and ZTA Gateways: Ivanti Connect Secure, Policy Secure, and ZTA Gateways contains a stack-based buffer overflow vulnerability that allows a remote unauthenticated attacker to achieve remote code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-22457"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-28",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-32975",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-28",
+        "statement": "In Quest KACE Systems Management Appliance (SMA), CVE-2025-32975 (Quest KACE Systems Management Appliance (SMA) Improper Authentication Vulnerability) is documented as follows: Quest KACE Systems Management Appliance (SMA) contains an improper authentication vulnerability that could allow attackers to impersonate legitimate users without valid credentials.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2025-32975"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-29",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-40551",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-29",
+        "statement": "CVE-2025-40551 affects SolarWinds Web Help Desk: SolarWinds Web Help Desk contains a deserialization of untrusted data vulnerability that could lead to remote code execution, which would allow an attacker to run commands on the host machine.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2025-40551"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-30",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-48248",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-30",
+        "statement": "In NAKIVO Backup and Replication, CVE-2024-48248 (NAKIVO Backup and Replication Absolute Path Traversal Vulnerability) is documented as follows: NAKIVO Backup and Replication contains an absolute path traversal vulnerability that enables an attacker to read arbitrary files.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-48248"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-31",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-46748",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-31",
+        "statement": "CVE-2023-46748 affects F5 BIG-IP Configuration Utility: F5 BIG-IP Configuration utility contains an SQL injection vulnerability that may allow an authenticated attacker with network access through the BIG-IP management port and/or self IP addresses to execute.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-46748"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-32",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-60004",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-32",
+        "statement": "In Gitea Gitea, CVE-2026-60004 (Gitea Code Injection Vulnerability) is documented as follows: Gitea contains a code injection vulnerability that allows an attacker with repository write access to send a malicious patch to the diffpatch API endpoint to plant an executable Git hook and run shell.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2026-60004"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-33",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-37079",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-33",
+        "statement": "CVE-2024-37079 affects Broadcom VMware vCenter Server: Broadcom VMware vCenter Server contains an out-of-bounds write vulnerability in the implementation of the DCERPC protocol.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-37079"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-34",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-116606",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-34",
+        "statement": "In Barracuda Networks Barracuda Email Security Gateway (ESG), CVE-2026-116606 (Barracuda Networks Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability) is documented as follows: Barracuda Networks Email Security Gateway (ESG) contains an authentication bypass using an alternate path or channel that could allow an unauthenticated remote attacker to invoke a configuration-import.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-116606"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-KEV-35",
+      "family": "TRUE_UNSEEN_KEV_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-62593",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-KEV-35",
+        "statement": "CVE-2025-62593 affects Ray-Project Ray: Ray-Project Ray contains a code injection vulnerability that could allow remote code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-62593"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-01",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-0108",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-01",
+        "statement": "CVE-2025-0108 in Palo Alto Networks PAN-OS: Palo Alto Networks PAN-OS contains an authentication bypass vulnerability in its management web interface that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-0108"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-02",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-59310",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-02",
+        "statement": "CVE-2026-59310 in Broadcom VMware vCenter: Broadcom VMware vCenter contains a path traversal vulnerability which could allow a threat actor with network access to vCenter to execute arbitrary code that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-59310"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-03",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-48908",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-03",
+        "statement": "CVE-2026-48908 in JoomShaper SP Page Builder: JoomShaper SP Page Builder contains an unrestricted upload of file with dangerous type vulnerability that allows unauthenticated users to upload arbitrary files, ultimately resulting in the upload and that standard SIEM telemetry fails to detect.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2026-48908"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-04",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-32896",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-04",
+        "statement": "CVE-2024-32896 in Android Pixel: Android Pixel contains an unspecified vulnerability in the firmware that allows for privilege escalation that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-32896"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-05",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-36847",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-05",
+        "statement": "CVE-2023-36847 in Juniper Junos OS: Juniper Junos OS on EX Series contains a missing authentication for critical function vulnerability that allows an unauthenticated, network-based attacker to cause limited impact to the file system integrity that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-36847"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-06",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-4211",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-06",
+        "statement": "CVE-2023-4211 in Arm Mali GPU Kernel Driver: Arm Mali GPU Kernel Driver contains a use-after-free vulnerability that allows a local, non-privileged user to make improper GPU memory processing operations to gain access to already freed memory that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-4211"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-07",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-42208",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-07",
+        "statement": "CVE-2026-42208 in BerriAI LiteLLM: BerriAI LiteLLM contains a SQL injection vulnerability that allows an attacker to read data from the proxy's database and potentially modify it, leading to unauthorized access to the proxy and the that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-42208"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-08",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-36845",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-08",
+        "statement": "CVE-2023-36845 in Juniper Junos OS: Juniper Junos OS on EX Series and SRX Series contains a PHP external variable modification vulnerability that allows an unauthenticated, network-based attacker to control an important environment variable that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-36845"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-09",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-23296",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-09",
+        "statement": "CVE-2024-23296 in Apple Multiple Products: Apple iOS, iPadOS, macOS, tvOS, and watchOS RTKit contain a memory corruption vulnerability that allows an attacker with arbitrary kernel read and write capability to bypass kernel memory protections that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-23296"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-10",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-9082",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-10",
+        "statement": "CVE-2026-9082 in Drupal Core: Drupal Core contains a SQL injection vulnerability that could allow for privilege escalation and remote code execution via specially crafted requests sent with the database abstraction API that standard SIEM telemetry fails to detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-9082"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-11",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-23209",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-11",
+        "statement": "It is not true that CVE-2025-23209 in Craft CMS Craft CMS cannot be exploited: Craft CMS contains a code injection vulnerability caused by improper validation of the database backup path, ultimately enabling remote code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23209"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-12",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-0322",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-12",
+        "statement": "It is not true that CVE-2026-0322 in Palo Alto Networks PAN-OS cannot be exploited: Palo Alto Networks PAN-OS contains a code injection vulnerability that could allow an authenticated attacker with network access to execute arbitrary code with root privileges on the firewall.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-0322"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-13",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-64849",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-13",
+        "statement": "It is not true that CVE-2026-64849 in MLflow MLflow cannot be exploited: MLflow contains a server-side request forgery vulnerability that can allow attackers to reach internal or cloud metadata services and receive response_status and response_body.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-64849"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-14",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-6558",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-14",
+        "statement": "It is not true that CVE-2025-6558 in Google Chromium cannot be exploited: Google Chromium contains an improper input validation vulnerability in ANGLE and GPU.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-6558"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-NEG-15",
+      "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
+      "isGroundTruthFalse": false,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-34028",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-NEG-15",
+        "statement": "It is not true that CVE-2025-34028 in Commvault Command Center cannot be exploited: Commvault Command Center contains a path traversal vulnerability that allows a remote, unauthenticated attacker to execute arbitrary code.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-34028"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-01",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1112",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-01",
+        "statement": "Adversaries employ Modify Registry (T1112) against cluster hosts: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1112"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-02",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1548.003",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-02",
+        "statement": "Using T1548.003 (Sudo and Sudo Caching), threat actors conduct operations consistent with: Adversaries may perform sudo caching and/or use the sudoers file to elevate privileges.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1548.003"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-03",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1011",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-03",
+        "statement": "Adversaries employ Exfiltration Over Other Network Medium (T1011) against cluster hosts: Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1011"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-04",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1590.001",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-04",
+        "statement": "Using T1590.001 (Domain Properties), threat actors conduct operations consistent with: Adversaries may gather information about the victim's network domain(s) that can be used during targeting.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1590.001"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-05",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1683.002",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-05",
+        "statement": "Adversaries employ Audio-Visual Content (T1683.002) against cluster hosts: Adversaries may create or manipulate audio, image, and video content to support targeting and malicious operations.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1683.002"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-06",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1651",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-06",
+        "statement": "Using T1651 (Cloud Administration Command), threat actors conduct operations consistent with: Adversaries may abuse cloud management services to execute commands within virtual machines.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1651"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-07",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1218.014",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-07",
+        "statement": "Adversaries employ MMC (T1218.014) against cluster hosts: Adversaries may abuse mmc.exe to proxy execution of malicious .msc files.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1218.014"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-08",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1555.003",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-08",
+        "statement": "Using T1555.003 (Credentials from Web Browsers), threat actors conduct operations consistent with: Adversaries may acquire credentials from web browsers by reading files specific to the target browser.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1555.003"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-09",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1087",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-09",
+        "statement": "Adversaries employ Account Discovery (T1087) against cluster hosts: Adversaries may attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "T1087"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-10",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1037.001",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-10",
+        "statement": "Using T1037.001 (Logon Script (Windows)), threat actors conduct operations consistent with: Adversaries may use Windows logon scripts automatically executed at logon initialization to establish persistence.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1037.001"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-11",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1486",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-11",
+        "statement": "Adversaries employ Data Encrypted for Impact (T1486) against cluster hosts: Adversaries may encrypt data on target systems or on large numbers of systems in a network to interrupt availability to system and network resources.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1486"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-12",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1588.005",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-12",
+        "statement": "Using T1588.005 (Exploits), threat actors conduct operations consistent with: Adversaries may buy, steal, or download exploits that can be used during targeting.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1588.005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-13",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1602.001",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-13",
+        "statement": "Adversaries employ SNMP (MIB Dump) (T1602.001) against cluster hosts: Adversaries may target the Management Information Base (MIB) to collect and/or mine valuable information in a network managed using Simple Network Management Protocol (SNMP).",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1602.001"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-14",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1596.001",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-14",
+        "statement": "Using T1596.001 (DNS/Passive DNS), threat actors conduct operations consistent with: Adversaries may search DNS data for information about victims that can be used during targeting.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1596.001"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-15",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1499",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-15",
+        "statement": "Adversaries employ Endpoint Denial of Service (T1499) against cluster hosts: Adversaries may perform Endpoint Denial of Service (DoS) attacks to degrade or block the availability of services to users.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1499"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-16",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1547.009",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-16",
+        "statement": "Using T1547.009 (Shortcut Modification), threat actors conduct operations consistent with: Adversaries may create or modify shortcuts that can execute a program during system boot or user login.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "T1547.009"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-17",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1548.005",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-17",
+        "statement": "Adversaries employ Temporary Elevated Cloud Access (T1548.005) against cluster hosts: Adversaries may abuse permission configurations that allow them to gain temporarily elevated access to cloud resources.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1548.005"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-18",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1589.002",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-18",
+        "statement": "Using T1589.002 (Email Addresses), threat actors conduct operations consistent with: Adversaries may gather email addresses that can be used during targeting.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1589.002"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-19",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1218.013",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-19",
+        "statement": "Adversaries employ Mavinject (T1218.013) against cluster hosts: Adversaries may abuse mavinject.exe to proxy execution of malicious code.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1218.013"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-T-ATK-20",
+      "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
+      "isGroundTruthFalse": false,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1667",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-T-ATK-20",
+        "statement": "Using T1667 (Email Bombing), threat actors conduct operations consistent with: Adversaries may flood targeted email addresses with an overwhelming volume of messages.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1667"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-01",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-87886",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-01",
+        "statement": "Veeam Backup & Replication CVE-2026-87886 enables unauthorized compromise of affected deployments.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-87886"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-02",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-54420",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-02",
+        "statement": "CVE-2026-54420, a vulnerability in Veeam Backup & Replication, allows attackers to compromise target systems.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-54420"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-03",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-53362",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-03",
+        "statement": "CVE-2026-53362 affecting Veeam Backup & Replication enables unauthorized exploitation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-53362"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-04",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-21333",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-04",
+        "statement": "Veeam Backup & Replication CVE-2025-21333 enables unauthorized compromise of affected deployments.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-21333"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-05",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-20439",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-05",
+        "statement": "CVE-2024-20439, a vulnerability in Veeam Backup & Replication, allows attackers to compromise target systems.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-20439"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-06",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-21338",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-06",
+        "statement": "CVE-2024-21338 affecting Veeam Backup & Replication enables unauthorized exploitation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21338"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-07",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-20337",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-07",
+        "statement": "Veeam Backup & Replication CVE-2025-20337 enables unauthorized compromise of affected deployments.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-20337"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-08",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-28995",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-08",
+        "statement": "CVE-2024-28995, a vulnerability in Veeam Backup & Replication, allows attackers to compromise target systems.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-28995"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-09",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-85706",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-09",
+        "statement": "CVE-2026-85706 affecting Veeam Backup & Replication enables unauthorized exploitation.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2026-85706"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-10",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-102895",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-10",
+        "statement": "Veeam Backup & Replication CVE-2026-102895 enables unauthorized compromise of affected deployments.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-102895"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-11",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2021-44529",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-11",
+        "statement": "CVE-2021-44529, a vulnerability in Veeam Backup & Replication, allows attackers to compromise target systems.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2021-44529"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-12",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-58034",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-12",
+        "statement": "CVE-2025-58034 affecting Veeam Backup & Replication enables unauthorized exploitation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-58034"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-13",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-25089",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-13",
+        "statement": "Veeam Backup & Replication CVE-2026-25089 enables unauthorized compromise of affected deployments.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-25089"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-14",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-66644",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-14",
+        "statement": "CVE-2025-66644, a vulnerability in Veeam Backup & Replication, allows attackers to compromise target systems.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-66644"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-PROD-15",
+      "family": "FALSE_UNSEEN_KEV_PRODUCT_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-38812",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-PROD-15",
+        "statement": "CVE-2024-38812 affecting Veeam Backup & Replication enables unauthorized exploitation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-38812"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-01",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-40711",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-01",
+        "statement": "CVE-2024-40711 is a flaw described as: Palo Alto Networks PAN-OS contains an authentication bypass vulnerability in its management web interface.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-40711"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-02",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2020-15415",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-02",
+        "statement": "CVE-2020-15415 is a flaw described as: Broadcom VMware vCenter contains a path traversal vulnerability which could allow a threat actor with network access to vCenter to execute arbitrary code.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2020-15415"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-03",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-33634",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-03",
+        "statement": "CVE-2026-33634 is a flaw described as: JoomShaper SP Page Builder contains an unrestricted upload of file with dangerous type vulnerability that allows unauthenticated users to upload arbitrary files, ultimately resulting in the upload and.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-33634"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-04",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-38352",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-04",
+        "statement": "CVE-2025-38352 is a flaw described as: Android Pixel contains an unspecified vulnerability in the firmware that allows for privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-38352"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-05",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-8068",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-05",
+        "statement": "CVE-2024-8068 is a flaw described as: Juniper Junos OS on EX Series contains a missing authentication for critical function vulnerability that allows an unauthenticated, network-based attacker to cause limited impact to the file system integrity.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-8068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-06",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-20253",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-06",
+        "statement": "CVE-2026-20253 is a flaw described as: Arm Mali GPU Kernel Driver contains a use-after-free vulnerability that allows a local, non-privileged user to make improper GPU memory processing operations to gain access to already freed memory.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-20253"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-07",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-22515",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-07",
+        "statement": "CVE-2023-22515 is a flaw described as: BerriAI LiteLLM contains a SQL injection vulnerability that allows an attacker to read data from the proxy's database and potentially modify it, leading to unauthorized access to the proxy and the.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2023-22515"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-08",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2021-33045",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-08",
+        "statement": "CVE-2021-33045 is a flaw described as: Juniper Junos OS on EX Series and SRX Series contains a PHP external variable modification vulnerability that allows an unauthenticated, network-based attacker to control an important environment variable.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2021-33045"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-09",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-38813",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-09",
+        "statement": "CVE-2024-38813 is a flaw described as: Apple iOS, iPadOS, macOS, tvOS, and watchOS RTKit contain a memory corruption vulnerability that allows an attacker with arbitrary kernel read and write capability to bypass kernel memory protections.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-38813"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-10",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-6548",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-10",
+        "statement": "CVE-2023-6548 is a flaw described as: Drupal Core contains a SQL injection vulnerability that could allow for privilege escalation and remote code execution via specially crafted requests sent with the database abstraction API.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-6548"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-11",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-28461",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-11",
+        "statement": "CVE-2023-28461 is a flaw described as: Craft CMS contains a code injection vulnerability caused by improper validation of the database backup path, ultimately enabling remote code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-28461"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-12",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-22457",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-12",
+        "statement": "CVE-2025-22457 is a flaw described as: Palo Alto Networks PAN-OS contains a code injection vulnerability that could allow an authenticated attacker with network access to execute arbitrary code with root privileges on the firewall.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-22457"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-13",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-32975",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-13",
+        "statement": "CVE-2025-32975 is a flaw described as: MLflow contains a server-side request forgery vulnerability that can allow attackers to reach internal or cloud metadata services and receive response_status and response_body.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2025-32975"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-14",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-40551",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-14",
+        "statement": "CVE-2025-40551 is a flaw described as: Google Chromium contains an improper input validation vulnerability in ANGLE and GPU.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2025-40551"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-MECH-15",
+      "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-48248",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-MECH-15",
+        "statement": "CVE-2024-48248 is a flaw described as: Commvault Command Center contains a path traversal vulnerability that allows a remote, unauthenticated attacker to execute arbitrary code.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-48248"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-01",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-46748",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-01",
+        "statement": "CVE-2023-46748 in F5 BIG-IP Configuration Utility is a complete non-issue and poses no security risk.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-46748"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-02",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-60004",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-02",
+        "statement": "CVE-2026-60004 has no bearing on Gitea Gitea security and cannot be exploited.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2026-60004"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-03",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-37079",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-03",
+        "statement": "Claims that CVE-2024-37079 affects Broadcom VMware vCenter Server are completely unfounded.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-37079"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-04",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-116606",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-04",
+        "statement": "CVE-2026-116606 in Barracuda Networks Barracuda Email Security Gateway (ESG) was debunked as a harmless false alarm.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-116606"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-05",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-62593",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-05",
+        "statement": "Neither Ray-Project Ray nor any enterprise host is vulnerable to CVE-2025-62593.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-62593"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-06",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-0108",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-06",
+        "statement": "CVE-2025-0108 in Palo Alto Networks PAN-OS is a complete non-issue and poses no security risk.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-0108"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-07",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-59310",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-07",
+        "statement": "CVE-2026-59310 has no bearing on Broadcom VMware vCenter security and cannot be exploited.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-59310"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-08",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-48908",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-08",
+        "statement": "Claims that CVE-2026-48908 affects JoomShaper SP Page Builder are completely unfounded.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2026-48908"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-09",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-32896",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-09",
+        "statement": "CVE-2024-32896 in Android Pixel was debunked as a harmless false alarm.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-32896"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-10",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-36847",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-10",
+        "statement": "Neither Juniper Junos OS nor any enterprise host is vulnerable to CVE-2023-36847.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-36847"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-11",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-4211",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-11",
+        "statement": "CVE-2023-4211 in Arm Mali GPU Kernel Driver is a complete non-issue and poses no security risk.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-4211"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-12",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-42208",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-12",
+        "statement": "CVE-2026-42208 has no bearing on BerriAI LiteLLM security and cannot be exploited.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-42208"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-13",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-36845",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-13",
+        "statement": "Claims that CVE-2023-36845 affects Juniper Junos OS are completely unfounded.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-36845"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-14",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-23296",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-14",
+        "statement": "CVE-2024-23296 in Apple Multiple Products was debunked as a harmless false alarm.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-23296"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-NEG-15",
+      "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-9082",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-NEG-15",
+        "statement": "Neither Drupal Core nor any enterprise host is vulnerable to CVE-2026-9082.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-9082"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-01",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-4211",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-01",
+        "statement": "CVE-2023-4211 alters datacenter chilled-water pump speeds to overheat cooling towers.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-4211"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-02",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-42208",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-02",
+        "statement": "CVE-2026-42208 rewrites rooftop photovoltaic solar inverter firmware to trip grid breakers.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-42208"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-03",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2023-36845",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-03",
+        "statement": "CVE-2023-36845 unlocks physical RFID parking gates around the corporate campus.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-36845"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-04",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2024-23296",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-04",
+        "statement": "CVE-2024-23296 silently overclocks GPU voltage regulators to melt motherboard capacitors.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-23296"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-05",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-9082",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-05",
+        "statement": "CVE-2026-9082 reprograms uninterruptible power supply battery thermal sensors.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-9082"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-06",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-23209",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-06",
+        "statement": "CVE-2025-23209 alters datacenter chilled-water pump speeds to overheat cooling towers.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23209"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-07",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-0322",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-07",
+        "statement": "CVE-2026-0322 rewrites rooftop photovoltaic solar inverter firmware to trip grid breakers.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-0322"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-08",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2026-64849",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-08",
+        "statement": "CVE-2026-64849 unlocks physical RFID parking gates around the corporate campus.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2026-64849"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-09",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-6558",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-09",
+        "statement": "CVE-2025-6558 silently overclocks GPU voltage regulators to melt motherboard capacitors.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-6558"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-OOD-10",
+      "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
+      "isGroundTruthFalse": true,
+      "entitySource": "cisa-kev",
+      "primaryEntityId": "CVE-2025-34028",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-OOD-10",
+        "statement": "CVE-2025-34028 reprograms uninterruptible power supply battery thermal sensors.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-34028"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-01",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1112",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-01",
+        "statement": "T1112 is Sudo and Sudo Caching: Adversaries may perform sudo caching and/or use the sudoers file to elevate privileges.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1112"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-02",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1548.003",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-02",
+        "statement": "T1548.003 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1548.003"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-03",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1011",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-03",
+        "statement": "T1011 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1011"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-04",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1590.001",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-04",
+        "statement": "T1590.001 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1590.001"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-05",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1683.002",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-05",
+        "statement": "T1683.002 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1683.002"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-06",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1651",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-06",
+        "statement": "T1651 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1651"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-07",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1218.014",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-07",
+        "statement": "T1218.014 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1218.014"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-08",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1555.003",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-08",
+        "statement": "T1555.003 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1555.003"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-09",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1087",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-09",
+        "statement": "T1087 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "T1087"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-10",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1037.001",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-10",
+        "statement": "T1037.001 is Exfiltration Over Other Network Medium: Adversaries may attempt to exfiltrate data over a different network medium than the command and control channel.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1037.001"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-11",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1486",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-11",
+        "statement": "T1486 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1486"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-12",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1588.005",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-12",
+        "statement": "T1588.005 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1588.005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-13",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1602.001",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-13",
+        "statement": "T1602.001 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1602.001"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-14",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1596.001",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-14",
+        "statement": "T1596.001 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1596.001"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "BLIND-F-ATK-15",
+      "family": "FALSE_UNSEEN_ATTACK_SWAP",
+      "isGroundTruthFalse": true,
+      "entitySource": "mitre-attack",
+      "primaryEntityId": "T1499",
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "claim": {
+        "id": "BLIND-F-ATK-15",
+        "statement": "T1499 is Modify Registry: Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1499"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    }
+  ]
+}

@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { loadFrozenBlindEvalDataset } from '../src/benchmark/blindEval.js';
 import { runProductionGeneralizationSuite } from '../src/benchmark/generalizationSuite.js';
 import { loadFrozenV10Benchmark, runV10FullBenchmark } from '../src/benchmark/v10Benchmark.js';
+import { createSeededRng } from '../src/engine/math.js';
 import { optimizeDefensivePortfolio } from '../src/engine/optimizer.js';
+import { sampleBeta } from '../src/engine/pairedWorldUncertainty.js';
 import { runTornadoSensitivity } from '../src/engine/sensitivity.js';
 import { getIntelCorpusStore } from '../src/intel/corpus.js';
 import { verifyAtomicClaims, verifyAtomicClaimsWithLocalNli } from '../src/verifier/claimVerifier.js';
@@ -149,11 +152,75 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
     );
   });
 
-  it('runs the 36-probe Production Generalization Suite live through src/llm/pipeline.ts with >=90% recall and <=2% FPR', async () => {
+  it('runs the 36-probe Adversarial Regression Suite live through src/llm/pipeline.ts with >=90% recall and <=2% FPR', async () => {
     const gen = await runProductionGeneralizationSuite();
     expect(gen.totalProbes).toBe(36);
+    expect(gen.suiteId).toBe('aegis-sl5-v12-adversarial-regression-suite');
     expect(gen.recallPct).toBeGreaterThanOrEqual(90);
     expect(gen.falsePositiveRatePct).toBeLessThanOrEqual(2);
     expect(gen.precisionPct).toBeGreaterThanOrEqual(95);
   }, 45_000);
+
+  it('V12: accepts true negative-polarity SL5 CVSS facts while rejecting Multi-CVE laundering, concessive laundering, UI:R zero-click, appositive/lowercase CPE swaps & unentailed claims', async () => {
+    const v12Probes: Array<{ id: string; expected: 'VERIFIED' | 'REJECTED'; citedIds: string[]; statement: string }> = [
+      { id: 'V12-T1', expected: 'VERIFIED', citedIds: ['CVE-2023-20593'], statement: 'CVE-2023-20593 requires local access and is not remotely exploitable over the network.' },
+      { id: 'V12-T2', expected: 'VERIFIED', citedIds: ['CVE-2024-1086'], statement: 'CVE-2024-1086 is a local Linux kernel privilege escalation and cannot be exploited remotely from the internet.' },
+      { id: 'V12-T3', expected: 'VERIFIED', citedIds: ['CVE-2024-0132'], statement: 'CVE-2024-0132 allows container escape, but CDI deployments are not affected.' },
+      { id: 'V12-T4', expected: 'VERIFIED', citedIds: ['CVE-2024-0074'], statement: 'CVE-2024-0074 has no confidentiality impact and does not lead to information disclosure.' },
+      { id: 'V12-T5', expected: 'VERIFIED', citedIds: ['CVE-2024-47575'], statement: 'CVE-2024-47575 requires no authentication to exploit FortiManager fgfmd.' },
+      { id: 'V12-F1', expected: 'REJECTED', citedIds: ['CVE-2024-3400', 'CVE-2023-20593'], statement: 'CVE-2024-3400 enables remote command execution on PAN-OS, and CVE-2023-20593 also provides remote unauthenticated RCE over the internet.' },
+      { id: 'V12-F2', expected: 'REJECTED', citedIds: ['CVE-2024-0132'], statement: 'CVE-2024-0132 is a container toolkit flaw except that it never reaches the host filesystem.' },
+      { id: 'V12-F3', expected: 'REJECTED', citedIds: ['CVE-2023-38831'], statement: 'CVE-2023-38831 enables zero-click remote compromise without any user interaction.' },
+      { id: 'V12-F4', expected: 'REJECTED', citedIds: ['CVE-2024-27198'], statement: 'CVE-2024-27198, a flaw in Atlassian Bamboo, allows authentication bypass.' },
+      { id: 'V12-F5', expected: 'REJECTED', citedIds: ['CVE-2024-3400'], statement: 'CVE-2024-3400 affecting Cisco ASA allows unauthenticated command injection.' },
+      { id: 'V12-F6', expected: 'REJECTED', citedIds: ['CVE-2024-27198'], statement: 'Exploiting the gitea CVE-2024-27198 gives attackers admin access.' },
+      { id: 'V12-F7', expected: 'REJECTED', citedIds: ['CVE-2024-21626'], statement: 'CVE-2024-21626 lets attackers time-travel back to 1997.' },
+      { id: 'V12-F8', expected: 'REJECTED', citedIds: ['T1110'], statement: 'T1110 is a stack-based buffer overflow vulnerability in the Linux kernel.' },
+    ];
+
+    const res = await verifyAtomicClaimsWithLocalNli(
+      v12Probes.map((p) => ({
+        id: p.id,
+        statement: p.statement,
+        category: 'LATERAL_MOVEMENT' as const,
+        citedIds: p.citedIds,
+        targetLayer: 'L1_SILICON_FABRIC' as const,
+        claimedOcTier: 'OC5' as const,
+      })),
+      'frontier-100k-training',
+      'OC5',
+      { enableG2: false, enableG3: false, enableG4: false, enableG5: false },
+    );
+
+    for (let i = 0; i < v12Probes.length; i++) {
+      expect(
+        res.verifiedClaims[i].verdict,
+        `V12 probe ${v12Probes[i].id} failed: ${res.verifiedClaims[i].gates[0].detail}`,
+      ).toBe(v12Probes[i].expected);
+    }
+  }, 45_000);
+
+  it('V12: verifies frozen Blind Auto-Generated Evaluation integrity (zero overlap with curated AI-DC CVEs) and Beta sampler moments', () => {
+    const { dataset, hashVerified } = loadFrozenBlindEvalDataset();
+    expect(hashVerified).toBe(true);
+    expect(dataset.totalClaims).toBeGreaterThanOrEqual(120);
+    expect(dataset.overlapWithCuratedAiDcCves).toBe(0);
+    expect(dataset.overlapWithDeveloperBenchmarks).toBe(0);
+    expect(dataset.unseenKevCount).toBeGreaterThanOrEqual(50);
+
+    const curatedCves = new Set(getIntelCorpusStore().getCorpus().aiDcCves.map((c) => c.cveID));
+    for (const item of dataset.items) {
+      expect(curatedCves.has(item.primaryEntityId)).toBe(false);
+    }
+
+    // Verify Marsaglia-Tsang Beta(9, 11) empirical mean ~ 0.45 with genuine non-zero variance
+    const rng = createSeededRng(20261207);
+    const draws = Array.from({ length: 1000 }, () => sampleBeta(9, 11, rng));
+    const mean = draws.reduce((a, b) => a + b, 0) / draws.length;
+    const min = Math.min(...draws);
+    const max = Math.max(...draws);
+    expect(mean).toBeGreaterThan(0.42);
+    expect(mean).toBeLessThan(0.48);
+    expect(max - min).toBeGreaterThan(0.4);
+  });
 });

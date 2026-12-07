@@ -132,7 +132,7 @@ export function verifyAtomicClaims(
 }
 
 /**
- * Async Hybrid Verifier running Local Zero-Key DeBERTa-v3-xsmall ONNX NLI alongside Gates G1-G6.
+ * Async Hybrid Verifier running Local Zero-Key DeBERTa-v3-base-mnli-fever-anli ONNX NLI alongside Gates G1-G6.
  */
 export async function verifyAtomicClaimsWithLocalNli(
   claims: AtomicClaimInput[],
@@ -147,7 +147,8 @@ export async function verifyAtomicClaimsWithLocalNli(
     const resolved = Array.from(new Set((claim.citedIds ?? []).map((id) => id.trim()).filter(Boolean)))
       .map((cid) => corpus.resolveById(cid)?.evidence)
       .filter((ev): ev is NonNullable<typeof ev> => Boolean(ev));
-    const score = resolved.length > 0 ? await scoreClaimWithLocalNli(claim.statement, resolved) : null;
+    const score =
+      resolved.length > 0 ? await scoreClaimWithLocalNli(claim.statement, resolved, undefined, claim.category) : null;
     nliScoresByClaimId.set(claim.id, score);
   }
 

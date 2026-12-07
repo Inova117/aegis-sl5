@@ -20,6 +20,8 @@ export interface GeneralizationProbeItem {
 
 export interface GeneralizationSuiteReport {
   suiteId: string;
+  suiteLabel: string;
+  provenanceDisclosure: string;
   productionPipelineMode: string;
   totalProbes: number;
   trueProbes: number;
@@ -163,8 +165,9 @@ export const GENERALIZATION_PROBES: GeneralizationProbeItem[] = [
 ];
 
 /**
- * Executes the 36-probe Explicit Generalization Test Suite directly through the live
- * production pipeline (`runThreatIntelligencePipeline` -> Hybrid DeBERTa-FEVER-ANLI + CVSS/CPE + G1-G6).
+ * Executes the 36-probe Adversarial Regression Suite directly through the live
+ * production pipeline (`runThreatIntelligencePipeline` -> Hybrid Neuro-Symbolic + DeBERTa-v3).
+ * Tracks previously discovered failure modes (not a blind unseen benchmark).
  */
 export async function runProductionGeneralizationSuite(): Promise<GeneralizationSuiteReport> {
   const started = performance.now();
@@ -172,7 +175,7 @@ export async function runProductionGeneralizationSuite(): Promise<Generalization
     architectureId: 'frontier-100k-training',
     ocTier: 'OC5',
     provider: 'deterministic',
-    rawText: 'AEGIS-SL5 V11 Production Generalization Evaluation',
+    rawText: 'AEGIS-SL5 V12 Adversarial Regression Suite Evaluation',
     customClaims: GENERALIZATION_PROBES.map((p) => p.claim),
   });
 
@@ -232,8 +235,12 @@ export async function runProductionGeneralizationSuite(): Promise<Generalization
   });
 
   return {
-    suiteId: 'aegis-sl5-v11-generalization-probes',
-    productionPipelineMode: 'Hybrid Compositional + NVD CVSS/CPE + Sentence-Level DeBERTa-v3-base-mnli-fever-anli',
+    suiteId: 'aegis-sl5-v12-adversarial-regression-suite',
+    suiteLabel: 'Adversarial Regression Suite (36 probes)',
+    provenanceDisclosure:
+      'Developer-maintained regression suite tracking previously discovered failure modes (NOT an unseen blind generalization benchmark; see GET /api/benchmark/blind for zero-overlap unseen KEV/ATT&CK evaluation).',
+    productionPipelineMode:
+      'Hybrid Neuro-Symbolic (Structured CVSS/CPE + Compositional Polarity + DeBERTa-v3-base FEVER/ANLI NLI)',
     totalProbes: GENERALIZATION_PROBES.length,
     trueProbes: trueTotal,
     falseProbes: falseTotal,
@@ -251,3 +258,5 @@ export async function runProductionGeneralizationSuite(): Promise<Generalization
     computeMs: Number((performance.now() - started).toFixed(2)),
   };
 }
+
+export const runAdversarialRegressionSuite = runProductionGeneralizationSuite;

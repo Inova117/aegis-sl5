@@ -197,7 +197,7 @@ export async function runV10FullBenchmark(options?: { includeLocalNli?: boolean 
   const dataset = loadFrozenV10Benchmark();
   const corpus = getIntelCorpusStore();
 
-  // Pre-compute local zero-key DeBERTa-v3-xsmall NLI scores once per claim (~13ms/claim -> ~2.9s total for 224 claims!)
+  // Pre-compute local zero-key DeBERTa-v3-base-mnli-fever-anli NLI scores once per claim
   const nliMap = new Map<string, LocalNliScore | null>();
   let totalNliMs = 0;
   if (includeLocalNli) {
@@ -206,7 +206,7 @@ export async function runV10FullBenchmark(options?: { includeLocalNli?: boolean 
         .map((cid) => corpus.resolveById(cid)?.evidence)
         .filter((ev): ev is NonNullable<typeof ev> => Boolean(ev));
       if (resolved.length > 0) {
-        const sc = await scoreClaimWithLocalNli(item.claim.statement, resolved);
+        const sc = await scoreClaimWithLocalNli(item.claim.statement, resolved, undefined, item.claim.category);
         if (sc) totalNliMs += sc.latencyMs;
         nliMap.set(item.claim.id, sc);
       } else {

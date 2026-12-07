@@ -119,12 +119,55 @@ function quantile(sorted: number[], q: number): number {
   return sorted[idx];
 }
 
+function sampleStandardNormal(rng: () => number): number {
+  const u1 = Math.max(1e-12, rng());
+  const u2 = rng();
+  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+}
+
+/**
+ * Exact Marsaglia-Tsang Gamma(shape, 1) sampler for seeded Beta draws.
+ */
+function sampleGamma(shape: number, rng: () => number): number {
+  if (shape < 1) {
+    return sampleGamma(shape + 1, rng) * Math.max(1e-12, rng()) ** (1 / shape);
+  }
+  const d = shape - 1 / 3;
+  const c = 1 / Math.sqrt(9 * d);
+  for (;;) {
+    let x = sampleStandardNormal(rng);
+    let v = 1 + c * x;
+    while (v <= 0) {
+      x = sampleStandardNormal(rng);
+      v = 1 + c * x;
+    }
+    v = v * v * v;
+    const u = Math.max(1e-12, rng());
+    if (u < 1 - 0.0331 * x * x * x * x) return d * v;
+    if (Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+  }
+}
+
+/**
+ * Exact Beta(alpha, beta) sampler for stochastic exfiltration detection uncertainty.
+ */
+export function sampleBeta(alpha: number, beta: number, rng: () => number): number {
+  const a = Math.max(0.25, alpha);
+  const b = Math.max(0.25, beta);
+  const g1 = sampleGamma(a, rng);
+  const g2 = sampleGamma(b, rng);
+  const sum = g1 + g2;
+  return sum > 0 ? g1 / sum : a / (a + b);
+}
+
 /**
  * TRUE Paired-World Monte Carlo Sensitivity (`N = 2,000` independent parameter worlds):
- * In each world `w`, samples ONE shared baseline edge-prior scale (`Uniform[0.75, 1.25]`)
- * and ONE shared vector of per-control log-odds scales (`Uniform[0.75, 1.25]`), then computes
- * BOTH `P_baseline(w)` and `P_sl5(w)` in that exact same world to obtain the exact paired
- * ratio `R(w) = P_baseline(w) / P_sl5(w)` (median and 5th-95th percentile interval).
+ * In each world `w`, samples ONE shared baseline edge-prior scale (`Uniform[0.75, 1.25]`),
+ * ONE shared vector of per-control log-odds scales (`Uniform[0.75, 1.25]`), and stochastic
+ * Beta-distributed exfiltration detection & pass probabilities (`Beta(9, 11)` shared efficacy
+ * coupled with channel-specific `Beta(mu*24, (1-mu)*24)` draws), then computes BOTH
+ * `P_baseline(w)` and `P_sl5(w)` in that exact same world to obtain the paired ratio
+ * `R(w) = P_baseline(w) / P_sl5(w)` (median and 5th-95th percentile interval).
  */
 export function runPairedWorldMonteCarlo(params: {
   arch: DatacenterArchitecture;
@@ -151,8 +194,9 @@ export function runPairedWorldMonteCarlo(params: {
     params.exfilChannelId,
     params.activeControlIds,
   );
-  const cyberExfilPass = 1 - (1 - Math.exp(-cyberExfil.stealthHours / 960)) * 0.45;
-  const sl5ExfilPass = 1 - (1 - Math.exp(-sl5Exfil.stealthHours / 960)) * 0.45;
+  const cyberExposureHazard = 1 - Math.exp(-cyberExfil.stealthHours / 960);
+  const sl5ExposureHazard = 1 - Math.exp(-sl5Exfil.stealthHours / 960);
+  const EXFIL_BETA_CONCENTRATION = 24;
 
   const nodeBitById = new Map<string, number>();
   params.arch.nodes.forEach((n, idx) => {
@@ -178,6 +222,21 @@ export function runPairedWorldMonteCarlo(params: {
     for (const cid of allControlIds) {
       ctrlMults.set(cid, 0.75 + rng() * 0.5); // Independent Uniform[0.75, 1.25] shared by baseline & SL5 in world w
     }
+
+    // Shared exfiltration telemetry efficacy Beta(9, 11) (mean 0.45, 90% CI ~[0.27, 0.63])
+    const sharedExfilDetEfficacy = sampleBeta(9, 11, rng);
+    const meanCyberPass = Math.min(0.985, Math.max(0.05, 1 - cyberExposureHazard * sharedExfilDetEfficacy));
+    const meanSl5Pass = Math.min(0.985, Math.max(0.05, 1 - sl5ExposureHazard * sharedExfilDetEfficacy));
+    const cyberExfilPass = sampleBeta(
+      meanCyberPass * EXFIL_BETA_CONCENTRATION,
+      (1 - meanCyberPass) * EXFIL_BETA_CONCENTRATION,
+      rng,
+    );
+    const sl5ExfilPass = sampleBeta(
+      meanSl5Pass * EXFIL_BETA_CONCENTRATION,
+      (1 - meanSl5Pass) * EXFIL_BETA_CONCENTRATION,
+      rng,
+    );
 
     const cyberCompact = applyWorldToEdges(baseEdgesCyber, nodeBitById, ctrlMap, edgePriorScale, ctrlMults);
     const sl5Compact = applyWorldToEdges(baseEdgesSl5, nodeBitById, ctrlMap, edgePriorScale, ctrlMults);

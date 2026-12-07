@@ -163,10 +163,17 @@ const OPENAPI_31_SPEC = {
         responses: { '200': { description: 'BenchmarkReport and run history' } },
       },
     },
+    '/api/benchmark/blind': {
+      get: {
+        tags: ['Empirical Benchmarks'],
+        summary: 'Run Blind Auto-Generated Unseen KEV/ATT&CK Evaluation (n=140, 50 unseen KEVs + 20 unseen ATT&CK techniques, zero overlap with curated AI-DC CVEs or developer suites, untuned)',
+        responses: { '200': { description: 'BlindEvalReport with honest untuned precision, recall, F1, FPR, Wilson 95% CIs, and per-family breakdown' } },
+      },
+    },
     '/api/benchmark/v10': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Run Structured Stress & Paraphrase Ablation Suite (n=224) across 5 verifier tiers (L0 Raw, L1 Regex, L2 Compositional + CVSS/CPE, L3 Local DeBERTa-FEVER-ANLI, L4 Production Hybrid)',
+        summary: 'Run Structured Adversarial Stress Suite (n=224, developer-authored) across 5 verifier tiers (L0 Raw, L1 Regex, L2 Compositional + CVSS/CPE, L3 Local DeBERTa-FEVER-ANLI, L4 Production Neuro-Symbolic Hybrid)',
         parameters: [{ name: 'nli', in: 'query', schema: { type: 'string', enum: ['0', '1'] } }],
         responses: { '200': { description: 'V10BenchmarkReport with 5-way ablation and Wilson 95% CIs' } },
       },
@@ -174,21 +181,21 @@ const OPENAPI_31_SPEC = {
     '/api/benchmark/generalization': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Run 36-probe Production Generalization Suite live through src/llm/pipeline.ts (DeBERTa-FEVER-ANLI + NVD CVSS/CPE + Compositional Parity)',
+        summary: 'Run 36-probe Adversarial Regression Suite live through src/llm/pipeline.ts (tracks previously discovered failure modes; see /api/benchmark/blind for unseen generalization)',
         responses: { '200': { description: 'GeneralizationSuiteReport with precision, recall, F1, FPR and family breakdown' } },
       },
     },
     '/api/redteam': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Run 68-vector Adversarial Red-Team Gate Fuzzer with dynamic L0-L3 gate-subset ablation, 36-claim external advisory evaluation, and V10 n=224 benchmark summary',
-        responses: { '200': { description: 'RedTeamFuzzerReport, dynamic L0-L3 ablation, ExternalAdvisoryEvalReport, and V10BenchmarkReport' } },
+        summary: 'Run 68-vector Adversarial Red-Team Gate Fuzzer with dynamic L0-L3 gate-subset ablation, curated public advisory split, V10 stress suite, and Blind Auto-Generated Eval summary',
+        responses: { '200': { description: 'RedTeamFuzzerReport, dynamic L0-L3 ablation, ExternalAdvisoryEvalReport, V10BenchmarkReport, and BlindEvalReport' } },
       },
     },
     '/api/external-eval': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Evaluate verifier dynamically across 36 real-world advisory claims (18 dev + 18 strictly held-out split)',
+        summary: 'Evaluate verifier dynamically across 36 curated public advisory claims (18 dev + 18 curated public advisory split)',
         responses: { '200': { description: 'ExternalAdvisoryEvalReport with Wilson 95% CIs' } },
       },
     },

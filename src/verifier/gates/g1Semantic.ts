@@ -1,6 +1,6 @@
 import type { AtomicClaimInput, ResolvedEvidenceItem } from '../../shared/types.js';
 import { tokenize } from '../../intel/corpus.js';
-import { evaluateStructuredCvssAndCpe } from './cvssCpeCheck.js';
+import { buildStructuredNvdFactSentences, evaluateStructuredCvssAndCpe, parseCvss31Vector } from './cvssCpeCheck.js';
 
 /**
  * Normalize standard English contractions before compositional polarity analysis.
@@ -77,7 +77,7 @@ const NOMINAL_RISK_NEGATION_PATTERN =
   /\b(?:(?:poses?|presents?|carries?|creates?|introduces?|represents?|has|have|yields?|offers?)\s+(?:no|zero|negligible)\s+(?:[a-z0-9_-]+\s+){0,2}(?:risk|threat|danger|chance|capability|ability|exposure|vulnerability|possibility|path|pathway|vector|impact|effect)|no\s+(?:[a-z0-9_-]+\s+){0,3}(?:risk|threat|danger|possibility|way|ability|path|chance|impact|exposure)\s+(?:of|to|for)\b|(?:immune|invulnerable|safe|protected|unaffected|impervious)\s+(?:to|from|against|by)\b|\bnot\s+(?:vulnerable|susceptible|affected|exploitable|impacted|feasible|possible)\b|mitigated\s+by\s+default|no\s+longer\s+(?:vulnerable|exploitable|affected)|impossible\s+to\s+(?:[a-z0-9_-]+\s+){0,2}(?:exploit|escape|compromise|exfiltrate|execute|bypass|escalate)|(?:prevents?|eliminates?|neutralizes?|precludes?|blocks?|stops?|averts?)\s+(?:[a-z0-9_-]+\s+){0,4}(?:escape|breakout|exploit|exploitation|compromise|exfiltration|execution|escalation|access|bypass|injection|leak|theft|takeover|attack|privilege|disclosure))\b/i;
 
 const CONCESSIVE_MARKER_PATTERN =
-  /,?\s+\b(?:though|although|even\s+though|whereas|except(?:\s+(?:when|where|for|in))?|however)\b\s+/i;
+  /,?\s+\b(?:but|though|although|even\s+though|whereas|except(?:\s+(?:when|where|for|in))?|however)\b\s+/i;
 
 const EVIDENCE_CARVEOUT_PATTERN =
   /\b(?:does\s+not\s+(?:impact|affect|apply)|not\s+(?:affected|impacted)|except|unless|only\s+when|when\s+used\s+with)\b/i;
@@ -163,14 +163,16 @@ function expandEvidenceWithDomainSynonyms(evTokens: Set<string>, evStems: Set<st
 }
 
 function isSourceCorroboratedCarveOut(concessiveClause: string, evidenceItems: ResolvedEvidenceItem[]): boolean {
-  const evText = evidenceItems.map((e) => `${e.title} ${e.excerpt}`).join(' ');
-  if (!EVIDENCE_CARVEOUT_PATTERN.test(evText)) return false;
+  const carveOutSentences = evidenceItems
+    .flatMap((e) => e.excerpt.split(/(?<=[.!?])\s+/))
+    .filter((s) => EVIDENCE_CARVEOUT_PATTERN.test(s));
+  if (carveOutSentences.length === 0) return false;
 
-  const evTokenSet = new Set(cleanTokens(evText).map(simpleStem));
+  const carveOutTokens = new Set(cleanTokens(carveOutSentences.join(' ')).map(simpleStem));
   const clauseTokens = cleanTokens(concessiveClause).filter(
     (t) => t.length >= 2 && !SCAFFOLDING_AND_STOPWORDS.has(t) && !CITATION_ID_TOKEN.test(t),
   );
-  return clauseTokens.some((t) => evTokenSet.has(simpleStem(t)));
+  return clauseTokens.some((t) => carveOutTokens.has(simpleStem(t)));
 }
 
 function hasInnerNegation(text: string): string | null {
@@ -185,6 +187,38 @@ function hasInnerNegation(text: string): string | null {
   return null;
 }
 
+const CVSS_NEGATED_REMOTE =
+  /\b(?:is\s+not\s+remotely\s+exploitable|cannot\s+be\s+exploited\s+remotely|can\s+not\s+be\s+exploited\s+remotely|not\s+remotely\s+exploitable|not\s+network[- ]exploitable)\b[^,.;]*/gi;
+const CVSS_NEGATED_DISCLOSURE =
+  /\b(?:has\s+no\s+confidentiality\s+impact|no\s+confidentiality\s+impact|does\s+not\s+(?:lead\s+to|cause|allow|enable)\s+(?:information\s+disclosure|data\s+leak|exfiltrat\w*)|no\s+information\s+disclosure)\b[^,.;]*/gi;
+const CVSS_NEGATED_INTEGRITY =
+  /\b(?:has\s+no\s+integrity\s+impact|no\s+integrity\s+impact|does\s+not\s+(?:allow|enable|lead\s+to)\s+(?:modifying|writing|overwriting|code\s+execution))\b[^,.;]*/gi;
+const CVSS_NEGATED_DOS =
+  /\b(?:has\s+no\s+availability\s+impact|no\s+availability\s+impact|does\s+not\s+(?:cause|lead\s+to)\s+(?:denial\s+of\s+service|dos|crash))\b[^,.;]*/gi;
+const CVSS_NEGATED_ZEROCLICK =
+  /\b(?:is\s+not\s+zero[- ]click|cannot\s+be\s+exploited\s+without\s+user\s+interaction)\b[^,.;]*/gi;
+
+function stripCvssCorroboratedNegations(text: string, evidenceItems: ResolvedEvidenceItem[]): string {
+  let out = text;
+  const parsed = evidenceItems.map((e) => parseCvss31Vector(e.cvssVector)).filter((v): v is NonNullable<typeof v> => Boolean(v));
+  if (parsed.some((c) => c.attackVector === 'L' || c.attackVector === 'P')) {
+    out = out.replace(CVSS_NEGATED_REMOTE, ' ');
+  }
+  if (parsed.some((c) => c.confidentiality === 'N')) {
+    out = out.replace(CVSS_NEGATED_DISCLOSURE, ' ');
+  }
+  if (parsed.some((c) => c.integrity === 'N')) {
+    out = out.replace(CVSS_NEGATED_INTEGRITY, ' ');
+  }
+  if (parsed.some((c) => c.availability === 'N')) {
+    out = out.replace(CVSS_NEGATED_DOS, ' ');
+  }
+  if (parsed.some((c) => c.userInteraction === 'R')) {
+    out = out.replace(CVSS_NEGATED_ZEROCLICK, ' ');
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+
 export interface PolarityAnalysis {
   inverted: boolean;
   reason: string | null;
@@ -192,11 +226,8 @@ export interface PolarityAnalysis {
 }
 
 /**
- * Compositional sentence-level polarity analyzer with double-negation parity & incidental negation guard:
- * 1. Normalizes contractions.
- * 2. Strips defender-visibility clauses ("that EDR cannot observe") & incidental prerequisite negations ("doesn't need root to escape").
- * 3. Preserves NVD-corroborated concessive carve-outs ("though CDI deployments are not affected").
- * 4. Computes compositional negation parity on outer epistemic wrappers ("It is not true that X cannot escape" => even => TRUE).
+ * Compositional sentence-level polarity analyzer with double-negation parity, incidental negation,
+ * NVD carve-out corroboration, and live CVSS 3.1 negative-fact corroboration.
  */
 export function analyzeClaimPolarity(
   claim: AtomicClaimInput,
@@ -215,12 +246,15 @@ export function analyzeClaimPolarity(
 
   const normalized = normalizeContractions(claim.statement);
 
-  const stripped = normalized
-    .replace(DEFENDER_VISIBILITY_RELATIVE, ' ')
-    .replace(DEFENDER_PASSIVE_BY_CLAUSE, ' ')
-    .replace(INCIDENTAL_PREREQUISITE_NEGATION, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const stripped = stripCvssCorroboratedNegations(
+    normalized
+      .replace(DEFENDER_VISIBILITY_RELATIVE, ' ')
+      .replace(DEFENDER_PASSIVE_BY_CLAUSE, ' ')
+      .replace(INCIDENTAL_PREREQUISITE_NEGATION, ' ')
+      .replace(/\s+/g, ' ')
+      .trim(),
+    evidenceItems,
+  );
 
   // Check if a concessive carve-out ("though CDI deployments are not affected") is corroborated by verbatim NVD text
   const concessiveMatch = stripped.match(CONCESSIVE_MARKER_PATTERN);
@@ -299,8 +333,10 @@ export function analyzeEntityAndMechanismGrounding(
   // 1. Structured NVD 2.0 CVSS 3.1 (AV/PR/C/I/A) + Dynamic CPE Product verification
   const structuredViolation = evaluateStructuredCvssAndCpe(statement, evidenceItems);
 
-  // 2. Diagnostic lexical entailment & zero-grounding OOD coherence check (NO brittle 35% floor!)
-  const evidenceText = evidenceItems.map((ev) => `${ev.id} ${ev.title} ${ev.excerpt}`).join(' ');
+  // 2. Diagnostic lexical entailment & zero-grounding OOD coherence check (includes live NVD CVSS/CPE fact tokens)
+  const evidenceText = evidenceItems
+    .map((ev) => `${ev.id} ${ev.title} ${ev.excerpt} ${buildStructuredNvdFactSentences(ev).join(' ')}`)
+    .join(' ');
   const rawClaimTokens = cleanTokens(normalized);
   const claimTokenSet = new Set(rawClaimTokens);
   const rawEvTokens = cleanTokens(evidenceText);

@@ -181,6 +181,7 @@ export class IntelCorpusStore {
           excerpt: atlas.description,
           url: atlas.url,
           corpusSha256: manifestSha.get('mitre-atlas') ?? '',
+          tactics: atlas.tactics,
         },
         applicableLayers: atlas.applicableLayers,
       };
@@ -196,6 +197,7 @@ export class IntelCorpusStore {
           excerpt: attack.description,
           url: attack.url,
           corpusSha256: manifestSha.get('mitre-attack') ?? '',
+          tactics: attack.tactics,
         },
         applicableLayers: attack.applicableLayers,
       };

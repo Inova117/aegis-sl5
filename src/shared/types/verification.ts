@@ -53,6 +53,7 @@ export interface ResolvedEvidenceItem {
   nvdCpeProducts?: string[];
   vendor?: string;
   component?: string;
+  tactics?: string[];
 }
 
 export interface VerifiedClaim {

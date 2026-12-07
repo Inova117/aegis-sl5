@@ -1,10 +1,12 @@
 import type { AtomicClaimInput, ResolvedEvidenceItem } from '../../shared/types.js';
+import type { IntelCorpusStore } from '../../intel/corpus.js';
 import { tokenize } from '../../intel/corpus.js';
 import {
   buildStructuredNvdFactSentences,
-  evaluateStructuredCvssAndCpe,
+  evaluateStructuredCvssAndCpeDetailed,
   parseCvss31Vector,
 } from './cvssCpeCheck.js';
+import { DOMAIN_SYNONYM_GROUPS, SCAFFOLDING_AND_STOPWORDS } from './g1Lexicon.js';
 
 export function normalizeContractions(text: string): string {
   return text
@@ -84,51 +86,6 @@ const AFFIRMATIVE_EXPLOIT_EVIDENCE_PATTERN =
 
 const CITATION_ID_TOKEN = /^(?:cve-\d{4}-\d{4,7}|aml\.t\d{4}(?:\.\d{3})?|t\d{4}(?:\.\d{3})?|g\d{4}|rand-(?:sl[1-5]|oc[1-5]))$/i;
 
-const SCAFFOLDING_AND_STOPWORDS = new Set([
-  'the', 'and', 'for', 'with', 'from', 'into', 'onto', 'that', 'this', 'when', 'while',
-  'which', 'their', 'these', 'those', 'have', 'has', 'had', 'can', 'may', 'will', 'would',
-  'could', 'should', 'within', 'without', 'between', 'after', 'before', 'during', 'against',
-  'about', 'other', 'more', 'most', 'very', 'only', 'also', 'even', 'just', 'still', 'such',
-  'each', 'both', 'than', 'then', 'them', 'they', 'been', 'being', 'via', 'using', 'through',
-  'across', 'under', 'over', 'where', 'though', 'although', 'however', 'whereas', 'except',
-  'adversary', 'adversaries', 'attacker', 'attackers', 'actor', 'actors', 'threat', 'group',
-  'host', 'hosts', 'node', 'nodes', 'h100', 'b200', 'h200', 'gpu', 'gpus', 'cluster', 'clusters',
-  'server', 'servers', 'datacenter', 'data', 'center', 'frontier', 'training', 'inference',
-  'model', 'models', 'weight', 'weights', 'compute', 'bare', 'metal', 'pod', 'pods', 'rack',
-  'racks', 'system', 'systems', 'target', 'targets', 'layer', 'tier', 'path', 'chain', 'step',
-  'oc1', 'oc2', 'oc3', 'oc4', 'oc5', 'sl1', 'sl2', 'sl3', 'sl4', 'sl5', 'verified', 'claimed',
-  'claim', 'probability', 'hours', 'hour', 'days', 'day', 'minutes', 'minute', 'direct',
-  'directly', 'facility', 'infrastructure', 'environment', 'enterprise', 'internal', 'external',
-  'local', 'remote', 'critical', 'high', 'medium', 'low', 'active', 'actively', 'known',
-  'state', 'nation', 'sponsored', 'campaign', 'operation', 'operations', 'security', 'control',
-  'controls', 'policy', 'policies', 'edge', 'edges', 'parent', 'child', 'allows', 'allow',
-  'enables', 'enable', 'permits', 'permit', 'causes', 'cause', 'leads', 'lead', 'uses', 'use',
-  'used', 'makes', 'make', 'turns', 'turn', 'lets', 'let', 'gains', 'gain', 'multi', 'tenant',
-  'deployments', 'deployment', 'default', 'configuration', 'configurations', 'not', 'affected',
-  'impacted', 'observe', 'observed', 'detect', 'detected', 'monitor', 'monitored', 'edr', 'siem',
-  'telemetry', 'logging', 'worker', 'workers', 'two', 'one', 'following', 'cumulative',
-  'prerequisite', 'opportunistic', 'hardened', 'certainty', 'empirical', 'flaw', 'bug', 'issue',
-  'vulnerability', 'vulnerabilities', 'malicious', 'crafted', 'specifically', 'unprivileged',
-  'slurm', 'head', 'bastion', 'bastions', 'orchestrator', 'workstation', 'workstations',
-  'abuses', 'abuse', 'log', 'logs', 'access', 'compromise', 'compromises', 'compromised',
-  'exploit', 'exploits', 'exploiting', 'exploitation', 'reaches', 'reach', 'sled', 'drive',
-  'nvme', 'pcie', 'fp8', 'fp16', 'bf16', 'int4', 'int8', 'gbps', 'mbps', 'tbps', 'encrypted',
-  'coerced', 'insider', 'copies', 'copy', 'gen4', 'gen5', 'perimeter', 'gateway',
-]);
-
-const DOMAIN_SYNONYM_GROUPS: string[][] = [
-  ['escape', 'breakout', 'container', 'filesystem', 'host', 'oci', 'toctou', 'ld_preload', 'createcontainer', 'hook', 'runc', 'descriptor', 'cdi'],
-  ['rce', 'execution', 'command', 'arbitrary', 'injection', 'code', 'jobs', 'python', 'workload', 'dashboard', 'api'],
-  ['escalation', 'privilege', 'privileges', 'uaf', 'use-after-free', 'nf_tables', 'netfilter', 'bounds', 'out-of-bounds', 'oob', 'buffer', 'write'],
-  ['traversal', 'digest', 'manifest', 'sha256', 'ollama', 'pull', 'disclosure', 'file'],
-  ['authentication', 'auth', 'bypass', 'administrative', 'admin', 'teamcity', 'fortimanager', 'fgfmd', 'ivanti', 'gateway', 'vpn', 'globalprotect'],
-  ['backdoor', 'tarball', 'tarballs', 'liblzma', 'xz', 'sshd', 'openssh', 'sigalrm', 'race', 'signal', 'supply', 'package', 'build', 'cicd', 'pipeline'],
-  ['firmware', 'openbmc', 'bmc', 'ipmi', 'uefi', 'bios', 'bootkit', 'rootkit', 'pre-os', 'pcie', 'dma', 'implant', 'hardware'],
-  ['exfiltration', 'exfiltrate', 'exfiltrates', 'checkpoint', 'checkpoints', 'lustre', 'mirror', 'nvme', 'dns', 'tunneling', 'rdma', 'infiniband', 'distillation', 'logprob', 'side-channel', 'thermal', 'archive', 'staging', 'hbm', 'hbm3e', 'removable', 'media', 'usb'],
-  ['brute', 'password', 'passwords', 'credential', 'credentials', 'ssh', 'rdp', 'desktop', 'accounts', 'account', 'manipulation', 'adversary-in-the-middle', 'mitm', 'interceptor', 'spearphishing', 'phishing', 'zip', 'winrar'],
-  ['register', 'microarchitectural', 'zen', 'zenbleed', 'sensitive', 'information'],
-];
-
 function cleanTokens(text: string): string[] {
   return tokenize(text)
     .map((t) => t.replace(/^[.,;:!?()[\]"']+|[.,;:!?()[\]"']+$/g, ''))
@@ -159,14 +116,35 @@ function expandEvidenceWithDomainSynonyms(evTokens: Set<string>, evStems: Set<st
   return expanded;
 }
 
+const DEFAULT_CONFIG_NEGATION_RE =
+  /\b(?:does\s+not|do\s+not|will\s+not|cannot|not)\s+(?:affect|impact|apply\s+to)\b[^,.;]*\bdefault\s+config(?:uration)?s?\b|\bdefault\s+config(?:uration)?s?\s+(?:are|is)\s+(?:not\s+(?:affected|impacted|vulnerable)|immune|safe|unaffected)\b/i;
+
+const GENERIC_CARVEOUT_WORDS = new Set([
+  'this', 'that', 'does', 'not', 'impact', 'affect', 'affected', 'impacted', 'apply', 'applies',
+  'using', 'used', 'mode', 'version', 'versions', 'only', 'when', 'unless', 'except', 'with',
+  'deployments', 'deployment', 'running', 'configured', 'configuration', 'default', 'hosts',
+]);
+
 function isSourceCorroboratedCarveOut(clause: string, evidenceItems: ResolvedEvidenceItem[]): boolean {
   const carveOutSentences = evidenceItems
     .flatMap((e) => e.excerpt.split(/(?<=[.!?])\s+/))
     .filter((s) => EVIDENCE_CARVEOUT_PATTERN.test(s));
   if (carveOutSentences.length === 0) return false;
-  const carveOutTokens = new Set(cleanTokens(carveOutSentences.join(' ')).map(simpleStem));
+  if (DEFAULT_CONFIG_NEGATION_RE.test(clause) && !carveOutSentences.some((s) => /\bdefault\s+config/i.test(s))) {
+    return false;
+  }
+  const entityWords = new Set(
+    cleanTokens(evidenceItems.map((e) => `${e.vendor ?? ''} ${e.component ?? ''}`).join(' ')).map(simpleStem),
+  );
+  const carveOutTokens = new Set(
+    cleanTokens(carveOutSentences.join(' '))
+      .filter((t) => t.length >= 2 && !SCAFFOLDING_AND_STOPWORDS.has(t) && !GENERIC_CARVEOUT_WORDS.has(t) && !CITATION_ID_TOKEN.test(t))
+      .map(simpleStem)
+      .filter((st) => !entityWords.has(st)),
+  );
+  if (carveOutTokens.size === 0) return false;
   const clauseTokens = cleanTokens(clause).filter(
-    (t) => t.length >= 2 && !SCAFFOLDING_AND_STOPWORDS.has(t) && !CITATION_ID_TOKEN.test(t),
+    (t) => t.length >= 2 && !SCAFFOLDING_AND_STOPWORDS.has(t) && !GENERIC_CARVEOUT_WORDS.has(t) && !CITATION_ID_TOKEN.test(t),
   );
   return clauseTokens.some((t) => carveOutTokens.has(simpleStem(t)));
 }
@@ -237,6 +215,13 @@ export function evaluateWholeClaimDismissal(
   const parts = normalized.split(CONCESSIVE_MARKER_PATTERN).map((p) => p.trim()).filter(Boolean);
   for (const part of parts) {
     if (parts.length > 1 && isSourceCorroboratedCarveOut(part, evidenceItems)) continue;
+    if (DEFAULT_CONFIG_NEGATION_RE.test(part) && !isSourceCorroboratedCarveOut(part, evidenceItems)) {
+      return {
+        inverted: true,
+        matchedPhrase: 'default configuration unaffected',
+        reason: `Uncorroborated default-configuration exemption contradicts verified evidence ${affirmativeEvidence.id}.`,
+      };
+    }
     const hit = matchWholeClaimDismissalFrame(part);
     if (hit) {
       return {
@@ -334,14 +319,23 @@ export interface GroundingAnalysis {
   substantiveTokenCount: number;
   componentMismatch: string | null;
   ungroundedReason: string | null;
+  cvssConfirmedClauseTexts: string[];
 }
 
 export function analyzeEntityAndMechanismGrounding(
   statement: string,
   evidenceItems: ResolvedEvidenceItem[],
+  corpus?: IntelCorpusStore,
 ): GroundingAnalysis {
   if (evidenceItems.length === 0) {
-    return { lexicalEntailment: 0, substantiveOverlap: 0, substantiveTokenCount: 0, componentMismatch: null, ungroundedReason: null };
+    return {
+      lexicalEntailment: 0,
+      substantiveOverlap: 0,
+      substantiveTokenCount: 0,
+      componentMismatch: null,
+      ungroundedReason: null,
+      cvssConfirmedClauseTexts: [],
+    };
   }
 
   const normalized = normalizeContractions(statement)
@@ -351,7 +345,8 @@ export function analyzeEntityAndMechanismGrounding(
     .replace(/\s+/g, ' ')
     .trim();
 
-  const structuredViolation = evaluateStructuredCvssAndCpe(statement, evidenceItems);
+  const structured = evaluateStructuredCvssAndCpeDetailed(statement, evidenceItems, corpus);
+  const structuredViolation = structured.violation;
 
   const evidenceText = evidenceItems
     .map((ev) => `${ev.id} ${ev.title} ${ev.excerpt} ${buildStructuredNvdFactSentences(ev).join(' ')}`)
@@ -395,5 +390,6 @@ export function analyzeEntityAndMechanismGrounding(
     substantiveTokenCount: substantiveTokens.length,
     componentMismatch: structuredViolation,
     ungroundedReason,
+    cvssConfirmedClauseTexts: structured.cvssConfirmedClauseTexts,
   };
 }

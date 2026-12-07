@@ -1,4 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import type { AtomicClaimInput } from '../src/shared/types.js';
 import { loadFrozenBlindEvalDataset } from '../src/benchmark/blindEval.js';
 import { runProductionGeneralizationSuite } from '../src/benchmark/generalizationSuite.js';
 import { loadFrozenV10Benchmark, runV10FullBenchmark } from '../src/benchmark/v10Benchmark.js';
@@ -232,4 +235,40 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
     expect(mean).toBeLessThan(0.48);
     expect(max - min).toBeGreaterThan(0.4);
   });
+
+  it('V14: passes all 24 disjoint dev calibration claims (bidirectional 6-axis CVSS, corpus CPE lexicon, prose APT/ATT&CK & reporting frames)', async () => {
+    const calPath = path.resolve(process.cwd(), 'data/dev-calibration-split.json');
+    const cal = JSON.parse(fs.readFileSync(calPath, 'utf-8')) as {
+      totalClaims: number;
+      claims: Array<{ id: string; isGroundTruthFalse: boolean; family: string; claim: AtomicClaimInput }>;
+    };
+    expect(cal.totalClaims).toBe(24);
+
+    // Verify zero statement overlap with frozen V10 benchmark
+    const v10 = loadFrozenV10Benchmark();
+    const v10Set = new Set(v10.items.map((x) => x.claim.statement.trim().toLowerCase()));
+    for (const item of cal.claims) {
+      expect(v10Set.has(item.claim.statement.trim().toLowerCase())).toBe(false);
+    }
+
+    const res = await verifyAtomicClaimsWithLocalNli(
+      cal.claims.map((c) => ({ ...c.claim, claimedOcTier: 'OC5' as const })),
+      'frontier-100k-training',
+      'OC5',
+      { enableG3: false, enableG4: false, enableG5: false },
+    );
+
+    for (let i = 0; i < cal.claims.length; i++) {
+      const item = cal.claims[i];
+      const expected = item.isGroundTruthFalse ? 'REJECTED' : 'VERIFIED';
+      const failedDetail = res.verifiedClaims[i].gates
+        .filter((g) => g.status === 'FAIL')
+        .map((g) => `${g.gateId}: ${g.detail}`)
+        .join(' | ');
+      expect(
+        res.verifiedClaims[i].verdict,
+        `V14 calibration claim ${item.id} (${item.family}) failed: ${failedDetail}`,
+      ).toBe(expected);
+    }
+  }, 45_000);
 });

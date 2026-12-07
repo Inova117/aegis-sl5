@@ -68,6 +68,12 @@ const DEFENDER_VISIBILITY_STRIP =
 const DEFENDER_PASSIVE_STRIP =
   /\b(?:cannot|can['’]?t|can\s+not|is\s+not|isn['’]?t|are\s+not|will\s+not)\s+be\s+(?:observed|detected|seen|monitored|logged|inspected|caught|traced|audited)\s+by\s+(?:[a-z0-9/_-]+\s*){1,4}/gi;
 
+const LEADING_REPORTING_FRAME =
+  /^(?:(?:security\s+)?(?:researchers?|analysts?|vendors?|advisories|reports?|investigators?|experts?|cisa|nist|nvd|mitre|incident\s+responders?|threat\s+intelligence\s+(?:teams?|reports?))\s+(?:have\s+)?(?:shown|showed|found|reported|confirmed|documented|warned|noted|observed|demonstrated|revealed|disclosed|indicated|stated|identified)\s+that\s+|according\s+to\s+[^,]{3,60},\s+|it\s+(?:has\s+been|was|is)\s+(?:reported|confirmed|shown|found|documented|observed)\s+that\s+)/i;
+
+const TECH_DEFINITIONAL_RE =
+  /\b(?:AML\.T\d{4}(?:\.\d{3})?|T\d{4}(?:\.\d{3})?)\b(?:\s*\([^)]*\))?\s+(?:is\b|refers?\s+to\b|describes?\b|represents?\b|means?\b|involves?\b|consists?\s+of\b|covers?\b|targets?\b|performs?\b|belongs?\s+to\b|falls?\s+under\b|maps?\s+to\b|categorizes?\b|classifies?\b)/i;
+
 function splitCleanSentences(text: string): string[] {
   return text
     .replace(/\(Citation:[^)]*\)/gi, '')
@@ -121,11 +127,14 @@ export function buildSentenceLevelPremises(evidenceItems: ResolvedEvidenceItem[]
 
     if (ev.source === 'mitre-attack' || ev.source === 'mitre-atlas') {
       const firstTwo = sents.slice(0, 2).join(' ') || cleanExcerpt;
-      const stixHeader = `${ev.id} is ${ev.title}: ${firstTwo}`;
+      const officialName = ev.title.replace(/^[A-Z0-9.]+\s*[—:-]\s*/i, '').trim() || ev.title;
+      const tacticTag = ev.tactics && ev.tactics.length > 0 ? `, Tactic: ${ev.tactics.join(', ')}` : '';
+      const stixHeader = `${ev.id} (${officialName}${tacticTag}): ${firstTwo}`;
       passageSentences.push(stixHeader);
       verbatimDescriptionSentences.push(stixHeader);
+      entailmentSupportSentences.push(`${ev.id} is ${officialName}${tacticTag}.`);
       for (const s of sents.slice(0, 3)) {
-        entailmentSupportSentences.push(`${ev.id} (${ev.title}): ${s}`);
+        entailmentSupportSentences.push(`${ev.id} (${officialName}${tacticTag}): ${s}`);
       }
     } else {
       const descSents: string[] = [];
@@ -199,6 +208,7 @@ async function runSingleNliPair(
 
 function normalizeHypothesisClause(clauseText: string): string {
   const cleaned = clauseText
+    .replace(LEADING_REPORTING_FRAME, '')
     .replace(DEFENDER_VISIBILITY_STRIP, '')
     .replace(DEFENDER_PASSIVE_STRIP, '')
     .replace(/\s+/g, ' ')
@@ -211,7 +221,7 @@ function normalizeHypothesisClause(clauseText: string): string {
  * Local zero-key ONNX DeBERTa-v3-base-mnli-fever-anli NLI scorer (512-token sentence-pair budget).
  * Decomposes multi-clause claims into entity-bound, anaphora-resolved sub-clauses, evaluates each
  * across <=240-word premise chunks + verbatim/CVSS sentences, and fails closed on CONTRADICTION
- * and UNENTAILED CVE claims.
+ * and UNENTAILED CVE / definitional ATT&CK claims.
  */
 export async function scoreClaimWithLocalNli(
   statement: string,
@@ -222,7 +232,7 @@ export async function scoreClaimWithLocalNli(
 ): Promise<LocalNliScore | null> {
   if (evidenceItems.length === 0) return null;
   const evidenceSig = evidenceItems.map((e) => `${e.id}:${e.cvssVector ?? ''}:${e.excerpt.length}`).join('|');
-  const cacheKey = sha256Hex(`${modelId}|v13|${entailmentFloor}|${claimCategory ?? ''}|${evidenceSig}|${statement}`);
+  const cacheKey = sha256Hex(`${modelId}|v14|${entailmentFloor}|${claimCategory ?? ''}|${evidenceSig}|${statement}`);
   const cached = NLI_SCORE_CACHE.get(cacheKey);
   if (cached) return cached;
 
@@ -297,13 +307,13 @@ export async function scoreClaimWithLocalNli(
         if (s.entailment > maxSentEntail) maxSentEntail = s.entailment;
         if (maxSentEntail >= 0.85 && baseChunkContra < 0.35) break;
       }
-      if (maxSentEntail < 0.5 && entailmentSupportSentences.length > 0) {
-        for (const sent of entailmentSupportSentences) {
-          const s = await runSingleNliPair(runtime, sent, hypothesis);
-          totalSentencesEvaluated++;
-          if (s.entailment > maxSentEntail) maxSentEntail = s.entailment;
-          if (maxSentEntail >= 0.85) break;
-        }
+    }
+    if (!stronglyEntailed && maxSentEntail < 0.5 && entailmentSupportSentences.length > 0) {
+      for (const sent of entailmentSupportSentences) {
+        const s = await runSingleNliPair(runtime, sent, hypothesis);
+        totalSentencesEvaluated++;
+        if (s.entailment > maxSentEntail) maxSentEntail = s.entailment;
+        if (maxSentEntail >= 0.85) break;
       }
     }
 
@@ -321,9 +331,12 @@ export async function scoreClaimWithLocalNli(
     if (clauseContra > worstContra) worstContra = clauseContra;
     if (clauseEntail < minEntail) minEntail = clauseEntail;
 
-    const isContradiction = clauseContra >= NLI_CONTRADICTION_THRESHOLD && clauseContra > clauseEntail + 0.15;
-    const isUnentailedCve =
-      !isTechniqueOnly &&
+    const isContradiction =
+      (clauseContra >= NLI_CONTRADICTION_THRESHOLD && clauseContra > clauseEntail + 0.15) ||
+      (isTechniqueOnly && clauseContra >= 0.42 && clauseContra > clauseEntail + 0.2);
+    const isDefinitionalTech = isTechniqueOnly && TECH_DEFINITIONAL_RE.test(hypothesis);
+    const isUnentailedClaim =
+      (!isTechniqueOnly || isDefinitionalTech) &&
       claimCategory !== 'DEFENSIVE_CONTROL' &&
       (clauseEntail < entailmentFloor ||
         (clauseEntail < NLI_LEAN_CONTRA_ENTAILMENT_CEILING && clauseContra > clauseEntail + 0.12));
@@ -333,7 +346,7 @@ export async function scoreClaimWithLocalNli(
       failedClause = clause.text;
       break;
     }
-    if (isUnentailedCve && overallVerdict !== 'UNENTAILED') {
+    if (isUnentailedClaim && overallVerdict !== 'UNENTAILED') {
       overallVerdict = 'UNENTAILED';
       failedClause = clause.text;
     }

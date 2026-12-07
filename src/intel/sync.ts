@@ -54,12 +54,13 @@ export async function syncLiveIntelCorpus(outputFilePath?: string): Promise<Veri
     if (liveEpss) epssLiveCount++;
     const publishedYear =
       nvd?.published && /^\d{4}/.test(nvd.published) ? Number(nvd.published.slice(0, 4)) : cve.publishedYear;
-    const upstreamSummary = nvd?.nvdDescription ?? kev.kevDescById.get(cve.cveID) ?? cve.summary;
+    const upstreamSummary = nvd?.nvdDescription ?? kev.kevDescById.get(cve.cveID) ?? '';
     return {
       ...cve,
       summary: upstreamSummary,
       cvssScore: nvd?.nvdCvssScore ?? cve.cvssScore,
-      epssScore: liveEpss ? liveEpss.epss : cve.epssScore,
+      cvssVector: nvd?.nvdCvssVector,
+      epssScore: liveEpss ? liveEpss.epss : 0,
       epssDate: liveEpss?.date,
       epssSource: liveEpss ? 'FIRST.org API' : 'assumed',
       nvdVerified,

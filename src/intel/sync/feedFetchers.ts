@@ -236,11 +236,11 @@ interface RawNvdResponse {
       published?: string;
       descriptions?: Array<{ lang?: string; value?: string }>;
       metrics?: {
-        cvssMetricV31?: Array<{ cvssData?: { baseScore?: number } }>;
+        cvssMetricV31?: Array<{ cvssData?: { baseScore?: number; vectorString?: string } }>;
       };
       configurations?: Array<{
         nodes?: Array<{
-          cpeMatch?: Array<{ criteria?: string }>;
+          cpeMatch?: Array<{ criteria?: string; vulnerable?: boolean }>;
         }>;
       }>;
     };
@@ -251,6 +251,7 @@ export interface NvdLiveVerification {
   cveID: string;
   published?: string;
   nvdCvssScore?: number;
+  nvdCvssVector?: string;
   nvdDescription?: string;
   nvdCpeProducts?: string[];
   liveVerified: boolean;
@@ -330,26 +331,35 @@ export async function verifyAiDcCvesAgainstNvd(cveIds: string[]): Promise<Map<st
           if (!res.ok) throw new Error(`NVD HTTP ${res.status}`);
           const parsed = (await res.json()) as RawNvdResponse;
           const cve = parsed.vulnerabilities?.[0]?.cve;
-          const nvdCvssScore = cve?.metrics?.cvssMetricV31?.[0]?.cvssData?.baseScore;
+          const cvssData = cve?.metrics?.cvssMetricV31?.[0]?.cvssData;
+          const nvdCvssScore = cvssData?.baseScore;
+          const nvdCvssVector = cvssData?.vectorString;
           const rawEn = cve?.descriptions?.find((d) => d.lang === 'en')?.value;
           const nvdDescription = rawEn ? rawEn.replace(/\s+/g, ' ').trim().slice(0, 800) : undefined;
-          const cpeProducts = new Set<string>();
+          const vulnerableCpes = new Set<string>();
+          const allCpes = new Set<string>();
           for (const cfg of cve?.configurations ?? []) {
             for (const node of cfg.nodes ?? []) {
               for (const m of node.cpeMatch ?? []) {
                 const parts = (m.criteria ?? '').split(':');
                 if (parts.length >= 5 && parts[3] && parts[4]) {
-                  cpeProducts.add(`${parts[3]}:${parts[4]}`);
+                  const vp = `${parts[3]}:${parts[4]}`;
+                  allCpes.add(vp);
+                  if (m.vulnerable !== false) {
+                    vulnerableCpes.add(vp);
+                  }
                 }
               }
             }
           }
+          const cpeList = vulnerableCpes.size > 0 ? Array.from(vulnerableCpes) : Array.from(allCpes);
           results.set(cveID, {
             cveID,
             published: cve?.published,
             nvdCvssScore,
+            nvdCvssVector,
             nvdDescription,
-            nvdCpeProducts: Array.from(cpeProducts).slice(0, 12),
+            nvdCpeProducts: cpeList.slice(0, 16),
             liveVerified: Boolean(cve?.id && nvdDescription),
           });
           fetched = true;

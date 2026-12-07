@@ -49,6 +49,10 @@ export interface ResolvedEvidenceItem {
   excerpt: string;
   url: string;
   corpusSha256: string;
+  cvssVector?: string;
+  nvdCpeProducts?: string[];
+  vendor?: string;
+  component?: string;
 }
 
 export interface VerifiedClaim {

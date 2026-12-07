@@ -88,6 +88,7 @@ export interface AiDcCveRecord {
   component: string;
   vendor: string;
   cvssScore: number;
+  cvssVector?: string;
   epssScore: number;
   epssDate?: string;
   epssSource: 'FIRST.org API' | 'assumed';

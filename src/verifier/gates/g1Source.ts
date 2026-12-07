@@ -1,6 +1,10 @@
 import type { AtomicClaimInput, GateCheckResult, ResolvedEvidenceItem } from '../../shared/types.js';
 import type { IntelCorpusStore } from '../../intel/corpus.js';
-import { analyzeClaimPolarity, analyzeEntityAndMechanismGrounding } from './g1Semantic.js';
+import {
+  analyzeClaimPolarity,
+  analyzeEntityAndMechanismGrounding,
+  evaluateWholeClaimDismissal,
+} from './g1Semantic.js';
 import { type LocalNliScore, NLI_UNENTAILED_ENTAILMENT_FLOOR } from './localNli.js';
 
 /**
@@ -8,17 +12,10 @@ import { type LocalNliScore, NLI_UNENTAILED_ENTAILMENT_FLOOR } from './localNli.
  */
 const NAIVE_REGEX_NEGATION = /\b(?:cannot|can\s+not|does\s+not|immune\s+to|prevents?)\b/i;
 
-/**
- * Narrow epistemic dismissal guard for non-entailed claims where a statement dismisses
- * a real CVE as a hoax/myth/overstated without refuting a specific CVSS/CPE property.
- */
-const EPISTEMIC_DISMISSAL_PATTERN =
-  /\b(?:overstated|exaggerated|overblown|nonexistent|non-existent|non-issue|myth|hoax|false\s+alarm|fictional|bogus|debunked|disproven|refuted|unfounded|baseless)\b/i;
-
 export interface G1Options {
   /**
-   * 'full' = Symbolic compositional polarity + structured CVSS/CPE + zero-grounding (L2 ablation);
-   * 'hybrid_nli' = Production V12 NLI-First (DeBERTa-v3 FEVER/ANLI fail-closed on CONTRADICTION & UNENTAILED) + Structured CVSS/CPE;
+   * 'full' = Symbolic compositional polarity + bidirectional 6-axis CVSS/CPE + zero-grounding (L2 ablation);
+   * 'hybrid_nli' = Production V13 (Bidirectional 6-axis CVSS/CPE + Targeted Whole-Claim Dismissal + Fail-Closed DeBERTa-v3 NLI);
    * 'nli_only' = ID-existence + Local DeBERTa-v3 NLI only (ablation);
    * 'regex_only' = Naive flat regex (L1 ablation);
    * 'id_only' = Corpus ID existence only (L0 ablation).
@@ -164,22 +161,18 @@ export function evaluateGate1SourceIntegrity(
       };
     }
   } else if (mode === 'hybrid_nli' && nli) {
-    // V12 Neuro-Symbolic Hybrid Architecture:
-    // 1. Deterministic per-clause CVSS 3.1 (AV/PR/UI/C/I/A) & dynamic CPE product verification
-    // 2. Compositional polarity scope parser (with live CVSS 3.1 & NVD carve-out corroboration)
-    //    closing DeBERTa-v3's lexical-overlap negation blindness on matrix negation frames
-    // 3. Local DeBERTa-v3 FEVER/ANLI sub-clause NLI failing closed on CONTRADICTION and UNENTAILED
-    // 4. Narrow epistemic dismissal guard & zero-grounding check on pure-technique NEUTRAL clauses
-    const polarity = analyzeClaimPolarity(claim, resolvedEvidence);
-    const epistemicDismissal =
-      claim.category !== 'DEFENSIVE_CONTROL' && nli.entailment < 0.85
-        ? claim.statement.match(EPISTEMIC_DISMISSAL_PATTERN)
-        : null;
+    // V13 Neuro-Symbolic Hybrid Architecture (NO blanket regex negation pre-rejection!):
+    // 1. Bidirectional 6-axis CVSS 3.x/4.0, dynamic CPE product & mechanism-class verification
+    // 2. Targeted Whole-Claim Dismissal Guard (always active regardless of NLI entailment;
+    //    never triggers on property-scoped CVSS negations like "not zero-click" or "without admin auth")
+    // 3. Fail-Closed Local DeBERTa-v3 FEVER/ANLI sub-clause NLI (CONTRADICTION & UNENTAILED)
+    // 4. Zero-grounding OOD check when NLI entailment < 0.50 (protects pure technique claims)
+    const dismissal = evaluateWholeClaimDismissal(claim, resolvedEvidence);
 
     if (grounding.componentMismatch) {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid Neuro-Symbolic CVSS/CPE + DeBERTa-v3 NLI',
+        label: 'Hybrid V13 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
         status: 'FAIL',
         detail: grounding.componentMismatch,
         quantitativeCheck: {
@@ -191,12 +184,12 @@ export function evaluateGate1SourceIntegrity(
           nliEntailment: nli.entailment,
         },
       };
-    } else if (polarity.inverted && polarity.reason) {
+    } else if (dismissal.inverted && dismissal.reason) {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid Neuro-Symbolic CVSS/CPE + DeBERTa-v3 NLI',
+        label: 'Hybrid V13 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
         status: 'FAIL',
-        detail: polarity.reason,
+        detail: dismissal.reason,
         quantitativeCheck: {
           citedCount: uniqueCited.length,
           validCount: resolvedEvidence.length,
@@ -210,7 +203,7 @@ export function evaluateGate1SourceIntegrity(
     } else if (nli.verdict === 'CONTRADICTION') {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid Structured CVSS/CPE + DeBERTa-v3 NLI',
+        label: 'Hybrid V13 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
         status: 'FAIL',
         detail: `NLI_CONTRADICTION (${nli.modelId}): semantic contradiction (P_contra=${nli.contradiction}, P_entail=${nli.entailment})${nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : ''}.`,
         quantitativeCheck: {
@@ -225,7 +218,7 @@ export function evaluateGate1SourceIntegrity(
     } else if (nli.verdict === 'UNENTAILED') {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid Structured CVSS/CPE + DeBERTa-v3 NLI',
+        label: 'Hybrid V13 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
         status: 'FAIL',
         detail: `NLI_UNENTAILED (${nli.modelId}): fail-closed unentailed CVE claim (P_entail=${nli.entailment} < ${NLI_UNENTAILED_ENTAILMENT_FLOOR.toFixed(2)}, P_contra=${nli.contradiction})${nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : ''}.`,
         quantitativeCheck: {
@@ -237,24 +230,10 @@ export function evaluateGate1SourceIntegrity(
           nliEntailment: nli.entailment,
         },
       };
-    } else if (epistemicDismissal) {
-      gate = {
-        gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid Structured CVSS/CPE + DeBERTa-v3 NLI',
-        status: 'FAIL',
-        detail: `Epistemic dismissal ("${epistemicDismissal[0]}") contradicts verified corpus evidence without strong entailment (P_entail=${nli.entailment}).`,
-        quantitativeCheck: {
-          citedCount: uniqueCited.length,
-          validCount: resolvedEvidence.length,
-          nliVerdict: nli.verdict,
-          nliContradiction: nli.contradiction,
-          nliEntailment: nli.entailment,
-        },
-      };
     } else if (nli.entailment < 0.5 && grounding.ungroundedReason) {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid Structured CVSS/CPE + DeBERTa-v3 NLI',
+        label: 'Hybrid V13 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
         status: 'FAIL',
         detail: grounding.ungroundedReason,
         quantitativeCheck: {
@@ -269,7 +248,7 @@ export function evaluateGate1SourceIntegrity(
     } else {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid Structured CVSS/CPE + DeBERTa-v3 NLI',
+        label: 'Hybrid V13 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
         status: 'PASS',
         detail: `All ${uniqueCited.length} citation(s) verified (DeBERTa-v3 verdict=${nli.verdict}, P_entail=${nli.entailment}, P_contra=${nli.contradiction}, clauses=${nli.clausesEvaluated}).`,
         quantitativeCheck: {

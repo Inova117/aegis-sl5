@@ -22,14 +22,20 @@ export interface LocalNliScore {
 
 export const DEFAULT_LOCAL_NLI_MODEL = 'Xenova/DeBERTa-v3-base-mnli-fever-anli';
 export const NLI_CONTRADICTION_THRESHOLD = 0.6;
-export const NLI_UNENTAILED_ENTAILMENT_FLOOR = 0.1;
+export const NLI_UNENTAILED_ENTAILMENT_FLOOR = 0.16;
+export const NLI_LEAN_CONTRA_ENTAILMENT_CEILING = 0.26;
+/**
+ * Maximum words per premise window so `(premise, hypothesis)` fits comfortably inside
+ * DeBERTa-v3's 512-token sentence-pair tokenizer budget without silent tail truncation.
+ */
+const MAX_PREMISE_CHUNK_WORDS = 240;
 const NLI_SCORE_CACHE = new BoundedLruCache<string, LocalNliScore>(4096, 600_000);
 
 interface LoadedNliRuntime {
   modelId: string;
   tokenizer: (
     text: string,
-    options?: { text_pair?: string; padding?: boolean; truncation?: boolean },
+    options?: { text_pair?: string; padding?: boolean; truncation?: boolean; max_length?: number },
   ) => Promise<Record<string, unknown>>;
   model: ((inputs: Record<string, unknown>) => Promise<{ logits: { data: Float32Array | number[] } }>) & {
     config: { id2label: Record<string, string> };
@@ -70,14 +76,33 @@ function splitCleanSentences(text: string): string[] {
     .filter((s) => s.length >= 20);
 }
 
+function chunkTextByWords(sentences: string[], maxWords = MAX_PREMISE_CHUNK_WORDS): string[] {
+  const chunks: string[] = [];
+  let current: string[] = [];
+  let words = 0;
+
+  for (const sent of sentences) {
+    const wCount = sent.split(/\s+/).length;
+    if (current.length > 0 && words + wCount > maxWords) {
+      chunks.push(current.join(' '));
+      current = [sent];
+      words = wCount;
+    } else {
+      current.push(sent);
+      words += wCount;
+    }
+  }
+  if (current.length > 0) chunks.push(current.join(' '));
+  return chunks;
+}
+
 /**
- * Builds untruncated verbatim evidence premises + exact CVSS 3.1 / CPE fact sentences +
- * official STIX technique definitions ("<TID> is <Official Name>: ...").
- * Prioritizes concrete CVE/KEV records over co-cited generic ATT&CK tags so generic
- * taxonomy text never cross-contradicts specific CVE mechanisms.
+ * Builds sentence-chunked verbatim evidence premises (<= 240 words per window to respect
+ * DeBERTa-v3's 512-token sentence-pair budget without silent tail truncation) + exact
+ * CVSS 3.x/4.0 & CPE fact sentences + official STIX technique headers.
  */
 export function buildSentenceLevelPremises(evidenceItems: ResolvedEvidenceItem[]): {
-  fullPassage: string;
+  passageChunks: string[];
   verbatimDescriptionSentences: string[];
   entailmentSupportSentences: string[];
 } {
@@ -85,7 +110,7 @@ export function buildSentenceLevelPremises(evidenceItems: ResolvedEvidenceItem[]
   const concrete = evidenceItems.filter((ev) => ev.source !== 'rand-sl5');
   const chosen = cves.length > 0 ? cves.slice(0, 3) : concrete.length > 0 ? concrete.slice(0, 2) : evidenceItems.slice(0, 2);
 
-  const passageParts: string[] = [];
+  const passageSentences: string[] = [];
   const verbatimDescriptionSentences: string[] = [];
   const entailmentSupportSentences: string[] = [];
 
@@ -97,30 +122,45 @@ export function buildSentenceLevelPremises(evidenceItems: ResolvedEvidenceItem[]
     if (ev.source === 'mitre-attack' || ev.source === 'mitre-atlas') {
       const firstTwo = sents.slice(0, 2).join(' ') || cleanExcerpt;
       const stixHeader = `${ev.id} is ${ev.title}: ${firstTwo}`;
-      passageParts.push(stixHeader);
+      passageSentences.push(stixHeader);
       verbatimDescriptionSentences.push(stixHeader);
       for (const s of sents.slice(0, 3)) {
         entailmentSupportSentences.push(`${ev.id} (${ev.title}): ${s}`);
       }
     } else {
-      const factBlock = structuredFacts.length > 0 ? ` ${structuredFacts.join(' ')}` : '';
-      passageParts.push(`${ev.id}: ${cleanExcerpt}${factBlock}`);
-
-      for (const s of sents) {
-        if (CARVEOUT_SENTENCE_PATTERN.test(s)) {
-          entailmentSupportSentences.push(`${ev.id}: ${s}`);
-        } else {
-          verbatimDescriptionSentences.push(`${ev.id}: ${s}`);
+      const descSents: string[] = [];
+      if (sents.length > 0) {
+        for (const s of sents) {
+          descSents.push(`${ev.id}: ${s}`);
+          if (CARVEOUT_SENTENCE_PATTERN.test(s)) {
+            entailmentSupportSentences.push(`${ev.id}: ${s}`);
+          } else {
+            verbatimDescriptionSentences.push(`${ev.id}: ${s}`);
+          }
         }
+      } else if (cleanExcerpt.length > 0) {
+        descSents.push(`${ev.id}: ${cleanExcerpt}`);
+        verbatimDescriptionSentences.push(`${ev.id}: ${cleanExcerpt}`);
       }
+      // Keep verbatim description sentences together with structured facts inside the
+      // 240-word budget when they fit; otherwise keep CVSS facts in entailmentSupportSentences
+      // so an isolated metadata-only tail chunk never causes spurious contradiction.
+      const descWords = descSents.join(' ').split(/\s+/).length;
+      passageSentences.push(...descSents);
+      let runningWords = descWords;
       for (const fact of structuredFacts) {
         entailmentSupportSentences.push(fact);
+        const fw = fact.split(/\s+/).length;
+        if (runningWords + fw <= MAX_PREMISE_CHUNK_WORDS) {
+          passageSentences.push(fact);
+          runningWords += fw;
+        }
       }
     }
   }
 
   return {
-    fullPassage: passageParts.join(' '),
+    passageChunks: chunkTextByWords(passageSentences, MAX_PREMISE_CHUNK_WORDS),
     verbatimDescriptionSentences,
     entailmentSupportSentences,
   };
@@ -135,6 +175,7 @@ async function runSingleNliPair(
     text_pair: hypothesis,
     padding: true,
     truncation: true,
+    max_length: 512,
   });
   const { logits } = await runtime.model(inputs);
   const arr = Array.from(logits.data);
@@ -167,20 +208,21 @@ function normalizeHypothesisClause(clauseText: string): string {
 }
 
 /**
- * Local zero-key ONNX DeBERTa-v3-base-mnli-fever-anli NLI scorer (FEVER/ANLI fact verification).
- * Decomposes multi-clause claims into entity-bound sub-clauses, evaluates each against untruncated
- * verbatim NVD/KEV/STIX passages + exact CVSS 3.1/CPE fact sentences, and fails closed on both
- * semantic CONTRADICTION and UNENTAILED (NEUTRAL) CVE claims.
+ * Local zero-key ONNX DeBERTa-v3-base-mnli-fever-anli NLI scorer (512-token sentence-pair budget).
+ * Decomposes multi-clause claims into entity-bound, anaphora-resolved sub-clauses, evaluates each
+ * across <=240-word premise chunks + verbatim/CVSS sentences, and fails closed on CONTRADICTION
+ * and UNENTAILED CVE claims.
  */
 export async function scoreClaimWithLocalNli(
   statement: string,
   evidenceItems: ResolvedEvidenceItem[],
   modelId = DEFAULT_LOCAL_NLI_MODEL,
   claimCategory?: AtomicClaimInput['category'],
+  entailmentFloor = NLI_UNENTAILED_ENTAILMENT_FLOOR,
 ): Promise<LocalNliScore | null> {
   if (evidenceItems.length === 0) return null;
   const evidenceSig = evidenceItems.map((e) => `${e.id}:${e.cvssVector ?? ''}:${e.excerpt.length}`).join('|');
-  const cacheKey = sha256Hex(`${modelId}|v12b|${claimCategory ?? ''}|${evidenceSig}|${statement}`);
+  const cacheKey = sha256Hex(`${modelId}|v13|${entailmentFloor}|${claimCategory ?? ''}|${evidenceSig}|${statement}`);
   const cached = NLI_SCORE_CACHE.get(cacheKey);
   if (cached) return cached;
 
@@ -208,33 +250,53 @@ export async function scoreClaimWithLocalNli(
     if (!isTechniqueOnly) allTechniqueOnly = false;
 
     const hypothesis = normalizeHypothesisClause(clause.text);
-    const { fullPassage, verbatimDescriptionSentences, entailmentSupportSentences } =
+    const { passageChunks, verbatimDescriptionSentences, entailmentSupportSentences } =
       buildSentenceLevelPremises(clauseEvidence);
 
-    const fullScore = await runSingleNliPair(runtime, fullPassage, hypothesis);
-    totalSentencesEvaluated++;
-    if (i === 0) {
-      firstPassageContra = fullScore.contradiction;
-      firstPassageEntail = fullScore.entailment;
+    let bestChunkEntail = 0;
+    let bestChunkContra = 0;
+    let alignedChunkContra = 0;
+    let firstChunkContra = 0;
+    let firstChunkEntail = 0;
+
+    for (let cIdx = 0; cIdx < Math.max(1, passageChunks.length); cIdx++) {
+      const chunk = passageChunks[cIdx] ?? '';
+      if (!chunk) continue;
+      const sc = await runSingleNliPair(runtime, chunk, hypothesis);
+      totalSentencesEvaluated++;
+      if (cIdx === 0) {
+        firstChunkContra = sc.contradiction;
+        firstChunkEntail = sc.entailment;
+        alignedChunkContra = sc.contradiction;
+      }
+      if (sc.entailment > bestChunkEntail) {
+        bestChunkEntail = sc.entailment;
+        alignedChunkContra = sc.contradiction;
+      }
+      if (sc.contradiction > bestChunkContra) bestChunkContra = sc.contradiction;
+      if (bestChunkEntail >= 0.7 && alignedChunkContra < 0.3) break;
     }
 
-    let maxSentContra = fullScore.contradiction;
-    let maxSentEntail = fullScore.entailment;
+    if (i === 0) {
+      firstPassageContra = firstChunkContra;
+      firstPassageEntail = firstChunkEntail;
+    }
 
-    const stronglyEntailed = fullScore.entailment >= 0.55 && fullScore.contradiction < 0.35;
-    const stronglyContradicted = fullScore.contradiction >= 0.72 && fullScore.entailment < 0.2;
+    const baseChunkContra = bestChunkEntail >= 0.25 ? alignedChunkContra : firstChunkContra;
+    let maxSentContra = baseChunkContra;
+    let maxSentEntail = bestChunkEntail;
+
+    const stronglyEntailed = bestChunkEntail >= 0.55 && alignedChunkContra < 0.35;
+    const stronglyContradicted = baseChunkContra >= 0.72 && bestChunkEntail < 0.2;
 
     if (!stronglyEntailed && !stronglyContradicted) {
-      // Score verbatim description sentences for both entailment & fine-grained contradiction
-      for (const sent of verbatimDescriptionSentences.slice(0, 3)) {
+      for (const sent of verbatimDescriptionSentences.slice(0, 4)) {
         const s = await runSingleNliPair(runtime, sent, hypothesis);
         totalSentencesEvaluated++;
         if (s.contradiction > maxSentContra) maxSentContra = s.contradiction;
         if (s.entailment > maxSentEntail) maxSentEntail = s.entailment;
-        if (maxSentEntail >= 0.85 && fullScore.contradiction < 0.35) break;
+        if (maxSentEntail >= 0.85 && baseChunkContra < 0.35) break;
       }
-      // Score structured CVSS/CPE & carve-out sentences for ENTAILMENT support only
-      // (structured CVSS/CPE contradictions are already enforced deterministically by cvssCpeCheck)
       if (maxSentEntail < 0.5 && entailmentSupportSentences.length > 0) {
         for (const sent of entailmentSupportSentences) {
           const s = await runSingleNliPair(runtime, sent, hypothesis);
@@ -248,22 +310,23 @@ export async function scoreClaimWithLocalNli(
     if (maxSentContra > maxSentContraAll) maxSentContraAll = maxSentContra;
     if (maxSentEntail > maxSentEntailAll) maxSentEntailAll = maxSentEntail;
 
-    const clauseEntail = Math.max(fullScore.entailment, maxSentEntail);
-    // Require full-passage contradiction signal OR strong verbatim-sentence contradiction (>= 0.78)
-    // with low entailment (< 0.25) so a single partial detail sentence never falsely rejects a true claim.
+    const clauseEntail = Math.max(bestChunkEntail, maxSentEntail);
     const clauseContra =
-      clauseEntail >= 0.5 && fullScore.contradiction < 0.45
-        ? fullScore.contradiction
-        : maxSentContra >= 0.78 && clauseEntail < 0.25 && fullScore.contradiction >= 0.2
+      clauseEntail >= 0.5 && baseChunkContra < 0.45
+        ? baseChunkContra
+        : maxSentContra >= 0.78 && clauseEntail < 0.25 && baseChunkContra >= 0.2
           ? maxSentContra
-          : fullScore.contradiction;
+          : baseChunkContra;
 
     if (clauseContra > worstContra) worstContra = clauseContra;
     if (clauseEntail < minEntail) minEntail = clauseEntail;
 
     const isContradiction = clauseContra >= NLI_CONTRADICTION_THRESHOLD && clauseContra > clauseEntail + 0.15;
     const isUnentailedCve =
-      !isTechniqueOnly && claimCategory !== 'DEFENSIVE_CONTROL' && clauseEntail < NLI_UNENTAILED_ENTAILMENT_FLOOR;
+      !isTechniqueOnly &&
+      claimCategory !== 'DEFENSIVE_CONTROL' &&
+      (clauseEntail < entailmentFloor ||
+        (clauseEntail < NLI_LEAN_CONTRA_ENTAILMENT_CEILING && clauseContra > clauseEntail + 0.12));
 
     if (isContradiction) {
       overallVerdict = 'CONTRADICTION';
@@ -276,7 +339,7 @@ export async function scoreClaimWithLocalNli(
     }
   }
 
-  if (overallVerdict === 'ENTAILMENT' && minEntail < NLI_UNENTAILED_ENTAILMENT_FLOOR) {
+  if (overallVerdict === 'ENTAILMENT' && minEntail < entailmentFloor) {
     overallVerdict = 'NEUTRAL';
   }
 

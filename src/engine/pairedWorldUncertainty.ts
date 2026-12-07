@@ -165,9 +165,10 @@ export function sampleBeta(alpha: number, beta: number, rng: () => number): numb
  * In each world `w`, samples ONE shared baseline edge-prior scale (`Uniform[0.75, 1.25]`),
  * ONE shared vector of per-control log-odds scales (`Uniform[0.75, 1.25]`), and stochastic
  * Beta-distributed exfiltration detection & pass probabilities (`Beta(9, 11)` shared efficacy
- * coupled with channel-specific `Beta(mu*24, (1-mu)*24)` draws), then computes BOTH
- * `P_baseline(w)` and `P_sl5(w)` in that exact same world to obtain the paired ratio
- * `R(w) = P_baseline(w) / P_sl5(w)` (median and 5th-95th percentile interval).
+ * coupled with channel-specific `Beta(mu*24, (1-mu)*24)` draws — explicitly framed as
+ * illustrative scenario priors for sensitivity propagation, NOT empirical RAND-elicited fits),
+ * then computes BOTH `P_baseline(w)` and `P_sl5(w)` in that exact same world to obtain the
+ * paired ratio `R(w) = P_baseline(w) / P_sl5(w)` (median and 5th-95th percentile interval).
  */
 export function runPairedWorldMonteCarlo(params: {
   arch: DatacenterArchitecture;

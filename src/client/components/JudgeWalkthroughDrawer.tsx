@@ -261,15 +261,15 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                   {l2 && l3 && (
                     <div className="grid grid-cols-2 gap-px bg-[#E3E0D8] border border-[#E3E0D8] rounded overflow-hidden">
                       <div className="p-2.5 bg-[#F0FDF4]/60">
-                        <div className="text-[10.5px] text-[#78716C]">Blind Unseen KEV/ATT&amp;CK (140)</div>
+                        <div className="text-[10.5px] text-[#78716C]">3rd-Party Blind Eval (150)</div>
                         <div className="font-serif text-lg font-medium text-[#166534] tabular-nums">
-                          {data.redteam.blindEval ? `${data.redteam.blindEval.recallPct.toFixed(1)}%` : '77.1%'}{' '}
+                          {data.redteam.thirdPartyBlindEval ? `${data.redteam.thirdPartyBlindEval.recallPct.toFixed(1)}%` : '68.0%'}{' '}
                           <span className="font-mono text-[10px] text-[#57534E]">
-                            (F1 {data.redteam.blindEval ? data.redteam.blindEval.f1Score.toFixed(1) : '87.1'}%)
+                            (F1 {data.redteam.thirdPartyBlindEval ? data.redteam.thirdPartyBlindEval.f1Score.toFixed(1) : '79.7'}%)
                           </span>
                         </div>
                         <div className="font-mono text-[10px] text-[#166534]">
-                          Zero overlap · Prec {data.redteam.blindEval?.precisionPct ?? 100}% · FPR {data.redteam.blindEval?.falsePositiveRatePct ?? 0}%
+                          Frozen 6196c9d · Prec {data.redteam.thirdPartyBlindEval?.precisionPct ?? 96.2}% · FPR {data.redteam.thirdPartyBlindEval?.falsePositiveRatePct ?? 2.7}%
                         </div>
                       </div>
                       <div className="p-2.5 bg-[#FFFBEB]/50">

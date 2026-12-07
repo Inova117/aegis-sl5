@@ -163,11 +163,18 @@ const OPENAPI_31_SPEC = {
         responses: { '200': { description: 'BenchmarkReport and run history' } },
       },
     },
+    '/api/benchmark/third-party-blind': {
+      get: {
+        tags: ['Empirical Benchmarks'],
+        summary: 'Run Independent Third-Party Paraphrased Blind Benchmark (n=150, frozen commit 6196c9d, evaluated unmodified & untuned against V13 verifier commit 657a772)',
+        responses: { '200': { description: 'ThirdPartyBlindEvalReport with verified SHA-256, precision, recall, F1, FPR, Wilson 95% CIs, and per-category breakdown' } },
+      },
+    },
     '/api/benchmark/blind': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Run Blind Auto-Generated Unseen KEV/ATT&CK Evaluation (n=140, 50 unseen KEVs + 20 unseen ATT&CK techniques, zero overlap with curated AI-DC CVEs or developer suites, untuned)',
-        responses: { '200': { description: 'BlindEvalReport with honest untuned precision, recall, F1, FPR, Wilson 95% CIs, and per-family breakdown' } },
+        summary: 'Run Auto-Generated KEV/ATT&CK Template Evaluation (n=140, 50 unseen KEVs + 20 unseen ATT&CK techniques, zero overlap with curated AI-DC CVEs)',
+        responses: { '200': { description: 'BlindEvalReport with precision, recall, F1, FPR, Wilson 95% CIs, and per-family breakdown' } },
       },
     },
     '/api/benchmark/v10': {

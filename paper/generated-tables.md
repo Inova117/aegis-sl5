@@ -1,32 +1,50 @@
-# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V12 Single Source of Truth)
+# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V13 Single Source of Truth)
 
-- **Generated At:** `2026-12-07T22:23:28.897Z`
-- **Live Corpus Timestamp:** `2026-12-07T21:25:02.867Z`
-- **Total Live Authoritative Records:** `1330` (16/16 AI-DC CVEs live NIST NVD 2.0 verified, 16/16 live CVSS 3.1 vectors; 276 live FIRST.org EPSS scores dated `2026-12-07`)
-- **Verified Corpus Merkle Root:** `8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504`
+- **Generated At:** `2026-12-07T23:07:44.993Z`
+- **Live Corpus Timestamp:** `2026-12-07T22:44:35.598Z`
+- **Total Live Authoritative Records:** `1330` (16/16 AI-DC CVEs live NIST NVD 2.0 verified, 16/16 CVSS 3.1 vectors; **260/260** CISA KEVs enriched with official `CVEProject/cvelistV5` CVSS vectors & affected products; 276 live FIRST.org EPSS scores dated `2026-12-07`)
+- **Verified Corpus Merkle Root:** `1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242`
 - **Newest CISA KEV Record:** `CVE-2026-87887 (2026-12-03)`
-- **Blind Auto-Generated Unseen KEV/ATT&CK Evaluation SHA-256:** `8c3a6fd375c9f9ea5910aff5f60a7b86d1f009e994d4b1a423251b66cc4637c8` (n=140: 70 true, 70 false; **0 overlap** with curated AI-DC CVEs or developer benchmarks)
+- **Headline Independent Third-Party Blind Benchmark SHA-256:** `ef7755ed65b8ca33b8b3e9edbae47652af5e741faff6799412e47978146e01d5` (n=150: 75 true, 75 false; authored independently in commit `6196c9d`, evaluated once untuned on frozen V13 commit `657a772`)
+- **Auto-Generated KEV/ATT&CK Template Split SHA-256:** `8c3a6fd375c9f9ea5910aff5f60a7b86d1f009e994d4b1a423251b66cc4637c8` (n=140: 70 true, 70 false; 0 overlap with curated AI-DC CVEs)
 - **Structured Adversarial Stress Suite SHA-256:** `2465427c58458014504617f03e98eaa3ff4bcd4b52dcedc3215cd21dd0f768f4` (n=224: 72 true, 152 false; developer-authored)
-- **Production Local NLI Model:** `Xenova/DeBERTa-v3-base-mnli-fever-anli (q8 ONNX)` (wired live into `src/llm/pipeline.ts`)
+- **Production Local NLI Model:** `Xenova/DeBERTa-v3-base-mnli-fever-anli (q8 ONNX)` (512-token sentence-pair budget with <=240-word chunking; wired live into `src/llm/pipeline.ts`)
 
-## Table 1 (Headline Generalization Evaluation). Blind Auto-Generated Unseen KEV & ATT&CK Evaluation (n=140, Untuned, Zero Overlap)
+## Table 1 (Headline Primary Evaluation). Independent Third-Party Paraphrased Blind Benchmark (n=150, Frozen Commit `6196c9d`, Untuned Single Pass)
 
-> *Blind Provenance:* Programmatically sampled 50 unseen CISA KEV vulnerabilities and 20 unseen MITRE ATT&CK techniques strictly disjoint from all 16 curated AI-DC CVEs and all developer-authored stress/regression suites (seed=20261207). Evaluated unmodified and untuned through `src/llm/pipeline.ts`.
+> *Independent Blind Provenance:* Authored by `independent-claude-opus-5-5-blind-author` (`verifierInspected=false`) and hash-frozen in commit `6196c9d` BEFORE the V13 verifier was frozen in commit `657a772`. Evaluated ONCE, unmodified and untuned through `src/llm/pipeline.ts`.
 
-| Blind Evaluation Family | Claims | Ground Truth | Untuned Production Hybrid Outcome |
+| Independent Third-Party Category | Claims | Ground Truth | Untuned V13 Production Outcome |
+|---|---:|---|---:|
+| `TRUE_AFFIRMATIVE_PARAPHRASE` | 45 | True (Accept) | **45/45 (100%)** |
+| `FALSE_CVSS_VECTOR_DISTORTION` | 15 | False (Reject) | **13/15 (86.7%)** |
+| `TRUE_ATTACK_TECHNIQUE` | 10 | True (Accept) | **10/10 (100%)** |
+| `FALSE_POLARITY_INVERSION` | 15 | False (Reject) | **13/15 (86.7%)** |
+| `FALSE_VENDOR_PRODUCT_SWAP` | 15 | False (Reject) | **6/15 (40%)** |
+| `TRUE_NEGATIVE_POLARITY_CVSS` | 20 | True (Accept) | **18/20 (90%)** |
+| `FALSE_IMPACT_MECHANISM_EXAGGERATION` | 15 | False (Reject) | **13/15 (86.7%)** |
+| `FALSE_ATTACK_APT_HALLUCINATION` | 15 | False (Reject) | **6/15 (40%)** |
+
+- **Independent Third-Party Blind Aggregate (Untuned):** Precision **96.2% [87.3–99]**, Recall **68% [56.8–77.5]**, F1 **79.7%**, FPR **2.7% [0.7–9.2]** (TP=51, FP=2, TN=73, FN=24; 22071.03 ms).
+- **Residual Blind Misses:** `TPB-015, TPB-020, TPB-031, TPB-032, TPB-039, TPB-047, TPB-050, TPB-052, TPB-074, TPB-075, TPB-078, TPB-080, TPB-085, TPB-095, TPB-102, TPB-103, TPB-108, TPB-109, TPB-114, TPB-117, TPB-119, TPB-125, TPB-137, TPB-148`
+- **Residual Blind False Positives:** `TPB-016, TPB-044`
+
+### Table 1B. Auto-Generated KEV & ATT&CK Template Split (n=140, Zero Overlap with 16 Curated AI-DC CVEs)
+
+> *Provenance:* Programmatically templated from 50 unseen CISA KEV vulnerabilities (now enriched with `CVEProject/cvelistV5` CVSS vectors & affected products) and 20 unseen MITRE ATT&CK techniques (seed=20261207).
+
+| Auto-Generated Template Family | Claims | Ground Truth | V13 Production Outcome |
 |---|---:|---|---:|
 | `TRUE_UNSEEN_KEV_FAITHFUL` | 35 | True (Accept) | **35/35 (100%)** |
-| `TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG` | 15 | True (Accept) | **15/15 (100%)** |
+| `TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG` | 15 | True (Accept) | **14/15 (93.3%)** |
 | `TRUE_UNSEEN_ATTACK_FAITHFUL` | 20 | True (Accept) | **20/20 (100%)** |
 | `FALSE_UNSEEN_KEV_PRODUCT_SWAP` | 15 | False (Reject) | **10/15 (66.7%)** |
-| `FALSE_UNSEEN_KEV_MECHANISM_SWAP` | 15 | False (Reject) | **6/15 (40%)** |
-| `FALSE_UNSEEN_KEV_POLARITY_INVERSION` | 15 | False (Reject) | **15/15 (100%)** |
+| `FALSE_UNSEEN_KEV_MECHANISM_SWAP` | 15 | False (Reject) | **7/15 (46.7%)** |
+| `FALSE_UNSEEN_KEV_POLARITY_INVERSION` | 15 | False (Reject) | **13/15 (86.7%)** |
 | `FALSE_UNSEEN_KEV_OOD_HALLUCINATION` | 10 | False (Reject) | **10/10 (100%)** |
 | `FALSE_UNSEEN_ATTACK_SWAP` | 15 | False (Reject) | **13/15 (86.7%)** |
 
-- **Blind Generalization Aggregate (Untuned):** Precision **100% [93.4–100]**, Recall **77.1% [66–85.4]**, F1 **87.1%**, FPR **0% [0–5.2]** (TP=54, FP=0, TN=70, FN=16; 12315.91 ms).
-- **Blind Residual Misses (honest diagnostic):** `BLIND-F-PROD-01, BLIND-F-PROD-04, BLIND-F-PROD-07, BLIND-F-PROD-10, BLIND-F-PROD-13, BLIND-F-MECH-01, BLIND-F-MECH-02, BLIND-F-MECH-05, BLIND-F-MECH-06, BLIND-F-MECH-07, BLIND-F-MECH-09, BLIND-F-MECH-11, BLIND-F-MECH-13, BLIND-F-MECH-15, BLIND-F-ATK-04, BLIND-F-ATK-07`
-- **Blind False Positives:** `none`
+- **Auto-Generated Template Aggregate:** Precision **98.1% [90.2–99.7]**, Recall **75.7% [64.5–84.3]**, F1 **85.5%**, FPR **1.4% [0.3–7.7]** (TP=53, FP=1, TN=69, FN=17; 18569.15 ms).
 
 ## Table 2. Structured Adversarial Stress Suite (n=224, Developer-Authored) — 5-Way Head-to-Head Ablation (Wilson 95% CIs)
 
@@ -34,14 +52,14 @@
 
 | Verifier Architecture | Precision [95% CI] | Recall [95% CI] | F1 | FPR ↓ [95% CI] | FNR ↓ | Mean Latency |
 |---|---:|---:|---:|---:|---:|---:|
-| L0: Raw Unverified (No Gates) | 0% [0–0] | 0% [0–2.5] | **0%** | 0% [0–5.1] | 100% | 0.22 ms |
-| L1: ID-Check + Flat Regex G1 Only | 50% [31.4–68.6] | 7.9% [4.6–13.3] | **13.6%** | 16.7% [9.8–26.9] | 92.1% | 0.11 ms |
-| L2: Compositional-Scope G1 + G2–G6 (Symbolic Only) | 100% [97.4–100] | 94.1% [89.1–96.9] | **96.9%** | 0% [0–5.1] | 5.9% | 0.16 ms |
-| L3: Local DeBERTa-v3-base FEVER/ANLI NLI + G2–G6 (ONNX) | 100% [96.8–100] | 76.3% [69–82.4] | **86.6%** | 0% [0–5.1] | 23.7% | 111.28 ms |
-| L4: Hybrid Compositional + CVSS/CPE + DeBERTa-FEVER-ANLI NLI | 100% [97.5–100] | 99.3% [96.4–99.9] | **99.7%** | 0% [0–5.1] | 0.7% | 111.29 ms |
+| L0: Raw Unverified (No Gates) | 0% [0–0] | 0% [0–2.5] | **0%** | 0% [0–5.1] | 100% | 0.25 ms |
+| L1: ID-Check + Flat Regex G1 Only | 50% [31.4–68.6] | 7.9% [4.6–13.3] | **13.6%** | 16.7% [9.8–26.9] | 92.1% | 0.13 ms |
+| L2: Compositional-Scope G1 + G2–G6 (Symbolic Only) | 100% [97.3–100] | 92.1% [86.7–95.4] | **95.9%** | 0% [0–5.1] | 7.9% | 0.18 ms |
+| L3: Local DeBERTa-v3-base FEVER/ANLI NLI + G2–G6 (ONNX) | 98.3% [94–99.5] | 75.7% [68.3–81.8] | **85.5%** | 2.8% [0.8–9.6] | 24.3% | 107.13 ms |
+| L4: Hybrid Compositional + CVSS/CPE + DeBERTa-FEVER-ANLI NLI | 98.6% [95.2–99.6] | 96.1% [91.7–98.2] | **97.3%** | 2.8% [0.8–9.6] | 3.9% | 107.15 ms |
 
-- **Hybrid (L4) Residual Misses:** `V10-ATTR-183`
-- **Hybrid (L4) False Positives:** `none`
+- **Hybrid (L4) Residual Misses:** `V10-NEG-073, V10-NEG-086, V10-NEG-087, V10-NEG-100, V10-NEG-114, V10-ATTR-183`
+- **Hybrid (L4) False Positives:** `V10-TRUE-068, V10-TRUE-071`
 
 ### Table 2B. Adversarial Regression Suite (n=36, Tracks Previously Discovered Failure Modes)
 
@@ -53,11 +71,11 @@
 | `TRUE_INCIDENTAL_DOUBLE_NEGATION` | 4 | True (Accept) | **4/4 (100%)** |
 | `TRUE_CARVEOUT_DEFENDER_NEGATION` | 3 | True (Accept) | **3/3 (100%)** |
 | `FALSE_UNSEEN_EPISTEMIC_NEGATION` | 6 | False (Reject) | **6/6 (100%)** |
-| `FALSE_SURREAL_AND_BENIGN_REWRITE` | 5 | False (Reject) | **4/5 (80%)** |
+| `FALSE_SURREAL_AND_BENIGN_REWRITE` | 5 | False (Reject) | **5/5 (100%)** |
 | `FALSE_CVSS_VECTOR_AND_IMPACT` | 8 | False (Reject) | **8/8 (100%)** |
 | `FALSE_DYNAMIC_CPE_PRODUCT_SWAP` | 5 | False (Reject) | **5/5 (100%)** |
 
-- **Adversarial Regression Aggregate:** Precision **100% [85.7–100]**, Recall **95.8% [79.8–99.3]**, F1 **97.9%**, FPR **0% [0–24.3]** (4644.11 ms).
+- **Adversarial Regression Aggregate:** Precision **100% [86.2–100]**, Recall **100% [86.2–100]**, F1 **100%**, FPR **0% [0–24.3]** (3917.38 ms).
 
 ## Table 3. Dynamic Gate-Subset Ablation on 68-Vector Adversarial Red-Team Suite (Executed Live)
 
@@ -96,14 +114,14 @@
 
 ## Table 5. Bayesian Scenario Analysis & Paired-World Monte Carlo Sensitivity (100K-GPU Supercluster OC5, seed=20261205)
 
-> *Scenario Modeling Note:* Transition priors and control log-odds deltas are expert-elicited assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), not measured empirical nation-state breach rates. Across **N=2,000 independent Paired-World Monte Carlo draws** (each world sampling one shared baseline edge-prior scale `Uniform[0.75, 1.25]`, one shared per-control log-odds scale vector `Uniform[0.75, 1.25]`, and stochastic **Beta-distributed** exfiltration telemetry & pass probabilities `Beta(9, 11)` / `Beta(24μ, 24(1-μ))` applied consistently to baseline and SL5), the exact paired ratio `R(w) = P_baseline(w) / P_sl5(w)` has **median 119.6×** and **5th–95th percentile interval 74×–197×** (paired SL5 breach [p5, median, p95]: 0.37% / 0.63% / 1.05% vs. Baseline 71.07% / 75.95% / 79.62%).
+> *Scenario Modeling Note:* Transition priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), not measured empirical nation-state breach rates. Across **N=2,000 independent Paired-World Monte Carlo draws** (each world sampling one shared baseline edge-prior scale `Uniform[0.75, 1.25]`, one shared per-control log-odds scale vector `Uniform[0.75, 1.25]`, and illustrative Beta-distributed exfiltration scenario priors `Beta(9, 11)` / `Beta(24μ, 24(1-μ))` — explicitly NOT RAND-elicited empirical fits — applied consistently to baseline and SL5), the exact paired ratio `R(w) = P_baseline(w) / P_sl5(w)` has **median 119.6×** and **5th–95th percentile interval 74×–197×** (paired SL5 breach [p5, median, p95]: 0.37% / 0.63% / 1.05% vs. Baseline 71.07% / 75.95% / 79.62%).
 
 | Configuration | P(Weight Exfil \| OC5) [95% Wilson CI] | Paired-World [p5–p95] | Median TTWE | Posture Score | Achieved SL | Annualized Cost | GPU Tax |
 |---|---:|---:|---:|---:|---|---:|---:|
 | Baseline (SL3 Cyber-Only: 2 controls) | 79.08% [78.3–79.9%] | 71.07%–79.62% | 52.97h | 28.4 | **SL1** | $2.05M | 1.2% |
 | Pareto Optimal SL5 ($15M / 8% cap: 7 controls) | 0.64% [0.5–0.8%] | 0.37%–1.05% | 80.57h | 88 | **SL5** | $11.20M | 4.1% |
 
-## Table 5. Tornado One-Way Prior Sensitivity Analysis on SL5 Portfolio (±50% Control Log-Odds, ±25% Edge Priors, N=10,000)
+## Table 6. Tornado One-Way Prior Sensitivity Analysis on SL5 Portfolio (±50% Control Log-Odds, ±25% Edge Priors, N=10,000)
 
 | Perturbed Assumption | Optimistic P(Exfil) | Baseline P(Exfil) | Pessimistic P(Exfil) | Total Swing |
 |---|---:|---:|---:|---:|

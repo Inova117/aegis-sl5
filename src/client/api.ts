@@ -173,6 +173,38 @@ export interface BlindEvalViewData {
   computeMs: number;
 }
 
+export interface ThirdPartyBlindEvalViewData {
+  benchmarkId: string;
+  authoredBy: string;
+  verifierInspected: boolean;
+  frozenCommit: string;
+  verifierCommit: string;
+  frozenAt: string;
+  claimsSha256: string;
+  hashVerified: boolean;
+  productionPipelineMode: string;
+  totalClaims: number;
+  trueClaims: number;
+  falseClaims: number;
+  confusionMatrix: {
+    truePositives: number;
+    falseNegatives: number;
+    trueNegatives: number;
+    falsePositives: number;
+  };
+  precisionPct: number;
+  precisionCi95: [number, number];
+  recallPct: number;
+  recallCi95: [number, number];
+  f1Score: number;
+  falsePositiveRatePct: number;
+  falsePositiveRateCi95: [number, number];
+  missedFalseIds: string[];
+  falsePositiveIds: string[];
+  byCategory: Array<{ category: string; total: number; isFalseCategory: boolean; passed: number; ratePct: number }>;
+  computeMs: number;
+}
+
 export interface RedTeamApiResponse {
   current: RedTeamFuzzerReport;
   dynamicAblation: DynamicAblationRow[];
@@ -181,6 +213,7 @@ export interface RedTeamApiResponse {
   generalizationSuite?: GeneralizationSuiteViewData | null;
   adversarialRegressionSuite?: GeneralizationSuiteViewData | null;
   blindEval?: BlindEvalViewData | null;
+  thirdPartyBlindEval?: ThirdPartyBlindEvalViewData | null;
 }
 
 export interface BenchmarkApiResponse {

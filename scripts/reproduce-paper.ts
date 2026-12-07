@@ -9,6 +9,10 @@ import {
   runProductionGeneralizationSuite,
 } from '../src/benchmark/generalizationSuite.js';
 import { runEmpiricalBenchmark } from '../src/benchmark/harness.js';
+import {
+  type ThirdPartyBlindEvalReport,
+  runThirdPartyBlindEval,
+} from '../src/benchmark/thirdPartyBlindEval.js';
 import { type V10BenchmarkReport, runV10FullBenchmark } from '../src/benchmark/v10Benchmark.js';
 import { optimizeDefensivePortfolio } from '../src/engine/optimizer.js';
 import { runMonteCarloSimulation } from '../src/engine/probabilistic.js';
@@ -26,6 +30,9 @@ function formatTablesMarkdown(params: {
   aiDcTotal: number;
   liveEpssCount: number;
   epssDate: string;
+  kevCvelistCvssCount: number;
+  kevTotalCount: number;
+  thirdPartyBlindEval: ThirdPartyBlindEvalReport;
   blindEval: BlindEvalReport;
   v10: V10BenchmarkReport;
   generalization: GeneralizationSuiteReport;
@@ -47,6 +54,9 @@ function formatTablesMarkdown(params: {
     aiDcTotal,
     liveEpssCount,
     epssDate,
+    kevCvelistCvssCount,
+    kevTotalCount,
+    thirdPartyBlindEval,
     blindEval,
     v10,
     generalization,
@@ -58,6 +68,10 @@ function formatTablesMarkdown(params: {
     opt,
     tornado,
   } = params;
+
+  const thirdPartyRows = thirdPartyBlindEval.byCategory.map(
+    (f) => `| \`${f.category}\` | ${f.total} | ${f.isFalseCategory ? 'False (Reject)' : 'True (Accept)'} | **${f.passed}/${f.total} (${f.ratePct}%)** |`,
+  );
 
   const blindFamRows = blindEval.byFamily.map(
     (f) => `| \`${f.family}\` | ${f.total} | ${f.isFalseFamily ? 'False (Reject)' : 'True (Accept)'} | **${f.passed}/${f.total} (${f.ratePct}%)** |`,
@@ -102,28 +116,39 @@ function formatTablesMarkdown(params: {
   const ju = tornado.jointUncertainty;
 
   return [
-    '# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V12 Single Source of Truth)',
+    '# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V13 Single Source of Truth)',
     '',
     `- **Generated At:** \`${new Date().toISOString()}\``,
     `- **Live Corpus Timestamp:** \`${corpusGeneratedAt}\``,
-    `- **Total Live Authoritative Records:** \`${totalCorpusRecords}\` (${nvdVerifiedCount}/${aiDcTotal} AI-DC CVEs live NIST NVD 2.0 verified, ${cvssVectorCount}/${aiDcTotal} live CVSS 3.1 vectors; ${liveEpssCount} live FIRST.org EPSS scores dated \`${epssDate}\`)`,
+    `- **Total Live Authoritative Records:** \`${totalCorpusRecords}\` (${nvdVerifiedCount}/${aiDcTotal} AI-DC CVEs live NIST NVD 2.0 verified, ${cvssVectorCount}/${aiDcTotal} CVSS 3.1 vectors; **${kevCvelistCvssCount}/${kevTotalCount}** CISA KEVs enriched with official \`CVEProject/cvelistV5\` CVSS vectors & affected products; ${liveEpssCount} live FIRST.org EPSS scores dated \`${epssDate}\`)`,
     `- **Verified Corpus Merkle Root:** \`${corpusRoot}\``,
     `- **Newest CISA KEV Record:** \`${newestKev}\``,
-    `- **Blind Auto-Generated Unseen KEV/ATT&CK Evaluation SHA-256:** \`${blindEval.datasetSha256}\` (n=${blindEval.totalClaims}: ${blindEval.trueClaims} true, ${blindEval.falseClaims} false; **0 overlap** with curated AI-DC CVEs or developer benchmarks)`,
+    `- **Headline Independent Third-Party Blind Benchmark SHA-256:** \`${thirdPartyBlindEval.claimsSha256}\` (n=${thirdPartyBlindEval.totalClaims}: ${thirdPartyBlindEval.trueClaims} true, ${thirdPartyBlindEval.falseClaims} false; authored independently in commit \`${thirdPartyBlindEval.frozenCommit}\`, evaluated once untuned on frozen V13 commit \`${thirdPartyBlindEval.verifierCommit}\`)`,
+    `- **Auto-Generated KEV/ATT&CK Template Split SHA-256:** \`${blindEval.datasetSha256}\` (n=${blindEval.totalClaims}: ${blindEval.trueClaims} true, ${blindEval.falseClaims} false; 0 overlap with curated AI-DC CVEs)`,
     `- **Structured Adversarial Stress Suite SHA-256:** \`${v10.datasetSha256}\` (n=${v10.totalClaims}: ${v10.trueClaims} true, ${v10.falseClaims} false; developer-authored)`,
-    `- **Production Local NLI Model:** \`${v10.localNliModelId}\` (wired live into \`src/llm/pipeline.ts\`)`,
+    `- **Production Local NLI Model:** \`${v10.localNliModelId}\` (512-token sentence-pair budget with <=240-word chunking; wired live into \`src/llm/pipeline.ts\`)`,
     '',
-    '## Table 1 (Headline Generalization Evaluation). Blind Auto-Generated Unseen KEV & ATT&CK Evaluation (n=140, Untuned, Zero Overlap)',
+    '## Table 1 (Headline Primary Evaluation). Independent Third-Party Paraphrased Blind Benchmark (n=150, Frozen Commit `6196c9d`, Untuned Single Pass)',
     '',
-    `> *Blind Provenance:* Programmatically sampled ${blindEval.unseenKevCount} unseen CISA KEV vulnerabilities and ${blindEval.unseenAttackCount} unseen MITRE ATT&CK techniques strictly disjoint from all 16 curated AI-DC CVEs and all developer-authored stress/regression suites (seed=${blindEval.seed}). Evaluated unmodified and untuned through \`src/llm/pipeline.ts\`.`,
+    `> *Independent Blind Provenance:* Authored by \`${thirdPartyBlindEval.authoredBy}\` (\`verifierInspected=${String(thirdPartyBlindEval.verifierInspected)}\`) and hash-frozen in commit \`${thirdPartyBlindEval.frozenCommit}\` BEFORE the V13 verifier was frozen in commit \`${thirdPartyBlindEval.verifierCommit}\`. Evaluated ONCE, unmodified and untuned through \`src/llm/pipeline.ts\`.`,
     '',
-    `| Blind Evaluation Family | Claims | Ground Truth | Untuned Production Hybrid Outcome |`,
+    `| Independent Third-Party Category | Claims | Ground Truth | Untuned V13 Production Outcome |`,
+    `|---|---:|---|---:|`,
+    ...thirdPartyRows,
+    '',
+    `- **Independent Third-Party Blind Aggregate (Untuned):** Precision **${thirdPartyBlindEval.precisionPct}% [${thirdPartyBlindEval.precisionCi95[0]}–${thirdPartyBlindEval.precisionCi95[1]}]**, Recall **${thirdPartyBlindEval.recallPct}% [${thirdPartyBlindEval.recallCi95[0]}–${thirdPartyBlindEval.recallCi95[1]}]**, F1 **${thirdPartyBlindEval.f1Score}%**, FPR **${thirdPartyBlindEval.falsePositiveRatePct}% [${thirdPartyBlindEval.falsePositiveRateCi95[0]}–${thirdPartyBlindEval.falsePositiveRateCi95[1]}]** (TP=${thirdPartyBlindEval.confusionMatrix.truePositives}, FP=${thirdPartyBlindEval.confusionMatrix.falsePositives}, TN=${thirdPartyBlindEval.confusionMatrix.trueNegatives}, FN=${thirdPartyBlindEval.confusionMatrix.falseNegatives}; ${thirdPartyBlindEval.computeMs} ms).`,
+    `- **Residual Blind Misses:** \`${thirdPartyBlindEval.missedFalseIds.join(', ') || 'none'}\``,
+    `- **Residual Blind False Positives:** \`${thirdPartyBlindEval.falsePositiveIds.join(', ') || 'none'}\``,
+    '',
+    '### Table 1B. Auto-Generated KEV & ATT&CK Template Split (n=140, Zero Overlap with 16 Curated AI-DC CVEs)',
+    '',
+    `> *Provenance:* Programmatically templated from ${blindEval.unseenKevCount} unseen CISA KEV vulnerabilities (now enriched with \`CVEProject/cvelistV5\` CVSS vectors & affected products) and ${blindEval.unseenAttackCount} unseen MITRE ATT&CK techniques (seed=${blindEval.seed}).`,
+    '',
+    `| Auto-Generated Template Family | Claims | Ground Truth | V13 Production Outcome |`,
     `|---|---:|---|---:|`,
     ...blindFamRows,
     '',
-    `- **Blind Generalization Aggregate (Untuned):** Precision **${blindEval.precisionPct}% [${blindEval.precisionCi95[0]}–${blindEval.precisionCi95[1]}]**, Recall **${blindEval.recallPct}% [${blindEval.recallCi95[0]}–${blindEval.recallCi95[1]}]**, F1 **${blindEval.f1Score}%**, FPR **${blindEval.falsePositiveRatePct}% [${blindEval.falsePositiveRateCi95[0]}–${blindEval.falsePositiveRateCi95[1]}]** (TP=${blindEval.confusionMatrix.truePositives}, FP=${blindEval.confusionMatrix.falsePositives}, TN=${blindEval.confusionMatrix.trueNegatives}, FN=${blindEval.confusionMatrix.falseNegatives}; ${blindEval.computeMs} ms).`,
-    `- **Blind Residual Misses (honest diagnostic):** \`${blindEval.missedFalseIds.join(', ') || 'none'}\``,
-    `- **Blind False Positives:** \`${blindEval.falsePositiveIds.join(', ') || 'none'}\``,
+    `- **Auto-Generated Template Aggregate:** Precision **${blindEval.precisionPct}% [${blindEval.precisionCi95[0]}–${blindEval.precisionCi95[1]}]**, Recall **${blindEval.recallPct}% [${blindEval.recallCi95[0]}–${blindEval.recallCi95[1]}]**, F1 **${blindEval.f1Score}%**, FPR **${blindEval.falsePositiveRatePct}% [${blindEval.falsePositiveRateCi95[0]}–${blindEval.falsePositiveRateCi95[1]}]** (TP=${blindEval.confusionMatrix.truePositives}, FP=${blindEval.confusionMatrix.falsePositives}, TN=${blindEval.confusionMatrix.trueNegatives}, FN=${blindEval.confusionMatrix.falseNegatives}; ${blindEval.computeMs} ms).`,
     '',
     '## Table 2. Structured Adversarial Stress Suite (n=224, Developer-Authored) — 5-Way Head-to-Head Ablation (Wilson 95% CIs)',
     '',
@@ -171,7 +196,7 @@ function formatTablesMarkdown(params: {
     '',
     '## Table 5. Bayesian Scenario Analysis & Paired-World Monte Carlo Sensitivity (100K-GPU Supercluster OC5, seed=20261205)',
     '',
-    `> *Scenario Modeling Note:* Transition priors and control log-odds deltas are expert-elicited assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), not measured empirical nation-state breach rates. Across **N=${ju.pairedWorlds.toLocaleString()} independent Paired-World Monte Carlo draws** (each world sampling one shared baseline edge-prior scale \`Uniform[0.75, 1.25]\`, one shared per-control log-odds scale vector \`Uniform[0.75, 1.25]\`, and stochastic **Beta-distributed** exfiltration telemetry & pass probabilities \`Beta(9, 11)\` / \`Beta(24μ, 24(1-μ))\` applied consistently to baseline and SL5), the exact paired ratio \`R(w) = P_baseline(w) / P_sl5(w)\` has **median ${ju.medianRiskReduction}×** and **5th–95th percentile interval ${ju.riskReductionInterval[0]}×–${ju.riskReductionInterval[1]}×** (paired SL5 breach [p5, median, p95]: ${ju.optimisticSl5BreachPct}% / ${ju.medianSl5BreachPct}% / ${ju.pessimisticSl5BreachPct}% vs. Baseline ${ju.optimisticBaselineBreachPct}% / ${ju.medianBaselineBreachPct}% / ${ju.pessimisticBaselineBreachPct}%).`,
+    `> *Scenario Modeling Note:* Transition priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), not measured empirical nation-state breach rates. Across **N=${ju.pairedWorlds.toLocaleString()} independent Paired-World Monte Carlo draws** (each world sampling one shared baseline edge-prior scale \`Uniform[0.75, 1.25]\`, one shared per-control log-odds scale vector \`Uniform[0.75, 1.25]\`, and illustrative Beta-distributed exfiltration scenario priors \`Beta(9, 11)\` / \`Beta(24μ, 24(1-μ))\` — explicitly NOT RAND-elicited empirical fits — applied consistently to baseline and SL5), the exact paired ratio \`R(w) = P_baseline(w) / P_sl5(w)\` has **median ${ju.medianRiskReduction}×** and **5th–95th percentile interval ${ju.riskReductionInterval[0]}×–${ju.riskReductionInterval[1]}×** (paired SL5 breach [p5, median, p95]: ${ju.optimisticSl5BreachPct}% / ${ju.medianSl5BreachPct}% / ${ju.pessimisticSl5BreachPct}% vs. Baseline ${ju.optimisticBaselineBreachPct}% / ${ju.medianBaselineBreachPct}% / ${ju.pessimisticBaselineBreachPct}%).`,
     '',
     '| Configuration | P(Weight Exfil \\| OC5) [95% Wilson CI] | Paired-World [p5–p95] | Median TTWE | Posture Score | Achieved SL | Annualized Cost | GPU Tax |',
     '|---|---:|---:|---:|---:|---|---:|---:|',
@@ -214,9 +239,14 @@ async function main(): Promise<void> {
   const cvssVectorCount = corpus.aiDcCves.filter((c) => Boolean(c.cvssVector)).length;
   const liveEpssAiDcCount = corpus.aiDcCves.filter((c) => c.epssSource === 'FIRST.org API').length;
   const liveEpssKevCount = corpus.cisaKevs.filter((k) => k.epssSource === 'FIRST.org API').length;
+  const kevCvelistCvssCount = corpus.cisaKevs.filter((k) => Boolean(k.cvssVector)).length;
   const epssDate = corpus.aiDcCves[0]?.epssDate ?? corpus.cisaKevs[0]?.epssDate ?? 'unknown';
 
-  // 2. Headline Blind Auto-Generated Unseen KEV/ATT&CK Evaluation (n=140, zero overlap, untuned)
+  // 2. Headline Independent Third-Party Paraphrased Blind Benchmark (n=150, frozen 6196c9d, untuned)
+  const thirdPartyBlindEval = await runThirdPartyBlindEval();
+  assert.equal(thirdPartyBlindEval.hashVerified, true, 'Third-party blind benchmark SHA-256 verification failed!');
+
+  // 2B. Auto-Generated Unseen KEV/ATT&CK Template Split (n=140, zero overlap with 16 AI-DC CVEs)
   const blindEval = await runBlindAutoGeneratedEval();
 
   // 3. Developer-Authored Structured Adversarial Stress Suite (n=224) + 36-Probe Adversarial Regression Suite
@@ -227,7 +257,7 @@ async function main(): Promise<void> {
   const ablation = runEmpiricalBenchmark({ bootstrapResamples: 1000, bootstrapSeed: 20261206 });
 
   // 5. 68-Vector Adversarial Red-Team Suite with Live Dynamic L0-L3 Gate-Subset Ablation
-  const redteam = runAdversarialRedTeamFuzzer('v12.0-neuro-symbolic-fail-closed');
+  const redteam = runAdversarialRedTeamFuzzer('v13.0-clause-scoped-cvss-nli');
 
   // 5. 36-Claim External Public Advisory Evaluation (18 Dev + 18 Strictly Held-Out)
   const externalEval = runExternalAdvisoryEvaluation();
@@ -281,7 +311,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(paperDir, { recursive: true });
 
   const artifact = {
-    schemaVersion: 'aegis-sl5-paper-results-v12',
+    schemaVersion: 'aegis-sl5-paper-results-v13',
     reproducedAt: new Date().toISOString(),
     totalComputeMs: Number((performance.now() - started).toFixed(2)),
     corpus: {
@@ -292,6 +322,7 @@ async function main(): Promise<void> {
       totalRecords: totalCorpusRecords,
       nvdVerifiedAiDcCves: `${nvdVerifiedCount}/${corpus.aiDcCves.length}`,
       nvdCvssVectorsAiDcCves: `${cvssVectorCount}/${corpus.aiDcCves.length}`,
+      cvelistV5KevCvssCoverage: `${kevCvelistCvssCount}/${corpus.cisaKevs.length}`,
       liveFirstOrgEpssCount: liveEpssAiDcCount + liveEpssKevCount,
       liveFirstOrgEpssDate: epssDate,
       counts: {
@@ -303,6 +334,7 @@ async function main(): Promise<void> {
       },
       manifests: corpus.manifests,
     },
+    thirdPartyBlindEval,
     blindEval,
     v10Benchmark,
     generalizationSuite,
@@ -361,6 +393,9 @@ async function main(): Promise<void> {
       aiDcTotal: corpus.aiDcCves.length,
       liveEpssCount: liveEpssAiDcCount + liveEpssKevCount,
       epssDate,
+      kevCvelistCvssCount,
+      kevTotalCount: corpus.cisaKevs.length,
+      thirdPartyBlindEval,
       blindEval,
       v10: v10Benchmark,
       generalization: generalizationSuite,
@@ -390,8 +425,18 @@ async function main(): Promise<void> {
         totalCorpusRecords,
         nvdVerifiedAiDcCves: `${nvdVerifiedCount}/${corpus.aiDcCves.length}`,
         nvdCvssVectorsAiDcCves: `${cvssVectorCount}/${corpus.aiDcCves.length}`,
+        cvelistV5KevCvssCoverage: `${kevCvelistCvssCount}/${corpus.cisaKevs.length}`,
         liveFirstOrgEpssCount: liveEpssAiDcCount + liveEpssKevCount,
-        blindAutoGeneratedEval140: {
+        thirdPartyBlindEval150: {
+          claimsSha256: thirdPartyBlindEval.claimsSha256,
+          hashVerified: thirdPartyBlindEval.hashVerified,
+          totalClaims: thirdPartyBlindEval.totalClaims,
+          precisionPct: thirdPartyBlindEval.precisionPct,
+          recallPct: thirdPartyBlindEval.recallPct,
+          f1Score: thirdPartyBlindEval.f1Score,
+          fprPct: thirdPartyBlindEval.falsePositiveRatePct,
+        },
+        autoGeneratedTemplateEval140: {
           datasetSha256: blindEval.datasetSha256,
           totalClaims: blindEval.totalClaims,
           overlapWithCuratedAndDev: blindEval.overlapWithCuratedAiDcCves + blindEval.overlapWithDeveloperBenchmarks,

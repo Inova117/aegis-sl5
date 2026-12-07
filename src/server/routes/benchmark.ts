@@ -11,6 +11,10 @@ import {
 } from '../../benchmark/generalizationSuite.js';
 import { runEmpiricalBenchmark, runLiveByokLlmEvaluation } from '../../benchmark/harness.js';
 import { BENCHMARK_SCENARIOS } from '../../benchmark/scenarios.js';
+import {
+  type ThirdPartyBlindEvalReport,
+  runThirdPartyBlindEval,
+} from '../../benchmark/thirdPartyBlindEval.js';
 import { type V10BenchmarkReport, runV10FullBenchmark } from '../../benchmark/v10Benchmark.js';
 import { getIntelCorpusStore } from '../../intel/corpus.js';
 import { getAegisDatabase } from '../../storage/db.js';
@@ -18,11 +22,13 @@ import { getAegisDatabase } from '../../storage/db.js';
 let cachedV10NliReport: V10BenchmarkReport | null = null;
 let cachedGeneralizationReport: GeneralizationSuiteReport | null = null;
 let cachedBlindEvalReport: BlindEvalReport | null = null;
+let cachedThirdPartyBlindReport: ThirdPartyBlindEvalReport | null = null;
 
 function loadMerkleMatchedPaperBenchmarks(): {
   v10Benchmark?: V10BenchmarkReport;
   generalizationSuite?: GeneralizationSuiteReport;
   blindEval?: BlindEvalReport;
+  thirdPartyBlindEval?: ThirdPartyBlindEvalReport;
 } {
   try {
     const p = path.resolve(process.cwd(), 'paper/results.json');
@@ -32,6 +38,7 @@ function loadMerkleMatchedPaperBenchmarks(): {
       v10Benchmark?: V10BenchmarkReport;
       generalizationSuite?: GeneralizationSuiteReport;
       blindEval?: BlindEvalReport;
+      thirdPartyBlindEval?: ThirdPartyBlindEvalReport;
     };
     const liveRoot = getIntelCorpusStore().getCorpusMerkleRoot();
     if (parsed.corpus?.corpusMerkleRoot === liveRoot) {
@@ -39,6 +46,7 @@ function loadMerkleMatchedPaperBenchmarks(): {
         v10Benchmark: parsed.v10Benchmark,
         generalizationSuite: parsed.generalizationSuite,
         blindEval: parsed.blindEval,
+        thirdPartyBlindEval: parsed.thirdPartyBlindEval,
       };
     }
   } catch {
@@ -76,13 +84,14 @@ export function registerBenchmarkRoutes(app: Hono): void {
   });
 
   app.get('/api/redteam', async (c) => {
-    const current = runAdversarialRedTeamFuzzer('v12.0-neuro-symbolic-fail-closed');
+    const current = runAdversarialRedTeamFuzzer('v13.0-clause-scoped-cvss-nli');
     const externalEval = runExternalAdvisoryEvaluation();
     const matched = loadMerkleMatchedPaperBenchmarks();
     const v10Benchmark =
       cachedV10NliReport ?? matched.v10Benchmark ?? (await runV10FullBenchmark({ includeLocalNli: false }));
     const generalizationSuite = cachedGeneralizationReport ?? matched.generalizationSuite ?? null;
     const blindEval = cachedBlindEvalReport ?? matched.blindEval ?? null;
+    const thirdPartyBlindEval = cachedThirdPartyBlindReport ?? matched.thirdPartyBlindEval ?? null;
     return c.json({
       current,
       dynamicAblation: current.dynamicAblation,
@@ -91,7 +100,23 @@ export function registerBenchmarkRoutes(app: Hono): void {
       generalizationSuite,
       adversarialRegressionSuite: generalizationSuite,
       blindEval,
+      thirdPartyBlindEval,
     });
+  });
+
+  app.get('/api/benchmark/third-party-blind', async (c) => {
+    const force = c.req.query('force') === '1';
+    if (!force && cachedThirdPartyBlindReport) {
+      return c.json(cachedThirdPartyBlindReport);
+    }
+    const matched = !force ? loadMerkleMatchedPaperBenchmarks().thirdPartyBlindEval : undefined;
+    if (matched) {
+      cachedThirdPartyBlindReport = matched;
+      return c.json(matched);
+    }
+    const report = await runThirdPartyBlindEval();
+    cachedThirdPartyBlindReport = report;
+    return c.json(report);
   });
 
   app.get('/api/benchmark/blind', async (c) => {

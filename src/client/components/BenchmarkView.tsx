@@ -22,9 +22,9 @@ export const BenchmarkView: React.FC = () => {
             Benchmark &amp; NLI Ablation Suite
           </h2>
           <p className="text-xs text-[#57534E] mt-1 max-w-3xl">
-            Headline n=140 Blind Auto-Generated Unseen KEV/ATT&amp;CK Evaluation (zero overlap, untuned), n=224
-            Structured Adversarial Stress Suite (L0–L4), 36-probe Adversarial Regression Suite, 68-vector Red-Team Audit,
-            and 36-claim Curated Public Advisory Split.
+            Headline n=150 Independent Third-Party Paraphrased Blind Benchmark (frozen commit 6196c9d, untuned single
+            pass), n=140 Auto-Generated KEV/ATT&amp;CK Template Split, n=224 Structured Adversarial Stress Suite
+            (L0–L4), 36-probe Adversarial Regression Suite, 68-vector Red-Team Audit, and Curated Public Advisory Split.
           </p>
         </div>
 
@@ -51,12 +51,13 @@ export const BenchmarkView: React.FC = () => {
         </div>
       </div>
 
-      {/* Primary Tables 1 & 2: Blind Auto-Generated Unseen Eval (n=140) + Structured Adversarial Stress Suite (n=224) */}
+      {/* Primary Tables 1, 1B & 2: Independent Third-Party Blind Eval (n=150) + Template Split + Stress Suite */}
       {bench.redteam?.v10Benchmark && (
         <V11PrimaryBenchmarkPanel
           v10={bench.redteam.v10Benchmark}
           generalization={bench.redteam.generalizationSuite}
           blindEval={bench.redteam.blindEval}
+          thirdPartyBlindEval={bench.redteam.thirdPartyBlindEval}
         />
       )}
 

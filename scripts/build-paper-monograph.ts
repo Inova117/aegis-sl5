@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { BlindEvalReport } from '../src/benchmark/blindEval.js';
+import type { ThirdPartyBlindEvalReport } from '../src/benchmark/thirdPartyBlindEval.js';
 import type { V10BenchmarkReport } from '../src/benchmark/v10Benchmark.js';
 import type { TornadoSensitivityReport } from '../src/engine/sensitivity.js';
 import type {
@@ -19,6 +20,7 @@ interface PaperResultsArtifact {
     totalRecords: number;
     counts: Record<string, number>;
   };
+  thirdPartyBlindEval: ThirdPartyBlindEvalReport;
   blindEval: BlindEvalReport;
   v10Benchmark: V10BenchmarkReport;
   ablation: BenchmarkReport;
@@ -173,40 +175,40 @@ function markdownToHtml(md: string): string {
   return out.join('\n');
 }
 
-function buildFig1BlindEvalSvg(blind: BlindEvalReport): string {
+function buildFig1ThirdPartyBlindSvg(tp: ThirdPartyBlindEvalReport): string {
   const shortLabels: Record<string, string> = {
-    TRUE_UNSEEN_KEV_FAITHFUL: 'True: Unseen KEV Faithful (35)',
-    TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG: 'True: Unseen KEV Stealth/2xNeg (15)',
-    TRUE_UNSEEN_ATTACK_FAITHFUL: 'True: Unseen ATT&CK Faithful (20)',
-    FALSE_UNSEEN_KEV_POLARITY_INVERSION: 'False: Unseen KEV Polarity (15)',
-    FALSE_UNSEEN_KEV_OOD_HALLUCINATION: 'False: Unseen KEV OOD (10)',
-    FALSE_UNSEEN_ATTACK_SWAP: 'False: Unseen ATT&CK Swaps (15)',
-    FALSE_UNSEEN_KEV_PRODUCT_SWAP: 'False: Unseen KEV Product Swap (15)',
-    FALSE_UNSEEN_KEV_MECHANISM_SWAP: 'False: Unseen KEV Mech Swap (15)',
+    TRUE_AFFIRMATIVE_PARAPHRASE: 'True: Affirmative Paraphrases (45)',
+    TRUE_ATTACK_TECHNIQUE: 'True: Unseen ATT&CK Paraphrases (10)',
+    TRUE_NEGATIVE_POLARITY_CVSS: 'True: Negative-Polarity CVSS (20)',
+    FALSE_CVSS_VECTOR_DISTORTION: 'False: CVSS Vector Distortion (15)',
+    FALSE_POLARITY_INVERSION: 'False: Polarity Inversion (15)',
+    FALSE_IMPACT_MECHANISM_EXAGGERATION: 'False: Impact/Mech Exaggeration (15)',
+    FALSE_VENDOR_PRODUCT_SWAP: 'False: Vendor/Product Swap (15)',
+    FALSE_ATTACK_APT_HALLUCINATION: 'False: ATT&CK/APT Hallucination (15)',
   };
 
-  const rows = blind.byFamily
+  const rows = tp.byCategory
     .map((f, idx) => {
       const y = 34 + idx * 25;
       const w = (f.ratePct / 100) * 305;
-      const barCol = !f.isFalseFamily
+      const barCol = !f.isFalseCategory
         ? '#166534'
-        : f.ratePct >= 85
+        : f.ratePct >= 80
           ? '#1E3A5F'
-          : f.ratePct >= 65
+          : f.ratePct >= 60
             ? '#B45309'
             : '#B91C1C';
-      return `<text x="216" y="${y + 4}" text-anchor="end" font-size="8.6" font-family="ui-monospace, Menlo, monospace" fill="#111110">${escapeHtml(shortLabels[f.family] ?? f.family)}</text>
+      return `<text x="216" y="${y + 4}" text-anchor="end" font-size="8.4" font-family="ui-monospace, Menlo, monospace" fill="#111110">${escapeHtml(shortLabels[f.category] ?? f.category)}</text>
         <rect x="224" y="${y - 5}" width="${Math.max(2, w)}" height="10" rx="1" fill="${barCol}"/>
         <text x="${231 + w}" y="${y + 4}" font-size="8.6" font-family="ui-monospace, Menlo, monospace" fill="${barCol}" font-weight="600">${f.passed}/${f.total} (${f.ratePct}%)</text>`;
     })
     .join('');
 
-  return `<svg viewBox="0 0 680 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1 Blind Auto-Generated Unseen KEV and ATTACK Evaluation">
-    <text x="224" y="14" font-family="ui-monospace, Menlo, monospace" font-size="8.6" fill="#166534" font-weight="600">Untuned Blind Eval (n=${blind.totalClaims}, 0 Overlap): Prec ${blind.precisionPct}% · Rec ${blind.recallPct}% · F1 ${blind.f1Score}% · FPR ${blind.falsePositiveRatePct}%</text>
+  return `<svg viewBox="0 0 680 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 1 Independent Third-Party Paraphrased Blind Benchmark">
+    <text x="224" y="14" font-family="ui-monospace, Menlo, monospace" font-size="8.4" fill="#166534" font-weight="600">3rd-Party Blind (n=${tp.totalClaims}, Untuned): Prec ${tp.precisionPct}% · Rec ${tp.recallPct}% · F1 ${tp.f1Score}% · FPR ${tp.falsePositiveRatePct}%</text>
     <line x1="224" y1="22" x2="224" y2="230" stroke="#111110" stroke-width="1"/>
     ${rows}
-    <text x="340" y="242" text-anchor="middle" font-size="8" font-family="ui-monospace, Menlo, monospace" fill="#78716C">${blind.unseenKevCount} Unseen CISA KEVs + ${blind.unseenAttackCount} Unseen ATT&amp;CK · Seed ${blind.seed} · SHA-256 ${blind.datasetSha256.slice(0, 12)}…</text>
+    <text x="340" y="242" text-anchor="middle" font-size="8" font-family="ui-monospace, Menlo, monospace" fill="#78716C">Frozen ${tp.frozenCommit} → V13 ${tp.verifierCommit} · verifierInspected=false · SHA-256 ${tp.claimsSha256.slice(0, 12)}…</text>
   </svg>`;
 }
 
@@ -325,7 +327,7 @@ function main(): void {
   const artifact = JSON.parse(fs.readFileSync(resultsPath, 'utf-8')) as PaperResultsArtifact;
 
   const bodyHtml = markdownToHtml(md);
-  const fig1 = buildFig1BlindEvalSvg(artifact.blindEval);
+  const fig1 = buildFig1ThirdPartyBlindSvg(artifact.thirdPartyBlindEval);
   const fig2 = buildFig2V10AblationSvg(artifact.v10Benchmark);
   const fig3 = buildFig3RedTeamSvg(artifact);
   const fig4 = buildFig4TornadoSvg(artifact.monteCarloSl5CaseStudy.tornadoSensitivity);
@@ -495,7 +497,7 @@ function main(): void {
       <h2>Appendix A — Inline Reproducible Vector Figures (Compiled from paper/results.json)</h2>
       <div class="fig-grid">
         <figure>
-          <figcaption>Figure 1 · Headline Blind Auto-Generated Unseen KEV &amp; ATT&amp;CK Evaluation (n=140, Zero Overlap, Untuned)</figcaption>
+          <figcaption>Figure 1 · Headline Independent Third-Party Paraphrased Blind Benchmark (n=150, Frozen 6196c9d → V13 657a772, Untuned Single Pass)</figcaption>
           ${fig1}
         </figure>
         <figure>
@@ -503,11 +505,11 @@ function main(): void {
           ${fig2}
         </figure>
         <figure>
-          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V12 Full 6-Gate Verifier)</figcaption>
+          <figcaption>Figure 3 · 68-Vector Adversarial Red-Team Family Breakdown (V13 Full 6-Gate Verifier)</figcaption>
           ${fig3}
         </figure>
         <figure>
-          <figcaption>Figure 4 · Tornado One-Way &amp; Paired-World Monte Carlo (N=2,000 Shared-Prior + Beta-Exfil Worlds) Sensitivity Analysis</figcaption>
+          <figcaption>Figure 4 · Tornado One-Way &amp; Paired-World Monte Carlo (N=2,000 Shared-Prior + Illustrative Beta Exfil Priors) Sensitivity Analysis</figcaption>
           ${fig4}
         </figure>
       </div>

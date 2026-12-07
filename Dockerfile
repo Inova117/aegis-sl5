@@ -14,6 +14,7 @@ COPY data/verified-intel ./data/verified-intel
 COPY data/external-advisories-eval.json ./data/external-advisories-eval.json
 COPY data/eval-benchmark-v10.json ./data/eval-benchmark-v10.json
 COPY data/blind-nvd-stix-eval.json ./data/blind-nvd-stix-eval.json
+COPY data/third-party-blind-eval.json ./data/third-party-blind-eval.json
 COPY submission/AEGIS-SL5-Monograph.html ./submission/AEGIS-SL5-Monograph.html
 
 RUN pnpm build && pnpm prune --prod
@@ -37,6 +38,7 @@ COPY --from=builder --chown=aegis:aegis /app/data/verified-intel ./data/verified
 COPY --from=builder --chown=aegis:aegis /app/data/external-advisories-eval.json ./data/external-advisories-eval.json
 COPY --from=builder --chown=aegis:aegis /app/data/eval-benchmark-v10.json ./data/eval-benchmark-v10.json
 COPY --from=builder --chown=aegis:aegis /app/data/blind-nvd-stix-eval.json ./data/blind-nvd-stix-eval.json
+COPY --from=builder --chown=aegis:aegis /app/data/third-party-blind-eval.json ./data/third-party-blind-eval.json
 COPY --from=builder --chown=aegis:aegis /app/submission/AEGIS-SL5-Monograph.html ./submission/AEGIS-SL5-Monograph.html
 
 USER aegis

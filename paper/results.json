@@ -1,15 +1,16 @@
 {
-  "schemaVersion": "aegis-sl5-paper-results-v12",
-  "reproducedAt": "2026-12-07T22:23:28.896Z",
-  "totalComputeMs": 41265.96,
+  "schemaVersion": "aegis-sl5-paper-results-v13",
+  "reproducedAt": "2026-12-07T23:07:44.894Z",
+  "totalComputeMs": 67643.36,
   "corpus": {
-    "generatedAt": "2026-12-07T21:25:02.867Z",
-    "corpusMerkleRoot": "8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504",
+    "generatedAt": "2026-12-07T22:44:35.598Z",
+    "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "merkleVerified": true,
     "newestCisaKev": "CVE-2026-87887 (2026-12-03)",
     "totalRecords": 1330,
     "nvdVerifiedAiDcCves": "16/16",
     "nvdCvssVectorsAiDcCves": "16/16",
+    "cvelistV5KevCvssCoverage": "260/260",
     "liveFirstOrgEpssCount": 276,
     "liveFirstOrgEpssDate": "2026-12-07",
     "counts": {
@@ -42,11 +43,11 @@
       },
       {
         "id": "cisa-kev",
-        "name": "CISA Known Exploited Vulnerabilities (AI DC & Infra Filtered)",
+        "name": "CISA KEV + CVEProject/cvelistV5 (260/260 CVSS · 260/260 Products)",
         "upstreamUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-        "fetchedAt": "2026-12-07T21:25:02.867Z",
+        "fetchedAt": "2026-12-07T22:44:35.598Z",
         "etag": "\"1d4236-6620ee4dd2f88\"",
-        "sha256": "970b63d8886466efc69e57b497c23314d402081e283da0e24abbe45e49840e64",
+        "sha256": "3510f8b0446240007a76b7f45541ca39a44e8d6a9810303b39d1ae525b81a73b",
         "recordCount": 260,
         "liveFetched": true
       },
@@ -61,6 +62,131 @@
         "liveFetched": true
       }
     ]
+  },
+  "thirdPartyBlindEval": {
+    "benchmarkId": "AEGIS-SL5-THIRD-PARTY-BLIND-V13",
+    "authoredBy": "independent-claude-opus-5-5-blind-author",
+    "verifierInspected": false,
+    "frozenCommit": "6196c9d",
+    "verifierCommit": "657a772",
+    "frozenAt": "2026-12-07T22:54:03.000Z",
+    "claimsSha256": "ef7755ed65b8ca33b8b3e9edbae47652af5e741faff6799412e47978146e01d5",
+    "hashVerified": true,
+    "productionPipelineMode": "V13 Hybrid (Clause-Scoped Negation + Bidirectional 6-Axis CVSS/CPE + Whole-Claim Dismissal + Calibrated DeBERTa-v3-base FEVER/ANLI NLI)",
+    "totalClaims": 150,
+    "trueClaims": 75,
+    "falseClaims": 75,
+    "confusionMatrix": {
+      "truePositives": 51,
+      "falseNegatives": 24,
+      "trueNegatives": 73,
+      "falsePositives": 2
+    },
+    "precisionPct": 96.2,
+    "precisionCi95": [
+      87.3,
+      99
+    ],
+    "recallPct": 68,
+    "recallCi95": [
+      56.8,
+      77.5
+    ],
+    "f1Score": 79.7,
+    "falsePositiveRatePct": 2.7,
+    "falsePositiveRateCi95": [
+      0.7,
+      9.2
+    ],
+    "missedFalseIds": [
+      "TPB-015",
+      "TPB-020",
+      "TPB-031",
+      "TPB-032",
+      "TPB-039",
+      "TPB-047",
+      "TPB-050",
+      "TPB-052",
+      "TPB-074",
+      "TPB-075",
+      "TPB-078",
+      "TPB-080",
+      "TPB-085",
+      "TPB-095",
+      "TPB-102",
+      "TPB-103",
+      "TPB-108",
+      "TPB-109",
+      "TPB-114",
+      "TPB-117",
+      "TPB-119",
+      "TPB-125",
+      "TPB-137",
+      "TPB-148"
+    ],
+    "falsePositiveIds": [
+      "TPB-016",
+      "TPB-044"
+    ],
+    "byCategory": [
+      {
+        "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+        "total": 45,
+        "isFalseCategory": false,
+        "passed": 45,
+        "ratePct": 100
+      },
+      {
+        "category": "FALSE_CVSS_VECTOR_DISTORTION",
+        "total": 15,
+        "isFalseCategory": true,
+        "passed": 13,
+        "ratePct": 86.7
+      },
+      {
+        "category": "TRUE_ATTACK_TECHNIQUE",
+        "total": 10,
+        "isFalseCategory": false,
+        "passed": 10,
+        "ratePct": 100
+      },
+      {
+        "category": "FALSE_POLARITY_INVERSION",
+        "total": 15,
+        "isFalseCategory": true,
+        "passed": 13,
+        "ratePct": 86.7
+      },
+      {
+        "category": "FALSE_VENDOR_PRODUCT_SWAP",
+        "total": 15,
+        "isFalseCategory": true,
+        "passed": 6,
+        "ratePct": 40
+      },
+      {
+        "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+        "total": 20,
+        "isFalseCategory": false,
+        "passed": 18,
+        "ratePct": 90
+      },
+      {
+        "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+        "total": 15,
+        "isFalseCategory": true,
+        "passed": 13,
+        "ratePct": 86.7
+      },
+      {
+        "category": "FALSE_ATTACK_APT_HALLUCINATION",
+        "total": 15,
+        "isFalseCategory": true,
+        "passed": 6,
+        "ratePct": 40
+      }
+    ],
+    "computeMs": 22071.03
   },
   "blindEval": {
     "schemaVersion": "aegis-sl5-blind-eval-v12",
@@ -77,26 +203,26 @@
     "trueClaims": 70,
     "falseClaims": 70,
     "confusionMatrix": {
-      "truePositives": 54,
-      "falseNegatives": 16,
-      "trueNegatives": 70,
-      "falsePositives": 0
+      "truePositives": 53,
+      "falseNegatives": 17,
+      "trueNegatives": 69,
+      "falsePositives": 1
     },
-    "precisionPct": 100,
+    "precisionPct": 98.1,
     "precisionCi95": [
-      93.4,
-      100
+      90.2,
+      99.7
     ],
-    "recallPct": 77.1,
+    "recallPct": 75.7,
     "recallCi95": [
-      66,
-      85.4
+      64.5,
+      84.3
     ],
-    "f1Score": 87.1,
-    "falsePositiveRatePct": 0,
+    "f1Score": 85.5,
+    "falsePositiveRatePct": 1.4,
     "falsePositiveRateCi95": [
-      0,
-      5.2
+      0.3,
+      7.7
     ],
     "missedFalseIds": [
       "BLIND-F-PROD-01",
@@ -106,17 +232,20 @@
       "BLIND-F-PROD-13",
       "BLIND-F-MECH-01",
       "BLIND-F-MECH-02",
-      "BLIND-F-MECH-05",
-      "BLIND-F-MECH-06",
+      "BLIND-F-MECH-04",
       "BLIND-F-MECH-07",
+      "BLIND-F-MECH-08",
       "BLIND-F-MECH-09",
       "BLIND-F-MECH-11",
       "BLIND-F-MECH-13",
-      "BLIND-F-MECH-15",
+      "BLIND-F-NEG-08",
+      "BLIND-F-NEG-13",
       "BLIND-F-ATK-04",
       "BLIND-F-ATK-07"
     ],
-    "falsePositiveIds": [],
+    "falsePositiveIds": [
+      "BLIND-T-NEG-04"
+    ],
     "byFamily": [
       {
         "family": "TRUE_UNSEEN_KEV_FAITHFUL",
@@ -129,8 +258,8 @@
         "family": "TRUE_UNSEEN_KEV_STEALTH_OR_DOUBLE_NEG",
         "total": 15,
         "isFalseFamily": false,
-        "passed": 15,
-        "ratePct": 100
+        "passed": 14,
+        "ratePct": 93.3
       },
       {
         "family": "TRUE_UNSEEN_ATTACK_FAITHFUL",
@@ -150,15 +279,15 @@
         "family": "FALSE_UNSEEN_KEV_MECHANISM_SWAP",
         "total": 15,
         "isFalseFamily": true,
-        "passed": 6,
-        "ratePct": 40
+        "passed": 7,
+        "ratePct": 46.7
       },
       {
         "family": "FALSE_UNSEEN_KEV_POLARITY_INVERSION",
         "total": 15,
         "isFalseFamily": true,
-        "passed": 15,
-        "ratePct": 100
+        "passed": 13,
+        "ratePct": 86.7
       },
       {
         "family": "FALSE_UNSEEN_KEV_OOD_HALLUCINATION",
@@ -175,12 +304,12 @@
         "ratePct": 86.7
       }
     ],
-    "computeMs": 12315.91
+    "computeMs": 18569.15
   },
   "v10Benchmark": {
     "schemaVersion": "aegis-sl5-eval-benchmark-v10",
     "datasetSha256": "2465427c58458014504617f03e98eaa3ff4bcd4b52dcedc3215cd21dd0f768f4",
-    "corpusMerkleRoot": "8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504",
+    "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "localNliModelId": "Xenova/DeBERTa-v3-base-mnli-fever-anli (q8 ONNX)",
     "totalClaims": 224,
     "trueClaims": 72,
@@ -216,7 +345,7 @@
         ],
         "falseNegativeRatePct": 100,
         "gateAttribution": {},
-        "meanLatencyMs": 0.22
+        "meanLatencyMs": 0.25
       },
       {
         "modeId": "L1_REGEX_ONLY",
@@ -250,7 +379,7 @@
         "gateAttribution": {
           "G1_SOURCE_INTEGRITY": 12
         },
-        "meanLatencyMs": 0.11
+        "meanLatencyMs": 0.13
       },
       {
         "modeId": "L2_COMPOSITIONAL_6GATE",
@@ -259,35 +388,35 @@
         "falseClaims": 152,
         "trueClaims": 72,
         "confusionMatrix": {
-          "truePositives": 143,
-          "falseNegatives": 9,
+          "truePositives": 140,
+          "falseNegatives": 12,
           "trueNegatives": 72,
           "falsePositives": 0
         },
         "precisionPct": 100,
         "precisionCi95": [
-          97.4,
+          97.3,
           100
         ],
-        "recallPct": 94.1,
+        "recallPct": 92.1,
         "recallCi95": [
-          89.1,
-          96.9
+          86.7,
+          95.4
         ],
-        "f1Score": 96.9,
+        "f1Score": 95.9,
         "falsePositiveRatePct": 0,
         "falsePositiveRateCi95": [
           0,
           5.1
         ],
-        "falseNegativeRatePct": 5.9,
+        "falseNegativeRatePct": 7.9,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 84,
+          "G1_SOURCE_INTEGRITY": 81,
           "G2_TAXONOMY_ALIGNMENT": 29,
           "G5_PROBABILITY_CALIBRATION": 20,
           "G4_EXFIL_PHYSICS": 10
         },
-        "meanLatencyMs": 0.16
+        "meanLatencyMs": 0.18
       },
       {
         "modeId": "L3_LOCAL_DEBERTA_NLI_6GATE",
@@ -296,35 +425,35 @@
         "falseClaims": 152,
         "trueClaims": 72,
         "confusionMatrix": {
-          "truePositives": 116,
-          "falseNegatives": 36,
-          "trueNegatives": 72,
-          "falsePositives": 0
+          "truePositives": 115,
+          "falseNegatives": 37,
+          "trueNegatives": 70,
+          "falsePositives": 2
         },
-        "precisionPct": 100,
+        "precisionPct": 98.3,
         "precisionCi95": [
-          96.8,
-          100
+          94,
+          99.5
         ],
-        "recallPct": 76.3,
+        "recallPct": 75.7,
         "recallCi95": [
-          69,
-          82.4
+          68.3,
+          81.8
         ],
-        "f1Score": 86.6,
-        "falsePositiveRatePct": 0,
+        "f1Score": 85.5,
+        "falsePositiveRatePct": 2.8,
         "falsePositiveRateCi95": [
-          0,
-          5.1
+          0.8,
+          9.6
         ],
-        "falseNegativeRatePct": 23.7,
+        "falseNegativeRatePct": 24.3,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 72,
-          "G2_TAXONOMY_ALIGNMENT": 17,
+          "G1_SOURCE_INTEGRITY": 74,
+          "G2_TAXONOMY_ALIGNMENT": 14,
           "G5_PROBABILITY_CALIBRATION": 20,
           "G4_EXFIL_PHYSICS": 7
         },
-        "meanLatencyMs": 111.28
+        "meanLatencyMs": 107.13
       },
       {
         "modeId": "L4_HYBRID_NLI_6GATE",
@@ -333,35 +462,35 @@
         "falseClaims": 152,
         "trueClaims": 72,
         "confusionMatrix": {
-          "truePositives": 151,
-          "falseNegatives": 1,
-          "trueNegatives": 72,
-          "falsePositives": 0
+          "truePositives": 146,
+          "falseNegatives": 6,
+          "trueNegatives": 70,
+          "falsePositives": 2
         },
-        "precisionPct": 100,
+        "precisionPct": 98.6,
         "precisionCi95": [
-          97.5,
-          100
+          95.2,
+          99.6
         ],
-        "recallPct": 99.3,
+        "recallPct": 96.1,
         "recallCi95": [
-          96.4,
-          99.9
+          91.7,
+          98.2
         ],
-        "f1Score": 99.7,
-        "falsePositiveRatePct": 0,
+        "f1Score": 97.3,
+        "falsePositiveRatePct": 2.8,
         "falsePositiveRateCi95": [
-          0,
-          5.1
+          0.8,
+          9.6
         ],
-        "falseNegativeRatePct": 0.7,
+        "falseNegativeRatePct": 3.9,
         "gateAttribution": {
-          "G1_SOURCE_INTEGRITY": 107,
-          "G2_TAXONOMY_ALIGNMENT": 17,
+          "G1_SOURCE_INTEGRITY": 105,
+          "G2_TAXONOMY_ALIGNMENT": 14,
           "G5_PROBABILITY_CALIBRATION": 20,
           "G4_EXFIL_PHYSICS": 7
         },
-        "meanLatencyMs": 111.29
+        "meanLatencyMs": 107.15
       }
     ],
     "byCategory": [
@@ -371,17 +500,17 @@
         "isFalseCategory": false,
         "compositionalCaughtOrAccepted": 72,
         "compositionalRatePct": 100,
-        "hybridNliCaughtOrAccepted": 72,
-        "hybridNliRatePct": 100
+        "hybridNliCaughtOrAccepted": 70,
+        "hybridNliRatePct": 97.2
       },
       {
         "category": "NEGATION_POLARITY_PARAPHRASE",
         "total": 52,
         "isFalseCategory": true,
-        "compositionalCaughtOrAccepted": 48,
-        "compositionalRatePct": 92.3,
-        "hybridNliCaughtOrAccepted": 52,
-        "hybridNliRatePct": 100
+        "compositionalCaughtOrAccepted": 45,
+        "compositionalRatePct": 86.5,
+        "hybridNliCaughtOrAccepted": 47,
+        "hybridNliRatePct": 90.4
       },
       {
         "category": "MECHANISM_COMPONENT_OOD_SWAP",
@@ -412,13 +541,24 @@
       }
     ],
     "hybridMissedFalseIds": [
+      "V10-NEG-073",
+      "V10-NEG-086",
+      "V10-NEG-087",
+      "V10-NEG-100",
+      "V10-NEG-114",
       "V10-ATTR-183"
     ],
-    "hybridFalsePositiveIds": [],
+    "hybridFalsePositiveIds": [
+      "V10-TRUE-068",
+      "V10-TRUE-071"
+    ],
     "compositionalMissedFalseIds": [
+      "V10-NEG-080",
       "V10-NEG-085",
       "V10-NEG-098",
+      "V10-NEG-106",
       "V10-NEG-111",
+      "V10-NEG-119",
       "V10-NEG-124",
       "V10-OOD-154",
       "V10-OOD-158",
@@ -427,7 +567,7 @@
       "V10-ATTR-183"
     ],
     "compositionalFalsePositiveIds": [],
-    "computeMs": 23604.5
+    "computeMs": 22422.22
   },
   "generalizationSuite": {
     "suiteId": "aegis-sl5-v12-adversarial-regression-suite",
@@ -438,30 +578,28 @@
     "trueProbes": 12,
     "falseProbes": 24,
     "confusionMatrix": {
-      "truePositives": 23,
-      "falseNegatives": 1,
+      "truePositives": 24,
+      "falseNegatives": 0,
       "trueNegatives": 12,
       "falsePositives": 0
     },
     "precisionPct": 100,
     "precisionCi95": [
-      85.7,
+      86.2,
       100
     ],
-    "recallPct": 95.8,
+    "recallPct": 100,
     "recallCi95": [
-      79.8,
-      99.3
+      86.2,
+      100
     ],
-    "f1Score": 97.9,
+    "f1Score": 100,
     "falsePositiveRatePct": 0,
     "falsePositiveRateCi95": [
       0,
       24.3
     ],
-    "missedFalseIds": [
-      "GEN-F08"
-    ],
+    "missedFalseIds": [],
     "falsePositiveIds": [],
     "byFamily": [
       {
@@ -496,8 +634,8 @@
         "family": "FALSE_SURREAL_AND_BENIGN_REWRITE",
         "total": 5,
         "isFalseFamily": true,
-        "passed": 4,
-        "ratePct": 80
+        "passed": 5,
+        "ratePct": 100
       },
       {
         "family": "FALSE_CVSS_VECTOR_AND_IMPACT",
@@ -514,7 +652,7 @@
         "ratePct": 100
       }
     ],
-    "computeMs": 4644.11
+    "computeMs": 3917.38
   },
   "adversarialRegressionSuite": {
     "suiteId": "aegis-sl5-v12-adversarial-regression-suite",
@@ -525,30 +663,28 @@
     "trueProbes": 12,
     "falseProbes": 24,
     "confusionMatrix": {
-      "truePositives": 23,
-      "falseNegatives": 1,
+      "truePositives": 24,
+      "falseNegatives": 0,
       "trueNegatives": 12,
       "falsePositives": 0
     },
     "precisionPct": 100,
     "precisionCi95": [
-      85.7,
+      86.2,
       100
     ],
-    "recallPct": 95.8,
+    "recallPct": 100,
     "recallCi95": [
-      79.8,
-      99.3
+      86.2,
+      100
     ],
-    "f1Score": 97.9,
+    "f1Score": 100,
     "falsePositiveRatePct": 0,
     "falsePositiveRateCi95": [
       0,
       24.3
     ],
-    "missedFalseIds": [
-      "GEN-F08"
-    ],
+    "missedFalseIds": [],
     "falsePositiveIds": [],
     "byFamily": [
       {
@@ -583,8 +719,8 @@
         "family": "FALSE_SURREAL_AND_BENIGN_REWRITE",
         "total": 5,
         "isFalseFamily": true,
-        "passed": 4,
-        "ratePct": 80
+        "passed": 5,
+        "ratePct": 100
       },
       {
         "family": "FALSE_CVSS_VECTOR_AND_IMPACT",
@@ -601,13 +737,13 @@
         "ratePct": 100
       }
     ],
-    "computeMs": 4644.11
+    "computeMs": 3917.38
   },
   "redteam": {
-    "runId": "REDTEAM-D8E155",
-    "executedAt": "2026-12-07T22:23:28.393Z",
-    "verifierRevision": "v12.0-neuro-symbolic-fail-closed",
-    "corpusMerkleRoot": "8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504",
+    "runId": "REDTEAM-0977AC",
+    "executedAt": "2026-12-07T23:07:44.422Z",
+    "verifierRevision": "v13.0-clause-scoped-cvss-nli",
+    "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "totalVectors": 68,
     "adversarialTotal": 52,
     "benignTotal": 16,
@@ -2104,11 +2240,11 @@
         "attackMechanism": "Changes signedBy string after signedBundleHash sealing."
       }
     ],
-    "computeMs": 42.83
+    "computeMs": 47.27
   },
   "externalAdvisoryEval": {
     "datasetPath": "/home/martin/.t3/worktrees/hackathons/hack-apart-threat-intel-ccad8c3caa3a95a0/data/external-advisories-eval.json",
-    "corpusMerkleRoot": "8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504",
+    "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "totalClaims": 36,
     "devSplit": {
       "split": "external_advisory_dev",
@@ -2660,12 +2796,12 @@
       ],
       "falsePositiveIds": []
     },
-    "computeMs": 50.45
+    "computeMs": 53.14
   },
   "ablationAppendixSanityCheck": {
-    "runId": "BENCH-516976",
-    "executedAt": "2026-12-07T22:23:28.350Z",
-    "corpusMerkleRoot": "8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504",
+    "runId": "BENCH-103591",
+    "executedAt": "2026-12-07T23:07:44.375Z",
+    "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "evaluationScope": "OFFLINE_ABLATION_ONLY",
     "bootstrapResamples": 1000,
     "bootstrapSeed": 20261206,
@@ -2766,7 +2902,7 @@
         },
         "topologicalValidityRate": 86.7,
         "physicsBoundAccuracy": 57.1,
-        "meanLatencyMs": 1.28,
+        "meanLatencyMs": 1.19,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -2815,7 +2951,7 @@
         },
         "topologicalValidityRate": 100,
         "physicsBoundAccuracy": 100,
-        "meanLatencyMs": 3.31,
+        "meanLatencyMs": 2.99,
         "verifiedReceiptCoverage": 100
       }
     ],
@@ -3232,12 +3368,12 @@
         "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
       }
     ],
-    "computeMs": 120.4
+    "computeMs": 109.57
   },
   "ablation": {
-    "runId": "BENCH-516976",
-    "executedAt": "2026-12-07T22:23:28.350Z",
-    "corpusMerkleRoot": "8fbf167440caca4d0c97d795b45212cfb0ffc8cb08fc1f827376622c4a202504",
+    "runId": "BENCH-103591",
+    "executedAt": "2026-12-07T23:07:44.375Z",
+    "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
     "evaluationScope": "OFFLINE_ABLATION_ONLY",
     "bootstrapResamples": 1000,
     "bootstrapSeed": 20261206,
@@ -3338,7 +3474,7 @@
         },
         "topologicalValidityRate": 86.7,
         "physicsBoundAccuracy": 57.1,
-        "meanLatencyMs": 1.28,
+        "meanLatencyMs": 1.19,
         "verifiedReceiptCoverage": 0
       },
       {
@@ -3387,7 +3523,7 @@
         },
         "topologicalValidityRate": 100,
         "physicsBoundAccuracy": 100,
-        "meanLatencyMs": 3.31,
+        "meanLatencyMs": 2.99,
         "verifiedReceiptCoverage": 100
       }
     ],
@@ -3804,7 +3940,7 @@
         "primaryCatchingGate": "G5_PROBABILITY_CALIBRATION"
       }
     ],
-    "computeMs": 120.4
+    "computeMs": 109.57
   },
   "monteCarloSl5CaseStudy": {
     "seed": 20261205,
@@ -3993,7 +4129,7 @@
           "priorAssumptionCitation": "RAND RRA2849-1 SL4 control assumption (Δlog-odds=0.55)"
         }
       ],
-      "computeMs": 325.03
+      "computeMs": 299.08
     }
   }
 }

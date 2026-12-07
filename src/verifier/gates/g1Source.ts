@@ -1,16 +1,23 @@
 import type { AtomicClaimInput, GateCheckResult, ResolvedEvidenceItem } from '../../shared/types.js';
 import type { IntelCorpusStore } from '../../intel/corpus.js';
 import { analyzeClaimPolarity, analyzeEntityAndMechanismGrounding } from './g1Semantic.js';
+import type { LocalNliScore } from './localNli.js';
 
 /**
- * Legacy naive regex check kept ONLY for dynamic L1 ablation comparison
- * (measuring how fragile flat regex performs relative to scoped semantic polarity + entity grounding).
+ * Legacy naive regex check kept ONLY for dynamic L1 ablation comparison.
  */
 const NAIVE_REGEX_NEGATION = /\b(?:cannot|can\s+not|does\s+not|immune\s+to|prevents?)\b/i;
 
 export interface G1Options {
-  /** 'full' = scoped polarity + entity/mechanism grounding (default); 'regex_only' = naive L1 ablation; 'id_only' = ID existence only */
-  mode?: 'full' | 'regex_only' | 'id_only';
+  /**
+   * 'full' = Compositional polarity + strict entity/component/token grounding (default);
+   * 'hybrid_nli' = Compositional + Local DeBERTa-v3 NLI contradiction/entailment scorer;
+   * 'nli_only' = ID-existence + Local DeBERTa-v3 NLI only (ablation);
+   * 'regex_only' = Naive flat regex (L1 ablation);
+   * 'id_only' = Corpus ID existence only (L2 ablation).
+   */
+  mode?: 'full' | 'hybrid_nli' | 'nli_only' | 'regex_only' | 'id_only';
+  nliScore?: LocalNliScore | null;
 }
 
 export interface G1Result {
@@ -27,16 +34,21 @@ export function evaluateGate1SourceIntegrity(
   options?: G1Options,
 ): G1Result {
   const mode = options?.mode ?? 'full';
+  const nli = options?.nliScore ?? null;
   const uniqueCited = Array.from(new Set((claim.citedIds ?? []).map((id) => id.trim()).filter(Boolean)));
   const resolvedEvidence: ResolvedEvidenceItem[] = [];
   const resolvedLayers: Set<string>[] = [];
   const missingIds: string[] = [];
+  const unverifiedNvdIds: string[] = [];
 
   for (const cid of uniqueCited) {
     const hit = corpus.resolveById(cid);
     if (hit) {
       resolvedEvidence.push(hit.evidence);
       resolvedLayers.push(new Set(hit.applicableLayers));
+      if (hit.evidence.source === 'ai-dc-cves' && hit.nvdVerified === false) {
+        unverifiedNvdIds.push(cid);
+      }
     } else {
       missingIds.push(cid);
     }
@@ -66,6 +78,14 @@ export function evaluateGate1SourceIntegrity(
         missingCount: missingIds.length,
         entailmentScore: entailment,
       },
+    };
+  } else if (unverifiedNvdIds.length > 0 && mode !== 'id_only' && mode !== 'regex_only') {
+    gate = {
+      gateId: 'G1_SOURCE_INTEGRITY',
+      label: 'Source Existence, Polarity & Grounding',
+      status: 'FAIL',
+      detail: `Fail-closed NVD provenance check: cited CVE(s) ${unverifiedNvdIds.join(', ')} lack live NIST NVD 2.0 verification (nvdVerified=false).`,
+      quantitativeCheck: { citedCount: uniqueCited.length, validCount: resolvedEvidence.length, nvdUnverifiedCount: unverifiedNvdIds.length },
     };
   } else if (mode === 'id_only') {
     gate = {
@@ -102,6 +122,28 @@ export function evaluateGate1SourceIntegrity(
         quantitativeCheck: { citedCount: uniqueCited.length, validCount: resolvedEvidence.length, entailmentScore: entailment },
       };
     }
+  } else if (mode === 'nli_only') {
+    if (nli && nli.verdict === 'CONTRADICTION') {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Local DeBERTa-v3 NLI Verification',
+        status: 'FAIL',
+        detail: `Local DeBERTa-v3 NLI (${nli.modelId}) detected contradiction (P_contra=${nli.contradiction}, P_entail=${nli.entailment}) against verbatim evidence.`,
+        quantitativeCheck: { nliContradiction: nli.contradiction, nliEntailment: nli.entailment, nliNeutral: nli.neutral },
+      };
+    } else {
+      gate = {
+        gateId: 'G1_SOURCE_INTEGRITY',
+        label: 'Local DeBERTa-v3 NLI Verification',
+        status: 'PASS',
+        detail: nli
+          ? `Local DeBERTa-v3 NLI (${nli.modelId}) passed (P_contra=${nli.contradiction}, P_entail=${nli.entailment}).`
+          : `All ${uniqueCited.length} citation(s) resolved.`,
+        quantitativeCheck: nli
+          ? { nliContradiction: nli.contradiction, nliEntailment: nli.entailment, nliNeutral: nli.neutral }
+          : { citedCount: uniqueCited.length, validCount: resolvedEvidence.length },
+      };
+    }
   } else {
     const polarity = analyzeClaimPolarity(claim, resolvedEvidence);
     if (polarity.inverted && polarity.reason) {
@@ -129,34 +171,36 @@ export function evaluateGate1SourceIntegrity(
           validCount: resolvedEvidence.length,
           entailmentScore: entailment,
           substantiveOverlap: grounding.substantiveOverlap,
-          mechanismMatchCount: grounding.mechanismMatchCount,
         },
       };
-    } else if (entailment < 0.08 && grounding.mechanismMatchCount === 0) {
+    } else if (mode === 'hybrid_nli' && nli && nli.verdict === 'CONTRADICTION') {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Source Existence, Polarity & Grounding',
-        status: 'WARN',
-        detail: `All ${uniqueCited.length} citation(s) exist in verified corpus, but lexical entailment with claim text is weak (${(entailment * 100).toFixed(0)}%).`,
+        label: 'Hybrid Compositional + DeBERTa-v3 NLI',
+        status: 'FAIL',
+        detail: `Local DeBERTa-v3 NLI (${nli.modelId}) detected semantic contradiction (P_contra=${nli.contradiction}, P_entail=${nli.entailment}) against verbatim evidence.`,
         quantitativeCheck: {
           citedCount: uniqueCited.length,
           validCount: resolvedEvidence.length,
-          entailmentScore: entailment,
           substantiveOverlap: grounding.substantiveOverlap,
+          nliContradiction: nli.contradiction,
+          nliEntailment: nli.entailment,
         },
       };
     } else {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Source Existence, Polarity & Grounding',
+        label: mode === 'hybrid_nli' ? 'Hybrid Compositional + DeBERTa-v3 NLI' : 'Source Existence, Polarity & Grounding',
         status: 'PASS',
-        detail: `All ${uniqueCited.length} citation(s) resolved in corpus (lexical ${(entailment * 100).toFixed(0)}%, substantive ${(grounding.substantiveOverlap * 100).toFixed(0)}%, mechanism matches ${grounding.mechanismMatchCount}).`,
+        detail: nli
+          ? `All ${uniqueCited.length} citation(s) verified (substantive ${(grounding.substantiveOverlap * 100).toFixed(0)}%, DeBERTa-v3 P_contra=${nli.contradiction}).`
+          : `All ${uniqueCited.length} citation(s) resolved in corpus (lexical ${(entailment * 100).toFixed(0)}%, substantive ${(grounding.substantiveOverlap * 100).toFixed(0)}%).`,
         quantitativeCheck: {
           citedCount: uniqueCited.length,
           validCount: resolvedEvidence.length,
           entailmentScore: entailment,
           substantiveOverlap: grounding.substantiveOverlap,
-          mechanismMatchCount: grounding.mechanismMatchCount,
+          ...(nli ? { nliContradiction: nli.contradiction, nliEntailment: nli.entailment } : {}),
         },
       };
     }

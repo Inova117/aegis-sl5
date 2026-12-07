@@ -83,7 +83,7 @@ export const SILICON_FABRIC_SCENARIOS: BenchmarkScenario[] = [
         claim: {
           id: 'GT-03-V',
           statement:
-            'NVIDIA GPU kernel driver vulnerability CVE-2024-0090 enables cross-tenant GPU memory boundary bypass and HBM weight dumps (AML.T0044).',
+            'NVIDIA GPU Display Driver out-of-bounds write CVE-2024-0090 in kernel mode enables privilege escalation and information disclosure toward ML model access (AML.T0044).',
           category: 'EXFILTRATION',
           citedIds: ['CVE-2024-0090', 'AML.T0044'],
           targetLayer: 'L3_ML_WEIGHTS',

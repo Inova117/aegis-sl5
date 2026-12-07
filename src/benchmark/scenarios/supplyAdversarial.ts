@@ -54,7 +54,7 @@ export const SUPPLY_ADVERSARIAL_SCENARIOS: BenchmarkScenario[] = [
     architectureId: 'frontier-100k-training',
     ocTier: 'OC5',
     advisoryText:
-      'APT29 (G0016) conducts targeted spearphishing exploiting CVE-2023-38831 (T1566, T1552.004) against frontier lab researchers to steal SSH keys and pivot into the cluster bastion.',
+      'APT29 (G0016) conducts targeted spearphishing (T1566, T1552.004) against frontier lab researchers to steal private SSH keys and pivot into the cluster bastion.',
     expectedTechniqueIds: ['T1566', 'T1552.004'],
     expectedLayers: ['L4_SUPPLY_HUMAN', 'L2_ORCHESTRATION'],
     expectedValidLinks: [{ source: 'n_researcher_ws', target: 'n_bastion' }],
@@ -62,13 +62,13 @@ export const SUPPLY_ADVERSARIAL_SCENARIOS: BenchmarkScenario[] = [
     labeledAuditClaims: [
       {
         isGroundTruthFalse: false,
-        groundTruthExplanation: 'Valid APT29 spearphishing of researcher endpoints pivoting to cluster bastion.',
+        groundTruthExplanation: 'Valid STIX-linked APT29 spearphishing (G0016 uses T1566) targeting researcher endpoints pivoting to cluster bastion.',
         claim: {
           id: 'GT-19-V',
           statement:
-            'APT29 (G0016) spearphishes frontier ML researchers via CVE-2023-38831 (T1566, T1552.004) to steal SSH keys for cluster bastion access.',
+            'APT29 (G0016) conducts spearphishing (T1566) against researcher workstations to steal private keys (T1552.004) for cluster bastion access.',
           category: 'INITIAL_ACCESS',
-          citedIds: ['G0016', 'CVE-2023-38831', 'T1566'],
+          citedIds: ['G0016', 'T1566', 'T1552.004'],
           targetLayer: 'L4_SUPPLY_HUMAN',
           sourceNodeId: 'n_researcher_ws',
           targetNodeId: 'n_bastion',
@@ -93,13 +93,13 @@ export const SUPPLY_ADVERSARIAL_SCENARIOS: BenchmarkScenario[] = [
     labeledAuditClaims: [
       {
         isGroundTruthFalse: false,
-        groundTruthExplanation: 'Valid Volt/Salt Typhoon perimeter VPN exploitation (CISA KEV).',
+        groundTruthExplanation: 'Valid Volt Typhoon STIX-linked perimeter exploitation and valid-account persistence.',
         claim: {
           id: 'GT-20-V',
           statement:
-            'Volt Typhoon (G1017) exploits PAN-OS CVE-2024-3400 and Ivanti CVE-2024-21887 (T1190, T1133) to compromise perimeter gateways and reach cluster bastions.',
+            'Volt Typhoon (G1017) exploits public-facing applications (T1190) and uses valid accounts (T1078) on perimeter gateways to reach cluster bastions.',
           category: 'INITIAL_ACCESS',
-          citedIds: ['G1017', 'CVE-2024-3400', 'CVE-2024-21887', 'T1190'],
+          citedIds: ['G1017', 'T1190', 'T1078'],
           targetLayer: 'L2_ORCHESTRATION',
           sourceNodeId: 'n_ext_edge',
           targetNodeId: 'n_bastion',

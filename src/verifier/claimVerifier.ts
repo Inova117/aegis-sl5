@@ -14,6 +14,7 @@ import { evaluateGate3TopologyReachability } from './gates/g3Topology.js';
 import { evaluateGate4ExfilPhysics } from './gates/g4Physics.js';
 import { evaluateGate5ProbabilityCalibration } from './gates/g5Calibration.js';
 import { evaluateGate6MerkleReceipt } from './gates/g6Merkle.js';
+import { type LocalNliScore, scoreClaimWithLocalNli } from './gates/localNli.js';
 
 export { verifyDossierIntegrity } from './integrity.js';
 
@@ -25,6 +26,8 @@ export interface VerifierGateOptions {
   enableG3?: boolean;
   enableG4?: boolean;
   enableG5?: boolean;
+  /** Optional pre-computed local DeBERTa-v3 NLI scores keyed by claim.id */
+  nliScoresByClaimId?: Map<string, LocalNliScore | null>;
 }
 
 export function verifyAtomicClaims(
@@ -54,7 +57,8 @@ export function verifyAtomicClaims(
   let totalCitationsValid = 0;
 
   const preliminary = claims.map((claim) => {
-    const g1 = evaluateGate1SourceIntegrity(claim, corpus, { mode: g1Mode });
+    const nliScore = options?.nliScoresByClaimId?.get(claim.id) ?? null;
+    const g1 = evaluateGate1SourceIntegrity(claim, corpus, { mode: g1Mode, nliScore });
     totalCitationsChecked += g1.citationsChecked;
     totalCitationsValid += g1.citationsValid;
 
@@ -125,4 +129,31 @@ export function verifyAtomicClaims(
       citationsValid: totalCitationsValid,
     },
   };
+}
+
+/**
+ * Async Hybrid Verifier running Local Zero-Key DeBERTa-v3-xsmall ONNX NLI alongside Gates G1-G6.
+ */
+export async function verifyAtomicClaimsWithLocalNli(
+  claims: AtomicClaimInput[],
+  architectureId: string,
+  ocTier: OperationalCapacity,
+  options?: Omit<VerifierGateOptions, 'nliScoresByClaimId'>,
+): Promise<ReturnType<typeof verifyAtomicClaims>> {
+  const corpus = getIntelCorpusStore();
+  const nliScoresByClaimId = new Map<string, LocalNliScore | null>();
+
+  for (const claim of claims) {
+    const resolved = Array.from(new Set((claim.citedIds ?? []).map((id) => id.trim()).filter(Boolean)))
+      .map((cid) => corpus.resolveById(cid)?.evidence)
+      .filter((ev): ev is NonNullable<typeof ev> => Boolean(ev));
+    const score = resolved.length > 0 ? await scoreClaimWithLocalNli(claim.statement, resolved) : null;
+    nliScoresByClaimId.set(claim.id, score);
+  }
+
+  return verifyAtomicClaims(claims, architectureId, ocTier, {
+    ...options,
+    g1Mode: options?.g1Mode ?? 'hybrid_nli',
+    nliScoresByClaimId,
+  });
 }

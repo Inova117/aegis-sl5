@@ -89,7 +89,7 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             {current.evasionRatePct}%
           </div>
           <div className="font-mono text-[9.5px] text-[#78716C]">
-            {cm.falseNegatives}/{current.adversarialTotal} evaded (NLI / CPE / ACL / APT-CVE)
+            {cm.falseNegatives}/{current.adversarialTotal} evaded (Physical impact / CPE version)
           </div>
         </div>
       </div>
@@ -139,7 +139,7 @@ export const RedTeamEvasionPanel: React.FC<RedTeamEvasionPanelProps> = ({ redtea
             <tr>
               <th className="py-2 pr-3 font-sans">Red-Team Vector Family</th>
               <th className="py-2 px-2 text-right">Vectors</th>
-              <th className="py-2 px-2 text-right">V9 Result</th>
+              <th className="py-2 px-2 text-right">V10 Result</th>
               <th className="py-2 px-2 text-right">Evaded / FP</th>
               <th className="py-2 pl-2 text-right">Pass / Catch Rate</th>
             </tr>

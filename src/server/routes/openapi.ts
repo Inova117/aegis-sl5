@@ -163,11 +163,19 @@ const OPENAPI_31_SPEC = {
         responses: { '200': { description: 'BenchmarkReport and run history' } },
       },
     },
+    '/api/benchmark/v10': {
+      get: {
+        tags: ['Empirical Benchmarks'],
+        summary: 'Run hash-frozen n=224 unseen paraphrase & adversarial benchmark across 5 verifier tiers (L0 Raw, L1 Regex, L2 Compositional, L3 Local DeBERTa-v3 NLI, L4 Hybrid NLI)',
+        parameters: [{ name: 'nli', in: 'query', schema: { type: 'string', enum: ['0', '1'] } }],
+        responses: { '200': { description: 'V10BenchmarkReport with 5-way ablation and Wilson 95% CIs' } },
+      },
+    },
     '/api/redteam': {
       get: {
         tags: ['Empirical Benchmarks'],
-        summary: 'Run 68-vector Adversarial Red-Team Gate Fuzzer with dynamic L0-L3 gate-subset ablation and 36-claim external advisory evaluation',
-        responses: { '200': { description: 'RedTeamFuzzerReport, dynamic L0-L3 ablation, and ExternalAdvisoryEvalReport' } },
+        summary: 'Run 68-vector Adversarial Red-Team Gate Fuzzer with dynamic L0-L3 gate-subset ablation, 36-claim external advisory evaluation, and V10 n=224 benchmark summary',
+        responses: { '200': { description: 'RedTeamFuzzerReport, dynamic L0-L3 ablation, ExternalAdvisoryEvalReport, and V10BenchmarkReport' } },
       },
     },
     '/api/external-eval': {

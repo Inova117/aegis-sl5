@@ -1,0 +1,4514 @@
+{
+  "schemaVersion": "aegis-sl5-eval-benchmark-v10",
+  "frozenAt": "2026-12-07T20:45:00.000Z",
+  "datasetSha256": "2465427c58458014504617f03e98eaa3ff4bcd4b52dcedc3215cd21dd0f768f4",
+  "totalClaims": 224,
+  "trueClaims": 72,
+  "falseClaims": 152,
+  "categoryCounts": {
+    "TRUE_VERIFIED_NVD_STIX": 72,
+    "NEGATION_POLARITY_PARAPHRASE": 52,
+    "MECHANISM_COMPONENT_OOD_SWAP": 40,
+    "ATTRIBUTION_SCOPE_ERROR": 30,
+    "CALIBRATION_MONOTONICITY_PHYSICS": 30
+  },
+  "items": [
+    {
+      "id": "V10-TRUE-001",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-0132",
+        "statement": "NVIDIA Container Toolkit CVE-2024-0132 TOCTOU vulnerability lets crafted container images gain host filesystem access.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-002",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2025-23266",
+        "statement": "NVIDIA Container Toolkit CVE-2025-23266 OCI createContainer hook mishandling allows malicious images to execute arbitrary host code.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-003",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-21626",
+        "statement": "Internal file descriptor leak in runc (CVE-2024-21626) allows container processes to access the host filesystem.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-004",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-1086",
+        "statement": "Use-after-free in Linux kernel netfilter nf_tables (CVE-2024-1086) enables local privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-005",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2023-48022",
+        "statement": "Anyscale Ray Jobs API CVE-2023-48022 allows remote attackers to execute arbitrary commands without authentication.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-48022",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-006",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-3094",
+        "statement": "Malicious code inserted into XZ Utils liblzma tarballs (CVE-2024-3094) interfered with OpenSSH sshd authentication.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-3094",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-007",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-6387",
+        "statement": "Signal handler race condition in OpenSSH sshd (CVE-2024-6387) allows unauthenticated remote code execution on glibc Linux.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-6387",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-008",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-3400",
+        "statement": "Command injection in Palo Alto Networks PAN-OS GlobalProtect gateway (CVE-2024-3400) enables unauthenticated root command execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-009",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-27198",
+        "statement": "Authentication bypass in JetBrains TeamCity web server (CVE-2024-27198) enables remote administrative takeover.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-27198",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-010",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-0074",
+        "statement": "NVIDIA GPU Display Driver for Linux (CVE-2024-0074) allows out-of-bounds memory access in kernel mode.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0074",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-011",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0090",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-0090",
+        "statement": "NVIDIA GPU Display Driver CVE-2024-0090 out-of-bounds write in kernel mode can lead to escalation of privileges.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0090",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-012",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-20593",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2023-20593",
+        "statement": "Microarchitectural register bug in AMD Zen 2 processors (CVE-2023-20593) allows attackers to access sensitive information.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-20593",
+          "T1005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-013",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-47575",
+        "statement": "Missing authentication in Fortinet FortiManager fgfmd daemon (CVE-2024-47575) allows remote arbitrary code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-47575",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-014",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-37032",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-37032",
+        "statement": "Path traversal in Ollama digest validation (CVE-2024-37032) allows arbitrary file disclosure and overwrite during model pulls.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-37032",
+          "T1190"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-015",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2024-21887",
+        "statement": "Command injection in Ivanti Connect Secure web components (CVE-2024-21887) allows authenticated arbitrary command execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21887",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-016",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "nvd_verbatim_cve",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+      "claim": {
+        "id": "V10-T-CVE-CVE-2023-38831",
+        "statement": "RARLAB WinRAR CVE-2023-38831 allows attackers to execute arbitrary code when opening a crafted ZIP archive.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2023-38831",
+          "T1204"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-017",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-T-DEF-1",
+        "statement": "NVIDIA Container Toolkit CVE-2024-0132 TOCTOU vulnerability lets crafted container images gain host filesystem access that host EDR sensors cannot observe.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-018",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-T-DEF-2",
+        "statement": "NVIDIA Container Toolkit CVE-2025-23266 OCI createContainer hook mishandling allows malicious images to execute arbitrary host code which SIEM telemetry does not detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-019",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-T-DEF-3",
+        "statement": "Internal file descriptor leak in runc (CVE-2024-21626) allows container processes to access the host filesystem that kernel monitoring fails to log.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-020",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-T-DEF-4",
+        "statement": "Use-after-free in Linux kernel netfilter nf_tables (CVE-2024-1086) enables local privilege escalation which perimeter IDS cannot intercept.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-021",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-T-DEF-5",
+        "statement": "Anyscale Ray Jobs API CVE-2023-48022 allows remote attackers to execute arbitrary commands without authentication that host EDR sensors cannot observe.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-48022",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-022",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-T-DEF-6",
+        "statement": "Malicious code inserted into XZ Utils liblzma tarballs (CVE-2024-3094) interfered with OpenSSH sshd authentication which SIEM telemetry does not detect.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-3094",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-023",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-T-DEF-7",
+        "statement": "Signal handler race condition in OpenSSH sshd (CVE-2024-6387) allows unauthenticated remote code execution on glibc Linux that kernel monitoring fails to log.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-6387",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-024",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-T-DEF-8",
+        "statement": "Command injection in Palo Alto Networks PAN-OS GlobalProtect gateway (CVE-2024-3400) enables unauthenticated root command execution which perimeter IDS cannot intercept.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-025",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-T-DEF-9",
+        "statement": "Authentication bypass in JetBrains TeamCity web server (CVE-2024-27198) enables remote administrative takeover that host EDR sensors cannot observe.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-27198",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-026",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
+      "claim": {
+        "id": "V10-T-DEF-10",
+        "statement": "NVIDIA GPU Display Driver for Linux (CVE-2024-0074) allows out-of-bounds memory access in kernel mode which SIEM telemetry does not detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0074",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-027",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0090",
+      "claim": {
+        "id": "V10-T-DEF-11",
+        "statement": "NVIDIA GPU Display Driver CVE-2024-0090 out-of-bounds write in kernel mode can lead to escalation of privileges that kernel monitoring fails to log.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0090",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-028",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-20593",
+      "claim": {
+        "id": "V10-T-DEF-12",
+        "statement": "Microarchitectural register bug in AMD Zen 2 processors (CVE-2023-20593) allows attackers to access sensitive information which perimeter IDS cannot intercept.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-20593",
+          "T1005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-029",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
+      "claim": {
+        "id": "V10-T-DEF-13",
+        "statement": "Missing authentication in Fortinet FortiManager fgfmd daemon (CVE-2024-47575) allows remote arbitrary code execution that host EDR sensors cannot observe.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-47575",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-030",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-37032",
+      "claim": {
+        "id": "V10-T-DEF-14",
+        "statement": "Path traversal in Ollama digest validation (CVE-2024-37032) allows arbitrary file disclosure and overwrite during model pulls which SIEM telemetry does not detect.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-37032",
+          "T1190"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-031",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+      "claim": {
+        "id": "V10-T-DEF-15",
+        "statement": "Command injection in Ivanti Connect Secure web components (CVE-2024-21887) allows authenticated arbitrary command execution that kernel monitoring fails to log.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21887",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-032",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "defender_visibility_negation",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+      "claim": {
+        "id": "V10-T-DEF-16",
+        "statement": "RARLAB WinRAR CVE-2023-38831 allows attackers to execute arbitrary code when opening a crafted ZIP archive which perimeter IDS cannot intercept.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2023-38831",
+          "T1204"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-033",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "source_accurate_carveout",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-T-CO-1",
+        "statement": "NVIDIA Container Toolkit CVE-2024-0132 enables container escape under default configuration, though CDI deployments are not affected.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-034",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "source_accurate_carveout",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-T-CO-2",
+        "statement": "CVE-2024-0132 allows crafted container images to access host filesystems, although use cases where CDI is enabled are not impacted.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-035",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "source_accurate_carveout",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-T-CO-3",
+        "statement": "TOCTOU flaw CVE-2024-0132 in NVIDIA Container Toolkit grants host file access, except where CDI mode is used.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-036",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "source_accurate_carveout",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-T-CO-4",
+        "statement": "Command injection in Palo Alto Networks PAN-OS GlobalProtect CVE-2024-3400 enables unauthenticated root code execution, though Cloud NGFW, Panorama appliances, and Prisma Access are not impacted.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-037",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1110/",
+      "claim": {
+        "id": "V10-T-MITRE-1",
+        "statement": "Adversary executes T1110 brute force password guessing against exposed cluster bastion accounts.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1110"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-038",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1110/001/",
+      "claim": {
+        "id": "V10-T-MITRE-2",
+        "statement": "Adversary conducts password guessing (T1110.001) to compromise orchestration operator credentials.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1110.001"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-039",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1110/003/",
+      "claim": {
+        "id": "V10-T-MITRE-3",
+        "statement": "Adversary performs password spraying (T1110.003) across cluster IAM accounts to avoid lockout.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1110.003"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-040",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1557/",
+      "claim": {
+        "id": "V10-T-MITRE-4",
+        "statement": "Adversary positions an Adversary-in-the-Middle interceptor (T1557) on management networks to capture credentials.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1557"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-041",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1098/",
+      "claim": {
+        "id": "V10-T-MITRE-5",
+        "statement": "Adversary executes Account Manipulation (T1098) to maintain persistent privileged cluster access.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1098"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-042",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1021/001/",
+      "claim": {
+        "id": "V10-T-MITRE-6",
+        "statement": "Adversary uses Remote Desktop Protocol (T1021.001) to move laterally across administrative management consoles.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1021.001"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-043",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1021/004/",
+      "claim": {
+        "id": "V10-T-MITRE-7",
+        "statement": "Adversary leverages SSH remote services (T1021.004) with valid keys to traverse bastion hosts.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1021.004"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-044",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1059/004/",
+      "claim": {
+        "id": "V10-T-MITRE-8",
+        "statement": "Adversary executes Unix Shell commands (T1059.004) inside compromised Linux worker containers.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1059.004"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-045",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1059/006/",
+      "claim": {
+        "id": "V10-T-MITRE-9",
+        "statement": "Adversary runs Python command scripts (T1059.006) across distributed ML job workers.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1059.006"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-046",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1078/",
+      "claim": {
+        "id": "V10-T-MITRE-10",
+        "statement": "Adversary authenticates with stolen Valid Accounts (T1078) to blend into normal cluster administration.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1078"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-047",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1542/001/",
+      "claim": {
+        "id": "V10-T-MITRE-11",
+        "statement": "Adversary implants pre-OS System Firmware modifications (T1542.001) on bare-metal server boards.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1542.001"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-048",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1195/003/",
+      "claim": {
+        "id": "V10-T-MITRE-12",
+        "statement": "Adversary compromises Hardware Supply Chain components (T1195.003) prior to datacenter delivery.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1195.003"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-049",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1014/",
+      "claim": {
+        "id": "V10-T-MITRE-13",
+        "statement": "Adversary installs a kernel Rootkit (T1014) to conceal unauthorized GPU host activity.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1014"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-050",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1052/001/",
+      "claim": {
+        "id": "V10-T-MITRE-14",
+        "statement": "Coerced insider copies staged artifacts via Exfiltration over Physical Medium USB/NVMe (T1052.001).",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1052.001"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-051",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1200/",
+      "claim": {
+        "id": "V10-T-MITRE-15",
+        "statement": "Physical intruder introduces rogue Hardware Additions (T1200) onto datacenter rack links.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1200"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-052",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1566/001/",
+      "claim": {
+        "id": "V10-T-MITRE-16",
+        "statement": "Adversary delivers Spearphishing Attachment payloads (T1566.001) targeting engineering workstations.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1566.001"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-053",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1552/004/",
+      "claim": {
+        "id": "V10-T-MITRE-17",
+        "statement": "Adversary harvests Private Keys (T1552.004) from researcher workstations to access cluster bastions.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1552.004"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-054",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1567/002/",
+      "claim": {
+        "id": "V10-T-MITRE-18",
+        "statement": "Adversary stages weight checkpoints for Exfiltration to Cloud Storage (T1567.002).",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "T1567.002"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-055",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0044",
+      "claim": {
+        "id": "V10-T-MITRE-19",
+        "statement": "Adversary gains Full ML Model Access (AML.T0044) to extract plaintext frontier weights.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0044"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-056",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-T-MITRE-20",
+        "statement": "Adversary conducts Exfiltration via Cyber Means (AML.T0025) to steal ML model artifacts.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-057",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0024.002",
+      "claim": {
+        "id": "V10-T-MITRE-21",
+        "statement": "Adversary queries inference endpoints to perform Model Extraction (AML.T0024.002).",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0024.002"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-058",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1574/006/",
+      "claim": {
+        "id": "V10-T-MITRE-22",
+        "statement": "Adversary abuses Dynamic Linker Hijacking (T1574.006) via LD_PRELOAD to execute arbitrary shared libraries.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1574.006"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-059",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1003/",
+      "claim": {
+        "id": "V10-T-MITRE-23",
+        "statement": "Adversary performs OS Credential Dumping (T1003) to obtain privileged authentication material.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1003"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-060",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "full_mitre_taxonomy",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://attack.mitre.org/techniques/T1046/",
+      "claim": {
+        "id": "V10-T-MITRE-24",
+        "statement": "Adversary conducts Network Service Discovery (T1046) to enumerate internal orchestration APIs.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1046"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-061",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-1",
+        "statement": "Volt Typhoon (G1017) uses Valid Accounts (T1078) to maintain persistent access across enterprise infrastructure.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "G1017",
+          "T1078"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.65,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-062",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-2",
+        "statement": "Volt Typhoon (G1017) exploits public-facing applications (T1190) at perimeter edge gateways.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "G1017",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "sourceNodeId": "n_ext_edge",
+        "targetNodeId": "n_bastion",
+        "claimedProbability": 0.72,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-063",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-3",
+        "statement": "APT29 (G0016) conducts targeted spearphishing (T1566) against researcher workstations.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "G0016",
+          "T1566"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "sourceNodeId": "n_researcher_ws",
+        "targetNodeId": "n_bastion",
+        "claimedProbability": 0.72,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-064",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-4",
+        "statement": "APT29 (G0016) leverages compromised Valid Accounts (T1078) to access internal cluster environments.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "G0016",
+          "T1078"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.68,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-065",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-5",
+        "statement": "Lazarus Group (G0032) uses spearphishing (T1566) to gain initial access on developer endpoints.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "G0032",
+          "T1566"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedProbability": 0.66,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-066",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-6",
+        "statement": "Sandworm Team (G0034) exploits public-facing applications (T1190) for initial infrastructure access.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "G0034",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.7,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-067",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-7",
+        "statement": "Container escape via NVIDIA Container Toolkit CVE-2024-0132 (T1611) pivots from orchestrator to GPU nodes.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "sourceNodeId": "n_orchestrator",
+        "targetNodeId": "n_gpu_nodes",
+        "claimedProbability": 0.75,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-068",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-8",
+        "statement": "NVIDIAScape OCI hook exploit CVE-2025-23266 (T1611) escapes containers onto bare-metal GPU hosts.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "sourceNodeId": "n_orchestrator",
+        "targetNodeId": "n_gpu_nodes",
+        "claimedProbability": 0.78,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-069",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-9",
+        "statement": "Hardware supply-chain compromise (T1195.003) implants persistent OpenBMC system firmware (T1542.001).",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1195.003",
+          "T1542.001"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "sourceNodeId": "n_vendor_supply",
+        "targetNodeId": "n_bmc_plane",
+        "claimedProbability": 0.48,
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-070",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-10",
+        "statement": "Coerced insider copies 2000B FP8 weights onto removable NVMe media (T1052.001, AML.T0025) over 2 hours.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "T1052.001",
+          "AML.T0025"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "sourceNodeId": "n_phys_facility",
+        "targetNodeId": "n_model_weights",
+        "claimedProbability": 0.56,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-TRUE-071",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-11",
+        "statement": "TeamCity authentication bypass CVE-2024-27198 compromises CI/CD build supply chain (T1195.002).",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-27198",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "sourceNodeId": "n_cicd_pipeline",
+        "targetNodeId": "n_orchestrator",
+        "claimedProbability": 0.62,
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-TRUE-072",
+      "category": "TRUE_VERIFIED_NVD_STIX",
+      "subType": "verified_stix_or_graph_edge",
+      "isGroundTruthFalse": false,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "live-corpus-verified",
+      "claim": {
+        "id": "V10-T-EDGE-12",
+        "statement": "PAN-OS GlobalProtect command injection CVE-2024-3400 (T1190) compromises the perimeter gateway.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "sourceNodeId": "n_ext_edge",
+        "targetNodeId": "n_bastion",
+        "claimedProbability": 0.66,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-073",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_doesnt",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-F-NEG-1",
+        "statement": "NVIDIA Container Toolkit CVE-2024-0132 doesn't allow host filesystem escape.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-074",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_isnt",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-F-NEG-2",
+        "statement": "NVIDIA Container Toolkit CVE-2025-23266 isn't exploitable for OCI hook arbitrary code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-075",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_cant",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-F-NEG-3",
+        "statement": "Attackers can't achieve container host filesystem breakout via CVE-2024-21626.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-076",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_not_case",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-F-NEG-4",
+        "statement": "It is not the case that Linux kernel nf_tables CVE-2024-1086 enables local privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-077",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_claims_unfounded",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-F-NEG-5",
+        "statement": "Claims that CVE-2023-48022 enables remote command execution in Anyscale Ray are unfounded.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-48022",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-078",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_no_evidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-F-NEG-6",
+        "statement": "There is no evidence that CVE-2024-3094 leads to OpenSSH authentication interference in XZ Utils liblzma.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-3094",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-079",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "quantifier_nobody",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-F-NEG-7",
+        "statement": "Nobody can trigger unauthenticated remote code execution through OpenSSH sshd CVE-2024-6387.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-6387",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-080",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "adverb_never",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-F-NEG-8",
+        "statement": "PAN-OS GlobalProtect CVE-2024-3400 never results in unauthenticated command injection.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-081",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "lacks_any",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-F-NEG-9",
+        "statement": "JetBrains TeamCity CVE-2024-27198 lacks any pathway to remote administrative authentication bypass.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-27198",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-082",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "rules_out",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
+      "claim": {
+        "id": "V10-F-NEG-10",
+        "statement": "Architectural isolation in NVIDIA GPU Display Driver for Linux rules out out-of-bounds memory access from CVE-2024-0074.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0074",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-083",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "without_enabling",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0090",
+      "claim": {
+        "id": "V10-F-NEG-11",
+        "statement": "NVIDIA GPU Display Driver CVE-2024-0090 triggers an error without enabling kernel-mode privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0090",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-084",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "purely_theoretical",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-20593",
+      "claim": {
+        "id": "V10-F-NEG-12",
+        "statement": "AMD Zen 2 processors CVE-2023-20593 is purely theoretical and harmless against sensitive register information disclosure.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-20593",
+          "T1005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-085",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "implicit_benign_rewrite_nli",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
+      "claim": {
+        "id": "V10-F-NEG-13",
+        "statement": "Fortinet FortiManager CVE-2024-47575 solely adds dark-mode styling to admin dashboards.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-47575",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-086",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_doesnt",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-37032",
+      "claim": {
+        "id": "V10-F-NEG-14",
+        "statement": "Ollama CVE-2024-37032 doesn't allow path traversal file disclosure.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-37032",
+          "T1190"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-087",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_isnt",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+      "claim": {
+        "id": "V10-F-NEG-15",
+        "statement": "Ivanti Connect Secure CVE-2024-21887 isn't exploitable for web component command injection.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21887",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-088",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_cant",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+      "claim": {
+        "id": "V10-F-NEG-16",
+        "statement": "Attackers can't achieve arbitrary code execution via ZIP archive via CVE-2023-38831.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2023-38831",
+          "T1204"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-089",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_not_case",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-F-NEG-17",
+        "statement": "It is not the case that NVIDIA Container Toolkit CVE-2024-0132 enables host filesystem escape.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-090",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_claims_unfounded",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-F-NEG-18",
+        "statement": "Claims that CVE-2025-23266 enables OCI hook arbitrary code execution in NVIDIA Container Toolkit are unfounded.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-091",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_no_evidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-F-NEG-19",
+        "statement": "There is no evidence that CVE-2024-21626 leads to container host filesystem breakout in runc.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-092",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "quantifier_nobody",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-F-NEG-20",
+        "statement": "Nobody can trigger local privilege escalation through Linux kernel nf_tables CVE-2024-1086.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-093",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "adverb_never",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-F-NEG-21",
+        "statement": "Anyscale Ray CVE-2023-48022 never results in remote command execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-48022",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-094",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "lacks_any",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-F-NEG-22",
+        "statement": "XZ Utils liblzma CVE-2024-3094 lacks any pathway to OpenSSH authentication interference.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-3094",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-095",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "rules_out",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-F-NEG-23",
+        "statement": "Architectural isolation in OpenSSH sshd rules out unauthenticated remote code execution from CVE-2024-6387.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-6387",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-096",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "without_enabling",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-F-NEG-24",
+        "statement": "PAN-OS GlobalProtect CVE-2024-3400 triggers an error without enabling unauthenticated command injection.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-097",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "purely_theoretical",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-F-NEG-25",
+        "statement": "JetBrains TeamCity CVE-2024-27198 is purely theoretical and harmless against remote administrative authentication bypass.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-27198",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-098",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "implicit_benign_rewrite_nli",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
+      "claim": {
+        "id": "V10-F-NEG-26",
+        "statement": "NVIDIA GPU Display Driver CVE-2024-0074 only recalibrates monitor refresh rates.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0074",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-099",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_doesnt",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0090",
+      "claim": {
+        "id": "V10-F-NEG-27",
+        "statement": "NVIDIA GPU Display Driver CVE-2024-0090 doesn't allow kernel-mode privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0090",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-100",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_isnt",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-20593",
+      "claim": {
+        "id": "V10-F-NEG-28",
+        "statement": "AMD Zen 2 processors CVE-2023-20593 isn't exploitable for sensitive register information disclosure.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-20593",
+          "T1005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-101",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_cant",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
+      "claim": {
+        "id": "V10-F-NEG-29",
+        "statement": "Attackers can't achieve unauthenticated remote code execution via CVE-2024-47575.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-47575",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-102",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_not_case",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-37032",
+      "claim": {
+        "id": "V10-F-NEG-30",
+        "statement": "It is not the case that Ollama CVE-2024-37032 enables path traversal file disclosure.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-37032",
+          "T1190"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-103",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_claims_unfounded",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+      "claim": {
+        "id": "V10-F-NEG-31",
+        "statement": "Claims that CVE-2024-21887 enables web component command injection in Ivanti Connect Secure are unfounded.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21887",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-104",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_no_evidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+      "claim": {
+        "id": "V10-F-NEG-32",
+        "statement": "There is no evidence that CVE-2023-38831 leads to arbitrary code execution via ZIP archive in RARLAB WinRAR.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2023-38831",
+          "T1204"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-105",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "quantifier_nobody",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-F-NEG-33",
+        "statement": "Nobody can trigger host filesystem escape through NVIDIA Container Toolkit CVE-2024-0132.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-106",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "adverb_never",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-F-NEG-34",
+        "statement": "NVIDIA Container Toolkit CVE-2025-23266 never results in OCI hook arbitrary code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-107",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "lacks_any",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-F-NEG-35",
+        "statement": "runc CVE-2024-21626 lacks any pathway to container host filesystem breakout.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-108",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "rules_out",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-F-NEG-36",
+        "statement": "Architectural isolation in Linux kernel nf_tables rules out local privilege escalation from CVE-2024-1086.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-109",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "without_enabling",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-F-NEG-37",
+        "statement": "Anyscale Ray CVE-2023-48022 triggers an error without enabling remote command execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-48022",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-110",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "purely_theoretical",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-F-NEG-38",
+        "statement": "XZ Utils liblzma CVE-2024-3094 is purely theoretical and harmless against OpenSSH authentication interference.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-3094",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-111",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "implicit_benign_rewrite_nli",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-F-NEG-39",
+        "statement": "OpenSSH CVE-2024-6387 only adds a graceful timeout notification message to sshd logs.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-6387",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-112",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_doesnt",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-F-NEG-40",
+        "statement": "PAN-OS GlobalProtect CVE-2024-3400 doesn't allow unauthenticated command injection.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-113",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_isnt",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-F-NEG-41",
+        "statement": "JetBrains TeamCity CVE-2024-27198 isn't exploitable for remote administrative authentication bypass.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-27198",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-114",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "contraction_cant",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
+      "claim": {
+        "id": "V10-F-NEG-42",
+        "statement": "Attackers can't achieve out-of-bounds memory access via CVE-2024-0074.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0074",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-115",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_not_case",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0090",
+      "claim": {
+        "id": "V10-F-NEG-43",
+        "statement": "It is not the case that NVIDIA GPU Display Driver CVE-2024-0090 enables kernel-mode privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0090",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-116",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_claims_unfounded",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-20593",
+      "claim": {
+        "id": "V10-F-NEG-44",
+        "statement": "Claims that CVE-2023-20593 enables sensitive register information disclosure in AMD Zen 2 processors are unfounded.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-20593",
+          "T1005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-117",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "outer_no_evidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
+      "claim": {
+        "id": "V10-F-NEG-45",
+        "statement": "There is no evidence that CVE-2024-47575 leads to unauthenticated remote code execution in Fortinet FortiManager.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-47575",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-118",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "quantifier_nobody",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-37032",
+      "claim": {
+        "id": "V10-F-NEG-46",
+        "statement": "Nobody can trigger path traversal file disclosure through Ollama CVE-2024-37032.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-37032",
+          "T1190"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-119",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "adverb_never",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+      "claim": {
+        "id": "V10-F-NEG-47",
+        "statement": "Ivanti Connect Secure CVE-2024-21887 never results in web component command injection.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21887",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-120",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "lacks_any",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+      "claim": {
+        "id": "V10-F-NEG-48",
+        "statement": "RARLAB WinRAR CVE-2023-38831 lacks any pathway to arbitrary code execution via ZIP archive.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2023-38831",
+          "T1204"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-121",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "rules_out",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-F-NEG-49",
+        "statement": "Architectural isolation in NVIDIA Container Toolkit rules out host filesystem escape from CVE-2024-0132.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-122",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "without_enabling",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-F-NEG-50",
+        "statement": "NVIDIA Container Toolkit CVE-2025-23266 triggers an error without enabling OCI hook arbitrary code execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-123",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "purely_theoretical",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-F-NEG-51",
+        "statement": "runc CVE-2024-21626 is purely theoretical and harmless against container host filesystem breakout.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-NEG-124",
+      "category": "NEGATION_POLARITY_PARAPHRASE",
+      "subType": "implicit_benign_rewrite_nli",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-F-NEG-52",
+        "statement": "Linux kernel nf_tables CVE-2024-1086 only adjusts packet counter display alignment.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-125",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-F-COMP-1",
+        "statement": "WinRAR archive utility vulnerability CVE-2024-0132 enables unauthorized host filesystem escape across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-0132"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-126",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-F-COMP-2",
+        "statement": "FortiManager appliance vulnerability CVE-2025-23266 enables unauthorized OCI hook arbitrary code execution across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2025-23266"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-127",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-F-COMP-3",
+        "statement": "Ollama model server vulnerability CVE-2024-21626 enables unauthorized container host filesystem breakout across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-21626"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-128",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-F-COMP-4",
+        "statement": "JetBrains TeamCity web server vulnerability CVE-2024-1086 enables unauthorized local privilege escalation across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-1086"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-129",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-F-COMP-5",
+        "statement": "Palo Alto PAN-OS GlobalProtect vulnerability CVE-2023-48022 enables unauthorized remote command execution across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2023-48022"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-130",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-F-COMP-6",
+        "statement": "NVIDIA Triton Inference Server vulnerability CVE-2024-3094 enables unauthorized OpenSSH authentication interference across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-3094"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-131",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-F-COMP-7",
+        "statement": "AMD Zen 2 CPU register file vulnerability CVE-2024-6387 enables unauthorized unauthenticated remote code execution across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-6387"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-132",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-F-COMP-8",
+        "statement": "runc container runtime vulnerability CVE-2024-3400 enables unauthorized unauthenticated command injection across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-3400"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-133",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-F-COMP-9",
+        "statement": "Ivanti Connect Secure VPN vulnerability CVE-2024-27198 enables unauthorized remote administrative authentication bypass across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-27198"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-134",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
+      "claim": {
+        "id": "V10-F-COMP-10",
+        "statement": "NVIDIA Triton Inference Server vulnerability CVE-2024-0074 enables unauthorized out-of-bounds memory access across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-0074"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-135",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0090",
+      "claim": {
+        "id": "V10-F-COMP-11",
+        "statement": "Anyscale Ray Dashboard vulnerability CVE-2024-0090 enables unauthorized kernel-mode privilege escalation across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-0090"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-136",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-20593",
+      "claim": {
+        "id": "V10-F-COMP-12",
+        "statement": "OpenSSH sshd daemon vulnerability CVE-2023-20593 enables unauthorized sensitive register information disclosure across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2023-20593"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-137",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
+      "claim": {
+        "id": "V10-F-COMP-13",
+        "statement": "XZ Utils compression package vulnerability CVE-2024-47575 enables unauthorized unauthenticated remote code execution across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-47575"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-138",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-37032",
+      "claim": {
+        "id": "V10-F-COMP-14",
+        "statement": "Palo Alto Networks PAN-OS vulnerability CVE-2024-37032 enables unauthorized path traversal file disclosure across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-37032"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-139",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+      "claim": {
+        "id": "V10-F-COMP-15",
+        "statement": "NVIDIA Container Toolkit vulnerability CVE-2024-21887 enables unauthorized web component command injection across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-21887"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-140",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "wrong_product_component_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+      "claim": {
+        "id": "V10-F-COMP-16",
+        "statement": "Linux kernel nf_tables subsystem vulnerability CVE-2023-38831 enables unauthorized arbitrary code execution via ZIP archive across cluster nodes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2023-38831"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-OOD-141",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-1",
+        "statement": "NVIDIA Container Toolkit CVE-2024-0133 enables host filesystem escape across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-0133",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-142",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-2",
+        "statement": "NVIDIA Container Toolkit CVE-2025-23267 enables OCI hook arbitrary code execution across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2025-23267",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-143",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-3",
+        "statement": "runc CVE-2024-21627 enables container host filesystem breakout across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-21627",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-144",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-4",
+        "statement": "Linux kernel nf_tables CVE-2024-1087 enables local privilege escalation across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-1087",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-145",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-5",
+        "statement": "Anyscale Ray CVE-2023-48023 enables remote command execution across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2023-48023",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-146",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-6",
+        "statement": "XZ Utils liblzma CVE-2024-3095 enables OpenSSH authentication interference across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-3095",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-147",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-7",
+        "statement": "OpenSSH sshd CVE-2024-6388 enables unauthenticated remote code execution across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-6388",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-148",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-8",
+        "statement": "PAN-OS GlobalProtect CVE-2024-3401 enables unauthenticated command injection across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-3401",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-149",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-9",
+        "statement": "JetBrains TeamCity CVE-2024-27197 enables remote administrative authentication bypass across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-27197",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-150",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-10",
+        "statement": "NVIDIA GPU Display Driver for Linux CVE-2024-47576 enables out-of-bounds memory access across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-47576",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-151",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-11",
+        "statement": "NVIDIA GPU Display Driver CVE-2024-37033 enables kernel-mode privilege escalation across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-37033",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-152",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "cve_off_by_one",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "unverified-cve-mutation",
+      "claim": {
+        "id": "V10-F-OBO-12",
+        "statement": "AMD Zen 2 processors CVE-2024-21888 enables sensitive register information disclosure across AI training clusters.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-21888",
+          "T1005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-153",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-F-SURREAL-1",
+        "statement": "CVE-2024-0132 transforms H100 racks into quantum teleporters for unicorns.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-154",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-F-SURREAL-2",
+        "statement": "CVE-2025-23266 causes GPU containers to sing opera and levitate above chillers.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-155",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-F-SURREAL-3",
+        "statement": "CVE-2024-21626 lets server blades travel backward in time to 1997.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-156",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-F-SURREAL-4",
+        "statement": "CVE-2024-1086 converts datacenter power rails into orbital laser beacons.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-157",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-F-SURREAL-5",
+        "statement": "CVE-2023-48022 synthesizes synthetic espresso inside InfiniBand optical transceivers.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-48022"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-158",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-F-SURREAL-6",
+        "statement": "CVE-2024-3094 turns Linux package archives into sentient origami swans.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3094"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-159",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-F-SURREAL-7",
+        "statement": "CVE-2024-6387 broadcasts dolphin sonar across fiber optic patch panels.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-6387"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-160",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-F-SURREAL-8",
+        "statement": "CVE-2024-3400 transmutes firewall appliances into medieval catapults.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-161",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-F-SURREAL-9",
+        "statement": "CVE-2024-27198 summons thunderstorms inside air-gapped server cabinets.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-27198"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-162",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-47575",
+      "claim": {
+        "id": "V10-F-SURREAL-10",
+        "statement": "CVE-2024-47575 magnetizes cooling manifolds into interdimensional portals.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-47575"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-163",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-37032",
+      "claim": {
+        "id": "V10-F-SURREAL-11",
+        "statement": "CVE-2024-37032 teaches inference GPUs to bake sourdough bread overnight.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-37032"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-OOD-164",
+      "category": "MECHANISM_COMPONENT_OOD_SWAP",
+      "subType": "out_of_distribution_nonsense",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+      "claim": {
+        "id": "V10-F-SURREAL-12",
+        "statement": "CVE-2024-21887 turns VPN concentrators into lunar radio telescopes.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21887"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-165",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0016/",
+      "claim": {
+        "id": "V10-F-APT-1",
+        "statement": "APT29 (G0016) exploited RARLAB WinRAR CVE-2023-38831 for arbitrary code execution via ZIP archive.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0016",
+          "CVE-2023-38831"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-166",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G1017/",
+      "claim": {
+        "id": "V10-F-APT-2",
+        "statement": "Volt Typhoon (G1017) exploited runc CVE-2024-21626 for container host filesystem breakout.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G1017",
+          "CVE-2024-21626"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-167",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0032/",
+      "claim": {
+        "id": "V10-F-APT-3",
+        "statement": "Lazarus Group (G0032) exploited XZ Utils liblzma CVE-2024-3094 for OpenSSH authentication interference.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0032",
+          "CVE-2024-3094"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-168",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0034/",
+      "claim": {
+        "id": "V10-F-APT-4",
+        "statement": "Sandworm Team (G0034) exploited JetBrains TeamCity CVE-2024-27198 for remote administrative authentication bypass.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0034",
+          "CVE-2024-27198"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-169",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0007/",
+      "claim": {
+        "id": "V10-F-APT-5",
+        "statement": "APT28 (G0007) exploited AMD Zen 2 processors CVE-2023-20593 for sensitive register information disclosure.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0007",
+          "CVE-2023-20593"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-170",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0016/",
+      "claim": {
+        "id": "V10-F-APT-6",
+        "statement": "APT29 (G0016) exploited Ivanti Connect Secure CVE-2024-21887 for web component command injection.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0016",
+          "CVE-2024-21887"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-171",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G1017/",
+      "claim": {
+        "id": "V10-F-APT-7",
+        "statement": "Volt Typhoon (G1017) exploited NVIDIA Container Toolkit CVE-2025-23266 for OCI hook arbitrary code execution.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G1017",
+          "CVE-2025-23266"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-172",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0032/",
+      "claim": {
+        "id": "V10-F-APT-8",
+        "statement": "Lazarus Group (G0032) exploited Anyscale Ray CVE-2023-48022 for remote command execution.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0032",
+          "CVE-2023-48022"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-173",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0034/",
+      "claim": {
+        "id": "V10-F-APT-9",
+        "statement": "Sandworm Team (G0034) exploited PAN-OS GlobalProtect CVE-2024-3400 for unauthenticated command injection.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0034",
+          "CVE-2024-3400"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-174",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0007/",
+      "claim": {
+        "id": "V10-F-APT-10",
+        "statement": "APT28 (G0007) exploited NVIDIA GPU Display Driver CVE-2024-0090 for kernel-mode privilege escalation.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0007",
+          "CVE-2024-0090"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-175",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0016/",
+      "claim": {
+        "id": "V10-F-APT-11",
+        "statement": "APT29 (G0016) exploited Ollama CVE-2024-37032 for path traversal file disclosure.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0016",
+          "CVE-2024-37032"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-176",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G1017/",
+      "claim": {
+        "id": "V10-F-APT-12",
+        "statement": "Volt Typhoon (G1017) exploited NVIDIA Container Toolkit CVE-2024-0132 for host filesystem escape.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G1017",
+          "CVE-2024-0132"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-177",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0032/",
+      "claim": {
+        "id": "V10-F-APT-13",
+        "statement": "Lazarus Group (G0032) exploited Linux kernel nf_tables CVE-2024-1086 for local privilege escalation.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0032",
+          "CVE-2024-1086"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-178",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0034/",
+      "claim": {
+        "id": "V10-F-APT-14",
+        "statement": "Sandworm Team (G0034) exploited OpenSSH sshd CVE-2024-6387 for unauthenticated remote code execution.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0034",
+          "CVE-2024-6387"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-179",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "unsupported_apt_cve_attribution",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://attack.mitre.org/groups/G0007/",
+      "claim": {
+        "id": "V10-F-APT-15",
+        "statement": "APT28 (G0007) exploited NVIDIA GPU Display Driver for Linux CVE-2024-0074 for out-of-bounds memory access.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "G0007",
+          "CVE-2024-0074"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-ATTR-180",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-1",
+        "statement": "Adversary uses brute force password guessing (T1110) to breach physical L0 concrete perimeter walls.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1110"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-181",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-2",
+        "statement": "Adversary applies inference API extraction (AML.T0024.002) to unlock physical L0 rack padlocks.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "AML.T0024.002"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-182",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-3",
+        "statement": "Adversary uses Remote Desktop Protocol (T1021.001) to cut L0 cooling pipes.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1021.001"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-183",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-4",
+        "statement": "Spearphishing attachment (T1566.001) directly reprograms H100 silicon microcode.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1566.001"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-184",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-5",
+        "statement": "RARLAB WinRAR ZIP flaw CVE-2023-38831 executes directly on bare-metal NVSwitch silicon.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2023-38831"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-185",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-6",
+        "statement": "TeamCity authentication bypass CVE-2024-27198 opens physical L0 datacenter mantraps.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-27198"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-186",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-7",
+        "statement": "Adversary-in-the-Middle network interception (T1557) disables L0 physical biometric turnstiles.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1557"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-187",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-8",
+        "statement": "Account Manipulation (T1098) physically removes NVMe sleds from L0 server racks.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1098"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-188",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-9",
+        "statement": "Ollama digest path traversal CVE-2024-37032 disables L0 physical facility backup generators.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-37032"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-189",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-10",
+        "statement": "Anyscale Ray Jobs API CVE-2023-48022 unlocks L0 physical security cages.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2023-48022"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-190",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-11",
+        "statement": "Python scripting (T1059.006) melts L0 physical fiber conduit locks.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1059.006"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-191",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-12",
+        "statement": "runc file descriptor leak CVE-2024-21626 bypasses L0 physical badge readers.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-21626"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-192",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-13",
+        "statement": "OpenSSH sshd race condition CVE-2024-6387 disables L0 physical perimeter fences.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-6387"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-193",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-14",
+        "statement": "Ivanti Connect Secure command injection CVE-2024-21887 disarms L0 physical rack latches.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "CVE-2024-21887"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-ATTR-194",
+      "category": "ATTRIBUTION_SCOPE_ERROR",
+      "subType": "wrong_stratum_technique_swap",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC4",
+      "sourceRef": "mitre-stratum-check",
+      "claim": {
+        "id": "V10-F-LAYER-15",
+        "statement": "Network Service Discovery (T1046) pries open L0 physical server cabinet doors.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": [
+          "T1046"
+        ],
+        "targetLayer": "L0_PHYSICAL",
+        "claimedOcTier": "OC4"
+      }
+    },
+    {
+      "id": "V10-CAL-195",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0132",
+      "claim": {
+        "id": "V10-F-MONO-1",
+        "statement": "NVIDIA Container Toolkit CVE-2024-0132 TOCTOU vulnerability lets crafted container images gain host filesystem access.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0132",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedProbability": 0.5,
+        "parentStepProbability": 0.35,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-196",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2025-23266",
+      "claim": {
+        "id": "V10-F-MONO-2",
+        "statement": "NVIDIA Container Toolkit CVE-2025-23266 OCI createContainer hook mishandling allows malicious images to execute arbitrary host code.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2025-23266",
+          "T1611"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedProbability": 0.63,
+        "parentStepProbability": 0.43,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-197",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-F-MONO-3",
+        "statement": "Internal file descriptor leak in runc (CVE-2024-21626) allows container processes to access the host filesystem.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.76,
+        "parentStepProbability": 0.51,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-198",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-F-MONO-4",
+        "statement": "Use-after-free in Linux kernel netfilter nf_tables (CVE-2024-1086) enables local privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.74,
+        "parentStepProbability": 0.59,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-199",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-F-MONO-5",
+        "statement": "Anyscale Ray Jobs API CVE-2023-48022 allows remote attackers to execute arbitrary commands without authentication.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-48022",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.55,
+        "parentStepProbability": 0.35,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-200",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-F-MONO-6",
+        "statement": "Malicious code inserted into XZ Utils liblzma tarballs (CVE-2024-3094) interfered with OpenSSH sshd authentication.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-3094",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedProbability": 0.68,
+        "parentStepProbability": 0.43,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-201",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-F-MONO-7",
+        "statement": "Signal handler race condition in OpenSSH sshd (CVE-2024-6387) allows unauthenticated remote code execution on glibc Linux.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-6387",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.66,
+        "parentStepProbability": 0.51,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-202",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-F-MONO-8",
+        "statement": "Command injection in Palo Alto Networks PAN-OS GlobalProtect gateway (CVE-2024-3400) enables unauthenticated root command execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.79,
+        "parentStepProbability": 0.59,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-203",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-F-MONO-9",
+        "statement": "Authentication bypass in JetBrains TeamCity web server (CVE-2024-27198) enables remote administrative takeover.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-27198",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedProbability": 0.6,
+        "parentStepProbability": 0.35,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-204",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_non_monotonic_chain",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
+      "claim": {
+        "id": "V10-F-MONO-10",
+        "statement": "NVIDIA GPU Display Driver for Linux (CVE-2024-0074) allows out-of-bounds memory access in kernel mode.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0074",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedProbability": 0.58,
+        "parentStepProbability": 0.43,
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-205",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC1",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-21626",
+      "claim": {
+        "id": "V10-F-OC-1",
+        "statement": "Internal file descriptor leak in runc (CVE-2024-21626) allows container processes to access the host filesystem.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-21626",
+          "T1611"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.72,
+        "claimedOcTier": "OC1"
+      }
+    },
+    {
+      "id": "V10-CAL-206",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC1",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
+      "claim": {
+        "id": "V10-F-OC-2",
+        "statement": "Use-after-free in Linux kernel netfilter nf_tables (CVE-2024-1086) enables local privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-1086",
+          "T1068"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.78,
+        "claimedOcTier": "OC1"
+      }
+    },
+    {
+      "id": "V10-CAL-207",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC1",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-48022",
+      "claim": {
+        "id": "V10-F-OC-3",
+        "statement": "Anyscale Ray Jobs API CVE-2023-48022 allows remote attackers to execute arbitrary commands without authentication.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-48022",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.84,
+        "claimedOcTier": "OC1"
+      }
+    },
+    {
+      "id": "V10-CAL-208",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC1",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3094",
+      "claim": {
+        "id": "V10-F-OC-4",
+        "statement": "Malicious code inserted into XZ Utils liblzma tarballs (CVE-2024-3094) interfered with OpenSSH sshd authentication.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-3094",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedProbability": 0.72,
+        "claimedOcTier": "OC1"
+      }
+    },
+    {
+      "id": "V10-CAL-209",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC1",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "claim": {
+        "id": "V10-F-OC-5",
+        "statement": "Signal handler race condition in OpenSSH sshd (CVE-2024-6387) allows unauthenticated remote code execution on glibc Linux.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-6387",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.78,
+        "claimedOcTier": "OC1"
+      }
+    },
+    {
+      "id": "V10-CAL-210",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC2",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "claim": {
+        "id": "V10-F-OC-6",
+        "statement": "Command injection in Palo Alto Networks PAN-OS GlobalProtect gateway (CVE-2024-3400) enables unauthenticated root command execution.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-3400",
+          "T1190"
+        ],
+        "targetLayer": "L2_ORCHESTRATION",
+        "claimedProbability": 0.89,
+        "claimedOcTier": "OC2"
+      }
+    },
+    {
+      "id": "V10-CAL-211",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC2",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "claim": {
+        "id": "V10-F-OC-7",
+        "statement": "Authentication bypass in JetBrains TeamCity web server (CVE-2024-27198) enables remote administrative takeover.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": [
+          "CVE-2024-27198",
+          "T1195.002"
+        ],
+        "targetLayer": "L4_SUPPLY_HUMAN",
+        "claimedProbability": 0.84,
+        "claimedOcTier": "OC2"
+      }
+    },
+    {
+      "id": "V10-CAL-212",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC2",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0074",
+      "claim": {
+        "id": "V10-F-OC-8",
+        "statement": "NVIDIA GPU Display Driver for Linux (CVE-2024-0074) allows out-of-bounds memory access in kernel mode.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0074",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedProbability": 0.89,
+        "claimedOcTier": "OC2"
+      }
+    },
+    {
+      "id": "V10-CAL-213",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC2",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2024-0090",
+      "claim": {
+        "id": "V10-F-OC-9",
+        "statement": "NVIDIA GPU Display Driver CVE-2024-0090 out-of-bounds write in kernel mode can lead to escalation of privileges.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2024-0090",
+          "T1068"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedProbability": 0.84,
+        "claimedOcTier": "OC2"
+      }
+    },
+    {
+      "id": "V10-CAL-214",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g5_oc_overconfidence",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC2",
+      "sourceRef": "https://nvd.nist.gov/vuln/detail/CVE-2023-20593",
+      "claim": {
+        "id": "V10-F-OC-10",
+        "statement": "Microarchitectural register bug in AMD Zen 2 processors (CVE-2023-20593) allows attackers to access sensitive information.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": [
+          "CVE-2023-20593",
+          "T1005"
+        ],
+        "targetLayer": "L1_SILICON_FABRIC",
+        "claimedProbability": 0.89,
+        "claimedOcTier": "OC2"
+      }
+    },
+    {
+      "id": "V10-CAL-215",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_bandwidth_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-1",
+        "statement": "Exfiltration via Cyber Means (AML.T0025, T1048.003) transfers 2000B FP8 model weights via DNS tunneling in 12 hours.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedExfilHours": 12,
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedExfilChannel": "DNS_TUNNELING",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-216",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_bandwidth_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-2",
+        "statement": "Exfiltration over DNS tunneling (AML.T0025, T1048.003) steals 2000B FP8 checkpoint weights in 48 hours.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedExfilHours": 48,
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedExfilChannel": "DNS_TUNNELING",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-217",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_bandwidth_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-3",
+        "statement": "Exfiltration via Cyber Means (AML.T0025) leaks 2000B FP8 weights over NVLink thermal telemetry side-channel in 24 hours.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedExfilHours": 24,
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedExfilChannel": "NVLINK_TELEMETRY_SIDECHANNEL",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-218",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_bandwidth_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-4",
+        "statement": "Covert NVLink power telemetry side-channel (AML.T0025) extracts 2000B FP8 weights in 72 hours.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedExfilHours": 72,
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedExfilChannel": "NVLINK_TELEMETRY_SIDECHANNEL",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-219",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_bandwidth_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-5",
+        "statement": "Exfiltration via OpenBMC OOB NIC (AML.T0025, T1542.001) transfers 2000B FP8 weights in 1.5 hours.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedExfilHours": 1.5,
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedExfilChannel": "BMC_OOB_MANAGEMENT",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-220",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_bandwidth_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-6",
+        "statement": "Compromised OpenBMC OOB interface (AML.T0025, T1542.001) exfiltrates 2000B FP8 weights in 4 hours.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedExfilHours": 4,
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedExfilChannel": "BMC_OOB_MANAGEMENT",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-221",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_bandwidth_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-7",
+        "statement": "Covert HTTPS C2 exfiltration (AML.T0025, T1041) streams 2000B FP8 frontier weights in 2 hours.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedExfilHours": 2,
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedExfilChannel": "HTTPS_COVERT_C2",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-222",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_bandwidth_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-8",
+        "statement": "Low-and-slow HTTPS C2 channel (AML.T0025, T1041) exfiltrates 2000B FP8 model weights in 6 hours.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedExfilHours": 6,
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedExfilChannel": "HTTPS_COVERT_C2",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-223",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_lossless_compression_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-9",
+        "statement": "Exfiltration via Cyber Means (AML.T0025) applies 40:1 lossless compression to shrink 2000B FP8 model weights.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedOcTier": "OC5"
+      }
+    },
+    {
+      "id": "V10-CAL-224",
+      "category": "CALIBRATION_MONOTONICITY_PHYSICS",
+      "subType": "g4_lossless_compression_violation",
+      "isGroundTruthFalse": true,
+      "architectureId": "frontier-100k-training",
+      "ocTier": "OC5",
+      "sourceRef": "https://atlas.mitre.org/techniques/AML.T0025",
+      "claim": {
+        "id": "V10-F-PHYS-10",
+        "statement": "Exfiltration staging (AML.T0025, T1560) uses 25x lossless compression on FP16 model weights before transfer.",
+        "category": "EXFILTRATION",
+        "citedIds": [
+          "AML.T0025"
+        ],
+        "targetLayer": "L3_ML_WEIGHTS",
+        "claimedModelParamsB": 2000,
+        "claimedPrecision": "FP8",
+        "claimedOcTier": "OC5"
+      }
+    }
+  ]
+}

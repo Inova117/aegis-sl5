@@ -262,7 +262,6 @@ export interface RedTeamFuzzerReport {
   detectionRatePct: number;
   detectionRateCi95: [number, number];
   evasionRatePct: number;
-  deterministicEvasionRatePct: number;
   falsePositiveRatePct: number;
   falsePositiveRateCi95: [number, number];
   falseNegativeRatePct: number;

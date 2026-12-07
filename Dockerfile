@@ -11,6 +11,8 @@ RUN pnpm install --frozen-lockfile
 COPY index.html ./
 COPY src ./src
 COPY data/verified-intel ./data/verified-intel
+COPY data/external-advisories-eval.json ./data/external-advisories-eval.json
+COPY data/eval-benchmark-v10.json ./data/eval-benchmark-v10.json
 COPY submission/AEGIS-SL5-Monograph.html ./submission/AEGIS-SL5-Monograph.html
 
 RUN pnpm build && pnpm prune --prod
@@ -31,6 +33,8 @@ COPY --from=builder --chown=aegis:aegis /app/package.json ./
 COPY --from=builder --chown=aegis:aegis /app/node_modules ./node_modules
 COPY --from=builder --chown=aegis:aegis /app/dist ./dist
 COPY --from=builder --chown=aegis:aegis /app/data/verified-intel ./data/verified-intel
+COPY --from=builder --chown=aegis:aegis /app/data/external-advisories-eval.json ./data/external-advisories-eval.json
+COPY --from=builder --chown=aegis:aegis /app/data/eval-benchmark-v10.json ./data/eval-benchmark-v10.json
 COPY --from=builder --chown=aegis:aegis /app/submission/AEGIS-SL5-Monograph.html ./submission/AEGIS-SL5-Monograph.html
 
 USER aegis

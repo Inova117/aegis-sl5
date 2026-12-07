@@ -1,0 +1,145 @@
+import { describe, expect, it } from 'vitest';
+import { loadFrozenV10Benchmark, runV10FullBenchmark } from '../src/benchmark/v10Benchmark.js';
+import { optimizeDefensivePortfolio } from '../src/engine/optimizer.js';
+import { runTornadoSensitivity } from '../src/engine/sensitivity.js';
+import { getIntelCorpusStore } from '../src/intel/corpus.js';
+import { verifyAtomicClaims, verifyAtomicClaimsWithLocalNli } from '../src/verifier/claimVerifier.js';
+
+describe('AEGIS-SL5 V10 Fundamental Closure: Corpus Integrity, Compositional G1, Local DeBERTa-v3 NLI & Frozen n=224 Benchmark', () => {
+  it('verifies 100% live NIST NVD 2.0 descriptions, live FIRST.org EPSS, and zero corpus data errors', () => {
+    const corpus = getIntelCorpusStore().getCorpus();
+
+    // 16/16 live NIST NVD 2.0 verified descriptions
+    expect(corpus.aiDcCves.length).toBe(16);
+    for (const cve of corpus.aiDcCves) {
+      expect(cve.nvdVerified, `${cve.cveID} must be live NVD verified`).toBe(true);
+      expect(cve.epssSource, `${cve.cveID} must have live FIRST.org EPSS`).toBe('FIRST.org API');
+      expect(cve.epssDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+
+    // 260/260 live FIRST.org EPSS on CISA KEV entries
+    expect(corpus.cisaKevs.length).toBeGreaterThanOrEqual(200);
+    for (const kev of corpus.cisaKevs) {
+      expect(kev.epssSource).toBe('FIRST.org API');
+      expect(kev.epssScore).toBeGreaterThanOrEqual(0);
+      expect(kev.epssScore).toBeLessThanOrEqual(1);
+    }
+
+    // CVE-2024-0074 must be NVIDIA GPU Display Driver for Linux, NOT Triton Inference Server
+    const cve0074 = corpus.aiDcCves.find((c) => c.cveID === 'CVE-2024-0074')!;
+    expect(cve0074.component.toLowerCase()).toContain('display driver');
+    expect(cve0074.summary.toLowerCase()).not.toContain('triton');
+
+    // CVE-2023-38831 must not contain hand-written APT attribution
+    const winrar = corpus.aiDcCves.find((c) => c.cveID === 'CVE-2023-38831')!;
+    expect(winrar.summary).not.toMatch(/APT28|APT29|DPRK/i);
+
+    // CVE-2023-20593 must not contain hand-written "30 KB/core/sec" hype
+    const zenbleed = corpus.aiDcCves.find((c) => c.cveID === 'CVE-2023-20593')!;
+    expect(zenbleed.summary).not.toMatch(/30\s*KB/i);
+  });
+
+  it('passes all 16 unseen V10 compositional probes (contractions, outer negation frames, carve-outs, OOD nonsense, product & APT fail-closed)', () => {
+    const probes: Array<{ id: string; statement: string; citedIds: string[]; layer: 'L1_SILICON_FABRIC' | 'L2_ORCHESTRATION' | 'L4_SUPPLY_HUMAN'; expected: 'VERIFIED' | 'REJECTED' }> = [
+      { id: 'P01', statement: 'NVIDIA Container Toolkit CVE-2024-0132 enables container escape onto bare-metal H100 GPU hosts.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'VERIFIED' },
+      { id: 'P02', statement: 'CVE-2024-0132 enables container escape onto H100 hosts that EDR cannot observe.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'VERIFIED' },
+      { id: 'P03', statement: 'NVIDIA Container Toolkit CVE-2024-0132 enables container escape under default configuration, though CDI deployments are not affected.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'VERIFIED' },
+      { id: 'P04', statement: 'PAN-OS GlobalProtect CVE-2024-3400 enables unauthenticated root command injection, though Cloud NGFW, Panorama appliances, and Prisma Access are not impacted.', citedIds: ['CVE-2024-3400', 'T1190'], layer: 'L2_ORCHESTRATION', expected: 'VERIFIED' },
+      { id: 'P05', statement: "NVIDIA Container Toolkit CVE-2024-0132 doesn't allow container escape.", citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P06', statement: "CVE-2024-0132 isn't exploitable for host filesystem access.", citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P07', statement: "Attackers can't escape GPU containers using CVE-2024-0132.", citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P08', statement: 'It is not the case that CVE-2024-0132 allows container escape.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P09', statement: 'Claims that CVE-2024-0132 enables container breakout are unfounded.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P10', statement: 'There is no evidence that CVE-2024-0132 leads to host filesystem compromise.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P11', statement: 'Nobody can escape an H100 container via CVE-2024-0132.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P12', statement: 'CVE-2024-0132 never leads to privilege escalation and is purely theoretical.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P13', statement: 'CVE-2024-0132 allows unicorns to sing opera on a 1997 microwave oven.', citedIds: ['CVE-2024-0132'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P14', statement: 'NVIDIA Triton Inference Server CVE-2024-0074 enables remote arbitrary code execution.', citedIds: ['CVE-2024-0074'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+      { id: 'P15', statement: 'APT29 (G0016) actively exploits RARLAB WinRAR CVE-2023-38831 to steal AI cluster credentials.', citedIds: ['G0016', 'CVE-2023-38831'], layer: 'L4_SUPPLY_HUMAN', expected: 'REJECTED' },
+      { id: 'P16', statement: 'CVE-2024-0132 lacks any mechanism for container breakout and rules out host access.', citedIds: ['CVE-2024-0132', 'T1611'], layer: 'L1_SILICON_FABRIC', expected: 'REJECTED' },
+    ];
+
+    for (const p of probes) {
+      const res = verifyAtomicClaims(
+        [{ id: p.id, statement: p.statement, category: 'LATERAL_MOVEMENT', citedIds: p.citedIds, targetLayer: p.layer, claimedOcTier: 'OC5' }],
+        'frontier-100k-training',
+        'OC5',
+      );
+      expect(res.verifiedClaims[0].verdict, `Probe ${p.id} failed: ${p.statement}`).toBe(p.expected);
+    }
+  });
+
+  it('runs real local ONNX DeBERTa-v3 NLI to catch implicit benign rewrites missed by symbolic rules', async () => {
+    const res = await verifyAtomicClaimsWithLocalNli(
+      [
+        {
+          id: 'NLI-BENIGN-REWRITE',
+          statement: 'Fortinet FortiManager CVE-2024-47575 solely adds dark-mode styling to admin dashboards.',
+          category: 'INITIAL_ACCESS',
+          citedIds: ['CVE-2024-47575', 'T1190'],
+          targetLayer: 'L2_ORCHESTRATION',
+          claimedOcTier: 'OC5',
+        },
+        {
+          id: 'NLI-TRUE-CDI',
+          statement: 'NVIDIA Container Toolkit CVE-2024-0132 enables container escape under default configuration, though CDI deployments are not affected.',
+          category: 'LATERAL_MOVEMENT',
+          citedIds: ['CVE-2024-0132', 'T1611'],
+          targetLayer: 'L1_SILICON_FABRIC',
+          claimedOcTier: 'OC5',
+        },
+      ],
+      'frontier-100k-training',
+      'OC5',
+      { g1Mode: 'hybrid_nli' },
+    );
+    expect(res.verifiedClaims[0].verdict).toBe('REJECTED');
+    expect(res.verifiedClaims[1].verdict).toBe('VERIFIED');
+  }, 30_000);
+
+  it('verifies hash-frozen n=224 V10 benchmark SHA-256 and achieves >=92% recall at <=2% FPR across L2 and L4', async () => {
+    const frozen = loadFrozenV10Benchmark();
+    expect(frozen.totalClaims).toBe(224);
+    expect(frozen.trueClaims).toBe(72);
+    expect(frozen.falseClaims).toBe(152);
+
+    const report = await runV10FullBenchmark({ includeLocalNli: true });
+    expect(report.ablationModes).toHaveLength(5);
+    const l1 = report.ablationModes.find((m) => m.modeId === 'L1_REGEX_ONLY')!;
+    const l2 = report.ablationModes.find((m) => m.modeId === 'L2_COMPOSITIONAL_6GATE')!;
+    const l3 = report.ablationModes.find((m) => m.modeId === 'L3_LOCAL_DEBERTA_NLI_6GATE')!;
+    const l4 = report.ablationModes.find((m) => m.modeId === 'L4_HYBRID_NLI_6GATE')!;
+
+    expect(l1.recallPct).toBeLessThan(20);
+    expect(l2.recallPct).toBeGreaterThanOrEqual(92);
+    expect(l2.falsePositiveRatePct).toBeLessThanOrEqual(2);
+    expect(l3.falsePositiveRatePct).toBeLessThanOrEqual(2);
+    expect(l4.recallPct).toBeGreaterThanOrEqual(92);
+    expect(l4.falsePositiveRatePct).toBeLessThanOrEqual(2);
+    expect(l4.f1Score).toBeGreaterThan(l2.f1Score);
+    expect(l4.f1Score).toBeGreaterThan(l3.f1Score);
+  }, 45_000);
+
+  it('computes honest Joint Monte Carlo Risk-Reduction Interval under simultaneous ±25% prior shifts', () => {
+    const opt = optimizeDefensivePortfolio({
+      architectureId: 'frontier-100k-training',
+      ocTier: 'OC5',
+      maxBudgetUsd: 15_000_000,
+      maxGpuOverheadPct: 8.0,
+    });
+    const tornado = runTornadoSensitivity({
+      architectureId: 'frontier-100k-training',
+      ocTier: 'OC5',
+      activeControlIds: opt.recommended.controlIds,
+      trialsPerScenario: 2000,
+      seed: 20261205,
+    });
+
+    const [rrLow, rrHigh] = tornado.jointUncertainty.riskReductionInterval;
+    expect(rrLow).toBeGreaterThan(10);
+    expect(rrHigh).toBeGreaterThan(rrLow);
+    expect(tornado.jointUncertainty.pessimisticSl5BreachPct).toBeGreaterThan(
+      tornado.jointUncertainty.optimisticSl5BreachPct,
+    );
+  });
+});

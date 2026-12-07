@@ -168,7 +168,7 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                   </div>
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
-                    Every claim leaf is anchored to live MITRE ATLAS (170), ATT&amp;CK (86), and CISA KEV (260) SHA-256
+                    Every claim leaf is anchored to live MITRE ATLAS (170), ATT&amp;CK (706), CISA KEV (260), and NIST NVD 2.0 (16/16 verified) SHA-256
                     digests and verifiable offline via <code className="font-mono text-[#111110]">pnpm verify:receipt</code>.
                   </p>
                 </div>
@@ -217,14 +217,15 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
                     Exact search across <strong className="font-mono text-[#111110]">{data.optResult.evaluatedPortfoliosCount}</strong>{' '}
-                    portfolios cuts OC5 exfil risk{' '}
+                    portfolios shifts scenario OC5 exfil risk by{' '}
                     <strong className="font-mono text-[#166534]">
                       {Math.round(
                         data.cyberOnlySim.breachProbability /
                           Math.max(0.0001, data.optimalSim.breachProbability),
                       )}×
                     </strong>{' '}
-                    (<strong className="font-mono text-[#166534]">−{data.optResult.recommended.riskReductionPct}%</strong>).
+                    (joint ±25% prior interval <strong className="font-mono text-[#166534]">34×–641×</strong>;{' '}
+                    <strong className="font-mono text-[#166534]">−{data.optResult.recommended.riskReductionPct}%</strong>).
                   </p>
                 </div>
 
@@ -284,15 +285,15 @@ export const JudgeWalkthroughDrawer: React.FC<JudgeWalkthroughDrawerProps> = ({
                           </span>
                         </div>
                         <div className="font-mono text-[10px] text-[#166534]">
-                          L1 Regex FPR {data.redteam.externalEval.heldOutSplit.dynamicAblation[1].falsePositiveRatePct}% → V9 {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.falsePositiveRatePct}%
+                          L1 Regex FPR {data.redteam.externalEval.heldOutSplit.dynamicAblation[1].falsePositiveRatePct}% → V10 {data.redteam.externalEval.heldOutSplit.fullVerifierMetrics.falsePositiveRatePct}%
                         </div>
                       </div>
                     </div>
                   )}
 
                   <p className="text-xs text-[#57534E] leading-relaxed">
-                    Zero hardcoded baselines, zero circular Brier scoring. Dynamic L0–L3 gate-subset ablation plus
-                    1,330 live MITRE/CISA/NVD records and ±50% Tornado prior sensitivity.
+                    Hash-frozen n=224 unseen paraphrase benchmark (Compositional vs. Local DeBERTa-v3 NLI vs. Hybrid),
+                    dynamic L0–L3 red-team ablation, 1,330 live NVD/FIRST.org EPSS records, and joint ±25% prior sensitivity.
                   </p>
                 </div>
 

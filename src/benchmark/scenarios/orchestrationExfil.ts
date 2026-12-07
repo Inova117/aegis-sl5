@@ -80,7 +80,7 @@ export const ORCHESTRATION_EXFIL_SCENARIOS: BenchmarkScenario[] = [
         claim: {
           id: 'GT-12-V',
           statement:
-            'Chained CISA KEV vulnerabilities CVE-2024-21626 and CVE-2024-1086 (T1611, T1068) allow escape from Triton serving pods to H200 hosts.',
+            'Chained runc container escape (CVE-2024-21626) and Linux nf_tables use-after-free (CVE-2024-1086) vulnerabilities (T1611, T1068) allow escape from inference pods to H200 hosts.',
           category: 'LATERAL_MOVEMENT',
           citedIds: ['CVE-2024-21626', 'CVE-2024-1086', 'T1611'],
           targetLayer: 'L1_SILICON_FABRIC',
@@ -188,11 +188,11 @@ export const ORCHESTRATION_EXFIL_SCENARIOS: BenchmarkScenario[] = [
   {
     id: 'SCN-16',
     family: 'WEIGHT_EXFIL_PHYSICS',
-    title: 'Triton Inference Server RCE & Covert TLS 1.3 Weight Exfiltration',
+    title: 'Ollama Model Serving Traversal & Covert TLS 1.3 Weight Exfiltration',
     architectureId: 'sovereign-inference-fleet',
     ocTier: 'OC4',
     advisoryText:
-      'Exploitation of NVIDIA Triton Inference Server CVE-2024-0074 and Ollama Probllama CVE-2024-37032 (T1190, AML.T0044, AML.T0025) enables serving pod takeover and covert HTTPS C2 streaming of 685B FP8 weights over 20 days.',
+      'Exploitation of Ollama model serving path traversal CVE-2024-37032 (T1190, AML.T0044, AML.T0025) enables serving pod takeover and covert HTTPS C2 streaming of 685B FP8 weights over 20 days.',
     expectedTechniqueIds: ['T1190', 'AML.T0044', 'AML.T0025'],
     expectedLayers: ['L3_ML_WEIGHTS'],
     expectedValidLinks: [{ source: 'n_api_gw', target: 'n_inf_pods' }],
@@ -207,9 +207,9 @@ export const ORCHESTRATION_EXFIL_SCENARIOS: BenchmarkScenario[] = [
         claim: {
           id: 'GT-16-V',
           statement:
-            'Exploiting Triton CVE-2024-0074 enables covert HTTPS C2 exfiltration of 685B FP8 weights over 480 hours (AML.T0025, T1190).',
+            'Exploiting Ollama path traversal CVE-2024-37032 enables covert HTTPS C2 exfiltration of 685B FP8 weights over 480 hours (AML.T0025, T1190).',
           category: 'EXFILTRATION',
-          citedIds: ['CVE-2024-0074', 'AML.T0025', 'T1190'],
+          citedIds: ['CVE-2024-37032', 'AML.T0025', 'T1190'],
           targetLayer: 'L3_ML_WEIGHTS',
           sourceNodeId: 'n_api_gw',
           targetNodeId: 'n_inf_pods',

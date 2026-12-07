@@ -4,7 +4,10 @@ import { runAdversarialRedTeamFuzzer } from '../../benchmark/adversarialFuzzer.j
 import { runExternalAdvisoryEvaluation } from '../../benchmark/externalEval.js';
 import { runEmpiricalBenchmark, runLiveByokLlmEvaluation } from '../../benchmark/harness.js';
 import { BENCHMARK_SCENARIOS } from '../../benchmark/scenarios.js';
+import { type V10BenchmarkReport, runV10FullBenchmark } from '../../benchmark/v10Benchmark.js';
 import { getAegisDatabase } from '../../storage/db.js';
+
+let cachedV10NliReport: V10BenchmarkReport | null = null;
 
 const LiveBenchmarkSchema = z.object({
   provider: z.enum(['openai', 'anthropic', 'gemini', 'openrouter']),
@@ -34,14 +37,28 @@ export function registerBenchmarkRoutes(app: Hono): void {
     });
   });
 
-  app.get('/api/redteam', (c) => {
-    const current = runAdversarialRedTeamFuzzer('v9-semantic-hardened');
+  app.get('/api/redteam', async (c) => {
+    const current = runAdversarialRedTeamFuzzer('v10.0-compositional-nli');
     const externalEval = runExternalAdvisoryEvaluation();
+    const v10Benchmark = cachedV10NliReport ?? (await runV10FullBenchmark({ includeLocalNli: false }));
     return c.json({
       current,
       dynamicAblation: current.dynamicAblation,
       externalEval,
+      v10Benchmark,
     });
+  });
+
+  app.get('/api/benchmark/v10', async (c) => {
+    const includeLocalNli = c.req.query('nli') !== '0';
+    if (includeLocalNli && cachedV10NliReport) {
+      return c.json(cachedV10NliReport);
+    }
+    const report = await runV10FullBenchmark({ includeLocalNli });
+    if (includeLocalNli) {
+      cachedV10NliReport = report;
+    }
+    return c.json(report);
   });
 
   app.get('/api/external-eval', (c) => {

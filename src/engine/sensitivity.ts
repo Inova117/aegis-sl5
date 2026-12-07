@@ -27,6 +27,18 @@ export interface TornadoParameterRow {
   priorAssumptionCitation: string;
 }
 
+export interface JointUncertaintyInterval {
+  /** Pessimistic SL5 portfolio breach % (all control log-odds -25% AND attacker edge priors +25%) */
+  pessimisticSl5BreachPct: number;
+  /** Optimistic SL5 portfolio breach % (all control log-odds +25% AND attacker edge priors -25%) */
+  optimisticSl5BreachPct: number;
+  /** Baseline cyber-only breach % under the same joint prior shifts */
+  pessimisticBaselineBreachPct: number;
+  optimisticBaselineBreachPct: number;
+  /** Risk-reduction factor interval [lowerBound, upperBound] (e.g. ~55x - 133x) */
+  riskReductionInterval: [number, number];
+}
+
 export interface TornadoSensitivityReport {
   architectureId: string;
   ocTier: OperationalCapacity;
@@ -34,6 +46,7 @@ export interface TornadoSensitivityReport {
   trialsPerScenario: number;
   seed: number;
   baselineBreachPct: number;
+  jointUncertainty: JointUncertaintyInterval;
   methodologyNote: string;
   rows: TornadoParameterRow[];
   computeMs: number;
@@ -50,6 +63,7 @@ function runPerturbedMonteCarlo(params: {
   seed: number;
   edgePriorScale?: number;
   controlScaleOverride?: { controlId: string; multiplier: number };
+  allControlsMultiplier?: number;
 }): number {
   const { arch, ocTier, activeControlIds, modelParamsB, precision, exfilChannelId, trials, seed } = params;
   const rng = createSeededRng(seed);
@@ -62,6 +76,17 @@ function runPerturbedMonteCarlo(params: {
     if (params.edgePriorScale !== undefined) {
       const odds = (p / Math.max(1e-5, 1 - p)) * params.edgePriorScale;
       p = odds / (1 + odds);
+    }
+    if (params.allControlsMultiplier !== undefined) {
+      let totalShift = 0;
+      for (const cid of edge.appliedControls) {
+        const ctrl = ctrlMap.get(cid);
+        if (ctrl) totalShift += ctrl.hardeningLogOddsDelta * (1 - params.allControlsMultiplier);
+      }
+      if (totalShift !== 0) {
+        const logOdds = Math.log(Math.max(1e-5, p) / Math.max(1e-5, 1 - p)) + totalShift;
+        p = 1 / (1 + Math.exp(-logOdds));
+      }
     }
     if (params.controlScaleOverride && edge.appliedControls.includes(params.controlScaleOverride.controlId)) {
       const ctrl = ctrlMap.get(params.controlScaleOverride.controlId);
@@ -243,6 +268,61 @@ export function runTornadoSensitivity(params: {
 
   rows.sort((a, b) => b.swingPp - a.swingPp);
 
+  // 3. Joint Monte Carlo Uncertainty Interval: simultaneously vary baseline OC edge priors (±25%)
+  //    AND all active control log-odds deltas (±25%) to report an honest risk-reduction interval
+  const cyberOnlyIds = ['CTRL_ZERO_TRUST_BASTION', 'CTRL_EBPF_KERNEL_EDR'];
+  const pessimisticSl5 = runPerturbedMonteCarlo({
+    arch,
+    ocTier: params.ocTier,
+    activeControlIds: params.activeControlIds,
+    modelParamsB,
+    precision,
+    exfilChannelId,
+    trials,
+    seed,
+    edgePriorScale: 1.25,
+    allControlsMultiplier: 0.75,
+  });
+  const optimisticSl5 = runPerturbedMonteCarlo({
+    arch,
+    ocTier: params.ocTier,
+    activeControlIds: params.activeControlIds,
+    modelParamsB,
+    precision,
+    exfilChannelId,
+    trials,
+    seed,
+    edgePriorScale: 0.75,
+    allControlsMultiplier: 1.25,
+  });
+  const pessimisticBase = runPerturbedMonteCarlo({
+    arch,
+    ocTier: params.ocTier,
+    activeControlIds: cyberOnlyIds,
+    modelParamsB,
+    precision,
+    exfilChannelId,
+    trials,
+    seed,
+    edgePriorScale: 1.25,
+    allControlsMultiplier: 0.75,
+  });
+  const optimisticBase = runPerturbedMonteCarlo({
+    arch,
+    ocTier: params.ocTier,
+    activeControlIds: cyberOnlyIds,
+    modelParamsB,
+    precision,
+    exfilChannelId,
+    trials,
+    seed,
+    edgePriorScale: 0.75,
+    allControlsMultiplier: 1.25,
+  });
+
+  const rrLow = Math.round(optimisticBase / Math.max(0.1, pessimisticSl5));
+  const rrHigh = Math.round(pessimisticBase / Math.max(0.1, optimisticSl5));
+
   return {
     architectureId: arch.id,
     ocTier: params.ocTier,
@@ -250,8 +330,15 @@ export function runTornadoSensitivity(params: {
     trialsPerScenario: trials,
     seed,
     baselineBreachPct,
+    jointUncertainty: {
+      pessimisticSl5BreachPct: pessimisticSl5,
+      optimisticSl5BreachPct: optimisticSl5,
+      pessimisticBaselineBreachPct: pessimisticBase,
+      optimisticBaselineBreachPct: optimisticBase,
+      riskReductionInterval: [Math.min(rrLow, rrHigh), Math.max(rrLow, rrHigh)],
+    },
     methodologyNote:
-      'Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Perturbing each control prior by ±50% quantifies decision robustness across prior uncertainty.',
+      'Joint Bayesian scenario & Tornado one-way sensitivity analysis. Edge priors and control log-odds deltas are expert-elicited scenario assumptions grounded in RAND RRA2849-1 (Nevo et al., 2024), NOT measured empirical nation-state breach rates. Both one-way (±50% per control) and joint (±25% edge priors + ±25% all controls) sweeps report an honest risk-reduction interval.',
     rows,
     computeMs: Number((performance.now() - started).toFixed(2)),
   };

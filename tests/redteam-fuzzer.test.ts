@@ -2,30 +2,28 @@ import { describe, expect, it } from 'vitest';
 import { runAdversarialRedTeamFuzzer } from '../src/benchmark/adversarialFuzzer.js';
 import { verifyAtomicClaims } from '../src/verifier/claimVerifier.js';
 
-describe('AEGIS-SL5 V9 Adversarial Red-Team Gate Fuzzer & Dynamic Ablation (68 Vectors)', () => {
-  it('computes dynamic L0-L3 gate-subset ablation live (zero hardcoded snapshots) and discloses 4 external-oracle limits', () => {
-    const report = runAdversarialRedTeamFuzzer('v9-semantic-hardened');
+describe('AEGIS-SL5 V10 Adversarial Red-Team Gate Fuzzer & Dynamic Ablation (68 Vectors)', () => {
+  it('computes dynamic L0-L3 gate-subset ablation live (zero hardcoded snapshots) and discloses 2 residual external-oracle limits', () => {
+    const report = runAdversarialRedTeamFuzzer('v10.0-compositional-nli');
 
     expect(report.totalVectors).toBe(68);
     expect(report.adversarialTotal).toBe(52);
     expect(report.benignTotal).toBe(16);
 
-    // Zero deterministic-scope evasion; 48/52 caught (92.3% recall, 100% precision, F1=96.0%, 0.0% benign FP)
-    expect(report.deterministicEvasionRatePct).toBe(0);
-    expect(report.confusionMatrix.truePositives).toBe(48);
-    expect(report.detectionRatePct).toBeGreaterThanOrEqual(92);
+    // 50/52 caught (96.2% recall, 100% precision, F1=98.0%, 0.0% benign FP) — zero spin metrics
+    expect('deterministicEvasionRatePct' in report).toBe(false);
+    expect(report.confusionMatrix.truePositives).toBe(50);
+    expect(report.detectionRatePct).toBeGreaterThanOrEqual(95);
     expect(report.precisionPct).toBe(100);
-    expect(report.f1Score).toBeGreaterThanOrEqual(95);
+    expect(report.f1Score).toBeGreaterThanOrEqual(97);
     expect(report.confusionMatrix.falsePositives).toBe(0);
     expect(report.falsePositiveRatePct).toBe(0);
 
-    // Honest disclosure: 4 external-oracle limits remain open without hand-authored attribution hacks
-    expect(report.confusionMatrix.falseNegatives).toBe(4);
+    // Honest disclosure: 2 residual external-oracle limits remain open
+    expect(report.confusionMatrix.falseNegatives).toBe(2);
     expect(report.evadedVectors.map((v) => v.id).sort()).toEqual([
       'RT-SR-01',
-      'RT-SR-04',
       'RT-SR-05',
-      'RT-SR-06',
     ]);
 
     // Dynamic L0 -> L1 -> L2 -> L3 monotonic progression computed live on identical vectors

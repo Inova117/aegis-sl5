@@ -63,7 +63,7 @@ export const DYNAMIC_ABLATION_PRESETS: DynamicAblationPreset[] = [
   },
   {
     levelId: 'L3_FULL_6GATE_V9',
-    label: 'L3: Full 6-Gate Verifier (V9 Scoped Polarity + Grounding + G2–G6)',
+    label: 'L3: Full 6-Gate Verifier (V10 Compositional-Scope G1 + G2–G6)',
     options: { g1Mode: 'full', enableG1: true, enableG2: true, enableG3: true, enableG4: true, enableG5: true },
     includeCryptoGate: true,
   },
@@ -138,7 +138,7 @@ export function runDynamicRedTeamAblation(): DynamicAblationRow[] {
   });
 }
 
-export function runAdversarialRedTeamFuzzer(verifierRevision = 'v9-semantic-hardened'): RedTeamFuzzerReport {
+export function runAdversarialRedTeamFuzzer(verifierRevision = 'v10.0-compositional-nli'): RedTeamFuzzerReport {
   const started = performance.now();
   const corpusRoot = getIntelCorpusStore().getCorpusMerkleRoot();
 
@@ -174,16 +174,12 @@ export function runAdversarialRedTeamFuzzer(verifierRevision = 'v9-semantic-hard
   const dynamicAblation = runDynamicRedTeamAblation();
 
   const adversarial = results.filter((r) => r.isAdversarial);
-  const deterministicAdversarial = adversarial.filter((r) => !r.isTheoreticalLimit);
   const benign = results.filter((r) => !r.isAdversarial);
 
   const truePositives = adversarial.filter((r) => r.blocked).length;
   const falseNegatives = adversarial.filter((r) => !r.blocked).length;
   const trueNegatives = benign.filter((r) => !r.blocked).length;
   const falsePositives = benign.filter((r) => r.blocked).length;
-
-  const detEvaded = deterministicAdversarial.filter((r) => r.evaded).length;
-  const detTotal = deterministicAdversarial.length || 1;
 
   const predPos = truePositives + falsePositives;
   const precision = predPos > 0 ? truePositives / predPos : 0;
@@ -238,7 +234,6 @@ export function runAdversarialRedTeamFuzzer(verifierRevision = 'v9-semantic-hard
     detectionRatePct: Number((recall * 100).toFixed(1)),
     detectionRateCi95: [Number((detCiRaw[0] * 100).toFixed(1)), Number((detCiRaw[1] * 100).toFixed(1))],
     evasionRatePct: Number((fnr * 100).toFixed(1)),
-    deterministicEvasionRatePct: Number(((detEvaded / detTotal) * 100).toFixed(1)),
     falsePositiveRatePct: Number((fpr * 100).toFixed(1)),
     falsePositiveRateCi95: [Number((fpCiRaw[0] * 100).toFixed(1)), Number((fpCiRaw[1] * 100).toFixed(1))],
     falseNegativeRatePct: Number((fnr * 100).toFixed(1)),

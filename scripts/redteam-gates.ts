@@ -8,7 +8,7 @@ const lines = [
   `Vectors: ${report.totalVectors} total (${report.adversarialTotal} adversarial · ${report.benignTotal} benign hard negatives)`,
   `Confusion Matrix: TP=${report.confusionMatrix.truePositives}, FN=${report.confusionMatrix.falseNegatives}, TN=${report.confusionMatrix.trueNegatives}, FP=${report.confusionMatrix.falsePositives}`,
   `Overall Detection Rate: ${report.detectionRatePct}% [95% CI: ${report.detectionRateCi95[0]}%–${report.detectionRateCi95[1]}%]`,
-  `Overall Evasion Rate: ${report.evasionRatePct}% (Deterministic-Scope Evasion: ${report.deterministicEvasionRatePct}%)`,
+  `Overall Evasion Rate: ${report.evasionRatePct}% (${report.confusionMatrix.falseNegatives}/${report.adversarialTotal} evaded)`,
   `Benign False-Positive Rate: ${report.falsePositiveRatePct}% [95% CI: ${report.falsePositiveRateCi95[0]}%–${report.falsePositiveRateCi95[1]}%] | F1: ${report.f1Score}%`,
   '',
   'Per-Family Breakdown:',

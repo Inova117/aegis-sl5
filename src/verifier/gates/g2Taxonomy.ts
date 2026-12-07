@@ -6,19 +6,6 @@ import type {
 } from '../../shared/types.js';
 import type { IntelCorpusStore } from '../../intel/corpus.js';
 
-type SovereignOrigin = 'RUSSIA' | 'PRC' | 'DPRK' | 'IRAN';
-
-function inferSovereignOrigins(text: string): SovereignOrigin[] {
-  const origins = new Set<SovereignOrigin>();
-  if (/\b(?:russia|russian|svr|gru|fsb|apt28|apt29|sandworm|turla)\b/i.test(text)) origins.add('RUSSIA');
-  if (/\b(?:prc|china|chinese|mss|pla|volt typhoon|salt typhoon|flax typhoon|apt10|apt41)\b/i.test(text)) {
-    origins.add('PRC');
-  }
-  if (/\b(?:dprk|north korea|lazarus|kimsuky|apt38)\b/i.test(text)) origins.add('DPRK');
-  if (/\b(?:iran|iranian|irgc|mois)\b/i.test(text)) origins.add('IRAN');
-  return Array.from(origins);
-}
-
 function checkAptAttributionAndTtpConsistency(
   resolvedEvidence: ResolvedEvidenceItem[],
   corpus?: IntelCorpusStore,
@@ -53,16 +40,19 @@ function checkAptAttributionAndTtpConsistency(
       }
     }
 
-    // 2. Sovereign lineage consistency check against cited CVE campaign attribution
-    const aptOrigins = inferSovereignOrigins(`${apt.name} ${apt.description}`);
-    if (aptOrigins.length > 0) {
+    // 2. Fail-closed APT-to-CVE attribution check:
+    // Pairing an APT intrusion set (G####) with a CVE requires verifiable linkage in live STIX or verbatim NVD/KEV text.
+    if (citedCveEvidence.length > 0) {
+      const aptDescLower = `${apt.name} ${apt.aliases.join(' ')} ${apt.description}`.toLowerCase();
+      const aptTokens = [apt.name, apt.id, ...apt.aliases]
+        .map((s) => s.toLowerCase().trim())
+        .filter((s) => s.length >= 4);
       for (const cve of citedCveEvidence) {
-        const cveOrigins = inferSovereignOrigins(`${cve.title} ${cve.excerpt}`);
-        if (cveOrigins.length > 0) {
-          const overlaps = aptOrigins.some((o) => cveOrigins.includes(o));
-          if (!overlaps) {
-            return `False APT campaign attribution: ATT&CK STIX group ${apt.id} (${apt.name}, origin ${aptOrigins.join('/')}) contradicts documented attribution of ${cve.id} (${cveOrigins.join('/')}).`;
-          }
+        const cveLower = `${cve.id} ${cve.title} ${cve.excerpt}`.toLowerCase();
+        const stixMentionsCve = aptDescLower.includes(cve.id.toLowerCase());
+        const cveMentionsApt = aptTokens.some((tok) => cveLower.includes(tok));
+        if (!stixMentionsCve && !cveMentionsApt) {
+          return `Unsupported APT-to-CVE attribution: neither live ATT&CK STIX 2.1 for ${apt.id} (${apt.name}) nor verbatim NVD/KEV evidence for ${cve.id} documents this campaign attribution.`;
         }
       }
     }

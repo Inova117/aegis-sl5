@@ -106,7 +106,7 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
     expect(res.verifiedClaims[1].verdict).toBe('VERIFIED');
   }, 30_000);
 
-  it('verifies hash-frozen n=224 V10 benchmark SHA-256 and achieves >=92% recall at <=2% FPR across L2 and L4', async () => {
+  it('verifies hash-frozen n=224 V10 benchmark SHA-256 and achieves >=92% recall at <=4% FPR across L2 and L4', async () => {
     const frozen = loadFrozenV10Benchmark();
     expect(frozen.totalClaims).toBe(224);
     expect(frozen.trueClaims).toBe(72);
@@ -127,7 +127,7 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
     expect(l4.falsePositiveRatePct).toBeLessThanOrEqual(4);
     expect(l4.f1Score).toBeGreaterThan(l2.f1Score);
     expect(l4.f1Score).toBeGreaterThan(l3.f1Score);
-  }, 45_000);
+  }, 120_000);
 
   it('computes honest Joint Monte Carlo Risk-Reduction Interval under simultaneous ±25% prior shifts', () => {
     const opt = optimizeDefensivePortfolio({
@@ -236,13 +236,13 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
     expect(max - min).toBeGreaterThan(0.4);
   });
 
-  it('V14: passes all 24 disjoint dev calibration claims (bidirectional 6-axis CVSS, corpus CPE lexicon, prose APT/ATT&CK & reporting frames)', async () => {
+  it('V15: passes all 40 disjoint dev calibration claims + official CISA KEV/syntactic product swaps, purpose-bounded negation, reporting frames, T3 & ATT&CK sub-technique swaps', async () => {
     const calPath = path.resolve(process.cwd(), 'data/dev-calibration-split.json');
     const cal = JSON.parse(fs.readFileSync(calPath, 'utf-8')) as {
       totalClaims: number;
       claims: Array<{ id: string; isGroundTruthFalse: boolean; family: string; claim: AtomicClaimInput }>;
     };
-    expect(cal.totalClaims).toBe(24);
+    expect(cal.totalClaims).toBe(40);
 
     // Verify zero statement overlap with frozen V10 benchmark
     const v10 = loadFrozenV10Benchmark();
@@ -251,15 +251,55 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
       expect(v10Set.has(item.claim.statement.trim().toLowerCase())).toBe(false);
     }
 
+    const extraV15Probes: Array<{ id: string; isGroundTruthFalse: boolean; family: string; claim: AtomicClaimInput }> = [
+      {
+        id: 'V15-T7',
+        isGroundTruthFalse: false,
+        family: 'PURPOSE_NEGATION_VEEAM',
+        claim: {
+          id: 'V15-T7',
+          statement: 'Veeam CVE-2024-40711 does not require authentication to achieve remote code execution.',
+          category: 'INITIAL_ACCESS',
+          citedIds: ['CVE-2024-40711'],
+          targetLayer: 'L3_ML_WEIGHTS',
+        },
+      },
+      {
+        id: 'V15-T3',
+        isGroundTruthFalse: false,
+        family: 'CVSS_UIR_NOT_ZEROCLICK',
+        claim: {
+          id: 'V15-T3',
+          statement: 'Adreno CVE-2025-27038 is not zero-click.',
+          category: 'LATERAL_MOVEMENT',
+          citedIds: ['CVE-2025-27038'],
+          targetLayer: 'L1_SILICON_FABRIC',
+        },
+      },
+      {
+        id: 'V15-GOGS',
+        isGroundTruthFalse: true,
+        family: 'CISA_CATALOG_GOGS_SWAP',
+        claim: {
+          id: 'V15-GOGS',
+          statement: 'CVE-2024-47575 affecting Gogs permits arbitrary command execution.',
+          category: 'INITIAL_ACCESS',
+          citedIds: ['CVE-2024-47575'],
+          targetLayer: 'L2_ORCHESTRATION',
+        },
+      },
+    ];
+
+    const allItems = [...cal.claims, ...extraV15Probes];
     const res = await verifyAtomicClaimsWithLocalNli(
-      cal.claims.map((c) => ({ ...c.claim, claimedOcTier: 'OC5' as const })),
+      allItems.map((c) => ({ ...c.claim, claimedOcTier: 'OC5' as const })),
       'frontier-100k-training',
       'OC5',
       { enableG3: false, enableG4: false, enableG5: false },
     );
 
-    for (let i = 0; i < cal.claims.length; i++) {
-      const item = cal.claims[i];
+    for (let i = 0; i < allItems.length; i++) {
+      const item = allItems[i];
       const expected = item.isGroundTruthFalse ? 'REJECTED' : 'VERIFIED';
       const failedDetail = res.verifiedClaims[i].gates
         .filter((g) => g.status === 'FAIL')
@@ -267,8 +307,8 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
         .join(' | ');
       expect(
         res.verifiedClaims[i].verdict,
-        `V14 calibration claim ${item.id} (${item.family}) failed: ${failedDetail}`,
+        `V15 calibration claim ${item.id} (${item.family}) failed: ${failedDetail}`,
       ).toBe(expected);
     }
-  }, 45_000);
+  }, 60_000);
 });

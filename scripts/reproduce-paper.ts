@@ -19,6 +19,7 @@ import { runMonteCarloSimulation } from '../src/engine/probabilistic.js';
 import { runTornadoSensitivity } from '../src/engine/sensitivity.js';
 import { getIntelCorpusStore } from '../src/intel/corpus.js';
 import { buildMerkleTree } from '../src/verifier/crypto.js';
+import { runDevCalibrationSweep } from './calibrate-nli-floor.js';
 
 function formatTablesMarkdown(params: {
   corpusRoot: string;
@@ -116,36 +117,36 @@ function formatTablesMarkdown(params: {
   const ju = tornado.jointUncertainty;
 
   return [
-    '# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V14 Single Source of Truth)',
+    '# AEGIS-SL5 — Auto-Generated Reproducible Empirical Tables (V15 Single Source of Truth)',
     '',
     `- **Generated At:** \`${new Date().toISOString()}\``,
     `- **Live Corpus Timestamp:** \`${corpusGeneratedAt}\``,
     `- **Total Live Authoritative Records:** \`${totalCorpusRecords}\` (${nvdVerifiedCount}/${aiDcTotal} AI-DC CVEs live NIST NVD 2.0 verified, ${cvssVectorCount}/${aiDcTotal} CVSS 3.1 vectors; **${kevCvelistCvssCount}/${kevTotalCount}** CISA KEVs enriched with official \`CVEProject/cvelistV5\` CVSS vectors & affected products; ${liveEpssCount} live FIRST.org EPSS scores dated \`${epssDate}\`)`,
     `- **Verified Corpus Merkle Root:** \`${corpusRoot}\``,
     `- **Newest CISA KEV Record:** \`${newestKev}\``,
-    `- **Headline Independent Third-Party Blind Benchmark SHA-256:** \`${thirdPartyBlindEval.claimsSha256}\` (n=${thirdPartyBlindEval.totalClaims}: ${thirdPartyBlindEval.trueClaims} true, ${thirdPartyBlindEval.falseClaims} false; authored independently in commit \`${thirdPartyBlindEval.frozenCommit}\`, evaluated once untuned on frozen V14 commit \`${thirdPartyBlindEval.verifierCommit}\`)`,
-    `- **Disjoint Dev Calibration Split:** \`data/dev-calibration-split.json\` (n=24: 12 true, 12 false; 0 statement overlap with V10 and 0 CVE overlap with frozen third-party blind eval; calibrates \`NLI_UNENTAILED_ENTAILMENT_FLOOR=0.16\`)`,
+    `- **Third-Party Paraphrased Benchmark (\`TPB-v1\`, Follow-Up Diagnostic Progression) SHA-256:** \`${thirdPartyBlindEval.claimsSha256}\` (n=${thirdPartyBlindEval.totalClaims}: ${thirdPartyBlindEval.trueClaims} true, ${thirdPartyBlindEval.falseClaims} false; frozen in commit \`${thirdPartyBlindEval.frozenCommit}\`; V13 commit \`657a772\` was the original single-pass untuned baseline; V14/V15 report follow-up diagnostic progression informed by V13 per-category error rates while preparing for the post-V15 cross-family Codex blind benchmark)`,
+    `- **Disjoint Dev Calibration Split:** \`data/dev-calibration-split.json\` (n=40: 20 true, 20 false; 0 statement overlap with V10 and 0 CVE overlap with frozen third-party blind eval; sweep script \`scripts/calibrate-nli-floor.ts\` selects \`NLI_UNENTAILED_ENTAILMENT_FLOOR=0.16\`)`,
     `- **Auto-Generated KEV/ATT&CK Template Split SHA-256:** \`${blindEval.datasetSha256}\` (n=${blindEval.totalClaims}: ${blindEval.trueClaims} true, ${blindEval.falseClaims} false; 0 overlap with curated AI-DC CVEs)`,
     `- **Structured Adversarial Stress Suite SHA-256:** \`${v10.datasetSha256}\` (n=${v10.totalClaims}: ${v10.trueClaims} true, ${v10.falseClaims} false; developer-authored)`,
     `- **Production Local NLI Model:** \`${v10.localNliModelId}\` (512-token sentence-pair budget with <=240-word chunking; wired live into \`src/llm/pipeline.ts\`)`,
     '',
-    '## Table 1 (Headline Primary Evaluation). Independent Third-Party Paraphrased Blind Benchmark (n=150, Frozen Commit `6196c9d`, Untuned Single Pass)',
+    '## Table 1. Third-Party Paraphrased Benchmark `TPB-v1` (n=150, Frozen Commit `6196c9d` — V15 Follow-Up Diagnostic Progression)',
     '',
-    `> *Independent Blind Provenance:* Authored by \`${thirdPartyBlindEval.authoredBy}\` (\`verifierInspected=${String(thirdPartyBlindEval.verifierInspected)}\`) and hash-frozen in commit \`${thirdPartyBlindEval.frozenCommit}\` BEFORE the V14 verifier was frozen in commit \`${thirdPartyBlindEval.verifierCommit}\`. Evaluated ONCE, unmodified and untuned through \`src/llm/pipeline.ts\`.`,
+    `> *Honest Provenance Disclosure:* \`TPB-v1\` (\`data/third-party-blind-eval.json\`) was authored by \`${thirdPartyBlindEval.authoredBy}\` (\`verifierInspected=${String(thirdPartyBlindEval.verifierInspected)}\`) and frozen in commit \`${thirdPartyBlindEval.frozenCommit}\`. **V13 commit \`657a772\`** (\`96.2%\` Prec, \`68.0%\` Rec, \`79.7%\` F1, \`2.7%\` FPR) was the strict single-pass untuned blind evaluation. Because V14/V15 architectural upgrades were informed by V13's per-category error breakdown (without reading claim text), V15 results below are labeled **Follow-Up Diagnostic Progression** pending the fresh post-V15 cross-family Codex blind benchmark.`,
     '',
-    `| Independent Third-Party Category | Claims | Ground Truth | Untuned V14 Production Outcome |`,
+    `| Independent Third-Party Category | Claims | Ground Truth | V15 Diagnostic Outcome |`,
     `|---|---:|---|---:|`,
     ...thirdPartyRows,
     '',
-    `- **Independent Third-Party Blind Aggregate (Untuned):** Precision **${thirdPartyBlindEval.precisionPct}% [${thirdPartyBlindEval.precisionCi95[0]}–${thirdPartyBlindEval.precisionCi95[1]}]**, Recall **${thirdPartyBlindEval.recallPct}% [${thirdPartyBlindEval.recallCi95[0]}–${thirdPartyBlindEval.recallCi95[1]}]**, F1 **${thirdPartyBlindEval.f1Score}%**, FPR **${thirdPartyBlindEval.falsePositiveRatePct}% [${thirdPartyBlindEval.falsePositiveRateCi95[0]}–${thirdPartyBlindEval.falsePositiveRateCi95[1]}]** (TP=${thirdPartyBlindEval.confusionMatrix.truePositives}, FP=${thirdPartyBlindEval.confusionMatrix.falsePositives}, TN=${thirdPartyBlindEval.confusionMatrix.trueNegatives}, FN=${thirdPartyBlindEval.confusionMatrix.falseNegatives}; ${thirdPartyBlindEval.computeMs} ms).`,
-    `- **Residual Blind Misses:** \`${thirdPartyBlindEval.missedFalseIds.join(', ') || 'none'}\``,
-    `- **Residual Blind False Positives:** \`${thirdPartyBlindEval.falsePositiveIds.join(', ') || 'none'}\``,
+    `- **TPB-v1 V15 Follow-Up Diagnostic Aggregate:** Precision **${thirdPartyBlindEval.precisionPct}% [${thirdPartyBlindEval.precisionCi95[0]}–${thirdPartyBlindEval.precisionCi95[1]}]**, Recall **${thirdPartyBlindEval.recallPct}% [${thirdPartyBlindEval.recallCi95[0]}–${thirdPartyBlindEval.recallCi95[1]}]**, F1 **${thirdPartyBlindEval.f1Score}%**, FPR **${thirdPartyBlindEval.falsePositiveRatePct}% [${thirdPartyBlindEval.falsePositiveRateCi95[0]}–${thirdPartyBlindEval.falsePositiveRateCi95[1]}]** (TP=${thirdPartyBlindEval.confusionMatrix.truePositives}, FP=${thirdPartyBlindEval.confusionMatrix.falsePositives}, TN=${thirdPartyBlindEval.confusionMatrix.trueNegatives}, FN=${thirdPartyBlindEval.confusionMatrix.falseNegatives}; ${thirdPartyBlindEval.computeMs} ms).`,
+    `- **Residual Misses:** \`${thirdPartyBlindEval.missedFalseIds.join(', ') || 'none'}\``,
+    `- **Residual False Positives:** \`${thirdPartyBlindEval.falsePositiveIds.join(', ') || 'none'}\``,
     '',
     '### Table 1B. Auto-Generated KEV & ATT&CK Template Split (n=140, Zero Overlap with 16 Curated AI-DC CVEs)',
     '',
     `> *Provenance:* Programmatically templated from ${blindEval.unseenKevCount} unseen CISA KEV vulnerabilities (now enriched with \`CVEProject/cvelistV5\` CVSS vectors & affected products) and ${blindEval.unseenAttackCount} unseen MITRE ATT&CK techniques (seed=${blindEval.seed}).`,
     '',
-    `| Auto-Generated Template Family | Claims | Ground Truth | V14 Production Outcome |`,
+    `| Auto-Generated Template Family | Claims | Ground Truth | V15 Production Outcome |`,
     `|---|---:|---|---:|`,
     ...blindFamRows,
     '',
@@ -243,9 +244,10 @@ async function main(): Promise<void> {
   const kevCvelistCvssCount = corpus.cisaKevs.filter((k) => Boolean(k.cvssVector)).length;
   const epssDate = corpus.aiDcCves[0]?.epssDate ?? corpus.cisaKevs[0]?.epssDate ?? 'unknown';
 
-  // 2. Headline Independent Third-Party Paraphrased Blind Benchmark (n=150, frozen 6196c9d, untuned)
+  // 2. Follow-Up Diagnostic Progression on Third-Party Paraphrased Benchmark (n=150, frozen 6196c9d) + Disjoint Dev Calibration Sweep (n=40)
   const thirdPartyBlindEval = await runThirdPartyBlindEval();
   assert.equal(thirdPartyBlindEval.hashVerified, true, 'Third-party blind benchmark SHA-256 verification failed!');
+  const devCalibrationCurve = await runDevCalibrationSweep();
 
   // 2B. Auto-Generated Unseen KEV/ATT&CK Template Split (n=140, zero overlap with 16 AI-DC CVEs)
   const blindEval = await runBlindAutoGeneratedEval();
@@ -258,7 +260,7 @@ async function main(): Promise<void> {
   const ablation = runEmpiricalBenchmark({ bootstrapResamples: 1000, bootstrapSeed: 20261206 });
 
   // 5. 68-Vector Adversarial Red-Team Suite with Live Dynamic L0-L3 Gate-Subset Ablation
-  const redteam = runAdversarialRedTeamFuzzer('v14.0-bidirectional-cvss-lexicon-nli');
+  const redteam = runAdversarialRedTeamFuzzer('v15.0-cisa-kev-lexicon-purpose-negation-nli');
 
   // 5. 36-Claim External Public Advisory Evaluation (18 Dev + 18 Strictly Held-Out)
   const externalEval = runExternalAdvisoryEvaluation();
@@ -312,17 +314,18 @@ async function main(): Promise<void> {
   fs.mkdirSync(paperDir, { recursive: true });
 
   const artifact = {
-    schemaVersion: 'aegis-sl5-paper-results-v14',
+    schemaVersion: 'aegis-sl5-paper-results-v15',
     reproducedAt: new Date().toISOString(),
     devCalibrationSplit: {
-      path: 'data/dev-calibration-split.json',
-      totalClaims: 24,
-      trueClaims: 12,
-      falseClaims: 12,
-      calibratedParameter: 'NLI_UNENTAILED_ENTAILMENT_FLOOR=0.16',
-      overlapWithV10: 0,
-      overlapWithThirdPartyBlindEval: 0,
+      path: devCalibrationCurve.datasetPath,
+      totalClaims: devCalibrationCurve.totalClaims,
+      trueClaims: devCalibrationCurve.trueClaims,
+      falseClaims: devCalibrationCurve.falseClaims,
+      calibratedParameter: `NLI_UNENTAILED_ENTAILMENT_FLOOR=${devCalibrationCurve.selectedThreshold}`,
+      overlapWithV10: devCalibrationCurve.overlapWithV10Statements,
+      overlapWithThirdPartyBlindEval: devCalibrationCurve.overlapWithThirdPartyBlindCves,
     },
+    devCalibrationCurve,
     totalComputeMs: Number((performance.now() - started).toFixed(2)),
     corpus: {
       generatedAt: corpus.generatedAt,

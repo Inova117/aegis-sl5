@@ -5,7 +5,21 @@ import {
   analyzeEntityAndMechanismGrounding,
   evaluateWholeClaimDismissal,
 } from './g1Semantic.js';
-import { type LocalNliScore, NLI_UNENTAILED_ENTAILMENT_FLOOR } from './localNli.js';
+import {
+  type LocalNliScore,
+  NLI_LEAN_CONTRA_ENTAILMENT_CEILING,
+  NLI_UNENTAILED_ENTAILMENT_FLOOR,
+} from './localNli.js';
+
+function formatUnentailedDetail(nli: LocalNliScore): string {
+  const entail = nli.failedClauseEntailment ?? nli.entailment;
+  const contra = nli.failedClauseContradiction ?? nli.contradiction;
+  const clauseSuffix = nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : '';
+  if (nli.unentailedReason === 'LEAN_CONTRA') {
+    return `NLI_UNENTAILED (${nli.modelId}): fail-closed lean-contradiction claim (P_entail=${entail} < ${NLI_LEAN_CONTRA_ENTAILMENT_CEILING.toFixed(2)}, P_contra=${contra} > P_entail + 0.12)${clauseSuffix}.`;
+  }
+  return `NLI_UNENTAILED (${nli.modelId}): fail-closed unentailed claim (P_entail=${entail} < ${NLI_UNENTAILED_ENTAILMENT_FLOOR.toFixed(2)}, P_contra=${contra})${clauseSuffix}.`;
+}
 
 /**
  * Legacy naive regex check kept ONLY for dynamic L1 ablation comparison.
@@ -138,8 +152,8 @@ export function evaluateGate1SourceIntegrity(
         status: 'FAIL',
         detail:
           nli.verdict === 'CONTRADICTION'
-            ? `NLI_CONTRADICTION (${nli.modelId}): P_contra=${nli.contradiction}, P_entail=${nli.entailment}${nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : ''}.`
-            : `NLI_UNENTAILED (${nli.modelId}): fail-closed neutral CVE claim (P_entail=${nli.entailment} < ${NLI_UNENTAILED_ENTAILMENT_FLOOR.toFixed(2)}, P_contra=${nli.contradiction})${nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : ''}.`,
+            ? `NLI_CONTRADICTION (${nli.modelId}): P_contra=${nli.failedClauseContradiction ?? nli.contradiction}, P_entail=${nli.failedClauseEntailment ?? nli.entailment}${nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : ''}.`
+            : formatUnentailedDetail(nli),
         quantitativeCheck: {
           nliVerdict: nli.verdict,
           nliContradiction: nli.contradiction,
@@ -210,31 +224,31 @@ export function evaluateGate1SourceIntegrity(
     } else if (nli.verdict === 'CONTRADICTION') {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid V14 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
+        label: 'Hybrid V15 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
         status: 'FAIL',
-        detail: `NLI_CONTRADICTION (${nli.modelId}): semantic contradiction (P_contra=${nli.contradiction}, P_entail=${nli.entailment})${nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : ''}.`,
+        detail: `NLI_CONTRADICTION (${nli.modelId}): semantic contradiction (P_contra=${nli.failedClauseContradiction ?? nli.contradiction}, P_entail=${nli.failedClauseEntailment ?? nli.entailment})${nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : ''}.`,
         quantitativeCheck: {
           citedCount: uniqueCited.length,
           validCount: resolvedEvidence.length,
           substantiveOverlap: grounding.substantiveOverlap,
           nliVerdict: nli.verdict,
-          nliContradiction: nli.contradiction,
-          nliEntailment: nli.entailment,
+          nliContradiction: nli.failedClauseContradiction ?? nli.contradiction,
+          nliEntailment: nli.failedClauseEntailment ?? nli.entailment,
         },
       };
     } else if (nli.verdict === 'UNENTAILED' && !isCvssConfirmedUnentailed) {
       gate = {
         gateId: 'G1_SOURCE_INTEGRITY',
-        label: 'Hybrid V14 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
+        label: 'Hybrid V15 Bidirectional CVSS/CPE + DeBERTa-v3 NLI',
         status: 'FAIL',
-        detail: `NLI_UNENTAILED (${nli.modelId}): fail-closed unentailed claim (P_entail=${nli.entailment} < ${NLI_UNENTAILED_ENTAILMENT_FLOOR.toFixed(2)}, P_contra=${nli.contradiction})${nli.failedClause ? ` on clause "${nli.failedClause.slice(0, 72)}"` : ''}.`,
+        detail: formatUnentailedDetail(nli),
         quantitativeCheck: {
           citedCount: uniqueCited.length,
           validCount: resolvedEvidence.length,
           substantiveOverlap: grounding.substantiveOverlap,
           nliVerdict: nli.verdict,
-          nliContradiction: nli.contradiction,
-          nliEntailment: nli.entailment,
+          nliContradiction: nli.failedClauseContradiction ?? nli.contradiction,
+          nliEntailment: nli.failedClauseEntailment ?? nli.entailment,
         },
       };
     } else if (nli.entailment < 0.5 && grounding.ungroundedReason && !isCvssConfirmedUnentailed) {

@@ -31,6 +31,8 @@ const LOCAL_ONLY_PRED =
 
 const UNAUTH_ADJECTIVE_PRED = /\b(?:unauthenticated|pre[- ]auth(?:entication)?|anonymous(?:ly)?)\b/gi;
 const UNPRIVILEGED_PRED = /\bunprivileged\b/gi;
+const NO_PRIVILEGES_EXPLICIT_PRED =
+  /\b(?:(?:requires?|needs?|demands?)\s+(?:no|zero)\s+(?:prior\s+|special\s+|existing\s+|user\s+)?(?:privileges?(?!\s+escalation\b)|authentication|auth|credentials?|login)|(?:no|zero)\s+(?:prior\s+|special\s+|existing\s+|user\s+)?(?:privileges?(?!\s+escalation\b)|authentication|auth|credentials?)\s+(?:at\s+all\s+)?(?:are|is)\s+(?:required|needed)|with\s+(?:no|zero)\s+(?:prior\s+|special\s+|existing\s+)?(?:privileges?(?!\s+escalation\b)|authentication|auth|credentials?)|without\s+(?:requiring\s+|needing\s+|having\s+)?(?:any\s+)?(?:prior\s+|special\s+|existing\s+)?(?:privileges?(?!\s+escalation\b)|authentication|auth|credentials?|login))\b/gi;
 const AUTH_NOUN_PRED =
   /\b(?:(?:admin|administrator|root|privileged|elevated|high)\s+)?(?:authentication|auth|credentials?|(?<!\bof\s+)privileges?(?!\s+escalation\b)|login|logging\s+in|signing\s+in|valid\s+account|account)\b/gi;
 const ADMIN_AUTH_QUALIFIER = /\b(?:admin|administrator|root|elevated|privileged|high)\b/i;
@@ -205,6 +207,14 @@ export function evaluateStructuredCvssAndCpeDetailed(
                 claimsUnauth = true;
                 break;
               }
+            }
+          }
+          if (!claimsUnauth) {
+            NO_PRIVILEGES_EXPLICIT_PRED.lastIndex = 0;
+            for (const m of clause.text.matchAll(NO_PRIVILEGES_EXPLICIT_PRED)) {
+              if (cvss.privilegesRequired === 'L' && ADMIN_AUTH_QUALIFIER.test(m[0])) continue;
+              claimsUnauth = true;
+              break;
             }
           }
           if (!claimsUnauth && cvss.privilegesRequired === 'H' && hasPositiveMatch(clause.text, UNPRIVILEGED_PRED)) {

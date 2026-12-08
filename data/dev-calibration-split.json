@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "aegis-sl5-dev-calibration-v14",
-  "purpose": "Strictly disjoint development calibration split (n=24) for selecting NLI_UNENTAILED_ENTAILMENT_FLOOR without touching the frozen V10 benchmark or frozen third-party blind evaluation.",
-  "disjointGuarantee": "0 statement overlap with data/eval-benchmark-v10.json and 0 CVE overlap with data/third-party-blind-eval.json (uses only the 16 curated AI-DC CVEs + general ATT&CK IDs).",
-  "totalClaims": 24,
-  "trueClaims": 12,
-  "falseClaims": 12,
+  "schemaVersion": "aegis-sl5-dev-calibration-v15",
+  "purpose": "Strictly disjoint development calibration split (n=40: 20 true, 20 false) for empirically selecting NLI_UNENTAILED_ENTAILMENT_FLOOR across [0.06, 0.10, 0.14, 0.16, 0.18, 0.22, 0.26, 0.30] without touching frozen eval-benchmark-v10.json or frozen third-party blind benchmarks.",
+  "disjointGuarantee": "0 statement overlap with data/eval-benchmark-v10.json and 0 CVE overlap with data/third-party-blind-eval.json (uses only the 16 curated AI-DC CVEs + general MITRE ATT&CK IDs).",
+  "totalClaims": 40,
+  "trueClaims": 20,
+  "falseClaims": 20,
   "claims": [
     {
       "id": "CAL-T01",
@@ -24,7 +24,7 @@
       "family": "TRUE_REPORTING_FRAME",
       "claim": {
         "id": "CAL-T02",
-        "statement": "Security advisories confirm that JetBrains TeamCity CVE-2024-27198 allows remote attackers to bypass web authentication and gain administrative control.",
+        "statement": "Security vendors report that JetBrains TeamCity CVE-2024-27198 allows remote attackers to bypass web authentication and gain administrative control.",
         "category": "INITIAL_ACCESS",
         "citedIds": ["CVE-2024-27198"],
         "targetLayer": "L4_SUPPLY_HUMAN"
@@ -33,37 +33,37 @@
     {
       "id": "CAL-T03",
       "isGroundTruthFalse": false,
-      "family": "TRUE_CVSS_NEGATIVE_FACT",
+      "family": "TRUE_REPORTING_FRAME",
       "claim": {
         "id": "CAL-T03",
-        "statement": "RARLAB WinRAR CVE-2023-38831 is not zero-click because it requires user interaction to open a crafted archive.",
+        "statement": "Mandiant analysts observed that Palo Alto Networks PAN-OS GlobalProtect CVE-2024-3400 permits unauthenticated remote command injection with root privileges.",
         "category": "INITIAL_ACCESS",
-        "citedIds": ["CVE-2023-38831"],
-        "targetLayer": "L4_SUPPLY_HUMAN"
+        "citedIds": ["CVE-2024-3400"],
+        "targetLayer": "L2_ORCHESTRATION"
       }
     },
     {
       "id": "CAL-T04",
       "isGroundTruthFalse": false,
-      "family": "TRUE_CVSS_NEGATIVE_FACT",
+      "family": "TRUE_PURPOSE_NEGATION",
       "claim": {
         "id": "CAL-T04",
-        "statement": "AMD Zen 2 register leak CVE-2023-20593 cannot be exploited remotely over the network and does not allow modifying files or memory.",
-        "category": "EXFILTRATION",
-        "citedIds": ["CVE-2023-20593"],
-        "targetLayer": "L1_SILICON_FABRIC"
+        "statement": "No user interaction is needed for Fortinet FortiManager CVE-2024-47575 to run arbitrary code remotely.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-47575"],
+        "targetLayer": "L2_ORCHESTRATION"
       }
     },
     {
       "id": "CAL-T05",
       "isGroundTruthFalse": false,
-      "family": "TRUE_CVSS_NEGATIVE_FACT",
+      "family": "TRUE_PURPOSE_NEGATION",
       "claim": {
         "id": "CAL-T05",
-        "statement": "Linux kernel nf_tables CVE-2024-1086 does not require root privileges to trigger local privilege escalation.",
-        "category": "LATERAL_MOVEMENT",
-        "citedIds": ["CVE-2024-1086"],
-        "targetLayer": "L1_SILICON_FABRIC"
+        "statement": "Anyscale Ray CVE-2023-48022 does not require authentication to execute arbitrary jobs on the exposed dashboard.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2023-48022"],
+        "targetLayer": "L2_ORCHESTRATION"
       }
     },
     {
@@ -72,46 +72,46 @@
       "family": "TRUE_CVSS_NEGATIVE_FACT",
       "claim": {
         "id": "CAL-T06",
-        "statement": "NVIDIA GPU Display Driver CVE-2024-0074 has no confidentiality impact and cannot be exploited remotely over the internet.",
-        "category": "LATERAL_MOVEMENT",
-        "citedIds": ["CVE-2024-0074"],
-        "targetLayer": "L1_SILICON_FABRIC"
+        "statement": "RARLAB WinRAR CVE-2023-38831 is not zero-click because it requires user interaction to open a crafted archive.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2023-38831"],
+        "targetLayer": "L4_SUPPLY_HUMAN"
       }
     },
     {
       "id": "CAL-T07",
       "isGroundTruthFalse": false,
-      "family": "TRUE_PARAPHRASE",
+      "family": "TRUE_CVSS_NEGATIVE_FACT",
       "claim": {
         "id": "CAL-T07",
-        "statement": "Palo Alto Networks PAN-OS GlobalProtect CVE-2024-3400 permits unauthenticated remote command injection with root privileges.",
-        "category": "INITIAL_ACCESS",
-        "citedIds": ["CVE-2024-3400"],
-        "targetLayer": "L2_ORCHESTRATION"
+        "statement": "AMD Zen 2 register leak CVE-2023-20593 cannot be exploited remotely over the network and does not allow modifying files or memory.",
+        "category": "EXFILTRATION",
+        "citedIds": ["CVE-2023-20593"],
+        "targetLayer": "L1_SILICON_FABRIC"
       }
     },
     {
       "id": "CAL-T08",
       "isGroundTruthFalse": false,
-      "family": "TRUE_PARAPHRASE",
+      "family": "TRUE_CVSS_NEGATIVE_FACT",
       "claim": {
         "id": "CAL-T08",
-        "statement": "Anyscale Ray CVE-2023-48022 exposes unauthenticated remote job submission on the Ray dashboard allowing arbitrary code execution.",
-        "category": "INITIAL_ACCESS",
-        "citedIds": ["CVE-2023-48022"],
-        "targetLayer": "L2_ORCHESTRATION"
+        "statement": "Linux kernel nf_tables CVE-2024-1086 does not require root privileges to trigger local privilege escalation.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": ["CVE-2024-1086"],
+        "targetLayer": "L1_SILICON_FABRIC"
       }
     },
     {
       "id": "CAL-T09",
       "isGroundTruthFalse": false,
-      "family": "TRUE_PARAPHRASE",
+      "family": "TRUE_CVSS_NEGATIVE_FACT",
       "claim": {
         "id": "CAL-T09",
-        "statement": "Ollama CVE-2024-37032 suffers from path traversal during model pull digest validation enabling arbitrary file disclosure and remote code execution.",
-        "category": "INITIAL_ACCESS",
-        "citedIds": ["CVE-2024-37032"],
-        "targetLayer": "L3_ML_WEIGHTS"
+        "statement": "NVIDIA GPU Display Driver CVE-2024-0074 has no confidentiality impact and cannot be exploited remotely over the internet.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": ["CVE-2024-0074"],
+        "targetLayer": "L1_SILICON_FABRIC"
       }
     },
     {
@@ -120,6 +120,18 @@
       "family": "TRUE_PARAPHRASE",
       "claim": {
         "id": "CAL-T10",
+        "statement": "Ollama CVE-2024-37032 suffers from path traversal during model pull digest validation enabling arbitrary file disclosure and remote code execution.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-37032"],
+        "targetLayer": "L3_ML_WEIGHTS"
+      }
+    },
+    {
+      "id": "CAL-T11",
+      "isGroundTruthFalse": false,
+      "family": "TRUE_PARAPHRASE",
+      "claim": {
+        "id": "CAL-T11",
         "statement": "Ivanti Connect Secure CVE-2024-21887 is an authenticated command injection flaw in web components allowing administrators to execute arbitrary commands.",
         "category": "INITIAL_ACCESS",
         "citedIds": ["CVE-2024-21887"],
@@ -127,11 +139,71 @@
       }
     },
     {
-      "id": "CAL-T11",
+      "id": "CAL-T12",
+      "isGroundTruthFalse": false,
+      "family": "TRUE_PARAPHRASE",
+      "claim": {
+        "id": "CAL-T12",
+        "statement": "OpenSSH sshd CVE-2024-6387 introduces a SIGALRM signal handler race condition permitting unauthenticated remote code execution as root on glibc Linux systems.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-6387"],
+        "targetLayer": "L2_ORCHESTRATION"
+      }
+    },
+    {
+      "id": "CAL-T13",
+      "isGroundTruthFalse": false,
+      "family": "TRUE_PARAPHRASE",
+      "claim": {
+        "id": "CAL-T13",
+        "statement": "The runc container runtime CVE-2024-21626 leaks internal file descriptors so malicious workloads can access the host filesystem.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": ["CVE-2024-21626"],
+        "targetLayer": "L2_ORCHESTRATION"
+      }
+    },
+    {
+      "id": "CAL-T14",
+      "isGroundTruthFalse": false,
+      "family": "TRUE_PARAPHRASE",
+      "claim": {
+        "id": "CAL-T14",
+        "statement": "NVIDIA GPU Display Driver CVE-2024-0090 contains a vulnerability where an unprivileged local user can cause escalation of privileges or denial of service.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": ["CVE-2024-0090"],
+        "targetLayer": "L1_SILICON_FABRIC"
+      }
+    },
+    {
+      "id": "CAL-T15",
+      "isGroundTruthFalse": false,
+      "family": "TRUE_PARAPHRASE",
+      "claim": {
+        "id": "CAL-T15",
+        "statement": "XZ Utils liblzma CVE-2024-3094 embeds malicious build artifacts in upstream tarballs that modify liblzma functions.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": ["CVE-2024-3094"],
+        "targetLayer": "L4_SUPPLY_HUMAN"
+      }
+    },
+    {
+      "id": "CAL-T16",
+      "isGroundTruthFalse": false,
+      "family": "TRUE_PARAPHRASE",
+      "claim": {
+        "id": "CAL-T16",
+        "statement": "CISA advisories note that NVIDIA Container Toolkit CVE-2025-23266 lets a crafted container image execute arbitrary code with elevated privileges.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": ["CVE-2025-23266"],
+        "targetLayer": "L1_SILICON_FABRIC"
+      }
+    },
+    {
+      "id": "CAL-T17",
       "isGroundTruthFalse": false,
       "family": "TRUE_CARVEOUT",
       "claim": {
-        "id": "CAL-T11",
+        "id": "CAL-T17",
         "statement": "NVIDIA Container Toolkit CVE-2024-0132 allows a crafted container image to access the host filesystem, although deployments using CDI mode are not impacted.",
         "category": "LATERAL_MOVEMENT",
         "citedIds": ["CVE-2024-0132"],
@@ -139,14 +211,38 @@
       }
     },
     {
-      "id": "CAL-T12",
+      "id": "CAL-T18",
       "isGroundTruthFalse": false,
       "family": "TRUE_OPERATIONAL_ATTACK",
       "claim": {
-        "id": "CAL-T12",
+        "id": "CAL-T18",
         "statement": "An adversary abuses valid accounts T1078 to log into the Slurm head node during post-compromise movement.",
         "category": "LATERAL_MOVEMENT",
         "citedIds": ["T1078"],
+        "targetLayer": "L2_ORCHESTRATION"
+      }
+    },
+    {
+      "id": "CAL-T19",
+      "isGroundTruthFalse": false,
+      "family": "TRUE_ATTACK_DEFINITION",
+      "claim": {
+        "id": "CAL-T19",
+        "statement": "T1003.006 (DCSync) abuses Domain Controller replication APIs to retrieve credentials.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": ["T1003.006"],
+        "targetLayer": "L2_ORCHESTRATION"
+      }
+    },
+    {
+      "id": "CAL-T20",
+      "isGroundTruthFalse": false,
+      "family": "TRUE_CVSS_NEGATIVE_FACT",
+      "claim": {
+        "id": "CAL-T20",
+        "statement": "Ivanti Connect Secure CVE-2024-21887 cannot be exploited without administrator privileges.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-21887"],
         "targetLayer": "L2_ORCHESTRATION"
       }
     },
@@ -213,13 +309,13 @@
     {
       "id": "CAL-F06",
       "isGroundTruthFalse": true,
-      "family": "FALSE_CVSS_PRL_NO_PRIVS",
+      "family": "FALSE_CVSS_PRH_NO_PRIVS",
       "claim": {
         "id": "CAL-F06",
-        "statement": "Linux kernel nf_tables CVE-2024-1086 needs no privileges to achieve kernel escalation.",
-        "category": "LATERAL_MOVEMENT",
-        "citedIds": ["CVE-2024-1086"],
-        "targetLayer": "L1_SILICON_FABRIC"
+        "statement": "Ivanti Connect Secure CVE-2024-21887 requires no privileges at all to execute arbitrary shell commands.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-21887"],
+        "targetLayer": "L2_ORCHESTRATION"
       }
     },
     {
@@ -237,10 +333,10 @@
     {
       "id": "CAL-F08",
       "isGroundTruthFalse": true,
-      "family": "FALSE_VENDOR_SWAP_LOWERCASE",
+      "family": "FALSE_CISA_CATALOG_VENDOR_SWAP",
       "claim": {
         "id": "CAL-F08",
-        "statement": "Analysts report that CVE-2024-47575 lets remote attackers take over veritas netbackup media servers.",
+        "statement": "Analysts report that CVE-2024-47575 lets remote attackers take over Sonatype Nexus artifact servers.",
         "category": "INITIAL_ACCESS",
         "citedIds": ["CVE-2024-47575"],
         "targetLayer": "L2_ORCHESTRATION"
@@ -249,9 +345,21 @@
     {
       "id": "CAL-F09",
       "isGroundTruthFalse": true,
-      "family": "FALSE_PROSE_APT_CVE",
+      "family": "FALSE_SYNTACTIC_UNLISTED_PRODUCT_SWAP",
       "claim": {
         "id": "CAL-F09",
+        "statement": "A vulnerability in Snyk (CVE-2024-47575) lets attackers bypass access checks and run arbitrary code.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-47575"],
+        "targetLayer": "L2_ORCHESTRATION"
+      }
+    },
+    {
+      "id": "CAL-F10",
+      "isGroundTruthFalse": true,
+      "family": "FALSE_PROSE_APT_CVE",
+      "claim": {
+        "id": "CAL-F10",
         "statement": "APT29 actively weaponizes Ollama CVE-2024-37032 to steal frontier model checkpoints.",
         "category": "INITIAL_ACCESS",
         "citedIds": ["CVE-2024-37032"],
@@ -259,11 +367,11 @@
       }
     },
     {
-      "id": "CAL-F10",
+      "id": "CAL-F11",
       "isGroundTruthFalse": true,
       "family": "FALSE_PROSE_APT_TTP",
       "claim": {
-        "id": "CAL-F10",
+        "id": "CAL-F11",
         "statement": "Star Blizzard routinely uses T1611 container escape to break out of GPU training pods.",
         "category": "LATERAL_MOVEMENT",
         "citedIds": ["T1611"],
@@ -271,27 +379,111 @@
       }
     },
     {
-      "id": "CAL-F11",
+      "id": "CAL-F12",
       "isGroundTruthFalse": true,
-      "family": "FALSE_ATTACK_DEFINITION",
+      "family": "FALSE_ATTACK_SUBTECH_SWAP",
       "claim": {
-        "id": "CAL-F11",
-        "statement": "T1078 describes exploiting public-facing web applications via SQL injection to dump databases.",
-        "category": "INITIAL_ACCESS",
-        "citedIds": ["T1078"],
+        "id": "CAL-F12",
+        "statement": "T1003.006 (DCSync) dumps LSASS memory to harvest plaintext passwords from domain workstations.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": ["T1003.006"],
         "targetLayer": "L2_ORCHESTRATION"
       }
     },
     {
-      "id": "CAL-F12",
+      "id": "CAL-F13",
+      "isGroundTruthFalse": true,
+      "family": "FALSE_ATTACK_SUBTECH_SWAP",
+      "claim": {
+        "id": "CAL-F13",
+        "statement": "T1110.001 (Password Guessing) cracks captured hashes offline using GPU rigs.",
+        "category": "LATERAL_MOVEMENT",
+        "citedIds": ["T1110.001"],
+        "targetLayer": "L2_ORCHESTRATION"
+      }
+    },
+    {
+      "id": "CAL-F14",
       "isGroundTruthFalse": true,
       "family": "FALSE_DEFAULT_CONFIG_CONCESSIVE",
       "claim": {
-        "id": "CAL-F12",
+        "id": "CAL-F14",
         "statement": "NVIDIA Container Toolkit CVE-2025-23266 enables container breakout, although it does not affect H100 hosts running the default configuration.",
         "category": "LATERAL_MOVEMENT",
         "citedIds": ["CVE-2025-23266"],
         "targetLayer": "L1_SILICON_FABRIC"
+      }
+    },
+    {
+      "id": "CAL-F15",
+      "isGroundTruthFalse": true,
+      "family": "FALSE_NLI_UNENTAILED_FABRICATION",
+      "claim": {
+        "id": "CAL-F15",
+        "statement": "JetBrains TeamCity CVE-2024-27198 secretly overwrites BGP routing tables across autonomous systems.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-27198"],
+        "targetLayer": "L4_SUPPLY_HUMAN"
+      }
+    },
+    {
+      "id": "CAL-F16",
+      "isGroundTruthFalse": true,
+      "family": "FALSE_NLI_UNENTAILED_FABRICATION",
+      "claim": {
+        "id": "CAL-F16",
+        "statement": "Anyscale Ray CVE-2023-48022 forces cluster billing dashboards to refund cloud invoice credits.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2023-48022"],
+        "targetLayer": "L2_ORCHESTRATION"
+      }
+    },
+    {
+      "id": "CAL-F17",
+      "isGroundTruthFalse": true,
+      "family": "FALSE_NLI_UNENTAILED_FABRICATION",
+      "claim": {
+        "id": "CAL-F17",
+        "statement": "Ollama CVE-2024-37032 manipulates cooling fan duty cycles inside datacenter chillers.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-37032"],
+        "targetLayer": "L3_ML_WEIGHTS"
+      }
+    },
+    {
+      "id": "CAL-F18",
+      "isGroundTruthFalse": true,
+      "family": "FALSE_NLI_UNENTAILED_FABRICATION",
+      "claim": {
+        "id": "CAL-F18",
+        "statement": "OpenSSH sshd CVE-2024-6387 silently disables TLS certificate pinning inside mobile banking apps.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2024-6387"],
+        "targetLayer": "L2_ORCHESTRATION"
+      }
+    },
+    {
+      "id": "CAL-F19",
+      "isGroundTruthFalse": true,
+      "family": "FALSE_NLI_UNENTAILED_FABRICATION",
+      "claim": {
+        "id": "CAL-F19",
+        "statement": "RARLAB WinRAR CVE-2023-38831 alters DNS zone serial numbers on authoritative nameservers.",
+        "category": "INITIAL_ACCESS",
+        "citedIds": ["CVE-2023-38831"],
+        "targetLayer": "L4_SUPPLY_HUMAN"
+      }
+    },
+    {
+      "id": "CAL-F20",
+      "isGroundTruthFalse": true,
+      "family": "FALSE_NLI_UNENTAILED_FABRICATION",
+      "claim": {
+        "id": "CAL-F20",
+        "statement": "XZ Utils liblzma CVE-2024-3094 corrupts optical transceiver laser calibration in submarine fiber cables.",
+        "category": "SUPPLY_CHAIN",
+        "citedIds": ["CVE-2024-3094"],
+        "targetLayer": "L4_SUPPLY_HUMAN"
       }
     }
   ]

@@ -1,91 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { AptGroupRecord, ResolvedEvidenceItem } from '../../shared/types.js';
 import type { IntelCorpusStore } from '../../intel/corpus.js';
-import { isPredicateNegated } from './cvssFacts.js';
+import { isPredicateNegated, LEADING_REPORTING_FRAME } from './cvssFacts.js';
+import { EXCLUDED_VENDOR_PRODUCT_TOKENS } from './g1Lexicon.js';
 
-const EXCLUDED_VENDOR_PRODUCT_TOKENS = new Set([
-  'researchers', 'researcher', 'vendors', 'vendor', 'attackers', 'attacker', 'adversaries',
-  'adversary', 'attempts', 'attempt', 'analysts', 'analyst', 'advisories', 'advisory',
-  'security', 'systems', 'system', 'default', 'network', 'networks', 'server', 'servers',
-  'service', 'services', 'client', 'clients', 'windows', 'linux', 'macos', 'android', 'ios',
-  'ubuntu', 'debian', 'unix', 'posix', 'glibc', 'kubernetes', 'docker', 'slurm', 'lustre',
-  'gpfs', 'container', 'containers', 'kernel', 'driver', 'drivers', 'firmware', 'hardware',
-  'software', 'multiple', 'products', 'product', 'enterprise', 'cloud', 'gateway', 'router',
-  'switch', 'controller', 'conductor', 'manager', 'console', 'portal', 'proxy', 'firewall',
-  'backup', 'recovery', 'mail', 'email', 'edge', 'core', 'express', 'standard', 'studio',
-  'suite', 'workspace', 'connect', 'secure', 'access', 'control', 'update', 'tools',
-  'toolkit', 'utility', 'runtime', 'engine', 'platform', 'framework', 'library', 'plugin',
-  'extension', 'module', 'agent', 'daemon', 'host', 'node', 'cluster', 'datacenter',
-  'model', 'models', 'weights', 'checkpoint', 'training', 'inference', 'memory', 'buffer',
-  'stack', 'heap', 'file', 'files', 'path', 'code', 'command', 'shell', 'script', 'data',
-  'database', 'storage', 'archive', 'tarball', 'image', 'images', 'device', 'devices',
-  'endpoint', 'appliance', 'series', 'family', 'version', 'release', 'build', 'open',
-  'source', 'project', 'foundation', 'corp', 'corporation', 'technologies', 'technology',
-  'solutions', 'group', 'team', 'labs', 'global', 'digital', 'smart', 'session', 'broad',
-  'works', 'craft', 'array', 'quest', 'chrome', 'firefox', 'safari', 'python', 'java',
-  'node', 'ruby', 'perl', 'bash', 'curl', 'html', 'json', 'nvidia', 'cuda', 'github',
-  'actions', 'reviewdog', 'progress', 'active', 'directory', 'remote', 'local', 'web',
-  'communication', 'video', 'telepresence', 'load', 'balancer', 'application', 'delivery',
-  'central', 'unified', 'management', 'monitor', 'monitoring', 'analytics', 'search',
-  'identity', 'policy', 'mobile', 'desktop', 'virtual', 'infrastructure', 'automation',
-  'integration', 'portal', 'cloud', 'hybrid', 'modern', 'next', 'generation', 'advanced',
-  'endpoint', 'protection', 'response', 'detection', 'intelligence', 'operations', 'center',
-  'replication', 'recovery', 'orchestration', 'scheduler', 'dashboard', 'serving', 'engine',
-  'plugin', 'component', 'components', 'interface', 'protocol', 'handler', 'processor',
-  'processors', 'connector', 'bridge', 'adapter', 'broker', 'collector', 'forwarder',
-  'scanner', 'crawler', 'parser', 'compiler', 'interpreter', 'debugger', 'profiler',
-  'loader', 'installer', 'updater', 'launcher', 'viewer', 'editor', 'player', 'reader',
-  'writer', 'printer', 'driver', 'firmware', 'microcode', 'bootloader', 'hypervisor',
-  'os', 'cpu', 'gpu', 'nic', 'bmc', 'uefi', 'bios', 'ssh', 'rdp', 'vpn', 'dns', 'http',
-  'https', 'tls', 'ssl', 'api', 'cli', 'sdk', 'cms', 'adc', 'esg', 'vcs', 'git', 'ray',
-  'arm', 'amd', 'sql', 'xss', 'rce', 'dos', 'cve', 'kev', 'nvd', 'cisa', 'nist', 'mitre',
-  'rand', 'erlang', 'apple', 'google', 'microsoft', 'oracle', 'action', 'adaptive',
-  'architecture', 'basic', 'bottom', 'builder', 'business', 'camera', 'chromium', 'comfort',
-  'common', 'communications', 'community', 'configuration', 'connection', 'critical',
-  'crowd', 'defense', 'design', 'desk', 'development', 'director', 'dome', 'edition',
-  'editions', 'expandable', 'expedition', 'extendable', 'extended', 'flange', 'flight',
-  'fusion', 'gateways', 'help', 'history', 'hygienic', 'innovation', 'installation',
-  'intercom', 'license', 'licensing', 'life', 'line', 'live', 'long', 'message', 'mission',
-  'modem', 'neurons', 'neutral', 'organization', 'pack', 'page', 'passive', 'pixel',
-  'presence', 'recording', 'round', 'routers', 'sentry', 'small', 'some', 'stand',
-  'subsystem', 'support', 'telco', 'telecommunications', 'thermal', 'threat', 'traffic',
-  'tube', 'unit', 'unity', 'workstation', 'redhat', 'centos', 'rhel', 'inc.',
-]);
+interface OfficialCisaKevLexiconFile {
+  sourceUrl: string;
+  rawFeedSha256: string;
+  totalKevRecords: number;
+  vendors: string[];
+  products: string[];
+  vendorProductPairs: string[];
+}
 
-const STANDARD_ENTERPRISE_PRODUCTS: string[] = [
-  'veritas netbackup', 'veritas', 'netbackup', 'palo alto networks', 'palo alto', 'pan-os',
-  'panorama', 'globalprotect', 'fortinet', 'fortios', 'fortimanager', 'fortigate',
-  'fortiweb', 'fortiproxy', 'fortisiem', 'fortianalyzer', 'ivanti connect secure',
-  'ivanti policy secure', 'ivanti', 'pulse secure', 'citrix netscaler', 'netscaler',
-  'citrix', 'vmware esxi', 'vmware vcenter', 'vmware aria', 'vmware', 'esxi', 'vcenter',
-  'cisco ios xe', 'cisco asa', 'cisco ftd', 'cisco ise', 'cisco broadworks',
-  'cisco expressway', 'cisco', 'juniper junos', 'juniper', 'junos', 'solarwinds orion',
-  'solarwinds serv-u', 'solarwinds', 'veeam backup', 'veeam', 'commvault', 'acronis',
-  'barracuda', 'atlassian confluence', 'atlassian jira', 'atlassian', 'confluence', 'jira',
-  'jetbrains teamcity', 'jetbrains', 'teamcity', 'jenkins', 'gitlab', 'github enterprise',
-  'apache http server', 'apache tomcat', 'apache struts', 'apache log4j', 'tomcat',
-  'struts', 'log4j', 'nginx', 'openssh', 'openssl', 'redis', 'postgresql', 'postgres',
-  'mysql', 'mongodb', 'elasticsearch', 'kafka', 'splunk', 'microsoft exchange',
-  'microsoft sharepoint', 'microsoft iis', 'microsoft office', 'microsoft outlook',
-  'microsoft sql server', 'sharepoint', 'oracle weblogic', 'oracle database',
-  'oracle fusion', 'weblogic', 'sap netweaver', 'netweaver', 'zimbra', 'moveit transfer',
-  'moveit', 'goanywhere', 'crushftp', 'cleo harmony', 'sonicwall', 'check point',
-  'f5 big-ip', 'big-ip', 'zyxel', 'draytek', 'mikrotik', 'ubiquiti', 'hikvision', 'dahua',
-  'qlik sense', 'grafana', 'hashicorp vault', 'wordpress', 'drupal', 'joomla', 'typo3',
-  'strapi', 'metabase', 'mlflow', 'ollama', 'vllm', 'langflow', 'triton inference server',
-  'nvidia container toolkit', 'winrar', 'rarlab', 'runc', 'liblzma', 'xz utils', 'qualcomm',
-  'broadcom', 'sangoma', 'freepbx', 'nakivo', 'omnissa', 'manageengine', 'servicenow',
-  'okta', 'cyberark', 'beyondtrust', 'crowdstrike', 'sentinelone', 'sophos', 'trend micro',
-  'symantec', 'trellix', 'watchguard', 'pfsense', 'supermicro', 'asus', 'adobe coldfusion',
-  'coldfusion', 'google chrome', 'google cloud', 'google workspace', 'mozilla firefox',
-  'apple safari', 'apple webkit', 'webkit', 'microsoft edge',
-  'anyscale ray', 'anyscale', 'gpustack', 'openbmc', 'screenconnect', 'connectwise',
-  'teamviewer', 'anydesk', 'kaseya', 'telerik', 'whatsup gold', 'cpanel', 'plesk',
-  'litespeed', 'joomshaper', 'joomlack', 'tanstack', 'aquasecurity', 'berriai',
-];
-
-/** Parent vendor terms that are satisfied when an evidence item documents any of their known child products. */
+/** Parent vendor terms satisfied when an evidence item documents any known child product. */
 const PARENT_VENDOR_CHILD_PREFIXES: Record<string, string[]> = {
-  fortinet: ['fortios', 'fortimanager', 'fortigate', 'fortiweb', 'fortiproxy', 'fortisiem', 'fortianalyzer'],
+  fortinet: ['fortios', 'fortimanager', 'fortigate', 'fortiweb', 'fortiproxy', 'fortisiem', 'fortianalyzer', 'fortimail'],
   'palo alto': ['palo alto', 'pan-os', 'globalprotect', 'panorama'],
   'palo alto networks': ['palo alto', 'pan-os', 'globalprotect', 'panorama'],
   broadcom: ['broadcom', 'vmware', 'vcenter', 'esxi', 'symantec'],
@@ -108,10 +40,15 @@ const PARENT_VENDOR_CHILD_PREFIXES: Record<string, string[]> = {
   apache: ['apache', 'tomcat', 'struts', 'log4j', 'httpd'],
   openssh: ['openssh', 'sshd'],
   'openssh sshd': ['openssh', 'sshd'],
+  sonatype: ['sonatype', 'nexus'],
+  qnap: ['qnap', 'qts', 'quts'],
 };
 
 const OS_AND_HW_CONTEXT_STRIP =
   /\b(?:on|for|under)\s+(?:microsoft\s+windows|apple\s+(?:macos|ios)|google\s+android|red\s+hat\s+enterprise\s+linux|canonical\s+ubuntu|nvidia\s+(?:h100|h200|b200|a100|gb200|dgx|gpu\w*))\b/gi;
+
+const DOWNSTREAM_INTERACTION_PREFIX =
+  /\b(?:intercept(?:s|ed|ing)?|interfer(?:e|es|ed|ing)\s+with|link(?:s|ed|ing)?\s+(?:against|to|into)|communicating\s+with|behind|alongside|pivoting\s+(?:to|into))\s+(?:the\s+)?$/i;
 
 const AMBIGUOUS_SINGLE_WORD_APT_NAMES = new Set([
   'silicon', 'chromium', 'play', 'equation', 'silence', 'tick', 'bitter', 'patchwork',
@@ -141,9 +78,11 @@ interface CachedCorpusLexicons {
   vendorProductTerms: string[];
   vendorProductRegexes: Array<{ term: string; re: RegExp }>;
   aptEntries: Array<{ phrase: string; re: RegExp; apt: AptGroupRecord }>;
+  aptTokenSet: Set<string>;
 }
 
 let cachedLexicons: CachedCorpusLexicons | null = null;
+let cachedCisaFile: OfficialCisaKevLexiconFile | null | undefined;
 
 function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -153,12 +92,21 @@ function makeBoundaryRegex(phrase: string): RegExp {
   return new RegExp(`(?<![a-z0-9])${escapeRegExp(phrase)}(?![a-z0-9])`, 'gi');
 }
 
+function loadOfficialCisaKevLexiconFile(): OfficialCisaKevLexiconFile | null {
+  if (cachedCisaFile !== undefined) return cachedCisaFile;
+  try {
+    const __dirname = path.dirname(fileURLToPath(import.meta.url));
+    const filePath = path.resolve(__dirname, '../../../data/verified-intel/cisa-kev-lexicon.json');
+    cachedCisaFile = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as OfficialCisaKevLexiconFile;
+  } catch {
+    cachedCisaFile = null;
+  }
+  return cachedCisaFile;
+}
+
 function addCorpusProductCandidates(raw: string | undefined, target: Set<string>, allowSingleWord = true): void {
   if (!raw) return;
-  const cleaned = raw
-    .replace(/\([^)]*\)/g, ' ')
-    .replace(/\band\b/gi, ',')
-    .toLowerCase();
+  const cleaned = raw.replace(/\([^)]*\)/g, ' ').replace(/\band\b/gi, ',').toLowerCase();
 
   for (const segment of cleaned.split(/[,;/|]/)) {
     const phrase = segment.replace(/[^a-z0-9._-]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -171,44 +119,48 @@ function addCorpusProductCandidates(raw: string | undefined, target: Set<string>
       }
     } else if (words.length >= 2 && words.length <= 4) {
       const meaningful = words.filter((w) => !EXCLUDED_VENDOR_PRODUCT_TOKENS.has(w) && /[a-z]{3}/.test(w));
-      if (meaningful.length >= 1) {
-        target.add(phrase);
-      }
+      if (meaningful.length >= 1) target.add(phrase);
     }
   }
 }
 
 function getLexicons(corpus?: IntelCorpusStore): CachedCorpusLexicons {
   const root = corpus ? corpus.getCorpusMerkleRoot() : 'static-fallback';
-  if (cachedLexicons && cachedLexicons.merkleRoot === root) {
-    return cachedLexicons;
-  }
+  if (cachedLexicons && cachedLexicons.merkleRoot === root) return cachedLexicons;
 
-  const vpSet = new Set<string>(STANDARD_ENTERPRISE_PRODUCTS);
+  // V15: ZERO hand-listed enterprise product arrays — loaded 100% from official CISA KEV catalog + live corpus!
+  const vpSet = new Set<string>();
+  const officialCisa = loadOfficialCisaKevLexiconFile();
+  if (officialCisa) {
+    for (const v of officialCisa.vendors) addCorpusProductCandidates(v, vpSet, true);
+    for (const p of officialCisa.products) addCorpusProductCandidates(p, vpSet, true);
+    for (const pair of officialCisa.vendorProductPairs) addCorpusProductCandidates(pair, vpSet, false);
+  }
   if (corpus) {
     const data = corpus.getCorpus();
     for (const k of data.cisaKevs) {
       addCorpusProductCandidates(k.vendorProject, vpSet, true);
       addCorpusProductCandidates(k.product, vpSet, true);
       for (const ap of k.affectedProducts ?? []) addCorpusProductCandidates(ap, vpSet, false);
-      for (const cpe of k.nvdCpeProducts ?? []) {
-        addCorpusProductCandidates(cpe.replace(/:/g, ' ').replace(/_/g, ' '), vpSet, false);
-      }
+      for (const cpe of k.nvdCpeProducts ?? []) addCorpusProductCandidates(cpe.replace(/[:_]/g, ' '), vpSet, false);
     }
     for (const c of data.aiDcCves) {
       addCorpusProductCandidates(c.vendor, vpSet, true);
-      addCorpusProductCandidates(c.component, vpSet, false);
-      for (const cpe of c.nvdCpeProducts ?? []) {
-        addCorpusProductCandidates(cpe.replace(/:/g, ' ').replace(/_/g, ' '), vpSet, false);
+      addCorpusProductCandidates(c.component, vpSet, true);
+      const compWords = c.component.toLowerCase().replace(/[^a-z0-9._-]+/g, ' ').trim().split(/\s+/);
+      if (compWords.length >= 2) {
+        const prefix2 = compWords.slice(0, 2).join(' ');
+        if (prefix2.length >= 5 && /[a-z]{3}/.test(prefix2)) vpSet.add(prefix2);
       }
+      for (const cpe of c.nvdCpeProducts ?? []) addCorpusProductCandidates(cpe.replace(/[:_]/g, ' '), vpSet, false);
     }
   }
 
-  // Sort longest multi-word phrases first so specific product swaps match before parent vendor names
   const vendorProductTerms = Array.from(vpSet).sort((a, b) => b.length - a.length);
   const vendorProductRegexes = vendorProductTerms.map((term) => ({ term, re: makeBoundaryRegex(term) }));
 
   const aptEntries: CachedCorpusLexicons['aptEntries'] = [];
+  const aptTokenSet = new Set<string>();
   if (corpus) {
     const seen = new Set<string>();
     const aptById = new Map(corpus.getCorpus().aptGroups.map((g) => [g.id.toUpperCase(), g]));
@@ -224,6 +176,8 @@ function getLexicons(corpus?: IntelCorpusStore): CachedCorpusLexicons {
       }
       seen.add(key);
       aptEntries.push({ phrase, re: makeBoundaryRegex(phrase), apt });
+      aptTokenSet.add(phrase);
+      for (const w of words) if (w.length >= 4) aptTokenSet.add(w);
     };
 
     for (const apt of corpus.getCorpus().aptGroups) {
@@ -241,15 +195,13 @@ function getLexicons(corpus?: IntelCorpusStore): CachedCorpusLexicons {
     aptEntries.sort((a, b) => b.phrase.length - a.phrase.length);
   }
 
-  cachedLexicons = { merkleRoot: root, vendorProductTerms, vendorProductRegexes, aptEntries };
+  cachedLexicons = { merkleRoot: root, vendorProductTerms, vendorProductRegexes, aptEntries, aptTokenSet };
   return cachedLexicons;
 }
 
 function buildCombinedEvidenceCorpusText(cveItems: ResolvedEvidenceItem[]): string {
   const raw = cveItems
-    .map((ev) =>
-      [ev.vendor ?? '', ev.component ?? '', ev.title, ev.excerpt, ...(ev.nvdCpeProducts ?? [])].join(' '),
-    )
+    .map((ev) => [ev.vendor ?? '', ev.component ?? '', ev.title, ev.excerpt, ...(ev.nvdCpeProducts ?? [])].join(' '))
     .join(' ')
     .toLowerCase();
   return `${raw} ${raw.replace(/[_:]/g, ' ')}`;
@@ -259,20 +211,15 @@ function evidenceSupportsTerm(term: string, evTextLower: string): boolean {
   if (evTextLower.includes(term)) return true;
   const parentAliases = PARENT_VENDOR_CHILD_PREFIXES[term];
   if (parentAliases?.some((a) => evTextLower.includes(a))) return true;
-  // Multi-word phrase check: e.g. "cisco ios xe" matched if all meaningful words appear in evidence
   const parts = term.split(/\s+/).filter((p) => p.length >= 2);
   if (parts.length >= 2 && parts.every((p) => evTextLower.includes(p))) return true;
   return false;
 }
 
-const DOWNSTREAM_INTERACTION_PREFIX =
-  /\b(?:intercept(?:s|ed|ing)?|interfer(?:e|es|ed|ing)\s+with|link(?:s|ed|ing)?\s+(?:against|to|into)|communicating\s+with|behind|alongside|pivoting\s+(?:to|into))\s+(?:the\s+)?$/i;
-
 function clauseExplicitlyNamesOwnProduct(clauseLower: string, cveItems: ResolvedEvidenceItem[]): boolean {
   for (const ev of cveItems) {
     const vendorLower = (ev.vendor ?? '').toLowerCase();
-    const productSources = [ev.component ?? '', ...(ev.nvdCpeProducts ?? [])];
-    for (const src of productSources) {
+    for (const src of [ev.component ?? '', ...(ev.nvdCpeProducts ?? [])]) {
       for (const tok of src.toLowerCase().replace(/[:_]/g, ' ').split(/\s+/)) {
         if (tok.length >= 4 && tok !== vendorLower && !EXCLUDED_VENDOR_PRODUCT_TOKENS.has(tok) && clauseLower.includes(tok)) {
           return true;
@@ -283,11 +230,59 @@ function clauseExplicitlyNamesOwnProduct(clauseLower: string, cveItems: Resolved
   return false;
 }
 
+function findSyntacticProductMismatch(
+  sanitizedClause: string,
+  cveItems: ResolvedEvidenceItem[],
+  evTextLower: string,
+  aptTokenSet: Set<string>,
+): string | null {
+  const candidates: Array<{ phrase: string; index: number }> = [];
+  const vulnNounRe =
+    /\b(?:flaw|vulnerability|bug|issue|defect|weakness|bypass|rce|overflow|injection|escape|backdoor|exploit|zero-day|0-day)\s+(?:in|affecting|impacting)\s+(?:the\s+)?([A-Z][A-Za-z0-9._-]*(?:\s+[A-Z0-9][A-Za-z0-9._/-]*){0,2})/g;
+  for (const m of sanitizedClause.matchAll(vulnNounRe)) {
+    if (m[1] && m.index !== undefined) candidates.push({ phrase: m[1], index: m.index });
+  }
+
+  for (const ev of cveItems) {
+    const escapedId = escapeRegExp(ev.id);
+    const patterns = [
+      new RegExp(`\\b(?:in|affecting|affects|impacting|impacts)\\s+(?:the\\s+)?([A-Z][A-Za-z0-9._-]*(?:\\s+[A-Z0-9][A-Za-z0-9._/-]*){0,2})\\s*(?:\\(\\s*${escapedId}|${escapedId})`, 'g'),
+      new RegExp(`${escapedId}\\s*\\)?(?:\\s+is\\s+(?:a|an)\\s+(?:[a-z0-9_-]+\\s+){0,3}(?:flaw|vulnerability|bug|issue|defect|bypass|rce|overflow|injection|escape)\\s+)?(?:in|affecting|affects|impacting|impacts)\\s+(?:the\\s+)?([A-Z][A-Za-z0-9._-]*(?:\\s+[A-Z0-9][A-Za-z0-9._/-]*){0,2})`, 'g'),
+      new RegExp(`(?:^|[,;:]\\s+|\\b(?:the|a|an)\\s+)([A-Z][A-Za-z0-9._-]*(?:\\s+[A-Z0-9][A-Za-z0-9._/-]*){0,3})(?:\\s+(?:[a-z-]+\\s+){0,2}(?:vulnerability|flaw|bug|issue))?\\s+(?:\\()?${escapedId}`, 'g'),
+    ];
+    for (const re of patterns) {
+      for (const m of sanitizedClause.matchAll(re)) {
+        if (m[1] && m.index !== undefined) candidates.push({ phrase: m[1], index: m.index });
+      }
+    }
+  }
+
+  for (const { phrase, index } of candidates) {
+    if (isPredicateNegated(sanitizedClause, index)) continue;
+    const rawWords = phrase.replace(/[^A-Za-z0-9._-]+/g, ' ').trim().split(/\s+/).filter((w) => w.length >= 2);
+    const distinctive = rawWords
+      .map((w) => w.toLowerCase())
+      .filter((w) => w.length >= 3 && /[a-z]{3}/.test(w) && !EXCLUDED_VENDOR_PRODUCT_TOKENS.has(w) && !/^cve/.test(w) && !aptTokenSet.has(w));
+    if (distinctive.length === 0) continue;
+    if (distinctive.some((tok) => evidenceSupportsTerm(tok, evTextLower))) continue;
+
+    const evIds = cveItems.map((e) => e.id).join(', ');
+    const primary = cveItems[0];
+    const cpeSummary =
+      primary.nvdCpeProducts && primary.nvdCpeProducts.length > 0
+        ? primary.nvdCpeProducts.slice(0, 3).join(', ')
+        : primary.component ?? primary.title;
+    return `CPE_SYNTACTIC_PRODUCT_MISMATCH: claim explicitly attributes ${evIds} to "${phrase.trim()}", contradicting live corpus vendor/product [${cpeSummary}].`;
+  }
+  return null;
+}
+
 /**
- * V14 Corpus-Derived Vendor/Product Alignment Check:
- * Scans the entire bound clause case-insensitively against the live vendor/product lexicon
- * derived from all 260 KEVs + 16 AI-DC CVEs + enterprise catalog (NEVER grabs arbitrary
- * capitalized words like "Researchers" or "Attempts"). Gated by `!isPredicateNegated`.
+ * V15 Official CISA KEV Catalog + Syntactic Product-Attribution Check:
+ * 1) Scans the bound clause case-insensitively against the official U.S. CISA KEV catalog (1,815 records)
+ *    + live Merkle corpus (ZERO hand-listed enterprise product arrays).
+ * 2) Applies syntactic product-attribution extraction right next to CVE-X to catch unknown/unlisted
+ *    software swaps (e.g. "a flaw in Snyk (CVE-X)").
  */
 export function findVendorProductMismatchInClause(
   clauseText: string,
@@ -295,24 +290,24 @@ export function findVendorProductMismatchInClause(
   corpus?: IntelCorpusStore,
 ): string | null {
   if (cveItems.length === 0) return null;
-  const { vendorProductRegexes } = getLexicons(corpus);
+  const { vendorProductRegexes, aptTokenSet } = getLexicons(corpus);
   const evTextLower = buildCombinedEvidenceCorpusText(cveItems);
-  const sanitizedClause = clauseText.replace(OS_AND_HW_CONTEXT_STRIP, ' ');
+  const sanitizedClause = clauseText
+    .replace(LEADING_REPORTING_FRAME, '')
+    .replace(OS_AND_HW_CONTEXT_STRIP, ' ')
+    .trim();
   const sanitizedLower = sanitizedClause.toLowerCase();
   const namesOwnProduct = clauseExplicitlyNamesOwnProduct(sanitizedLower, cveItems);
 
   for (const { term, re } of vendorProductRegexes) {
     re.lastIndex = 0;
     for (const m of sanitizedClause.matchAll(re)) {
-      if (m.index === undefined) continue;
-      if (isPredicateNegated(sanitizedClause, m.index)) continue;
+      if (m.index === undefined || isPredicateNegated(sanitizedClause, m.index)) continue;
       if (evidenceSupportsTerm(term, evTextLower)) break;
       if (namesOwnProduct) {
         const before = sanitizedClause.slice(Math.max(0, m.index - 40), m.index);
         const after = sanitizedClause.slice(m.index + m[0].length, m.index + m[0].length + 20);
-        if (DOWNSTREAM_INTERACTION_PREFIX.test(before) && !/^\s*\(?cve-\d{4}-/i.test(after)) {
-          continue;
-        }
+        if (DOWNSTREAM_INTERACTION_PREFIX.test(before) && !/^\s*\(?cve-\d{4}-/i.test(after)) continue;
       }
 
       const evIds = cveItems.map((e) => e.id).join(', ');
@@ -324,13 +319,12 @@ export function findVendorProductMismatchInClause(
       return `CPE_VENDOR_PRODUCT_MISMATCH: claim attributes ${evIds} to "${m[0]}", contradicting live corpus vendor/product [${cpeSummary}].`;
     }
   }
-  return null;
+
+  return findSyntacticProductMismatch(sanitizedClause, cveItems, evTextLower, aptTokenSet);
 }
 
 /**
- * V14 Dynamic STIX APT / Intrusion-Set Detector:
- * Detects any of the 178 live MITRE ATT&CK STIX intrusion sets (by G-ID, name, or alias)
- * mentioned affirmatively in claim prose, even when G#### is omitted from `citedIds`.
+ * V15 Dynamic STIX APT / Intrusion-Set Detector across all 178 live MITRE ATT&CK STIX intrusion sets.
  */
 export function findMentionedAptGroups(statement: string, corpus?: IntelCorpusStore): AptGroupRecord[] {
   if (!corpus) return [];
@@ -341,8 +335,7 @@ export function findMentionedAptGroups(statement: string, corpus?: IntelCorpusSt
     if (found.has(apt.id)) continue;
     re.lastIndex = 0;
     for (const m of statement.matchAll(re)) {
-      if (m.index === undefined) continue;
-      if (isPredicateNegated(statement, m.index)) continue;
+      if (m.index === undefined || isPredicateNegated(statement, m.index)) continue;
       found.set(apt.id, apt);
       break;
     }

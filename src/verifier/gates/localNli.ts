@@ -1,7 +1,11 @@
 import type { AtomicClaimInput, ResolvedEvidenceItem } from '../../shared/types.js';
 import { BoundedLruCache } from '../../shared/lruCache.js';
 import { sha256Hex } from '../crypto.js';
-import { buildStructuredNvdFactSentences, decomposeClaimIntoBoundClauses } from './cvssFacts.js';
+import {
+  buildStructuredNvdFactSentences,
+  decomposeClaimIntoBoundClauses,
+  LEADING_REPORTING_FRAME,
+} from './cvssFacts.js';
 
 export interface LocalNliScore {
   modelId: string;
@@ -16,6 +20,9 @@ export interface LocalNliScore {
   clausesEvaluated: number;
   isTechniqueOnly: boolean;
   failedClause?: string;
+  failedClauseEntailment?: number;
+  failedClauseContradiction?: number;
+  unentailedReason?: 'BELOW_FLOOR' | 'LEAN_CONTRA';
   verdict: 'CONTRADICTION' | 'UNENTAILED' | 'ENTAILMENT' | 'NEUTRAL';
   latencyMs: number;
 }
@@ -68,11 +75,11 @@ const DEFENDER_VISIBILITY_STRIP =
 const DEFENDER_PASSIVE_STRIP =
   /\b(?:cannot|can['’]?t|can\s+not|is\s+not|isn['’]?t|are\s+not|will\s+not)\s+be\s+(?:observed|detected|seen|monitored|logged|inspected|caught|traced|audited)\s+by\s+(?:[a-z0-9/_-]+\s*){1,4}/gi;
 
-const LEADING_REPORTING_FRAME =
-  /^(?:(?:security\s+)?(?:researchers?|analysts?|vendors?|advisories|reports?|investigators?|experts?|cisa|nist|nvd|mitre|incident\s+responders?|threat\s+intelligence\s+(?:teams?|reports?))\s+(?:have\s+)?(?:shown|showed|found|reported|confirmed|documented|warned|noted|observed|demonstrated|revealed|disclosed|indicated|stated|identified)\s+that\s+|according\s+to\s+[^,]{3,60},\s+|it\s+(?:has\s+been|was|is)\s+(?:reported|confirmed|shown|found|documented|observed)\s+that\s+)/i;
-
 const TECH_DEFINITIONAL_RE =
   /\b(?:AML\.T\d{4}(?:\.\d{3})?|T\d{4}(?:\.\d{3})?)\b(?:\s*\([^)]*\))?\s+(?:is\b|refers?\s+to\b|describes?\b|represents?\b|means?\b|involves?\b|consists?\s+of\b|covers?\b|targets?\b|performs?\b|belongs?\s+to\b|falls?\s+under\b|maps?\s+to\b|categorizes?\b|classifies?\b)/i;
+
+const TECH_SUBJECT_ACTION_RE =
+  /^(?:(?:mitre\s+)?(?:att&ck|atlas)?\s*(?:sub-)?technique\s+)?(?:AML\.T\d{4}(?:\.\d{3})?|T\d{4}(?:\.\d{3})?)\b(?:\s*\([^)]*\))?\s+(?:[a-z]+\s+){0,2}(?:dumps?|cracks?|steals?|injects?|escalates?|bypasses?|modifies?|executes?|abuses?|uses?|exploits?|captures?|extracts?|intercepts?|encrypts?|deletes?|harvests?|collects?|exfiltrates?|compromises?|reads?|writes?|overwrites?|retrieves?|obtains?|guesses?|sprays?|stuffs?|forges?|spoofs?|allows?|enables?)\b/i;
 
 function splitCleanSentences(text: string): string[] {
   return text
@@ -232,7 +239,7 @@ export async function scoreClaimWithLocalNli(
 ): Promise<LocalNliScore | null> {
   if (evidenceItems.length === 0) return null;
   const evidenceSig = evidenceItems.map((e) => `${e.id}:${e.cvssVector ?? ''}:${e.excerpt.length}`).join('|');
-  const cacheKey = sha256Hex(`${modelId}|v14|${entailmentFloor}|${claimCategory ?? ''}|${evidenceSig}|${statement}`);
+  const cacheKey = sha256Hex(`${modelId}|v15|${entailmentFloor}|${claimCategory ?? ''}|${evidenceSig}|${statement}`);
   const cached = NLI_SCORE_CACHE.get(cacheKey);
   if (cached) return cached;
 
@@ -248,6 +255,9 @@ export async function scoreClaimWithLocalNli(
   let maxSentEntailAll = 0;
   let totalSentencesEvaluated = 0;
   let failedClause: string | undefined;
+  let failedClauseEntailment: number | undefined;
+  let failedClauseContradiction: number | undefined;
+  let unentailedReason: 'BELOW_FLOOR' | 'LEAN_CONTRA' | undefined;
   let overallVerdict: LocalNliScore['verdict'] = 'ENTAILMENT';
   let allTechniqueOnly = true;
 
@@ -334,21 +344,26 @@ export async function scoreClaimWithLocalNli(
     const isContradiction =
       (clauseContra >= NLI_CONTRADICTION_THRESHOLD && clauseContra > clauseEntail + 0.15) ||
       (isTechniqueOnly && clauseContra >= 0.42 && clauseContra > clauseEntail + 0.2);
-    const isDefinitionalTech = isTechniqueOnly && TECH_DEFINITIONAL_RE.test(hypothesis);
+    const isDefinitionalTech =
+      isTechniqueOnly && (TECH_DEFINITIONAL_RE.test(hypothesis) || TECH_SUBJECT_ACTION_RE.test(hypothesis));
+    const belowFloor = clauseEntail < entailmentFloor;
+    const leanContra = clauseEntail < NLI_LEAN_CONTRA_ENTAILMENT_CEILING && clauseContra > clauseEntail + 0.12;
     const isUnentailedClaim =
-      (!isTechniqueOnly || isDefinitionalTech) &&
-      claimCategory !== 'DEFENSIVE_CONTROL' &&
-      (clauseEntail < entailmentFloor ||
-        (clauseEntail < NLI_LEAN_CONTRA_ENTAILMENT_CEILING && clauseContra > clauseEntail + 0.12));
+      (!isTechniqueOnly || isDefinitionalTech) && claimCategory !== 'DEFENSIVE_CONTROL' && (belowFloor || leanContra);
 
     if (isContradiction) {
       overallVerdict = 'CONTRADICTION';
       failedClause = clause.text;
+      failedClauseEntailment = Number(clauseEntail.toFixed(4));
+      failedClauseContradiction = Number(clauseContra.toFixed(4));
       break;
     }
     if (isUnentailedClaim && overallVerdict !== 'UNENTAILED') {
       overallVerdict = 'UNENTAILED';
       failedClause = clause.text;
+      failedClauseEntailment = Number(clauseEntail.toFixed(4));
+      failedClauseContradiction = Number(clauseContra.toFixed(4));
+      unentailedReason = belowFloor ? 'BELOW_FLOOR' : 'LEAN_CONTRA';
     }
   }
 
@@ -371,6 +386,9 @@ export async function scoreClaimWithLocalNli(
     clausesEvaluated: clauses.length,
     isTechniqueOnly: allTechniqueOnly,
     ...(failedClause ? { failedClause } : {}),
+    ...(failedClauseEntailment !== undefined ? { failedClauseEntailment } : {}),
+    ...(failedClauseContradiction !== undefined ? { failedClauseContradiction } : {}),
+    ...(unentailedReason ? { unentailedReason } : {}),
     verdict: overallVerdict,
     latencyMs: Number((performance.now() - t0).toFixed(2)),
   };

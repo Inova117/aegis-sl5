@@ -1,21 +1,21 @@
 # AEGIS-SL5 — Technical Engineering & Evaluation Report
 
-**Status:** Reconciled Single-Source-of-Truth Edition (V14)  
+**Status:** Reconciled Single-Source-of-Truth Edition (V15)  
 **Canonical Research Paper:** [PAPER.md](./PAPER.md) · **Printable Monograph:** [submission/AEGIS-SL5-Monograph.html](./submission/AEGIS-SL5-Monograph.html) (`GET /monograph`)  
-**Single Source of Truth Data:** [paper/results.json](./paper/results.json) & [paper/generated-tables.md](./paper/generated-tables.md)  
-**Verified Live Corpus Merkle Root:** `1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242` (**1,330 live upstream records**, **260/260** CISA KEVs enriched via official `CVEProject/cvelistV5` CVSS vectors & affected products, **16/16** live NIST NVD 2.0 AI-DC CVEs, **276** live FIRST.org EPSS scores)  
+**Single Source of Truth Data:** [paper/results.json](./paper/results.json) · [paper/dev-calibration-curve.json](./paper/dev-calibration-curve.json) · [paper/generated-tables.md](./paper/generated-tables.md)  
+**Verified Live Corpus Merkle Root:** `1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242` (**1,330 live upstream records**, **260/260** CISA KEVs enriched via official `CVEProject/cvelistV5` CVSS vectors & affected products, **16/16** live NIST NVD 2.0 AI-DC CVEs, **276** live FIRST.org EPSS scores, plus the official **1,815-record CISA KEV Catalog** lexicon SHA-256 `970b63d8886466ef…`)  
 **Production Local NLI Model:** `Xenova/DeBERTa-v3-base-mnli-fever-anli (q8 ONNX)` (512-token sentence-pair budget, `<= 240`-word chunking; wired live into `src/llm/pipeline.ts`)
 
 ---
 
 ## 1. Key Reconciled Results (Programmatically Derived from `paper/results.json`)
 
-| Primary Benchmark / Analysis Suite | Key Metric (AEGIS-SL5 V14 Production Hybrid) | Baseline Comparison / Provenance |
+| Primary Benchmark / Analysis Suite | Key Metric (AEGIS-SL5 V15 Production Hybrid) | Baseline Comparison / Provenance |
 |---|---|---|
-| **Headline Primary: Independent Third-Party Paraphrased Blind Benchmark (`n=150`)** | **95.4% Prec [87.3–98.4] · 82.7% Rec [72.6–89.6] · 88.6% F1 · 4.0% FPR [1.4–11.1]** | Frozen commit `6196c9d` (`verifierInspected=false`) evaluated ONCE untuned on frozen V14 commit `81b6114` (**`+14.7 pp`** recall / **`+8.9 pp`** F1 over V13); `100%` true affirmative, ATT&CK & vendor swaps (`15/15`), `93.3%` CVSS distortion (`14/15`), `86.7%` polarity (`13/15`), `85.0%` true negative-polarity CVSS (`17/20`), `80.0%` mechanism (`12/15`), `53.3%` ATT&CK/APT (`8/15`) |
+| **Third-Party Paraphrased Benchmark `TPB-v1` (`n=150`, Follow-Up Diagnostic Progression)** | **95.3% Prec [87.1–98.4] · 81.3% Rec [71.1–88.5] · 87.8% F1 · 4.0% FPR [1.4–11.1]** | Frozen commit `6196c9d` (`verifierInspected=false`). **V13 `657a772`** (`96.2%` Prec, `68.0%` Rec, `79.7%` F1, `2.7%` FPR) was the strict single-pass untuned baseline; V14/V15 report **Follow-Up Diagnostic Progression** guided by V13 per-category diagnostics (zero claim-text inspection; zero hand-listed product arrays), ready for the post-V15 cross-family Codex blind benchmark |
 | **Auto-Generated KEV/ATT&CK Template Split (`n=140`)** | **98.4% Prec [91.5–99.7] · 88.6% Rec [79.0–94.1] · 93.2% F1 · 1.4% FPR [0.3–7.7]** | Seeded templates over 50 unseen KEVs + 20 unseen ATT&CK techniques (`0` curated AI-DC overlap; **`+12.9 pp`** recall over V13) |
-| **Disjoint Dev Calibration Split (`n=24`, `data/dev-calibration-split.json`)** | **100.0% Prec · 100.0% Rec · 100.0% F1 · 0.0% FPR** (`12/12 TP, 12/12 TN`) | Strictly disjoint (`0` statement overlap with V10, `0` CVE overlap with frozen third-party blind set); calibrates `NLI_UNENTAILED_ENTAILMENT_FLOOR = 0.16` |
-| **Structured Adversarial Stress Suite (`n=224`, developer-authored)** | **L2 Symbolic (`0.60 ms`): `100.0%` Prec · `92.1%` Rec · `95.9%` F1 · `0.0%` FPR**<br>**L4 V14 Hybrid (`138.7 ms`): `98.6%` Prec · `95.4%` Rec · `97.0%` F1 · `2.8%` FPR** | L1 Flat Regex: `7.9%` Rec, `16.7%` FPR, `13.6%` F1<br>L3 Pure Local DeBERTa-FEVER-ANLI: `75.0%` Rec, `2.8%` FPR, `85.1%` F1 |
+| **Disjoint Dev Calibration Sweep (`n=40`, `scripts/calibrate-nli-floor.ts`)** | **100.0% Prec · 100.0% Rec · 100.0% F1 · 0.0% FPR** at selected floor `0.16` | Strictly disjoint (`0` V10 overlap, `0` `TPB-v1` CVE overlap); 8-point selection curve (`0.06 → 85% Rec`, `0.10 → 95% Rec`, `0.14..0.30 → 100% Rec / 0% FPR`) |
+| **Structured Adversarial Stress Suite (`n=224`, developer-authored)** | **L2 Symbolic (`0.86 ms`): `100.0%` Prec · `92.8%` Rec · `96.2%` F1 · `0.0%` FPR**<br>**L4 V15 Hybrid (`126.5 ms`): `98.6%` Prec · `96.1%` Rec · `97.3%` F1 · `2.8%` FPR** | L1 Flat Regex: `7.9%` Rec, `16.7%` FPR, `13.6%` F1<br>L3 Pure Local DeBERTa-FEVER-ANLI: `75.0%` Rec, `2.8%` FPR, `85.1%` F1 |
 | **Adversarial Regression Suite (`n=36`, live via `src/llm/pipeline.ts`)** | **100.0% Precision [86.2–100] · 100.0% Recall [86.2–100] · 100.0% F1 · 0.0% FPR [0–24.3]** | Developer-maintained regression suite tracking prior failure modes (NOT an unseen benchmark) |
 | **68-Vector Red-Team Suite (Dynamic L0–L3)** | **100.0% Precision [92.7–100] · 94.2% Recall [84.4–98.0] · 97.0% F1 · 0.0% FPR** (`49/52` caught; `3` external-oracle limits) | L1 Regex-Only: `13.5%` Recall; L2 Corpus+Taxon+Topo: `34.6%` Recall |
 | **Curated Public Advisory Split (`N=18`, developer-curated)** | **100.0% Precision [70.1–100] · 90.0% Recall [59.6–98.2] · 94.7% F1 · 0.0% FPR** | L1 Regex-Only: `20.0%` Recall, `28.6%` F1, **`25.0%` FPR** |

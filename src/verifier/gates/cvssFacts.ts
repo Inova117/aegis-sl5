@@ -105,20 +105,52 @@ const NEGATION_CUE_RE =
   /\b(?:cannot|can['’]?t|can\s+not|(?:does|do|did|is|are|was|were|will|would|could|should|has|have|had|must)\s+not|[a-z]+n['’]t|not|no|never|neither|nor|without|unable\s+to|incapable\s+of|impossible\s+to|fails?\s+to|lacks?|free\s+of|devoid\s+of|zero)\b|\bnon-/gi;
 
 const NEW_VP_BOUNDARY_RE =
-  /(?:;\s*|,\s+(?=(?:it|this|the|an?|attackers?|adversaries|which|that|who)\b)|\band\s+(?=(?:it|this|the|an?|attackers?|adversaries|allows?|enables?|permits?|causes?|leads?|results?|exfiltrat|leaks?|steals?|siphons?|reads?|modif|overwrites?|alters?|tampers?|writes?|corrupts?|executes?|runs?|crashes?|grants?|gives?|triggers?|can|cannot|can['’]?t|does|doesn['’]?t|is|isn['’]?t|are|has|have|requires?|never|fails?)\b))/gi;
+  /(?:;\s*|,\s+(?=(?:it|this|the|an?|attackers?|adversaries|which|that|who)\b)|\band\s+(?=(?:it|this|the|an?|attackers?|adversaries|allows?|enables?|permits?|causes?|leads?|results?|exfiltrat|leaks?|steals?|siphons?|reads?|modif|overwrites?|alters?|tampers?|writes?|corrupts?|executes?|runs?|crashes?|grants?|gives?|triggers?|can|cannot|can['’]?t|does|doesn['’]?t|is|isn['’]?t|are|has|have|requires?|never|fails?)\b)|\b(?:in\s+order\s+to|so\s+as\s+to)\s+|\bto\s+(?:achieve|run|execute|gain|obtain|trigger|escalate|read|write|modify|overwrite|bypass|cause|leak|steal|exfiltrate|compromise|escape|break\s+out|hijack|take\s+over|inject|crash|disrupt|access|exploit|perform|conduct|deploy|install)\b\s+)/gi;
+
+const PREREQ_PURPOSE_TO_END =
+  /\b(?:require|requires|required|requiring|need|needs|needed|needing|rely\s+on|depend\s+on|without)\b[^,.;]{0,70}\bto\s+$/i;
+
+const NEGATED_COMPLEMENT_TO_END =
+  /\b(?:unable|incapable|impossible|fails?|failed|failing|allow|allows|allowed|allowing|permit|permits|permitted|enable|enables|enabled|let|lets|used|able)\b[^,.;]{0,28}\bto\s+$/i;
+
+const PURPOSE_ACTION_VERB_START =
+  /^(?:achieve|run|execute|gain|obtain|trigger|escalate|read|write|modify|overwrite|bypass|cause|leak|steal|exfiltrate|compromise|escape|break\s+out|hijack|take\s+over|inject|crash|disrupt|access|exploit|perform|conduct|deploy|install)\b/i;
 
 /**
- * Unified clause-scoped grammatical negation detector with compositional parity.
- * Counts negation cues within the local verb phrase scoping over `predicateIndex`:
- * - 0 or even cues (e.g. "cannot be triggered without user interaction") -> false (affirmative)
- * - odd cues (e.g. "is not zero-click", "cannot be triggered from the internet") -> true (negated)
+ * Shared affirmative reporting-frame stripper (past & present tense + named-org prefixes).
+ * Never strips negative epistemic frames such as "It is false that ..." or "Claims that ... are false".
+ */
+export const LEADING_REPORTING_FRAME =
+  /^(?:(?:[A-Z][A-Za-z0-9._-]*(?:\s+[A-Z][A-Za-z0-9._-]*){0,3}\s+)?(?:security\s+|threat\s+(?:intel(?:ligence)?\s+)?)?(?:researchers?|analysts?|vendors?|advisories|advisory|reports?|investigators?|experts?|responders?|teams?|engineers?|cisa|nist|nvd|mitre|cert)\s+(?:have\s+|has\s+)?(?:shown|showed|shows?|found|finds?|reported|reports?|confirmed|confirms?|documented|documents?|warned|warns?|noted|notes?|observed|observes?|demonstrated|demonstrates?|revealed|reveals?|disclosed|discloses?|indicated|indicates?|stated|states?|identified|identifies?)\s+that\s+|according\s+to\s+[^,]{3,70},\s+|it\s+(?:has\s+been|was|is)\s+(?:reported|confirmed|shown|found|documented|observed|noted)\s+that\s+)/i;
+
+/**
+ * Unified clause-scoped grammatical negation detector with compositional parity
+ * and purpose/infinitive boundary isolation ("does not require auth to achieve RCE"
+ * negates ONLY "require auth", NOT "RCE"; "does not allow attackers to run code"
+ * preserves negation over "run code").
  */
 export function countNegationCuesInScope(clause: string, predicateIndex: number): number {
   const prefix = clause.slice(0, Math.max(0, predicateIndex));
+  const tail = clause.slice(Math.max(0, predicateIndex));
   let vpStart = 0;
+
+  // Purpose-infinitive split right at predicateIndex (e.g. "No user interaction is needed to | run code")
+  if (
+    (/\b(?:in\s+order\s+to|so\s+as\s+to)\s+$/i.test(prefix) ||
+      (PREREQ_PURPOSE_TO_END.test(prefix) && !NEGATED_COMPLEMENT_TO_END.test(prefix))) &&
+    PURPOSE_ACTION_VERB_START.test(tail)
+  ) {
+    return 0;
+  }
+
   NEW_VP_BOUNDARY_RE.lastIndex = 0;
   for (const m of prefix.matchAll(NEW_VP_BOUNDARY_RE)) {
     if (m.index !== undefined) {
+      const beforeMatch = prefix.slice(0, m.index);
+      // Do not break negation scope on negated complement infinitives ("unable to execute", "does not allow to run")
+      if (/^to\s+/i.test(m[0]) && NEGATED_COMPLEMENT_TO_END.test(`${beforeMatch}to `)) {
+        continue;
+      }
       vpStart = m.index + m[0].length;
     }
   }

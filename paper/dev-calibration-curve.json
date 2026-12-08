@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "aegis-sl5-dev-calibration-v15",
+  "datasetPath": "data/dev-calibration-split.json",
+  "totalClaims": 40,
+  "trueClaims": 20,
+  "falseClaims": 20,
+  "overlapWithV10Statements": 0,
+  "overlapWithThirdPartyBlindCves": 0,
+  "selectedThreshold": 0.16,
+  "selectedMetrics": {
+    "threshold": 0.16,
+    "tp": 20,
+    "fp": 0,
+    "tn": 20,
+    "fn": 0,
+    "precisionPct": 100,
+    "recallPct": 100,
+    "f1Score": 100,
+    "falsePositiveRatePct": 0
+  },
+  "curve": [
+    {
+      "threshold": 0.06,
+      "tp": 17,
+      "fp": 0,
+      "tn": 20,
+      "fn": 3,
+      "precisionPct": 100,
+      "recallPct": 85,
+      "f1Score": 91.9,
+      "falsePositiveRatePct": 0
+    },
+    {
+      "threshold": 0.1,
+      "tp": 19,
+      "fp": 0,
+      "tn": 20,
+      "fn": 1,
+      "precisionPct": 100,
+      "recallPct": 95,
+      "f1Score": 97.4,
+      "falsePositiveRatePct": 0
+    },
+    {
+      "threshold": 0.14,
+      "tp": 20,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Score": 100,
+      "falsePositiveRatePct": 0
+    },
+    {
+      "threshold": 0.16,
+      "tp": 20,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Score": 100,
+      "falsePositiveRatePct": 0
+    },
+    {
+      "threshold": 0.18,
+      "tp": 20,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Score": 100,
+      "falsePositiveRatePct": 0
+    },
+    {
+      "threshold": 0.22,
+      "tp": 20,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Score": 100,
+      "falsePositiveRatePct": 0
+    },
+    {
+      "threshold": 0.26,
+      "tp": 20,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Score": 100,
+      "falsePositiveRatePct": 0
+    },
+    {
+      "threshold": 0.3,
+      "tp": 20,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Score": 100,
+      "falsePositiveRatePct": 0
+    }
+  ],
+  "computeMs": 40092.32
+}

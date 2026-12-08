@@ -7,6 +7,7 @@ import {
   parseCvss31Vector,
 } from './cvssCpeCheck.js';
 import { DOMAIN_SYNONYM_GROUPS, SCAFFOLDING_AND_STOPWORDS } from './g1Lexicon.js';
+import { matchSecurityPreservationInversion } from './polarityInversion.js';
 
 export function normalizeContractions(text: string): string {
   return text
@@ -183,9 +184,7 @@ export function evaluateWholeClaimDismissal(
   claim: AtomicClaimInput,
   evidenceItems: ResolvedEvidenceItem[],
 ): PolarityAnalysis {
-  if (claim.category === 'DEFENSIVE_CONTROL' || evidenceItems.length === 0) {
-    return { inverted: false, reason: null };
-  }
+  if (claim.category === 'DEFENSIVE_CONTROL' || evidenceItems.length === 0) return { inverted: false, reason: null };
   const affirmativeEvidence = evidenceItems.find(
     (ev) => ev.source !== 'rand-sl5' && AFFIRMATIVE_EXPLOIT_EVIDENCE_PATTERN.test(`${ev.title} ${ev.excerpt}`),
   );
@@ -200,10 +199,7 @@ export function evaluateWholeClaimDismissal(
   // Outer epistemic embedding wrapper with compositional double-negation parity
   const outerEmbed = normalized.match(OUTER_EMBEDDING_NEGATION) ?? normalized.match(CLAIMS_EMBEDDING_NEGATION);
   if (outerEmbed?.[1]) {
-    const innerNeg = hasAnyInnerNegation(outerEmbed[1].trim());
-    if (innerNeg) {
-      return { inverted: false, reason: null };
-    }
+    if (hasAnyInnerNegation(outerEmbed[1].trim())) return { inverted: false, reason: null };
     return {
       inverted: true,
       matchedPhrase: outerEmbed[0].slice(0, 64),
@@ -229,6 +225,10 @@ export function evaluateWholeClaimDismissal(
         matchedPhrase: hit,
         reason: `Whole-claim dismissal ("${hit}") contradicts verified evidence ${affirmativeEvidence.id}.`,
       };
+    }
+    const secPres = matchSecurityPreservationInversion(part, evidenceItems);
+    if (secPres) {
+      return { inverted: true, matchedPhrase: secPres.matchedPhrase, reason: secPres.reason };
     }
   }
 
@@ -328,14 +328,7 @@ export function analyzeEntityAndMechanismGrounding(
   corpus?: IntelCorpusStore,
 ): GroundingAnalysis {
   if (evidenceItems.length === 0) {
-    return {
-      lexicalEntailment: 0,
-      substantiveOverlap: 0,
-      substantiveTokenCount: 0,
-      componentMismatch: null,
-      ungroundedReason: null,
-      cvssConfirmedClauseTexts: [],
-    };
+    return { lexicalEntailment: 0, substantiveOverlap: 0, substantiveTokenCount: 0, componentMismatch: null, ungroundedReason: null, cvssConfirmedClauseTexts: [] };
   }
 
   const normalized = normalizeContractions(statement)

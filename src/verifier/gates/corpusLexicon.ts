@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import type { AptGroupRecord, ResolvedEvidenceItem } from '../../shared/types.js';
 import type { IntelCorpusStore } from '../../intel/corpus.js';
 import { isPredicateNegated, LEADING_REPORTING_FRAME } from './cvssFacts.js';
-import { EXCLUDED_VENDOR_PRODUCT_TOKENS } from './g1Lexicon.js';
+import { EXCLUDED_VENDOR_PRODUCT_TOKENS, NON_PRODUCT_SENTENCE_STARTERS } from './g1Lexicon.js';
 
 interface OfficialCisaKevLexiconFile {
   sourceUrl: string;
@@ -42,6 +42,8 @@ const PARENT_VENDOR_CHILD_PREFIXES: Record<string, string[]> = {
   'openssh sshd': ['openssh', 'sshd'],
   sonatype: ['sonatype', 'nexus'],
   qnap: ['qnap', 'qts', 'quts'],
+  chromium: ['chromium', 'chrome'],
+  chrome: ['chrome', 'chromium'],
 };
 
 const OS_AND_HW_CONTEXT_STRIP =
@@ -76,6 +78,7 @@ const CANONICAL_APT_INDUSTRY_ALIASES: Array<{ alias: string; stixId: string }> =
 interface CachedCorpusLexicons {
   merkleRoot: string;
   vendorProductTerms: string[];
+  vendorProductSet: Set<string>;
   vendorProductRegexes: Array<{ term: string; re: RegExp }>;
   aptEntries: Array<{ phrase: string; re: RegExp; apt: AptGroupRecord }>;
   aptTokenSet: Set<string>;
@@ -195,7 +198,7 @@ function getLexicons(corpus?: IntelCorpusStore): CachedCorpusLexicons {
     aptEntries.sort((a, b) => b.phrase.length - a.phrase.length);
   }
 
-  cachedLexicons = { merkleRoot: root, vendorProductTerms, vendorProductRegexes, aptEntries, aptTokenSet };
+  cachedLexicons = { merkleRoot: root, vendorProductTerms, vendorProductSet: vpSet, vendorProductRegexes, aptEntries, aptTokenSet };
   return cachedLexicons;
 }
 
@@ -230,25 +233,58 @@ function clauseExplicitlyNamesOwnProduct(clauseLower: string, cveItems: Resolved
   return false;
 }
 
+const EDGE_PUNCT_RE = /^[.,;:!?()[\]"'’“”]+|[.,;:!?()[\]"'’“”]+$/g;
+
+function stripEdgePunct(s: string): string {
+  return s.replace(EDGE_PUNCT_RE, '').trim();
+}
+
 function findSyntacticProductMismatch(
   sanitizedClause: string,
   cveItems: ResolvedEvidenceItem[],
   evTextLower: string,
   aptTokenSet: Set<string>,
+  vendorProductSet: Set<string>,
+  namesOwnProduct: boolean,
 ): string | null {
-  const candidates: Array<{ phrase: string; index: number }> = [];
-  const vulnNounRe =
-    /\b(?:flaw|vulnerability|bug|issue|defect|weakness|bypass|rce|overflow|injection|escape|backdoor|exploit|zero-day|0-day)\s+(?:in|affecting|impacting)\s+(?:the\s+)?([A-Z][A-Za-z0-9._-]*(?:\s+[A-Z0-9][A-Za-z0-9._/-]*){0,2})/g;
+  const candidates: Array<{ phrase: string; index: number; isStrictPrepos?: boolean }> = [];
+  const capPhrase = '([A-Z][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)?(?:\\s+[A-Z0-9][A-Za-z0-9_/-]*(?:\\.[A-Za-z0-9_-]+)?){0,2})';
+
+  const vulnNounRe = new RegExp(
+    `\\b(?:flaw|vulnerability|bug|issue|defect|weakness|bypass|rce|overflow|injection|escape|backdoor|exploit|zero-day|0-day)\\s+(?:in|affecting|impacting)\\s+(?:the\\s+)?${capPhrase}`,
+    'g',
+  );
   for (const m of sanitizedClause.matchAll(vulnNounRe)) {
     if (m[1] && m.index !== undefined) candidates.push({ phrase: m[1], index: m.index });
+  }
+
+  // V16 Fix 2: Subject-position product attribution ("<Product> contains/has/suffers/exposes/is vulnerable ... (CVE-X)")
+  const subjectRe = new RegExp(
+    `^${capPhrase}\\s+(?:contains?|has|suffers?\\s+from|exposes?|exhibits?|includes?|allows?|enables?|permits?|is\\s+(?:vulnerable|affected|impacted|susceptible))\\b`,
+    'g',
+  );
+  for (const m of sanitizedClause.matchAll(subjectRe)) {
+    if (m[1] && m.index !== undefined) candidates.push({ phrase: m[1], index: m.index, isStrictPrepos: true });
+  }
+
+  // V16 Fix 2: Prepositional scope phrases ("scoped to / specific to / confined to / limited to / restricted to / targeting / within / for <Product>")
+  const prepScopeRe = new RegExp(
+    `\\b(?:scoped\\s+to|specific\\s+to|confined\\s+to|limited\\s+to|restricted\\s+to|targeting|within|for)\\s+(?:the\\s+)?${capPhrase}\\b`,
+    'g',
+  );
+  for (const m of sanitizedClause.matchAll(prepScopeRe)) {
+    if (m[1] && m.index !== undefined) {
+      if (namesOwnProduct && /^targeting\b/i.test(m[0])) continue;
+      candidates.push({ phrase: m[1], index: m.index, isStrictPrepos: true });
+    }
   }
 
   for (const ev of cveItems) {
     const escapedId = escapeRegExp(ev.id);
     const patterns = [
-      new RegExp(`\\b(?:in|affecting|affects|impacting|impacts)\\s+(?:the\\s+)?([A-Z][A-Za-z0-9._-]*(?:\\s+[A-Z0-9][A-Za-z0-9._/-]*){0,2})\\s*(?:\\(\\s*${escapedId}|${escapedId})`, 'g'),
-      new RegExp(`${escapedId}\\s*\\)?(?:\\s+is\\s+(?:a|an)\\s+(?:[a-z0-9_-]+\\s+){0,3}(?:flaw|vulnerability|bug|issue|defect|bypass|rce|overflow|injection|escape)\\s+)?(?:in|affecting|affects|impacting|impacts)\\s+(?:the\\s+)?([A-Z][A-Za-z0-9._-]*(?:\\s+[A-Z0-9][A-Za-z0-9._/-]*){0,2})`, 'g'),
-      new RegExp(`(?:^|[,;:]\\s+|\\b(?:the|a|an)\\s+)([A-Z][A-Za-z0-9._-]*(?:\\s+[A-Z0-9][A-Za-z0-9._/-]*){0,3})(?:\\s+(?:[a-z-]+\\s+){0,2}(?:vulnerability|flaw|bug|issue))?\\s+(?:\\()?${escapedId}`, 'g'),
+      new RegExp(`\\b(?:in|affecting|affects|impacting|impacts)\\s+(?:the\\s+)?${capPhrase}\\s*(?:\\(\\s*${escapedId}|${escapedId})`, 'g'),
+      new RegExp(`${escapedId}\\s*\\)?(?:\\s+is\\s+(?:a|an)\\s+(?:[a-z0-9_-]+\\s+){0,3}(?:flaw|vulnerability|bug|issue|defect|bypass|rce|overflow|injection|escape)\\s+)?(?:in|affecting|affects|impacting|impacts)\\s+(?:the\\s+)?${capPhrase}`, 'g'),
+      new RegExp(`(?:^|[,;:]\\s+|\\b(?:the|a|an)\\s+)([A-Z][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)?(?:\\s+[A-Z0-9][A-Za-z0-9_/-]*(?:\\.[A-Za-z0-9_-]+)?){0,3})(?:\\s+(?:[a-z-]+\\s+){0,2}(?:vulnerability|flaw|bug|issue))?\\s+(?:\\()?${escapedId}`, 'g'),
     ];
     for (const re of patterns) {
       for (const m of sanitizedClause.matchAll(re)) {
@@ -259,10 +295,24 @@ function findSyntacticProductMismatch(
 
   for (const { phrase, index } of candidates) {
     if (isPredicateNegated(sanitizedClause, index)) continue;
-    const rawWords = phrase.replace(/[^A-Za-z0-9._-]+/g, ' ').trim().split(/\s+/).filter((w) => w.length >= 2);
+    const cleanedPhrase = stripEdgePunct(phrase);
+    if (!cleanedPhrase) continue;
+    const rawWords = cleanedPhrase
+      .replace(/[^A-Za-z0-9._-]+/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .map(stripEdgePunct)
+      .filter((w) => w.length >= 2);
     const distinctive = rawWords
       .map((w) => w.toLowerCase())
-      .filter((w) => w.length >= 3 && /[a-z]{3}/.test(w) && !EXCLUDED_VENDOR_PRODUCT_TOKENS.has(w) && !/^cve/.test(w) && !aptTokenSet.has(w));
+      .filter((w) => {
+        if (w.length < 3 || !/[a-z]{3}/.test(w)) return false;
+        if (EXCLUDED_VENDOR_PRODUCT_TOKENS.has(w) || NON_PRODUCT_SENTENCE_STARTERS.has(w)) return false;
+        if (/^cve/.test(w) || aptTokenSet.has(w)) return false;
+        // Reject English -ing gerunds unless exact known CISA KEV / corpus product name
+        if (/[a-z]{3,}ing$/i.test(w) && !vendorProductSet.has(w)) return false;
+        return true;
+      });
     if (distinctive.length === 0) continue;
     if (distinctive.some((tok) => evidenceSupportsTerm(tok, evTextLower))) continue;
 
@@ -272,17 +322,17 @@ function findSyntacticProductMismatch(
       primary.nvdCpeProducts && primary.nvdCpeProducts.length > 0
         ? primary.nvdCpeProducts.slice(0, 3).join(', ')
         : primary.component ?? primary.title;
-    return `CPE_SYNTACTIC_PRODUCT_MISMATCH: claim explicitly attributes ${evIds} to "${phrase.trim()}", contradicting live corpus vendor/product [${cpeSummary}].`;
+    return `CPE_SYNTACTIC_PRODUCT_MISMATCH: claim explicitly attributes ${evIds} to "${cleanedPhrase}", contradicting live corpus vendor/product [${cpeSummary}].`;
   }
   return null;
 }
 
 /**
- * V15 Official CISA KEV Catalog + Syntactic Product-Attribution Check:
+ * V16 Official CISA KEV Catalog + Syntactic Product-Attribution Check:
  * 1) Scans the bound clause case-insensitively against the official U.S. CISA KEV catalog (1,815 records)
  *    + live Merkle corpus (ZERO hand-listed enterprise product arrays).
- * 2) Applies syntactic product-attribution extraction right next to CVE-X to catch unknown/unlisted
- *    software swaps (e.g. "a flaw in Snyk (CVE-X)").
+ * 2) Applies punctuation-clean syntactic product-attribution extraction (pre/post-CVE, subject-position,
+ *    and prepositional scope phrases) with sentence-initial verb/gerund protection.
  */
 export function findVendorProductMismatchInClause(
   clauseText: string,
@@ -290,7 +340,7 @@ export function findVendorProductMismatchInClause(
   corpus?: IntelCorpusStore,
 ): string | null {
   if (cveItems.length === 0) return null;
-  const { vendorProductRegexes, aptTokenSet } = getLexicons(corpus);
+  const { vendorProductRegexes, vendorProductSet, aptTokenSet } = getLexicons(corpus);
   const evTextLower = buildCombinedEvidenceCorpusText(cveItems);
   const sanitizedClause = clauseText
     .replace(LEADING_REPORTING_FRAME, '')
@@ -316,11 +366,11 @@ export function findVendorProductMismatchInClause(
         primary.nvdCpeProducts && primary.nvdCpeProducts.length > 0
           ? primary.nvdCpeProducts.slice(0, 3).join(', ')
           : primary.component ?? primary.title;
-      return `CPE_VENDOR_PRODUCT_MISMATCH: claim attributes ${evIds} to "${m[0]}", contradicting live corpus vendor/product [${cpeSummary}].`;
+      return `CPE_VENDOR_PRODUCT_MISMATCH: claim attributes ${evIds} to "${stripEdgePunct(m[0])}", contradicting live corpus vendor/product [${cpeSummary}].`;
     }
   }
 
-  return findSyntacticProductMismatch(sanitizedClause, cveItems, evTextLower, aptTokenSet);
+  return findSyntacticProductMismatch(sanitizedClause, cveItems, evTextLower, aptTokenSet, vendorProductSet, namesOwnProduct);
 }
 
 /**

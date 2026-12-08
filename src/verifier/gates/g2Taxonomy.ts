@@ -6,6 +6,7 @@ import type {
   ResolvedEvidenceItem,
 } from '../../shared/types.js';
 import type { IntelCorpusStore } from '../../intel/corpus.js';
+import { checkAttackCrossTechniqueMismatch } from './attackCrossCheck.js';
 import { findMentionedAptGroups } from './corpusLexicon.js';
 import { isPredicateNegated } from './cvssFacts.js';
 
@@ -202,6 +203,17 @@ export function evaluateGate2TaxonomyAlignment(
       status: 'FAIL',
       detail: subTechError,
       quantitativeCheck: { attackSubTechniqueMismatch: true },
+    };
+  }
+
+  const crossTechError = checkAttackCrossTechniqueMismatch(claim.statement, resolvedEvidence, corpus);
+  if (crossTechError) {
+    return {
+      gateId: 'G2_TAXONOMY_ALIGNMENT',
+      label: 'MITRE Taxonomy Layer Alignment',
+      status: 'FAIL',
+      detail: crossTechError,
+      quantitativeCheck: { attackCrossTechniqueMismatch: true },
     };
   }
 

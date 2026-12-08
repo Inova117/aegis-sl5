@@ -115,4 +115,47 @@ export const EXCLUDED_VENDOR_PRODUCT_TOKENS = new Set([
   'across', 'under', 'over', 'between', 'after', 'before', 'during', 'against', 'about',
   'using', 'via', 'from', 'into', 'onto', 'with', 'for', 'and', 'but', 'nor', 'not',
   'none', 'nobody', 'zero', 'both', 'either', 'neither', 'all', 'any', 'every', 'each',
+  'domain', 'plane', 'mode', 'space', 'production', 'staging', 'sandbox', 'guest',
+  'tenant', 'tenants', 'company', 'laptop', 'laptops', 'phone', 'phones', 'browser',
+  'defect', 'weakness', 'bulletin', 'patch', 'fix', 'workaround', 'mitigation',
+  'exploitation', 'remediation', 'attack', 'attacks', 'campaign', 'campaigns', 'incident',
+  'incidents', 'operator', 'operators', 'defender', 'defenders', 'admins', 'administrator',
+  'administrators', 'victims', 'targets', 'unpatched', 'patched', 'latest', 'prior',
+  'initial', 'repeated', 'direct', 'indirect', 'successful', 'public', 'private', 'shared',
+  'soap', 'rest', 'saml', 'oauth', 'ldap', 'ntlm', 'kerberos', 'bgp', 'smb', 'ftp', 'smtp',
+  'imap', 'snmp', 'php', 'css', 'dom', 'url', 'uri', 'pdf', 'zip', 'rar', 'tar', 'csv',
+  'png', 'jpeg', 'gif', 'svg', 'utf', 'ascii', 'base64', 'sha256', 'aes', 'rsa', 'jwt',
+  'cwe', 'cvss', 'cpe', 'epss', 'stix', 'sigalrm', 'ld_preload', 'acpi', 'ipmi', 'ram',
+  'vram', 'hbm', 'dma', 'dmz', 'nat', 'vlan', 'sso', 'mfa', '2fa', 'fido2', 'spiffe',
+  'spire', 'ebpf', 'seccomp', 'selinux', 'apparmor', 'fips', 'slsa', 'sbom', 'cicd', 'soc',
+  'xdr', 'waf', 'dlp', 'tpm', 'tee', 'sgx', 'tdx', 'sev', 'mig', 'mps', 'nvswitch',
+  'ethernet', 'roce',
+]);
+
+/**
+ * Sentence-initial verbs, gerunds, participles, prepositions, conjunctions, and discourse words
+ * that must NEVER be misidentified as vendor/product names in syntactic attribution checks.
+ */
+export const NON_PRODUCT_SENTENCE_STARTERS = new Set([
+  'exploiting', 'triggering', 'abusing', 'leveraging', 'chaining', 'patching', 'mitigating',
+  'tracking', 'addressing', 'remediation', 'remediating', 'fixing', 'targeting', 'using',
+  'utilizing', 'running', 'executing', 'bypassing', 'escaping', 'escalating', 'compromising',
+  'injecting', 'stealing', 'leaking', 'exfiltrating', 'deploying', 'installing', 'implanting',
+  'conducting', 'performing', 'detecting', 'blocking', 'preventing', 'exploited', 'tracked',
+  'identified', 'cataloged', 'catalogued', 'disclosed', 'observed', 'reported', 'published',
+  'assigned', 'discovered', 'confirmed', 'documented', 'listed', 'added', 'patched',
+  'unpatched', 'mitigated', 'remediated', 'addressed', 'targeted', 'abused', 'leveraged',
+  'chained', 'successful', 'initial', 'repeated', 'direct', 'prior', 'via', 'through',
+  'under', 'within', 'during', 'without', 'unlike', 'although', 'because', 'while', 'when',
+  'where', 'since', 'after', 'before', 'until', 'unless', 'despite', 'whereas', 'however',
+  'moreover', 'furthermore', 'additionally', 'specifically', 'particularly', 'notably',
+  'recently', 'currently', 'previously', 'originally', 'initially', 'ultimately', 'potentially',
+  'effectively', 'remotely', 'locally', 'physically', 'successfully', 'repeatedly', 'directly',
+  'indirectly', 'publicly', 'externally', 'internally', 'only', 'both', 'neither', 'either',
+  'each', 'every', 'some', 'many', 'most', 'several', 'certain', 'various', 'other', 'another',
+  'such', 'what', 'which', 'who', 'whose', 'whom', 'how', 'why', 'there', 'here', 'it', 'its',
+  'they', 'them', 'we', 'our', 'in', 'on', 'at', 'by', 'for', 'from', 'to', 'of', 'with',
+  'as', 'an', 'a', 'the', 'attackers', 'adversaries', 'threat', 'actors', 'vulnerability',
+  'flaw', 'bug', 'issue', 'zero-day', '0-day', 'high', 'critical', 'remote', 'local',
+  'unauthenticated', 'authenticated', 'active', 'known', 'multiple', 'some', 'few',
 ]);

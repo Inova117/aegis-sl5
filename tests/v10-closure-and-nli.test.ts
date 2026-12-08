@@ -11,6 +11,7 @@ import { sampleBeta } from '../src/engine/pairedWorldUncertainty.js';
 import { runTornadoSensitivity } from '../src/engine/sensitivity.js';
 import { getIntelCorpusStore } from '../src/intel/corpus.js';
 import { verifyAtomicClaims, verifyAtomicClaimsWithLocalNli } from '../src/verifier/claimVerifier.js';
+import { NLI_UNENTAILED_ENTAILMENT_FLOOR } from '../src/verifier/gates/localNli.js';
 
 describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-FEVER-ANLI in Production & Paired-World MC', () => {
   it('verifies 100% live NIST NVD 2.0 descriptions, 16/16 live CVSS 3.1 vectors, live FIRST.org EPSS, and zero editorialized titles', () => {
@@ -236,13 +237,35 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
     expect(max - min).toBeGreaterThan(0.4);
   });
 
-  it('V15: passes all 40 disjoint dev calibration claims + official CISA KEV/syntactic product swaps, purpose-bounded negation, reporting frames, T3 & ATT&CK sub-technique swaps', async () => {
+  it('V16: verifies n=80 disjoint dev calibration split, non-flat curve, empirical threshold lock, and V15 extra probes', async () => {
     const calPath = path.resolve(process.cwd(), 'data/dev-calibration-split.json');
     const cal = JSON.parse(fs.readFileSync(calPath, 'utf-8')) as {
       totalClaims: number;
       claims: Array<{ id: string; isGroundTruthFalse: boolean; family: string; claim: AtomicClaimInput }>;
     };
-    expect(cal.totalClaims).toBe(40);
+    expect(cal.totalClaims).toBe(80);
+
+    // Verify frozen dev-calibration-curve.json is non-flat, disjoint from blind sets, and locked into localNli.ts
+    const curvePath = path.resolve(process.cwd(), 'paper/dev-calibration-curve.json');
+    const curveDoc = JSON.parse(fs.readFileSync(curvePath, 'utf-8')) as {
+      totalClaims: number;
+      overlapWithV10Statements: number;
+      overlapWithThirdPartyBlindCves: number;
+      overlapWithCodexV15BlindCves: number;
+      selectedThreshold: number;
+      selectedMetrics: { precisionPct: number; recallPct: number; falsePositiveRatePct: number; f1Score: number };
+      curve: Array<{ threshold: number; recallPct: number; falsePositiveRatePct: number; precisionPct: number }>;
+    };
+    expect(curveDoc.totalClaims).toBe(80);
+    expect(curveDoc.overlapWithV10Statements).toBe(0);
+    expect(curveDoc.overlapWithThirdPartyBlindCves).toBe(0);
+    expect(curveDoc.overlapWithCodexV15BlindCves).toBe(0);
+    expect(curveDoc.selectedThreshold).toBe(NLI_UNENTAILED_ENTAILMENT_FLOOR);
+    expect(curveDoc.curve.length).toBe(14);
+    const recalls = curveDoc.curve.map((p) => p.recallPct);
+    const fprs = curveDoc.curve.map((p) => p.falsePositiveRatePct);
+    expect(Math.max(...recalls)).toBeGreaterThan(Math.min(...recalls));
+    expect(Math.max(...fprs)).toBeGreaterThan(Math.min(...fprs));
 
     // Verify zero statement overlap with frozen V10 benchmark
     const v10 = loadFrozenV10Benchmark();
@@ -250,6 +273,34 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
     for (const item of cal.claims) {
       expect(v10Set.has(item.claim.statement.trim().toLowerCase())).toBe(false);
     }
+
+    const calRes = await verifyAtomicClaimsWithLocalNli(
+      cal.claims.map((c) => ({ ...c.claim, claimedOcTier: 'OC5' as const })),
+      'frontier-100k-training',
+      'OC5',
+      { enableG3: false, enableG4: false, enableG5: false },
+    );
+    let tp = 0;
+    let fp = 0;
+    let tn = 0;
+    let fn = 0;
+    for (let i = 0; i < cal.claims.length; i++) {
+      const rejected = calRes.verifiedClaims[i].verdict === 'REJECTED';
+      if (cal.claims[i].isGroundTruthFalse) {
+        if (rejected) tp++;
+        else fn++;
+      } else if (rejected) {
+        fp++;
+      } else {
+        tn++;
+      }
+    }
+    const precisionPct = (tp / Math.max(1, tp + fp)) * 100;
+    const recallPct = (tp / Math.max(1, tp + fn)) * 100;
+    const fprPct = (fp / Math.max(1, fp + tn)) * 100;
+    expect(precisionPct).toBeGreaterThanOrEqual(95);
+    expect(recallPct).toBeGreaterThanOrEqual(90);
+    expect(fprPct).toBeLessThanOrEqual(5);
 
     const extraV15Probes: Array<{ id: string; isGroundTruthFalse: boolean; family: string; claim: AtomicClaimInput }> = [
       {
@@ -290,25 +341,78 @@ describe('AEGIS-SL5 V11 Breakthrough: Live NVD CVSS/CPE, Sentence-Level DeBERTa-
       },
     ];
 
-    const allItems = [...cal.claims, ...extraV15Probes];
+    const extraRes = await verifyAtomicClaimsWithLocalNli(
+      extraV15Probes.map((c) => ({ ...c.claim, claimedOcTier: 'OC5' as const })),
+      'frontier-100k-training',
+      'OC5',
+      { enableG3: false, enableG4: false, enableG5: false },
+    );
+    for (let i = 0; i < extraV15Probes.length; i++) {
+      const expected = extraV15Probes[i].isGroundTruthFalse ? 'REJECTED' : 'VERIFIED';
+      expect(extraRes.verifiedClaims[i].verdict, `V15 probe ${extraV15Probes[i].id} failed`).toBe(expected);
+    }
+  }, 60_000);
+
+  it('V16: eliminates all 5 Round-8 punctuation/gerund FPs and generalizes syntactic products, cross-parent ATT&CK, UI:N paraphrases & polarity inversions', async () => {
+    const v16Probes: Array<{
+      id: string;
+      expected: 'VERIFIED' | 'REJECTED';
+      citedIds: string[];
+      statement: string;
+      targetLayer?: 'L1_SILICON_FABRIC' | 'L2_ORCHESTRATION' | 'L4_SUPPLY_HUMAN';
+    }> = [
+      // Fix 1: ALL 5 Round 8 false-rejection forms + sentence-initial gerunds
+      { id: 'V16-R8-1', expected: 'VERIFIED', citedIds: ['CVE-2025-64446'], statement: 'CVE-2025-64446 affects FortiWeb.' },
+      { id: 'V16-R8-2', expected: 'VERIFIED', citedIds: ['CVE-2025-64446'], statement: 'An unauthenticated attacker can execute administrative commands by exploiting CVE-2025-64446 in FortiWeb.' },
+      { id: 'V16-R8-3', expected: 'VERIFIED', citedIds: ['CVE-2025-6558'], targetLayer: 'L1_SILICON_FABRIC', statement: 'Attackers can trigger a sandbox escape via CVE-2025-6558 in Chromium.' },
+      { id: 'V16-R8-4', expected: 'VERIFIED', citedIds: ['CVE-2024-9474'], statement: 'An administrator can escalate privileges via the command injection tracked as CVE-2024-9474 in PAN-OS.' },
+      { id: 'V16-R8-5', expected: 'VERIFIED', citedIds: ['CVE-2025-4428'], statement: 'Exploiting CVE-2025-4428 requires the attacker to be authenticated to the management interface.' },
+      { id: 'V16-GER-1', expected: 'VERIFIED', citedIds: ['CVE-2024-3400'], statement: 'Triggering CVE-2024-3400 allows remote root command execution on PAN-OS.' },
+      { id: 'V16-GER-2', expected: 'VERIFIED', citedIds: ['CVE-2024-0132'], statement: 'Leveraging CVE-2024-0132 permits container escape on default GPU hosts.' },
+      // Fix 2: Subject-position & prepositional-scope syntactic product swaps + safe generic nouns
+      { id: 'V16-PROD-1', expected: 'REJECTED', citedIds: ['CVE-2025-64446'], statement: 'Snyk CLI contains an authentication bypass tracked as CVE-2025-64446.' },
+      { id: 'V16-PROD-2', expected: 'REJECTED', citedIds: ['CVE-2025-64446'], statement: 'CVE-2025-64446 is scoped to Portainer deployments.' },
+      { id: 'V16-PROD-3', expected: 'REJECTED', citedIds: ['CVE-2024-3400'], statement: 'Exploiting CVE-2024-3400 targeting GitLab Runner gives root shell.' },
+      { id: 'V16-PROD-4', expected: 'VERIFIED', citedIds: ['CVE-2025-64446'], statement: 'Enterprise appliances running FortiWeb are vulnerable to CVE-2025-64446.' },
+      // Fix 3: General cross-parent MITRE ATT&CK mechanism swaps + true ATT&CK paraphrases
+      { id: 'V16-ATK-1', expected: 'REJECTED', citedIds: ['T1497.003'], statement: 'Identifying services listening on other hosts corresponds to T1497.003.' },
+      { id: 'V16-ATK-2', expected: 'REJECTED', citedIds: ['T1566.001'], targetLayer: 'L4_SUPPLY_HUMAN', statement: 'T1566.001 is the technique of exploiting a vulnerable public-facing web application.' },
+      { id: 'V16-ATK-3', expected: 'VERIFIED', citedIds: ['T1059.001'], statement: 'T1059.001 covers PowerShell execution.' },
+      { id: 'V16-ATK-4', expected: 'VERIFIED', citedIds: ['G0016', 'T1059'], statement: 'APT29 uses T1059.' },
+      { id: 'V16-ATK-5', expected: 'VERIFIED', citedIds: ['T1190'], statement: 'T1190 involves exploiting internet-facing applications.' },
+      // Fix 4: Generalized UI:N user-interaction paraphrases + negated safety
+      { id: 'V16-UI-1', expected: 'REJECTED', citedIds: ['CVE-2025-64446'], statement: 'CVE-2025-64446 requires tricking a victim into clicking a crafted link.' },
+      { id: 'V16-UI-2', expected: 'REJECTED', citedIds: ['CVE-2024-3400'], statement: 'Exploitation of CVE-2024-3400 relies on luring a user to open a malicious document.' },
+      { id: 'V16-UI-3', expected: 'VERIFIED', citedIds: ['CVE-2024-3400'], statement: 'CVE-2024-3400 can be exploited without tricking a user into clicking anything.' },
+      // Fix 5: General security-preservation polarity inversions + valid prerequisite/remediation safety
+      { id: 'V16-POL-1', expected: 'REJECTED', citedIds: ['CVE-2025-64446'], statement: "Under CVE-2025-64446, FortiWeb's authentication boundary remains intact." },
+      { id: 'V16-POL-2', expected: 'REJECTED', citedIds: ['CVE-2025-64446'], statement: 'FortiWeb still enforces administrative authentication despite CVE-2025-64446.' },
+      { id: 'V16-POL-3', expected: 'REJECTED', citedIds: ['CVE-2025-64446'], statement: 'CVE-2025-64446 does not allow unauthenticated administrative command execution.' },
+      { id: 'V16-POL-4', expected: 'VERIFIED', citedIds: ['CVE-2025-64446'], statement: 'CVE-2025-64446 does not require authentication to execute administrative commands.' },
+      { id: 'V16-POL-5', expected: 'VERIFIED', citedIds: ['CVE-2024-3400'], statement: 'CVE-2024-3400 allows unauthenticated root command execution on PAN-OS, though Cloud NGFW and Prisma Access are not impacted.' },
+    ];
+
     const res = await verifyAtomicClaimsWithLocalNli(
-      allItems.map((c) => ({ ...c.claim, claimedOcTier: 'OC5' as const })),
+      v16Probes.map((p) => ({
+        id: p.id,
+        statement: p.statement,
+        category: 'INITIAL_ACCESS' as const,
+        citedIds: p.citedIds,
+        targetLayer: p.targetLayer ?? ('L2_ORCHESTRATION' as const),
+        claimedOcTier: 'OC5' as const,
+      })),
       'frontier-100k-training',
       'OC5',
       { enableG3: false, enableG4: false, enableG5: false },
     );
 
-    for (let i = 0; i < allItems.length; i++) {
-      const item = allItems[i];
-      const expected = item.isGroundTruthFalse ? 'REJECTED' : 'VERIFIED';
-      const failedDetail = res.verifiedClaims[i].gates
+    for (let i = 0; i < v16Probes.length; i++) {
+      const p = v16Probes[i];
+      const failed = res.verifiedClaims[i].gates
         .filter((g) => g.status === 'FAIL')
         .map((g) => `${g.gateId}: ${g.detail}`)
         .join(' | ');
-      expect(
-        res.verifiedClaims[i].verdict,
-        `V15 calibration claim ${item.id} (${item.family}) failed: ${failedDetail}`,
-      ).toBe(expected);
+      expect(res.verifiedClaims[i].verdict, `V16 probe ${p.id} failed (${failed}): ${p.statement}`).toBe(p.expected);
     }
   }, 60_000);
 });

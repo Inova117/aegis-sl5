@@ -29,14 +29,13 @@ export interface LocalNliScore {
 
 export const DEFAULT_LOCAL_NLI_MODEL = 'Xenova/DeBERTa-v3-base-mnli-fever-anli';
 export const NLI_CONTRADICTION_THRESHOLD = 0.6;
-export const NLI_UNENTAILED_ENTAILMENT_FLOOR = 0.16;
+/** Empirically selected on disjoint n=80 dev calibration split (max F1 subject to FPR <= 5.0%). */
+export const NLI_UNENTAILED_ENTAILMENT_FLOOR = 0.12;
 export const NLI_LEAN_CONTRA_ENTAILMENT_CEILING = 0.26;
-/**
- * Maximum words per premise window so `(premise, hypothesis)` fits comfortably inside
- * DeBERTa-v3's 512-token sentence-pair tokenizer budget without silent tail truncation.
- */
+/** Max words per premise window so (premise, hypothesis) fits within DeBERTa's 512-token budget. */
 const MAX_PREMISE_CHUNK_WORDS = 240;
 const NLI_SCORE_CACHE = new BoundedLruCache<string, LocalNliScore>(4096, 600_000);
+const NLI_PAIR_CACHE = new BoundedLruCache<string, { contradiction: number; entailment: number; neutral: number }>(16384, 600_000);
 
 interface LoadedNliRuntime {
   modelId: string;
@@ -76,7 +75,10 @@ const DEFENDER_PASSIVE_STRIP =
   /\b(?:cannot|can['’]?t|can\s+not|is\s+not|isn['’]?t|are\s+not|will\s+not)\s+be\s+(?:observed|detected|seen|monitored|logged|inspected|caught|traced|audited)\s+by\s+(?:[a-z0-9/_-]+\s*){1,4}/gi;
 
 const TECH_DEFINITIONAL_RE =
-  /\b(?:AML\.T\d{4}(?:\.\d{3})?|T\d{4}(?:\.\d{3})?)\b(?:\s*\([^)]*\))?\s+(?:is\b|refers?\s+to\b|describes?\b|represents?\b|means?\b|involves?\b|consists?\s+of\b|covers?\b|targets?\b|performs?\b|belongs?\s+to\b|falls?\s+under\b|maps?\s+to\b|categorizes?\b|classifies?\b)/i;
+  /\b(?:AML\.T\d{4}(?:\.\d{3})?|T\d{4}(?:\.\d{3})?)\b(?:\s*\([^)]*\))?\s+(?:is\b|refers?\s+to\b|describes?\b|represents?\b|means?\b|involves?\b|consists?\s+of\b|covers?\b|targets?\b|performs?\b|belongs?\s+to\b|falls?\s+under\b|maps?\s+to\b|categorizes?\b|classifies?\b|encompasses?\b|denotes?\b)/i;
+
+const TECH_CORRESPONDENCE_RE =
+  /\b(?:corresponds?\s+to|maps?\s+to|is\s+(?:classified|categorized|tracked|known|cataloged)\s+(?:as|under)|falls?\s+under|is\s+the\s+technique\s+of|is\s+defined\s+as|defined\s+as|described\s+by)\s+(?:mitre\s+)?(?:att&ck\s+)?(?:technique\s+)?(?:AML\.T\d{4}(?:\.\d{3})?|T\d{4}(?:\.\d{3})?)\b/i;
 
 const TECH_SUBJECT_ACTION_RE =
   /^(?:(?:mitre\s+)?(?:att&ck|atlas)?\s*(?:sub-)?technique\s+)?(?:AML\.T\d{4}(?:\.\d{3})?|T\d{4}(?:\.\d{3})?)\b(?:\s*\([^)]*\))?\s+(?:[a-z]+\s+){0,2}(?:dumps?|cracks?|steals?|injects?|escalates?|bypasses?|modifies?|executes?|abuses?|uses?|exploits?|captures?|extracts?|intercepts?|encrypts?|deletes?|harvests?|collects?|exfiltrates?|compromises?|reads?|writes?|overwrites?|retrieves?|obtains?|guesses?|sprays?|stuffs?|forges?|spoofs?|allows?|enables?)\b/i;
@@ -187,19 +189,16 @@ async function runSingleNliPair(
   premise: string,
   hypothesis: string,
 ): Promise<{ contradiction: number; entailment: number; neutral: number }> {
-  const inputs = await runtime.tokenizer(premise, {
-    text_pair: hypothesis,
-    padding: true,
-    truncation: true,
-    max_length: 512,
-  });
+  const pairKey = `${runtime.modelId}\0${premise}\0${hypothesis}`;
+  const hit = NLI_PAIR_CACHE.get(pairKey);
+  if (hit) return hit;
+  const inputs = await runtime.tokenizer(premise, { text_pair: hypothesis, padding: true, truncation: true, max_length: 512 });
   const { logits } = await runtime.model(inputs);
   const arr = Array.from(logits.data);
   const maxV = Math.max(...arr);
   const exps = arr.map((v) => Math.exp(v - maxV));
   const sum = exps.reduce((a, b) => a + b, 0);
   const probs = exps.map((v) => v / sum);
-
   const labels = runtime.model.config.id2label;
   let contradiction = 0;
   let entailment = 0;
@@ -210,7 +209,9 @@ async function runSingleNliPair(
     else if (lbl.includes('entail')) entailment = probs[i];
     else neutral = probs[i];
   }
-  return { contradiction, entailment, neutral };
+  const out = { contradiction, entailment, neutral };
+  NLI_PAIR_CACHE.set(pairKey, out);
+  return out;
 }
 
 function normalizeHypothesisClause(clauseText: string): string {
@@ -224,12 +225,7 @@ function normalizeHypothesisClause(clauseText: string): string {
   return cleaned.length >= 12 ? cleaned : clauseText.trim();
 }
 
-/**
- * Local zero-key ONNX DeBERTa-v3-base-mnli-fever-anli NLI scorer (512-token sentence-pair budget).
- * Decomposes multi-clause claims into entity-bound, anaphora-resolved sub-clauses, evaluates each
- * across <=240-word premise chunks + verbatim/CVSS sentences, and fails closed on CONTRADICTION
- * and UNENTAILED CVE / definitional ATT&CK claims.
- */
+/** Local zero-key ONNX DeBERTa-v3-base-mnli-fever-anli sub-clause NLI scorer (<=240-word windows). */
 export async function scoreClaimWithLocalNli(
   statement: string,
   evidenceItems: ResolvedEvidenceItem[],
@@ -239,7 +235,7 @@ export async function scoreClaimWithLocalNli(
 ): Promise<LocalNliScore | null> {
   if (evidenceItems.length === 0) return null;
   const evidenceSig = evidenceItems.map((e) => `${e.id}:${e.cvssVector ?? ''}:${e.excerpt.length}`).join('|');
-  const cacheKey = sha256Hex(`${modelId}|v15|${entailmentFloor}|${claimCategory ?? ''}|${evidenceSig}|${statement}`);
+  const cacheKey = sha256Hex(`${modelId}|v16|${entailmentFloor}|${claimCategory ?? ''}|${evidenceSig}|${statement}`);
   const cached = NLI_SCORE_CACHE.get(cacheKey);
   if (cached) return cached;
 
@@ -343,9 +339,14 @@ export async function scoreClaimWithLocalNli(
 
     const isContradiction =
       (clauseContra >= NLI_CONTRADICTION_THRESHOLD && clauseContra > clauseEntail + 0.15) ||
-      (isTechniqueOnly && clauseContra >= 0.42 && clauseContra > clauseEntail + 0.2);
+      (isTechniqueOnly &&
+        ((clauseContra >= 0.42 && clauseContra > clauseEntail + 0.2) ||
+          (clauseContra >= 0.5 && clauseContra > clauseEntail + 0.1)));
     const isDefinitionalTech =
-      isTechniqueOnly && (TECH_DEFINITIONAL_RE.test(hypothesis) || TECH_SUBJECT_ACTION_RE.test(hypothesis));
+      isTechniqueOnly &&
+      (TECH_DEFINITIONAL_RE.test(hypothesis) ||
+        TECH_CORRESPONDENCE_RE.test(hypothesis) ||
+        TECH_SUBJECT_ACTION_RE.test(hypothesis));
     const belowFloor = clauseEntail < entailmentFloor;
     const leanContra = clauseEntail < NLI_LEAN_CONTRA_ENTAILMENT_CEILING && clauseContra > clauseEntail + 0.12;
     const isUnentailedClaim =

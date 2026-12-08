@@ -20,7 +20,7 @@ We present **AEGIS-SL5**, an open-source, receipt-backed neuro-symbolic threat i
 Evaluating strictly with non-circular classification metrics (**Precision, Recall, F1, FPR, FNR, and Wilson 95% confidence intervals**) and explicit dataset provenance disclosures:
 1. **Third-Party Paraphrased Benchmark `TPB-v1` (`n=150`: `75` true, `75` false; frozen commit `6196c9d`, `claimsSha256 = ef7755ed65b8ca33…`):** On the original strict single-pass untuned blind evaluation (**V13 commit `657a772`**), AEGIS-SL5 achieved **96.2% Precision [87.3–99.0]**, **68.0% Recall [56.8–77.5]**, **79.7% F1**, and **2.7% FPR [0.7–9.2]**. On **Follow-Up Diagnostic Progression** (V14/V15 informed by V13's per-category error rates without inspecting claim text), **V15** reaches **95.3% Precision [87.1–98.4]**, **81.3% Recall [71.1–88.5]**, **87.8% F1**, and **4.0% FPR [1.4–11.1]** (`TP=61, FP=3, TN=72, FN=14`: `45/45` true affirmative, `10/10` true ATT&CK, `14/15` CVSS distortion, `13/15` polarity inversion, `13/15` vendor swap via official CISA KEV + syntax, `9/15` ATT&CK/APT hallucination), preparing cleanly for a fresh post-V15 cross-family blind evaluation.
 2. **Secondary Auto-Generated KEV/ATT&CK Template Split (`n=140`, zero overlap with 16 curated AI-DC CVEs):** Achieves **98.4% Precision [91.5–99.7]**, **88.6% Recall [79.0–94.1]** (**`+12.9 pp`** over V13), **93.2% F1**, and **1.4% FPR [0.3–7.7]**.
-3. **Developer-Authored Structured Adversarial Stress Suite (`n=224`, 5-way ablation) & Disjoint Dev Calibration Sweep (`n=40`):** On `n=224`, flat regex (`L1`) collapses at **7.9% Recall** and **16.7% FPR** (`F1 = 13.6%`). Pure local DeBERTa-v3-base FEVER/ANLI (`L3`) reaches **75.0% Recall** and **2.8% FPR** (`F1 = 85.1%`). Symbolic Compositional + CVSS/CPE (`L2`, `0.86 ms/claim`) reaches **92.8% Recall** and **0.0% FPR** (`F1 = 96.2%`). **V15 Production Hybrid (`L4`, `126.5 ms/claim`)** dominates every single-tier baseline at **96.1% Recall [91.7–98.2]**, **98.6% Precision [95.2–99.6]**, **2.8% FPR [0.8–9.6]**, and **97.3% F1**. The NLI entailment floor (`0.16`) is selected via an empirical 8-point sweep (`scripts/calibrate-nli-floor.ts`, `[0.06..0.30]`) strictly on a separate disjoint dev split (`data/dev-calibration-split.json`, `n=40`, `0` overlap with V10 and `0` CVE overlap with `TPB-v1`; `85.0% → 95.0% → 100.0%` recall curve, `0.0%` FPR).
+3. **Developer-Authored Structured Adversarial Stress Suite (`n=224`, 5-way ablation) & V16 Dev Calibration Sweep (`n=80`):** On `n=224`, flat regex (`L1`) collapses at **7.9% Recall** and **16.7% FPR** (`F1 = 13.6%`). Pure local DeBERTa-v3-base FEVER/ANLI (`L3`) reaches **75.0% Recall** and **2.8% FPR** (`F1 = 85.1%`). Symbolic Compositional + CVSS/CPE (`L2`, `0.86 ms/claim`) reaches **92.8% Recall** and **0.0% FPR** (`F1 = 96.2%`). **V15 Production Hybrid (`L4`, `126.5 ms/claim`)** dominates every single-tier baseline at **96.1% Recall [91.7–98.2]**, **98.6% Precision [95.2–99.6]**, **2.8% FPR [0.8–9.6]**, and **97.3% F1**. The V16 dev sweep selected `NLI_ENTAILMENT_FLOOR = 0.12` at 93.5% F1 and 2.5% FPR.
 4. **Adversarial Regression Suite (`n=36`), 68-Vector Dynamic Red-Team Fuzzer & Curated Public Advisory Split (`N=18`):** Regression suite hits **100.0% Precision / 100.0% Recall / 0.0% FPR** (`36/36`). Dynamic red-team recall climbs `0.0% (L0)` → `13.5% (L1)` → `34.6% (L2)` → **94.2% [84.4–98.0] (L3 V15, `F1 = 97.0%`, `0.0%` benign FPR)** with **3 disclosed external-oracle limits (`5.8%`)**. On the `N=18` Curated Public Advisory Split, flat regex suffers **25.0% FPR**, whereas V15 achieves **100.0% Precision [70.1–100]**, **90.0% Recall [59.6–98.2]**, **94.7% F1**, and **0.0% FPR [0–32.4]**.
 
 Finally, in a **Bayesian Scenario & Paired-World Monte Carlo Sensitivity Analysis** on a 100,000-GPU frontier training twin under literature-elicited RAND RRA2849-1 OC5 priors (`N=10,000`, `seed=20261205`), exact branch-and-bound optimization shifts baseline scenario weight-exfiltration probability from **79.08% [78.3–79.9%] (SL1)** to **0.64% [0.5–0.8%] (SL5)** at **$11.20M/yr** and **4.1% GPU overhead**. Evaluating **`N = 2,000` independent Paired-World Monte Carlo draws** (each world sampling one shared baseline edge-prior scale `Uniform[0.75, 1.25]`, one shared per-control log-odds scale vector `Uniform[0.75, 1.25]`, and illustrative Beta-distributed exfiltration scenario priors `Beta(9, 11)` / `Beta(24μ, 24(1-μ))`—explicitly NOT RAND-elicited empirical fits) yields an exact paired-world **median risk reduction of `119.6×`** and **5th–95th percentile interval of `74×–197×`** (max single-control Tornado swing `0.75 pp`).
@@ -113,9 +113,29 @@ All tables below are generated programmatically by `pnpm run reproduce:paper` wi
 
 - **Auto-Generated Template Aggregate:** **98.4% Precision [91.5–99.7]**, **88.6% Recall [79.0–94.1]** (**`+12.9 pp`** over V13), **93.2% F1**, **1.4% FPR [0.3–7.7]**.
 
-### 4.3 Structured Adversarial Stress Suite (`n=224`, Developer-Authored 5-Way Ablation) & Disjoint Dev Calibration Sweep (`n=40`)
+### 4.3 Structured Adversarial Stress Suite (`n=224`, Developer-Authored 5-Way Ablation) & Disjoint Dev Calibration Sweep (`n=80`, V16)
 
-> **Dataset Provenance Disclosure:** `data/eval-benchmark-v10.json` (`72` true, `152` false) and `src/benchmark/generalizationSuite.ts` (`36` probes) are developer-authored ablation & regression suites (NOT blind benchmarks). The NLI entailment floor (`0.16`) is selected via an empirical 8-threshold sweep (`scripts/calibrate-nli-floor.ts`, `paper/dev-calibration-curve.json`, embedded in `paper/results.json`) strictly on a separate disjoint dev split (`data/dev-calibration-split.json`, `n=40`: `20` true, `20` false, `0` statement overlap with V10 and `0` CVE overlap with `TPB-v1`): recall rises `85.0% (0.06)` → `95.0% (0.10)` → `100.0% (0.14..0.30)` at `0.0%` FPR, selecting `0.16` (+0.02 conservative margin above the recall elbow).
+> **Dataset Provenance Disclosure:** `data/eval-benchmark-v10.json` (`72` true, `152` false) and `src/benchmark/generalizationSuite.ts` (`36` probes) are developer-authored ablation & regression suites (NOT blind benchmarks).
+
+The V16 dev sweep evaluated 14 candidate floors on 80 claims (40 true and 40 false). Maximizing dev F1 with FPR at or below 5% selected `NLI_ENTAILMENT_FLOOR = 0.12` from the recorded grid. Higher F1 values at 0.20–0.25 exceeded the FPR cap. The table reports the calibration artifact as recorded. [Dev calibration curve](paper/dev-calibration-curve.json)
+
+| Floor | TP | FP | TN | FN | Precision | Recall | F1 | FPR |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.06 | 34 | 0 | 40 | 6 | 100.0% | 85.0% | 91.9% | 0.0% |
+| 0.08 | 35 | 0 | 40 | 5 | 100.0% | 87.5% | 93.3% | 0.0% |
+| 0.10 | 35 | 0 | 40 | 5 | 100.0% | 87.5% | 93.3% | 0.0% |
+| **0.12** | 36 | 1 | 39 | 4 | 97.3% | 90.0% | 93.5% | 2.5% |
+| 0.14 | 36 | 2 | 38 | 4 | 94.7% | 90.0% | 92.3% | 5.0% |
+| 0.16 | 37 | 3 | 37 | 3 | 92.5% | 92.5% | 92.5% | 7.5% |
+| 0.18 | 37 | 3 | 37 | 3 | 92.5% | 92.5% | 92.5% | 7.5% |
+| 0.20 | 38 | 3 | 37 | 2 | 92.7% | 95.0% | 93.8% | 7.5% |
+| 0.22 | 39 | 3 | 37 | 1 | 92.9% | 97.5% | 95.1% | 7.5% |
+| 0.25 | 39 | 3 | 37 | 1 | 92.9% | 97.5% | 95.1% | 7.5% |
+| 0.28 | 39 | 5 | 35 | 1 | 88.6% | 97.5% | 92.9% | 12.5% |
+| 0.32 | 39 | 6 | 34 | 1 | 86.7% | 97.5% | 91.8% | 15.0% |
+| 0.36 | 40 | 7 | 33 | 0 | 85.1% | 100.0% | 92.0% | 17.5% |
+| 0.40 | 40 | 7 | 33 | 0 | 85.1% | 100.0% | 92.0% | 17.5% |
+
 
 | Verifier Architecture (`n=224`: 72 True, 152 False) | Precision [95% CI] | Recall [95% CI] | F1 | FPR ↓ [95% CI] | FNR ↓ | Mean Latency |
 |---|---:|---:|---:|---:|---:|---:|
@@ -204,7 +224,7 @@ pnpm run build:paper-html                    # Compiles offline monograph -> sub
 pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:smoke
 ```
 
-### Cross-Family Post-Freeze Blind Evaluation (`GPT-6.2 Sol`, `n=120`)
+### V15 Cross-Family Post-Freeze Blind Evaluation (`GPT-6.2 Sol`, `n=120`)
 
 An independent GPT-6.2 Sol author froze 120 claims after V15 at `61dfb9febde2958148f74024b98f766f756990ab`, using only the frozen corpus for ground truth. All 98 cited CVEs are distinct and disjoint from both the 16 curated AI-DC CVEs and the CVEs cited by the third-party blind benchmark. The canonical claims SHA-256 is `3f361e3ce9c75cb7d20657fc25e9caa99b2c2b7e2740954fe5c340ca3922bb8d`. [Frozen claims](data/codex-blind-eval-v15.json)
 
@@ -231,3 +251,38 @@ The proportions use Wilson score intervals. The F1 interval applies the F1 trans
 | False ATT&CK definitions or group attributions | 11/12 rejected | 1 falsely verified |
 
 Polarity inversions accounted for five of the 15 false positives, the highest count among the five false categories. The results describe a balanced, single-author benchmark. The report records every verdict and lists the error IDs. [Full results](paper/codex-blind-results.json)
+
+### V16 Cross-Family Post-Freeze Blind Evaluation (GPT-6.2 Sol, n=120)
+
+GPT-6.2 Sol authored 60 true and 60 false claims using the frozen corpus. The 68 distinct CVEs have zero overlap with the curated AI-DC CVEs, the V16 dev split, TPB-v1, and the V15 Codex split. The canonical claim hash is `48ce652ae8f219769550b4432a2d43569359bd8b267dd736c913e3cd299c4045`. The benchmark was committed at `34fc26285305de51714617faf72794efce9ce921` before the sole evaluation. The verifier and verified corpus matched `2e66af336300b71b982f4d11121d6bb71984b295` byte-for-byte. [Frozen claims](data/codex-blind-eval-v16.json) · [Runner](scripts/run-codex-blind-eval-v16.ts) · [Full results](paper/codex-blind-results-v16.json)
+
+The production pipeline used deterministic direct-claim input and recorded local DeBERTa NLI scores at the source gate for all 120 claims. For VERIFIED-positive scoring the confusion matrix is **TP 60, FP 17, TN 43, FN 0**. For hallucination detection, non-acceptance is positive, yielding **TP 43, FP 0, TN 60, FN 17**. The pipeline returned 77 VERIFIED, 43 REJECTED and zero PARTIAL verdicts.
+
+| Positive class | Metric | Estimate | Wilson 95% CI |
+| --- | --- | ---: | ---: |
+| VERIFIED | Precision | 77.92% | 67.46%–85.73% |
+| VERIFIED | Recall | 100.00% | 93.98%–100.00% |
+| VERIFIED | F1 | 87.59% | 80.57%–92.32% |
+| VERIFIED | False rejection rate | 0.00% | 0.00%–6.02% |
+| VERIFIED | False positive rate | 28.33% | 18.51%–40.77% |
+| VERIFIED | Accuracy | 85.83% | 78.48%–90.96% |
+| Hallucination detection | Precision | 100.00% | 91.80%–100.00% |
+| Hallucination detection | Recall | 71.67% | 59.23%–81.49% |
+| Hallucination detection | F1 | 83.50% | 74.40%–89.80% |
+
+Proportions use Wilson score intervals at 95%. F1 intervals apply the F1 transformation to the Wilson interval for Jaccard overlap. Some claims share a CVE or ATT&CK ID, so these claim-level intervals do not account for within-ID dependence.
+
+| Category | Correct / total | Accuracy | Wilson 95% CI |
+| --- | ---: | ---: | ---: |
+| True affirmative paraphrase | 15/15 | 100.00% | 79.61%–100.00% |
+| True attack technique | 10/10 | 100.00% | 72.25%–100.00% |
+| True negative polarity cvss | 10/10 | 100.00% | 72.25%–100.00% |
+| True sentence final product | 15/15 | 100.00% | 79.61%–100.00% |
+| True sentence initial gerund | 10/10 | 100.00% | 72.25%–100.00% |
+| False attack mismatch | 9/12 | 75.00% | 46.77%–91.11% |
+| False cvss metric | 11/12 | 91.67% | 64.61%–98.51% |
+| False impact exaggeration | 1/12 | 8.33% | 1.49%–35.39% |
+| False polarity inversion | 11/12 | 91.67% | 64.61%–98.51% |
+| False vendor product swap | 11/12 | 91.67% | 64.61%–98.51% |
+
+Both sentence-form categories had full retention (15/15 sentence-final product and 10/10 sentence-initial gerund). Impact exaggerations accounted for 11 of the 17 false acceptances. On the earlier TPB-v1 split, V13 recorded 79.7% F1 in the initial blind pass and V14 recorded 88.6% F1 in a diagnostic follow-up. The separate V15 Codex split recorded 88.89% F1 in its untuned pass. Those splits differ in composition from V16, so these scores do not estimate a paired change in verifier performance. [TPB-v1](data/third-party-blind-eval.json) · [V15 Codex claims](data/codex-blind-eval-v15.json) · [V15 Codex results](paper/codex-blind-results.json)

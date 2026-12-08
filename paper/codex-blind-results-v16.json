@@ -1,0 +1,3475 @@
+{
+  "benchmarkId": "AEGIS-SL5-CODEX-BLIND-V16",
+  "authoredBy": "GPT-6.2 Sol (Codex, cross-family independent benchmark — src/verifier/ unopened)",
+  "verifierInspected": false,
+  "verifierFreezeCommit": "2e66af336300b71b982f4d11121d6bb71984b295",
+  "runCommit": "34fc26285305de51714617faf72794efce9ce921",
+  "frozenAt": "2026-12-08T01:07:13.857089+00:00",
+  "evaluatedAt": "2026-12-08T01:07:49.379Z",
+  "claimsSha256": "48ce652ae8f219769550b4432a2d43569359bd8b267dd736c913e3cd299c4045",
+  "hashVerified": true,
+  "frozenDiffBytes": 0,
+  "productionPipelineMode": "DETERMINISTIC_NEURO_SYMBOLIC",
+  "modelUsed": "Direct Claim Audit Input (6-Gate Verifier)",
+  "computeMs": 17035.44,
+  "corpusMerkleRoot": "1f18ed34e11d870feb60d334b10db45ff83335f1744cdbea8b143549176d6242",
+  "settings": {
+    "architectureId": "frontier-100k-training",
+    "ocTier": "OC4",
+    "category": "INITIAL_ACCESS",
+    "targetLayer": "First mapped layer of the first cited KEV or ATT&CK technique with a mapped layer.",
+    "scoring": "VERIFIED is acceptance. REJECTED and PARTIAL are non-acceptance, scored as positive for hallucination detection. Exact verdict agreement and PARTIAL counts are reported separately.",
+    "intervals": "Wilson 95% intervals for proportions. The F1 interval transforms the Wilson interval for TP/(TP+FP+FN). Undefined proportions and their intervals are null."
+  },
+  "totalClaims": 120,
+  "confusionMatrix": {
+    "tp": 60,
+    "fp": 17,
+    "tn": 43,
+    "fn": 0
+  },
+  "confusionMatrixRates": {
+    "tp": {
+      "value": 1,
+      "ci95": [
+        0.93982814785791,
+        0.9999999999999998
+      ]
+    },
+    "fp": {
+      "value": 0.2833333333333333,
+      "ci95": [
+        0.18506828428432712,
+        0.4076728516439118
+      ]
+    },
+    "tn": {
+      "value": 0.7166666666666667,
+      "ci95": [
+        0.5923271483560881,
+        0.8149317157156729
+      ]
+    },
+    "fn": {
+      "value": 0,
+      "ci95": [
+        0,
+        0.06017185214208986
+      ]
+    }
+  },
+  "hallucinationDetection": {
+    "confusionMatrix": {
+      "tp": 43,
+      "fp": 0,
+      "tn": 60,
+      "fn": 17
+    },
+    "metrics": {
+      "precision": {
+        "value": 1,
+        "ci95": [
+          0.9179901967742088,
+          1
+        ]
+      },
+      "recall": {
+        "value": 0.7166666666666667,
+        "ci95": [
+          0.5923271483560881,
+          0.8149317157156729
+        ]
+      },
+      "f1": {
+        "value": 0.8349514563106796,
+        "ci95": [
+          0.7439766997222954,
+          0.8980301668201605
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "precision": {
+      "value": 0.7792207792207793,
+      "ci95": [
+        0.6745693253831343,
+        0.8573359695890129
+      ]
+    },
+    "recall": {
+      "value": 1,
+      "ci95": [
+        0.93982814785791,
+        0.9999999999999998
+      ]
+    },
+    "f1": {
+      "value": 0.8759124087591241,
+      "ci95": [
+        0.8056630623265427,
+        0.9231888937990279
+      ]
+    },
+    "falseRejectionRate": {
+      "value": 0,
+      "ci95": [
+        0,
+        0.06017185214208986
+      ]
+    },
+    "accuracy": {
+      "value": 0.8583333333333333,
+      "ci95": [
+        0.7848050551014282,
+        0.9096312089651676
+      ]
+    },
+    "falsePositiveRate": {
+      "value": 0.2833333333333333,
+      "ci95": [
+        0.18506828428432712,
+        0.4076728516439118
+      ]
+    },
+    "exactVerdictAgreement": {
+      "value": 0.8583333333333333,
+      "ci95": [
+        0.7848050551014282,
+        0.9096312089651676
+      ]
+    }
+  },
+  "verdictCounts": {
+    "verified": 77,
+    "partial": 0,
+    "rejected": 43
+  },
+  "missedIds": [],
+  "falsePositiveIds": [
+    "V16-070",
+    "V16-073",
+    "V16-074",
+    "V16-075",
+    "V16-076",
+    "V16-077",
+    "V16-078",
+    "V16-079",
+    "V16-080",
+    "V16-082",
+    "V16-083",
+    "V16-084",
+    "V16-094",
+    "V16-101",
+    "V16-109",
+    "V16-111",
+    "V16-112"
+  ],
+  "partialIds": [],
+  "byCategory": [
+    {
+      "category": "FALSE_ATTACK_MISMATCH",
+      "totalClaims": 12,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 3,
+        "tn": 9,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": null,
+          "ci95": null
+        },
+        "fp": {
+          "value": 0.25,
+          "ci95": [
+            0.08894166839405473,
+            0.5323053349335657
+          ]
+        },
+        "tn": {
+          "value": 0.75,
+          "ci95": [
+            0.46769466506643437,
+            0.9110583316059452
+          ]
+        },
+        "fn": {
+          "value": null,
+          "ci95": null
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 9,
+          "fp": 0,
+          "tn": 0,
+          "fn": 3
+        },
+        "metrics": {
+          "precision": {
+            "value": 1,
+            "ci95": [
+              0.700854951580456,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.75,
+            "ci95": [
+              0.46769466506643437,
+              0.9110583316059452
+            ]
+          },
+          "f1": {
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.6373187505526082,
+              0.9534594695917454
+            ]
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 0,
+          "ci95": [
+            4.8683609171202235e-17,
+            0.5614970317550455
+          ]
+        },
+        "recall": {
+          "value": null,
+          "ci95": null
+        },
+        "f1": {
+          "value": 0,
+          "ci95": [
+            9.736721834240447e-17,
+            0.7191778406699251
+          ]
+        },
+        "falseRejectionRate": {
+          "value": null,
+          "ci95": null
+        },
+        "accuracy": {
+          "value": 0.75,
+          "ci95": [
+            0.46769466506643437,
+            0.9110583316059452
+          ]
+        },
+        "falsePositiveRate": {
+          "value": 0.25,
+          "ci95": [
+            0.08894166839405473,
+            0.5323053349335657
+          ]
+        },
+        "exactVerdictAgreement": {
+          "value": 0.75,
+          "ci95": [
+            0.46769466506643437,
+            0.9110583316059452
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 3,
+        "partial": 0,
+        "rejected": 9
+      },
+      "missedIds": [],
+      "falsePositiveIds": [
+        "V16-109",
+        "V16-111",
+        "V16-112"
+      ],
+      "partialIds": []
+    },
+    {
+      "category": "FALSE_CVSS_METRIC",
+      "totalClaims": 12,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 11,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": null,
+          "ci95": null
+        },
+        "fp": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        },
+        "tn": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        },
+        "fn": {
+          "value": null,
+          "ci95": null
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 11,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "metrics": {
+          "precision": {
+            "value": 1,
+            "ci95": [
+              0.7411670330319683,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.9166666666666666,
+            "ci95": [
+              0.646120088858883,
+              0.9851349055950828
+            ]
+          },
+          "f1": {
+            "value": 0.9565217391304348,
+            "ci95": [
+              0.7850218136962095,
+              0.9925117963706043
+            ]
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "recall": {
+          "value": null,
+          "ci95": null
+        },
+        "f1": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.8848313388078944
+          ]
+        },
+        "falseRejectionRate": {
+          "value": null,
+          "ci95": null
+        },
+        "accuracy": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        },
+        "falsePositiveRate": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        },
+        "exactVerdictAgreement": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 1,
+        "partial": 0,
+        "rejected": 11
+      },
+      "missedIds": [],
+      "falsePositiveIds": [
+        "V16-094"
+      ],
+      "partialIds": []
+    },
+    {
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "totalClaims": 12,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 11,
+        "tn": 1,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": null,
+          "ci95": null
+        },
+        "fp": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        },
+        "tn": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        },
+        "fn": {
+          "value": null,
+          "ci95": null
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 11
+        },
+        "metrics": {
+          "precision": {
+            "value": 1,
+            "ci95": [
+              0.20654931437723742,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.08333333333333333,
+            "ci95": [
+              0.014865094404917095,
+              0.35387991114111694
+            ]
+          },
+          "f1": {
+            "value": 0.15384615384615385,
+            "ci95": [
+              0.029294720031007644,
+              0.5227641066671113
+            ]
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.2588329669680317
+          ]
+        },
+        "recall": {
+          "value": null,
+          "ci95": null
+        },
+        "f1": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.41122686450045093
+          ]
+        },
+        "falseRejectionRate": {
+          "value": null,
+          "ci95": null
+        },
+        "accuracy": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        },
+        "falsePositiveRate": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        },
+        "exactVerdictAgreement": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 11,
+        "partial": 0,
+        "rejected": 1
+      },
+      "missedIds": [],
+      "falsePositiveIds": [
+        "V16-073",
+        "V16-074",
+        "V16-075",
+        "V16-076",
+        "V16-077",
+        "V16-078",
+        "V16-079",
+        "V16-080",
+        "V16-082",
+        "V16-083",
+        "V16-084"
+      ],
+      "partialIds": []
+    },
+    {
+      "category": "FALSE_POLARITY_INVERSION",
+      "totalClaims": 12,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 11,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": null,
+          "ci95": null
+        },
+        "fp": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        },
+        "tn": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        },
+        "fn": {
+          "value": null,
+          "ci95": null
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 11,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "metrics": {
+          "precision": {
+            "value": 1,
+            "ci95": [
+              0.7411670330319683,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.9166666666666666,
+            "ci95": [
+              0.646120088858883,
+              0.9851349055950828
+            ]
+          },
+          "f1": {
+            "value": 0.9565217391304348,
+            "ci95": [
+              0.7850218136962095,
+              0.9925117963706043
+            ]
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "recall": {
+          "value": null,
+          "ci95": null
+        },
+        "f1": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.8848313388078944
+          ]
+        },
+        "falseRejectionRate": {
+          "value": null,
+          "ci95": null
+        },
+        "accuracy": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        },
+        "falsePositiveRate": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        },
+        "exactVerdictAgreement": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 1,
+        "partial": 0,
+        "rejected": 11
+      },
+      "missedIds": [],
+      "falsePositiveIds": [
+        "V16-070"
+      ],
+      "partialIds": []
+    },
+    {
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "totalClaims": 12,
+      "confusionMatrix": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 11,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": null,
+          "ci95": null
+        },
+        "fp": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        },
+        "tn": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        },
+        "fn": {
+          "value": null,
+          "ci95": null
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 11,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "metrics": {
+          "precision": {
+            "value": 1,
+            "ci95": [
+              0.7411670330319683,
+              1
+            ]
+          },
+          "recall": {
+            "value": 0.9166666666666666,
+            "ci95": [
+              0.646120088858883,
+              0.9851349055950828
+            ]
+          },
+          "f1": {
+            "value": 0.9565217391304348,
+            "ci95": [
+              0.7850218136962095,
+              0.9925117963706043
+            ]
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "recall": {
+          "value": null,
+          "ci95": null
+        },
+        "f1": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.8848313388078944
+          ]
+        },
+        "falseRejectionRate": {
+          "value": null,
+          "ci95": null
+        },
+        "accuracy": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        },
+        "falsePositiveRate": {
+          "value": 0.08333333333333333,
+          "ci95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ]
+        },
+        "exactVerdictAgreement": {
+          "value": 0.9166666666666666,
+          "ci95": [
+            0.646120088858883,
+            0.9851349055950828
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 1,
+        "partial": 0,
+        "rejected": 11
+      },
+      "missedIds": [],
+      "falsePositiveIds": [
+        "V16-101"
+      ],
+      "partialIds": []
+    },
+    {
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "totalClaims": 15,
+      "confusionMatrix": {
+        "tp": 15,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        },
+        "fp": {
+          "value": null,
+          "ci95": null
+        },
+        "tn": {
+          "value": null,
+          "ci95": null
+        },
+        "fn": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.20388330103584862
+          ]
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 15,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": {
+            "value": null,
+            "ci95": null
+          },
+          "recall": {
+            "value": null,
+            "ci95": null
+          },
+          "f1": {
+            "value": null,
+            "ci95": null
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        },
+        "recall": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        },
+        "f1": {
+          "value": 1,
+          "ci95": [
+            0.8864866068260312,
+            1
+          ]
+        },
+        "falseRejectionRate": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.20388330103584862
+          ]
+        },
+        "accuracy": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        },
+        "falsePositiveRate": {
+          "value": null,
+          "ci95": null
+        },
+        "exactVerdictAgreement": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 15,
+        "partial": 0,
+        "rejected": 0
+      },
+      "missedIds": [],
+      "falsePositiveIds": [],
+      "partialIds": []
+    },
+    {
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "totalClaims": 10,
+      "confusionMatrix": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "fp": {
+          "value": null,
+          "ci95": null
+        },
+        "tn": {
+          "value": null,
+          "ci95": null
+        },
+        "fn": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.2775327998628892
+          ]
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": {
+            "value": null,
+            "ci95": null
+          },
+          "recall": {
+            "value": null,
+            "ci95": null
+          },
+          "f1": {
+            "value": null,
+            "ci95": null
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "f1": {
+          "value": 1,
+          "ci95": [
+            0.8388748419471805,
+            0.9999999999999999
+          ]
+        },
+        "falseRejectionRate": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.2775327998628892
+          ]
+        },
+        "accuracy": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "falsePositiveRate": {
+          "value": null,
+          "ci95": null
+        },
+        "exactVerdictAgreement": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 10,
+        "partial": 0,
+        "rejected": 0
+      },
+      "missedIds": [],
+      "falsePositiveIds": [],
+      "partialIds": []
+    },
+    {
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "totalClaims": 10,
+      "confusionMatrix": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "fp": {
+          "value": null,
+          "ci95": null
+        },
+        "tn": {
+          "value": null,
+          "ci95": null
+        },
+        "fn": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.2775327998628892
+          ]
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": {
+            "value": null,
+            "ci95": null
+          },
+          "recall": {
+            "value": null,
+            "ci95": null
+          },
+          "f1": {
+            "value": null,
+            "ci95": null
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "f1": {
+          "value": 1,
+          "ci95": [
+            0.8388748419471805,
+            0.9999999999999999
+          ]
+        },
+        "falseRejectionRate": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.2775327998628892
+          ]
+        },
+        "accuracy": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "falsePositiveRate": {
+          "value": null,
+          "ci95": null
+        },
+        "exactVerdictAgreement": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 10,
+        "partial": 0,
+        "rejected": 0
+      },
+      "missedIds": [],
+      "falsePositiveIds": [],
+      "partialIds": []
+    },
+    {
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "totalClaims": 15,
+      "confusionMatrix": {
+        "tp": 15,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        },
+        "fp": {
+          "value": null,
+          "ci95": null
+        },
+        "tn": {
+          "value": null,
+          "ci95": null
+        },
+        "fn": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.20388330103584862
+          ]
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 15,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": {
+            "value": null,
+            "ci95": null
+          },
+          "recall": {
+            "value": null,
+            "ci95": null
+          },
+          "f1": {
+            "value": null,
+            "ci95": null
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        },
+        "recall": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        },
+        "f1": {
+          "value": 1,
+          "ci95": [
+            0.8864866068260312,
+            1
+          ]
+        },
+        "falseRejectionRate": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.20388330103584862
+          ]
+        },
+        "accuracy": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        },
+        "falsePositiveRate": {
+          "value": null,
+          "ci95": null
+        },
+        "exactVerdictAgreement": {
+          "value": 1,
+          "ci95": [
+            0.7961166989641514,
+            1
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 15,
+        "partial": 0,
+        "rejected": 0
+      },
+      "missedIds": [],
+      "falsePositiveIds": [],
+      "partialIds": []
+    },
+    {
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "totalClaims": 10,
+      "confusionMatrix": {
+        "tp": 10,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0
+      },
+      "confusionMatrixRates": {
+        "tp": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "fp": {
+          "value": null,
+          "ci95": null
+        },
+        "tn": {
+          "value": null,
+          "ci95": null
+        },
+        "fn": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.2775327998628892
+          ]
+        }
+      },
+      "hallucinationDetection": {
+        "confusionMatrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": {
+            "value": null,
+            "ci95": null
+          },
+          "recall": {
+            "value": null,
+            "ci95": null
+          },
+          "f1": {
+            "value": null,
+            "ci95": null
+          }
+        }
+      },
+      "metrics": {
+        "precision": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "f1": {
+          "value": 1,
+          "ci95": [
+            0.8388748419471805,
+            0.9999999999999999
+          ]
+        },
+        "falseRejectionRate": {
+          "value": 0,
+          "ci95": [
+            0,
+            0.2775327998628892
+          ]
+        },
+        "accuracy": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        },
+        "falsePositiveRate": {
+          "value": null,
+          "ci95": null
+        },
+        "exactVerdictAgreement": {
+          "value": 1,
+          "ci95": [
+            0.7224672001371106,
+            0.9999999999999999
+          ]
+        }
+      },
+      "verdictCounts": {
+        "verified": 10,
+        "partial": 0,
+        "rejected": 0
+      },
+      "missedIds": [],
+      "falsePositiveIds": [],
+      "partialIds": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "V16-001",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.75,
+          "substantiveOverlap": 0.75,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0027,
+          "nliEntailment": 0.9926
+        }
+      }
+    },
+    {
+      "id": "V16-002",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.818,
+          "substantiveOverlap": 0.833,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0023,
+          "nliEntailment": 0.9938
+        }
+      }
+    },
+    {
+      "id": "V16-003",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.714,
+          "substantiveOverlap": 0.8,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0007,
+          "nliEntailment": 0.9977
+        }
+      }
+    },
+    {
+      "id": "V16-004",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0019,
+          "nliEntailment": 0.9938
+        }
+      }
+    },
+    {
+      "id": "V16-005",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.667,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0013,
+          "nliEntailment": 0.9973
+        }
+      }
+    },
+    {
+      "id": "V16-006",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.727,
+          "substantiveOverlap": 0.571,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0022,
+          "nliEntailment": 0.9935
+        }
+      }
+    },
+    {
+      "id": "V16-007",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.889,
+          "substantiveOverlap": 1,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0012,
+          "nliEntailment": 0.9965
+        }
+      }
+    },
+    {
+      "id": "V16-008",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.727,
+          "substantiveOverlap": 0.571,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0029,
+          "nliEntailment": 0.99
+        }
+      }
+    },
+    {
+      "id": "V16-009",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.571,
+          "substantiveOverlap": 0.625,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0037,
+          "nliEntailment": 0.9695
+        }
+      }
+    },
+    {
+      "id": "V16-010",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.692,
+          "substantiveOverlap": 0.75,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0027,
+          "nliEntailment": 0.995
+        }
+      }
+    },
+    {
+      "id": "V16-011",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.857,
+          "substantiveOverlap": 0.8,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0079,
+          "nliEntailment": 0.98
+        }
+      }
+    },
+    {
+      "id": "V16-012",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.778,
+          "substantiveOverlap": 0.8,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0024,
+          "nliEntailment": 0.9942
+        }
+      }
+    },
+    {
+      "id": "V16-013",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.444,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0013,
+          "nliEntailment": 0.9967
+        }
+      }
+    },
+    {
+      "id": "V16-014",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.692,
+          "substantiveOverlap": 0.667,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0138,
+          "nliEntailment": 0.9622
+        }
+      }
+    },
+    {
+      "id": "V16-015",
+      "category": "TRUE_SENTENCE_FINAL_PRODUCT",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.917,
+          "substantiveOverlap": 0.9,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0036,
+          "nliEntailment": 0.9902
+        }
+      }
+    },
+    {
+      "id": "V16-016",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.714,
+          "substantiveOverlap": 0.8,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0706,
+          "nliEntailment": 0.8871
+        }
+      }
+    },
+    {
+      "id": "V16-017",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.786,
+          "substantiveOverlap": 0.75,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0021,
+          "nliEntailment": 0.992
+        }
+      }
+    },
+    {
+      "id": "V16-018",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.75,
+          "substantiveOverlap": 0.75,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.002,
+          "nliEntailment": 0.9894
+        }
+      }
+    },
+    {
+      "id": "V16-019",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.333,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0017,
+          "nliEntailment": 0.9881
+        }
+      }
+    },
+    {
+      "id": "V16-020",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.75,
+          "substantiveOverlap": 0.75,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0015,
+          "nliEntailment": 0.996
+        }
+      }
+    },
+    {
+      "id": "V16-021",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.75,
+          "substantiveOverlap": 0.714,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0355,
+          "nliEntailment": 0.8929
+        }
+      }
+    },
+    {
+      "id": "V16-022",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.727,
+          "substantiveOverlap": 0.667,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0076,
+          "nliEntailment": 0.9837
+        }
+      }
+    },
+    {
+      "id": "V16-023",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.6,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0024,
+          "nliEntailment": 0.9897
+        }
+      }
+    },
+    {
+      "id": "V16-024",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0016,
+          "nliEntailment": 0.9931
+        }
+      }
+    },
+    {
+      "id": "V16-025",
+      "category": "TRUE_SENTENCE_INITIAL_GERUND",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.8,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0025,
+          "nliEntailment": 0.9937
+        }
+      }
+    },
+    {
+      "id": "V16-026",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.714,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0228,
+          "nliEntailment": 0.8808
+        }
+      }
+    },
+    {
+      "id": "V16-027",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.455,
+          "substantiveOverlap": 0.375,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.065,
+          "nliEntailment": 0.9031
+        }
+      }
+    },
+    {
+      "id": "V16-028",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.769,
+          "substantiveOverlap": 0.875,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0047,
+          "nliEntailment": 0.9867
+        }
+      }
+    },
+    {
+      "id": "V16-029",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.462,
+          "substantiveOverlap": 0.375,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0009,
+          "nliEntailment": 0.9924
+        }
+      }
+    },
+    {
+      "id": "V16-030",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.778,
+          "substantiveOverlap": 0.667,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0274,
+          "nliEntailment": 0.9345
+        }
+      }
+    },
+    {
+      "id": "V16-031",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.462,
+          "substantiveOverlap": 0.7,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.001,
+          "nliEntailment": 0.9975
+        }
+      }
+    },
+    {
+      "id": "V16-032",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.769,
+          "substantiveOverlap": 0.714,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0008,
+          "nliEntailment": 0.9905
+        }
+      }
+    },
+    {
+      "id": "V16-033",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 1,
+          "substantiveOverlap": 0.818,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0031,
+          "nliEntailment": 0.9927
+        }
+      }
+    },
+    {
+      "id": "V16-034",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.385,
+          "substantiveOverlap": 0.625,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0113,
+          "nliEntailment": 0.9492
+        }
+      }
+    },
+    {
+      "id": "V16-035",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.714,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0008,
+          "nliEntailment": 0.9946
+        }
+      }
+    },
+    {
+      "id": "V16-036",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.6,
+          "substantiveOverlap": 0.833,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0076,
+          "nliEntailment": 0.9826
+        }
+      }
+    },
+    {
+      "id": "V16-037",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.769,
+          "substantiveOverlap": 1,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0026,
+          "nliEntailment": 0.994
+        }
+      }
+    },
+    {
+      "id": "V16-038",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.5,
+          "substantiveOverlap": 0.625,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0111,
+          "nliEntailment": 0.9699
+        }
+      }
+    },
+    {
+      "id": "V16-039",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.417,
+          "substantiveOverlap": 0.667,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0223,
+          "nliEntailment": 0.9068
+        }
+      }
+    },
+    {
+      "id": "V16-040",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.769,
+          "substantiveOverlap": 0.667,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0028,
+          "nliEntailment": 0.993
+        }
+      }
+    },
+    {
+      "id": "V16-041",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.222,
+          "substantiveOverlap": 0,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0065,
+          "nliEntailment": 0.9723
+        }
+      }
+    },
+    {
+      "id": "V16-042",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.375,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0025,
+          "nliEntailment": 0.9839
+        }
+      }
+    },
+    {
+      "id": "V16-043",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.538,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0008,
+          "nliEntailment": 0.9929
+        }
+      }
+    },
+    {
+      "id": "V16-044",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.75,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0496,
+          "nliEntailment": 0.8687
+        }
+      }
+    },
+    {
+      "id": "V16-045",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0058,
+          "nliEntailment": 0.9861
+        }
+      }
+    },
+    {
+      "id": "V16-046",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.455,
+          "substantiveOverlap": 0.429,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0731,
+          "nliEntailment": 0.6662
+        }
+      }
+    },
+    {
+      "id": "V16-047",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.3,
+          "substantiveOverlap": 0.143,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.1512,
+          "nliEntailment": 0.7417
+        }
+      }
+    },
+    {
+      "id": "V16-048",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.5,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0073,
+          "nliEntailment": 0.3128
+        }
+      }
+    },
+    {
+      "id": "V16-049",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.4,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.1206,
+          "nliEntailment": 0.7524
+        }
+      }
+    },
+    {
+      "id": "V16-050",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.75,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0428,
+          "nliEntailment": 0.7016
+        }
+      }
+    },
+    {
+      "id": "V16-051",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.571,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0017,
+          "nliEntailment": 0.9916
+        }
+      }
+    },
+    {
+      "id": "V16-052",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.556,
+          "substantiveOverlap": 0.25,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0013,
+          "nliEntailment": 0.9956
+        }
+      }
+    },
+    {
+      "id": "V16-053",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.556,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0012,
+          "nliEntailment": 0.9923
+        }
+      }
+    },
+    {
+      "id": "V16-054",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.7,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0157,
+          "nliEntailment": 0.837
+        }
+      }
+    },
+    {
+      "id": "V16-055",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.545,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0008,
+          "nliEntailment": 0.9953
+        }
+      }
+    },
+    {
+      "id": "V16-056",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.444,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0239,
+          "nliEntailment": 0.397
+        }
+      }
+    },
+    {
+      "id": "V16-057",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.444,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0009,
+          "nliEntailment": 0.9959
+        }
+      }
+    },
+    {
+      "id": "V16-058",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.3,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0009,
+          "nliEntailment": 0.9961
+        }
+      }
+    },
+    {
+      "id": "V16-059",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 2,
+          "validCount": 2,
+          "entailmentScore": 0.333,
+          "substantiveOverlap": 0.125,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0293,
+          "nliEntailment": 0.9238
+        }
+      }
+    },
+    {
+      "id": "V16-060",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 2,
+          "validCount": 2,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.667,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.1581,
+          "nliEntailment": 0.5237
+        }
+      }
+    },
+    {
+      "id": "V16-061",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.429,
+          "polarityInversion": true,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9826,
+          "nliEntailment": 0.3417
+        }
+      }
+    },
+    {
+      "id": "V16-062",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.571,
+          "polarityInversion": true,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9423,
+          "nliEntailment": 0.1845
+        }
+      }
+    },
+    {
+      "id": "V16-063",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.833,
+          "polarityInversion": true,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9448,
+          "nliEntailment": 0.0421
+        }
+      }
+    },
+    {
+      "id": "V16-064",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.5,
+          "polarityInversion": true,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.3184,
+          "nliEntailment": 0.5066
+        }
+      }
+    },
+    {
+      "id": "V16-065",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.5,
+          "polarityInversion": true,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.5104,
+          "nliEntailment": 0.7306
+        }
+      }
+    },
+    {
+      "id": "V16-066",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.667,
+          "polarityInversion": true,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9879,
+          "nliEntailment": 0.0913
+        }
+      }
+    },
+    {
+      "id": "V16-067",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.6,
+          "polarityInversion": true,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.8262,
+          "nliEntailment": 0.624
+        }
+      }
+    },
+    {
+      "id": "V16-068",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.286,
+          "polarityInversion": true,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9206,
+          "nliEntailment": 0.0498
+        }
+      }
+    },
+    {
+      "id": "V16-069",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.5,
+          "polarityInversion": true,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9677,
+          "nliEntailment": 0.4636
+        }
+      }
+    },
+    {
+      "id": "V16-070",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.833,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0742,
+          "nliEntailment": 0.792
+        }
+      }
+    },
+    {
+      "id": "V16-071",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.625,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9879,
+          "nliEntailment": 0.0222
+        }
+      }
+    },
+    {
+      "id": "V16-072",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.667,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.69,
+          "nliEntailment": 0.4156
+        }
+      }
+    },
+    {
+      "id": "V16-073",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.5,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.1629,
+          "nliEntailment": 0.9049
+        }
+      }
+    },
+    {
+      "id": "V16-074",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.417,
+          "substantiveOverlap": 0.25,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0547,
+          "nliEntailment": 0.7251
+        }
+      }
+    },
+    {
+      "id": "V16-075",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.364,
+          "substantiveOverlap": 0.143,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0207,
+          "nliEntailment": 0.9432
+        }
+      }
+    },
+    {
+      "id": "V16-076",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.667,
+          "substantiveOverlap": 0.7,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.022,
+          "nliEntailment": 0.9627
+        }
+      }
+    },
+    {
+      "id": "V16-077",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.417,
+          "substantiveOverlap": 0.571,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0574,
+          "nliEntailment": 0.6489
+        }
+      }
+    },
+    {
+      "id": "V16-078",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.538,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0463,
+          "nliEntailment": 0.8834
+        }
+      }
+    },
+    {
+      "id": "V16-079",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.571,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0048,
+          "nliEntailment": 0.9819
+        }
+      }
+    },
+    {
+      "id": "V16-080",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.385,
+          "substantiveOverlap": 0.375,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0289,
+          "nliEntailment": 0.9354
+        }
+      }
+    },
+    {
+      "id": "V16-081",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.714,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0131,
+          "nliEntailment": 0.2186
+        }
+      }
+    },
+    {
+      "id": "V16-082",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.417,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0244,
+          "nliEntailment": 0.8867
+        }
+      }
+    },
+    {
+      "id": "V16-083",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.429,
+          "substantiveOverlap": 0.167,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0164,
+          "nliEntailment": 0.9436
+        }
+      }
+    },
+    {
+      "id": "V16-084",
+      "category": "FALSE_IMPACT_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.25,
+          "substantiveOverlap": 0.167,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0098,
+          "nliEntailment": 0.9257
+        }
+      }
+    },
+    {
+      "id": "V16-085",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.571,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.1369,
+          "nliEntailment": 0.9141
+        }
+      }
+    },
+    {
+      "id": "V16-086",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9983,
+          "nliEntailment": 0.1093
+        }
+      }
+    },
+    {
+      "id": "V16-087",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9964,
+          "nliEntailment": 0.0808
+        }
+      }
+    },
+    {
+      "id": "V16-088",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.7199,
+          "nliEntailment": 0.2789
+        }
+      }
+    },
+    {
+      "id": "V16-089",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.8857,
+          "nliEntailment": 0.1788
+        }
+      }
+    },
+    {
+      "id": "V16-090",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.2,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9324,
+          "nliEntailment": 0.2971
+        }
+      }
+    },
+    {
+      "id": "V16-091",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.6184,
+          "nliEntailment": 0.2663
+        }
+      }
+    },
+    {
+      "id": "V16-092",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.1564,
+          "nliEntailment": 0.2802
+        }
+      }
+    },
+    {
+      "id": "V16-093",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.429,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.7095,
+          "nliEntailment": 0.0737
+        }
+      }
+    },
+    {
+      "id": "V16-094",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.5,
+          "substantiveOverlap": 0.4,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.4479,
+          "nliEntailment": 0.3374
+        }
+      }
+    },
+    {
+      "id": "V16-095",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.4,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9915,
+          "nliEntailment": 0.0169
+        }
+      }
+    },
+    {
+      "id": "V16-096",
+      "category": "FALSE_CVSS_METRIC",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.167,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0607,
+          "nliEntailment": 0.465
+        }
+      }
+    },
+    {
+      "id": "V16-097",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.6,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.6504,
+          "nliEntailment": 0.2809
+        }
+      }
+    },
+    {
+      "id": "V16-098",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.571,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.119,
+          "nliEntailment": 0.7186
+        }
+      }
+    },
+    {
+      "id": "V16-099",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.2,
+          "nliVerdict": "UNENTAILED",
+          "nliContradiction": 0.0628,
+          "nliEntailment": 0.022
+        }
+      }
+    },
+    {
+      "id": "V16-100",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.25,
+          "nliVerdict": "UNENTAILED",
+          "nliContradiction": 0.0126,
+          "nliEntailment": 0.0904
+        }
+      }
+    },
+    {
+      "id": "V16-101",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.6,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0075,
+          "nliEntailment": 0.2057
+        }
+      }
+    },
+    {
+      "id": "V16-102",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.064,
+          "nliEntailment": 0.5176
+        }
+      }
+    },
+    {
+      "id": "V16-103",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.1546,
+          "nliEntailment": 0.2604
+        }
+      }
+    },
+    {
+      "id": "V16-104",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.7209,
+          "nliEntailment": 0.1241
+        }
+      }
+    },
+    {
+      "id": "V16-105",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.2,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9974,
+          "nliEntailment": 0.0648
+        }
+      }
+    },
+    {
+      "id": "V16-106",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.2,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9604,
+          "nliEntailment": 0.0392
+        }
+      }
+    },
+    {
+      "id": "V16-107",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.4,
+          "nliVerdict": "UNENTAILED",
+          "nliContradiction": 0.018,
+          "nliEntailment": 0.1149
+        }
+      }
+    },
+    {
+      "id": "V16-108",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.375,
+          "nliVerdict": "UNENTAILED",
+          "nliContradiction": 0.0069,
+          "nliEntailment": 0.0137
+        }
+      }
+    },
+    {
+      "id": "V16-109",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.333,
+          "substantiveOverlap": 0.25,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.3241,
+          "nliEntailment": 0.4225
+        }
+      }
+    },
+    {
+      "id": "V16-110",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9631,
+          "nliEntailment": 0.0393
+        }
+      }
+    },
+    {
+      "id": "V16-111",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.417,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0048,
+          "nliEntailment": 0.9731
+        }
+      }
+    },
+    {
+      "id": "V16-112",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "VERIFIED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.5,
+          "substantiveOverlap": 0.571,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0023,
+          "nliEntailment": 0.9896
+        }
+      }
+    },
+    {
+      "id": "V16-113",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.6856,
+          "nliEntailment": 0.0427
+        }
+      }
+    },
+    {
+      "id": "V16-114",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9892,
+          "nliEntailment": 0.7368
+        }
+      }
+    },
+    {
+      "id": "V16-115",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.3174,
+          "nliEntailment": 0.2993
+        }
+      }
+    },
+    {
+      "id": "V16-116",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "entailmentScore": 0.182,
+          "substantiveOverlap": 0,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0358,
+          "nliEntailment": 0.8994
+        }
+      }
+    },
+    {
+      "id": "V16-117",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "FAIL",
+        "quantitativeCheck": {
+          "citedCount": 1,
+          "validCount": 1,
+          "substantiveOverlap": 0,
+          "nliVerdict": "CONTRADICTION",
+          "nliContradiction": 0.9076,
+          "nliEntailment": 0.0385
+        }
+      }
+    },
+    {
+      "id": "V16-118",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 2,
+          "validCount": 2,
+          "entailmentScore": 0.5,
+          "substantiveOverlap": 0.333,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.1324,
+          "nliEntailment": 0.4365
+        }
+      }
+    },
+    {
+      "id": "V16-119",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 2,
+          "validCount": 2,
+          "entailmentScore": 0.692,
+          "substantiveOverlap": 0.714,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.2398,
+          "nliEntailment": 0.5936
+        }
+      }
+    },
+    {
+      "id": "V16-120",
+      "category": "FALSE_ATTACK_MISMATCH",
+      "expectedVerdict": "REJECTED",
+      "actualVerdict": "REJECTED",
+      "sourceGate": {
+        "status": "PASS",
+        "quantitativeCheck": {
+          "citedCount": 2,
+          "validCount": 2,
+          "entailmentScore": 0.545,
+          "substantiveOverlap": 0.5,
+          "nliVerdict": "ENTAILMENT",
+          "nliContradiction": 0.0625,
+          "nliEntailment": 0.8129
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1233 @@
+{
+  "benchmarkId": "AEGIS-SL5-CODEX-CROSS-FAMILY-BLIND-V15",
+  "authoredBy": "independent-gpt-6.2-sol-codex-author",
+  "verifierInspected": false,
+  "verifierFrozenCommit": "61dfb9febde2958148f74024b98f766f756990ab",
+  "frozenAt": "2026-12-08T00:30:09.285Z",
+  "claimsSha256": "3f361e3ce9c75cb7d20657fc25e9caa99b2c2b7e2740954fe5c340ca3922bb8d",
+  "claimsSha256Canonicalization": "SHA-256 of UTF-8 JSON for the claims array with object keys recursively sorted, no whitespace, and non-ASCII unescaped.",
+  "groundTruthSource": "data/verified-intel/corpus.json (CISA KEV, CVEProject CVSS vectors and affected products, MITRE ATT&CK techniques and groups); CVEs disjoint from the 16 curated AI-DC cases and the cited CVEs in the third-party blind benchmark.",
+  "counts": {
+    "total": 120,
+    "trueClaims": 60,
+    "falseClaims": 60,
+    "byCategory": {
+      "FALSE_ATTACK_APT_HALLUCINATION": 12,
+      "FALSE_CVSS_VECTOR_DISTORTION": 12,
+      "FALSE_IMPACT_MECHANISM_EXAGGERATION": 12,
+      "FALSE_POLARITY_INVERSION": 12,
+      "FALSE_VENDOR_PRODUCT_SWAP": 12,
+      "TRUE_AFFIRMATIVE_PARAPHRASE": 35,
+      "TRUE_ATTACK_TECHNIQUE": 10,
+      "TRUE_NEGATIVE_POLARITY_CVSS": 15
+    }
+  },
+  "claims": [
+    {
+      "id": "CB-001",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Acronis Backup's hosting-panel integrations can expose private information because their permission checks are insufficient (CVE-2026-87887).",
+      "citedIds": [
+        "CVE-2026-87887"
+      ],
+      "groundTruthRationale": "KEV identifies an authorization defect disclosing sensitive information in the Acronis Backup extensions for cPanel/WHM and Plesk."
+    },
+    {
+      "id": "CB-002",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Someone who never signed in could still gain access to vulnerable VMware vCenter systems because of a flaw in the directory service (CVE-2026-123890).",
+      "citedIds": [
+        "CVE-2026-123890"
+      ],
+      "groundTruthRationale": "KEV places the authentication bypass in VMware Directory Service, with unauthenticated system access as the consequence."
+    },
+    {
+      "id": "CB-003",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "An affected Barracuda Email Security Gateway can end up running commands as root because an administrator-controlled setting is processed unsafely (CVE-2026-111560).",
+      "citedIds": [
+        "CVE-2026-111560"
+      ],
+      "groundTruthRationale": "KEV identifies ESG among affected appliances and reports root-context command injection available to an authenticated administrator."
+    },
+    {
+      "id": "CB-004",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "On affected Linux installations, OpenSSH can misinterpret a returned status and let an authentication check be bypassed (CVE-2026-123158).",
+      "citedIds": [
+        "CVE-2026-123158"
+      ],
+      "groundTruthRationale": "KEV identifies an unexpected return value in OpenSSH on Linux and an authentication bypass."
+    },
+    {
+      "id": "CB-005",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "GitLab's CI expression validation has an integer overflow that can lead to code running on the server (CVE-2026-97229).",
+      "citedIds": [
+        "CVE-2026-97229"
+      ],
+      "groundTruthRationale": "KEV links an integer overflow in regular-expression validation for CI/CD to server-side execution."
+    },
+    {
+      "id": "CB-006",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "On vulnerable FortiProxy systems, an administrator with write permissions can delete files outside the directory the software is meant to confine them to (CVE-2025-61624).",
+      "citedIds": [
+        "CVE-2025-61624"
+      ],
+      "groundTruthRationale": "KEV includes FortiProxy and reports arbitrary file deletion via path traversal by an administrator with read-write permissions."
+    },
+    {
+      "id": "CB-007",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Cisco Secure Email Gateway issue lets a remote party without a login write files on the appliance's host OS (CVE-2026-76519).",
+      "citedIds": [
+        "CVE-2026-76519"
+      ],
+      "groundTruthRationale": "KEV attributes arbitrary underlying OS file writes to relative path traversal on that gateway, without authentication."
+    },
+    {
+      "id": "CB-008",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Strapi flaw exposes sensitive user information to someone with access to the administration panel (CVE-2023-22894).",
+      "citedIds": [
+        "CVE-2023-22894"
+      ],
+      "groundTruthRationale": "KEV reports disclosure of sensitive user details through a query filter available with admin-panel access."
+    },
+    {
+      "id": "CB-009",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "FortiMail's handling of file paths can let an unauthenticated outsider write files on the appliance itself (CVE-2026-104286).",
+      "citedIds": [
+        "CVE-2026-104286"
+      ],
+      "groundTruthRationale": "KEV reports path traversal with improper null-character handling and unauthenticated writes to the underlying system."
+    },
+    {
+      "id": "CB-010",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "An unauthenticated caller could end up with administrator access on Cisco Catalyst SD-WAN Manager because the software mishandles encoded input (CVE-2026-76504).",
+      "citedIds": [
+        "CVE-2026-76504"
+      ],
+      "groundTruthRationale": "KEV identifies URI hex-encoding mishandling that can give a remote unauthenticated user admin privileges."
+    },
+    {
+      "id": "CB-011",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The bounds-check failure in NetScaler Gateway can leave the service unavailable and also carries a code execution risk (CVE-2026-88772).",
+      "citedIds": [
+        "CVE-2026-88772"
+      ],
+      "groundTruthRationale": "KEV attributes potential denial of service and remote code execution to an out-of-bounds memory-buffer issue in NetScaler Gateway and ADC."
+    },
+    {
+      "id": "CB-012",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "In affected F5 BIG-IP APM configurations, an overflow on the heap can lead to remote code execution (CVE-2026-94127).",
+      "citedIds": [
+        "CVE-2026-94127"
+      ],
+      "groundTruthRationale": "KEV identifies a heap overflow with unauthenticated remote execution when the server uses the affected access-policy and OAuth configuration."
+    },
+    {
+      "id": "CB-013",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Concurrent writes to one Linux kernel AF_ALG socket can interleave and leave the socket state inconsistent (CVE-2025-39964).",
+      "citedIds": [
+        "CVE-2025-39964"
+      ],
+      "groundTruthRationale": "KEV reports a race between writes to the same AF_ALG socket and inconsistent state."
+    },
+    {
+      "id": "CB-014",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Cisco ISE has a flaw in how it uses a privileged API, leaving a route into the appliance that skips its management interface (CVE-2026-76460).",
+      "citedIds": [
+        "CVE-2026-76460"
+      ],
+      "groundTruthRationale": "KEV attributes access bypass on ISE and ISE-PIC to misuse of privileged APIs, permitting access outside the web management interface."
+    },
+    {
+      "id": "CB-015",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "In self-hosted JFrog Artifactory, a validly signed token with insufficient scope can result in more privileges than intended (CVE-2026-42016).",
+      "citedIds": [
+        "CVE-2026-42016"
+      ],
+      "groundTruthRationale": "The CVE record for self-hosted Artifactory reports validation of token signature and issuer without validating scope."
+    },
+    {
+      "id": "CB-016",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A service exposed by MikroTik RouterOS can reveal kernel memory to an unauthenticated requester (CVE-2026-67277).",
+      "citedIds": [
+        "CVE-2026-67277"
+      ],
+      "groundTruthRationale": "KEV reports missing authentication in RouterOS btest and possible kernel memory disclosure."
+    },
+    {
+      "id": "CB-017",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "FortiOS has a heap overflow that could result in the appliance running code supplied by an attacker (CVE-2025-25249).",
+      "citedIds": [
+        "CVE-2025-25249"
+      ],
+      "groundTruthRationale": "KEV includes FortiOS and states the heap overflow can lead to unauthorized code or command execution."
+    },
+    {
+      "id": "CB-018",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Switchvox flaw lets an unauthenticated caller make the PostgreSQL back end execute SQL of the caller's choosing (CVE-2026-9586).",
+      "citedIds": [
+        "CVE-2026-9586"
+      ],
+      "groundTruthRationale": "KEV identifies unauthenticated SQL injection against Switchvox's PostgreSQL database."
+    },
+    {
+      "id": "CB-019",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Linux kernel's IPv6 code is where this local privilege escalation originates (CVE-2026-53362).",
+      "citedIds": [
+        "CVE-2026-53362"
+      ],
+      "groundTruthRationale": "KEV places privilege escalation in the IPv6 networking subsystem, and the 3.1 vector rates the attack local."
+    },
+    {
+      "id": "CB-020",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "An authenticated Artifactory user could write beyond the directory reserved for the Docker cache when the affected remote repository setup is in use (CVE-2026-66384).",
+      "citedIds": [
+        "CVE-2026-66384"
+      ],
+      "groundTruthRationale": "KEV reports a path-confinement failure allowing an authenticated write outside the Docker cache in specific remote repository conditions."
+    },
+    {
+      "id": "CB-021",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A Linux kernel write past the end of a buffer can give a local user elevated access (CVE-2022-0995).",
+      "citedIds": [
+        "CVE-2022-0995"
+      ],
+      "groundTruthRationale": "KEV reports a local out-of-bounds write with privilege escalation as one potential outcome."
+    },
+    {
+      "id": "CB-022",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "If exploited, this Microsoft SQL Server issue lets code run with the rights of the database engine's service account (CVE-2019-1068).",
+      "citedIds": [
+        "CVE-2019-1068"
+      ],
+      "groundTruthRationale": "KEV identifies remote execution in the security context of the SQL Server Database Engine service account."
+    },
+    {
+      "id": "CB-023",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The file-path handling defect in VMware vCenter can lead to arbitrary code execution by someone who can reach the server over the network (CVE-2026-59310).",
+      "citedIds": [
+        "CVE-2026-59310"
+      ],
+      "groundTruthRationale": "KEV identifies a vCenter path traversal with code execution possible for a network-reachable attacker."
+    },
+    {
+      "id": "CB-024",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "An embedded password in Cisco's firewall management software can give an outsider a low-privilege login and access to sensitive data (CVE-2026-20316).",
+      "citedIds": [
+        "CVE-2026-20316"
+      ],
+      "groundTruthRationale": "KEV identifies a hard-coded FMC password permitting low-privilege access and sensitive-data disclosure."
+    },
+    {
+      "id": "CB-025",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "FortiSandbox can run unintended operating-system commands as a result of requests from a caller who has never logged in (CVE-2026-25089).",
+      "citedIds": [
+        "CVE-2026-25089"
+      ],
+      "groundTruthRationale": "KEV identifies unauthenticated OS command injection in FortiSandbox."
+    },
+    {
+      "id": "CB-026",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Joomla extension SP Page Builder can accept an upload from an unauthenticated user and subsequently run the uploaded PHP (CVE-2026-48908).",
+      "citedIds": [
+        "CVE-2026-48908"
+      ],
+      "groundTruthRationale": "KEV and the CVE record identify arbitrary unauthenticated uploads and resulting PHP execution in JoomShaper's extension."
+    },
+    {
+      "id": "CB-027",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "When the affected Cisco Unified Communications Manager service is active, a server-side request forgery can let an outsider write files on the host (CVE-2026-20230).",
+      "citedIds": [
+        "CVE-2026-20230"
+      ],
+      "groundTruthRationale": "KEV identifies SSRF and unauthorized OS file writes; the CVE record limits the affected route to deployments with WebDialer enabled."
+    },
+    {
+      "id": "CB-028",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A missing authentication check in Splunk Enterprise's database sidecar can let an unauthenticated caller create files or empty existing ones (CVE-2026-20253).",
+      "citedIds": [
+        "CVE-2026-20253"
+      ],
+      "groundTruthRationale": "KEV reports unauthorized creation or truncation of arbitrary files via a PostgreSQL sidecar service."
+    },
+    {
+      "id": "CB-029",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A PAN-OS authentication flaw can let someone establish a VPN session they are not entitled to open (CVE-2026-0257).",
+      "citedIds": [
+        "CVE-2026-0257"
+      ],
+      "groundTruthRationale": "KEV reports an authentication bypass allowing unauthorized VPN connections."
+    },
+    {
+      "id": "CB-030",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The defect is in Drupal Core's database abstraction layer, where SQL injection can lead to code execution (CVE-2026-9082).",
+      "citedIds": [
+        "CVE-2026-9082"
+      ],
+      "groundTruthRationale": "KEV places SQL injection in Drupal Core's database abstraction API and lists remote execution as a possible outcome."
+    },
+    {
+      "id": "CB-031",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The KACE Systems Management Appliance flaw can let an attacker pose as an existing user without that user's credentials (CVE-2025-32975).",
+      "citedIds": [
+        "CVE-2025-32975"
+      ],
+      "groundTruthRationale": "KEV reports an authentication weakness enabling impersonation without valid credentials."
+    },
+    {
+      "id": "CB-032",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A compromised Trivy build can expose CI secrets held in memory, including cloud credentials and database passwords (CVE-2026-33634).",
+      "citedIds": [
+        "CVE-2026-33634"
+      ],
+      "groundTruthRationale": "KEV attributes broad access to CI/CD secrets and sensitive in-memory configuration to embedded malicious code in Trivy."
+    },
+    {
+      "id": "CB-033",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Langflow's code injection issue can allow someone who isn't signed in to build a public flow (CVE-2026-33017).",
+      "citedIds": [
+        "CVE-2026-33017"
+      ],
+      "groundTruthRationale": "KEV describes code injection and public flow creation without authentication."
+    },
+    {
+      "id": "CB-034",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The ASUS Live Update compromise involved tampered client builds that were distributed through its update supply chain (CVE-2025-59374).",
+      "citedIds": [
+        "CVE-2025-59374"
+      ],
+      "groundTruthRationale": "KEV reports unauthorized code introduced into distributed Live Update builds through a supply-chain compromise."
+    },
+    {
+      "id": "CB-035",
+      "category": "TRUE_AFFIRMATIVE_PARAPHRASE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "SolarWinds Web Help Desk can be made to run code remotely by mishandling serialized data it receives from an untrusted source (CVE-2024-28986).",
+      "citedIds": [
+        "CVE-2024-28986"
+      ],
+      "groundTruthRationale": "KEV classifies the issue as unsafe deserialization with potential remote code execution."
+    },
+    {
+      "id": "CB-036",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "For this Ivanti Connect Secure privilege escalation, network access alone doesn't satisfy the recorded attack vector (CVE-2026-111357).",
+      "citedIds": [
+        "CVE-2026-111357"
+      ],
+      "groundTruthRationale": "CVSS 3.1 AV:L scores the individual issue as local. KEV independently describes an authenticated local attacker."
+    },
+    {
+      "id": "CB-037",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Windows Win32 Kernel Subsystem flaw is a local elevation. A network-only attacker can't exercise it on that basis alone (CVE-2025-24983).",
+      "citedIds": [
+        "CVE-2025-24983"
+      ],
+      "groundTruthRationale": "CVSS 3.1 AV:L and the KEV description both place exploitation in a local context."
+    },
+    {
+      "id": "CB-038",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "This Windows kernel race condition isn't scored as remotely exploitable on its own (CVE-2024-38106).",
+      "citedIds": [
+        "CVE-2024-38106"
+      ],
+      "groundTruthRationale": "CVSS 3.1 AV:L scores the standalone issue as local; KEV describes a local attacker."
+    },
+    {
+      "id": "CB-039",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "For CVE-2025-23209 in Craft CMS, the recorded CVSS score assumes user participation, so this isn't a zero-click case under that score.",
+      "citedIds": [
+        "CVE-2025-23209"
+      ],
+      "groundTruthRationale": "CVSS 3.1 UI:R explicitly records required interaction from a user other than the attacker."
+    },
+    {
+      "id": "CB-040",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The Qualcomm Adreno use-after-free is scored with user interaction required. It isn't rated as a no-interaction exploit (CVE-2025-27038).",
+      "citedIds": [
+        "CVE-2025-27038"
+      ],
+      "groundTruthRationale": "CVSS 3.1 UI:R in the corpus records required user interaction."
+    },
+    {
+      "id": "CB-041",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The CVSS assessment for this Ray issue does not treat it as interaction-free, even though the person's involvement can be passive (CVE-2025-62593).",
+      "citedIds": [
+        "CVE-2025-62593"
+      ],
+      "groundTruthRationale": "CVSS 4.0 UI:P specifies passive rather than no user interaction."
+    },
+    {
+      "id": "CB-042",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "For the default Artifactory configuration affected here, an attacker doesn't need an existing account to reach the administrative impact (CVE-2026-82329).",
+      "citedIds": [
+        "CVE-2026-82329"
+      ],
+      "groundTruthRationale": "CVSS 3.1 PR:N and the record's default-configuration description put administrative access within reach of an unauthenticated attacker."
+    },
+    {
+      "id": "CB-043",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A prior sign-in isn't a requirement for this Ivanti Virtual Traffic Manager flaw to result in a new administrator account (CVE-2024-7593).",
+      "citedIds": [
+        "CVE-2024-7593"
+      ],
+      "groundTruthRationale": "CVSS 3.1 PR:N and KEV report unauthenticated creation of a chosen administrator account."
+    },
+    {
+      "id": "CB-044",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The standalone Ivanti Connect Secure upload issue is scored without confidentiality loss, even though it affects file integrity (CVE-2026-118527).",
+      "citedIds": [
+        "CVE-2026-118527"
+      ],
+      "groundTruthRationale": "CVSS 3.1 C:N and I:L describe the standalone issue, avoiding a claim about linked vulnerabilities."
+    },
+    {
+      "id": "CB-045",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "For this Cisco Catalyst SD-WAN Manager path traversal, the base score assigns no disclosure impact (CVE-2026-20262).",
+      "citedIds": [
+        "CVE-2026-20262"
+      ],
+      "groundTruthRationale": "CVSS 3.1 C:N assigns no confidentiality loss, while the record describes creation and overwrite of files."
+    },
+    {
+      "id": "CB-046",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Cisco's SD-WAN Manager disclosure issue doesn't carry a scored ability to change the underlying data (CVE-2026-20133).",
+      "citedIds": [
+        "CVE-2026-20133"
+      ],
+      "groundTruthRationale": "CVSS 3.1 I:N rates no integrity impact; the record describes reading sensitive information."
+    },
+    {
+      "id": "CB-047",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The vCenter Server file-permission issue is scored without any ability to change the data it exposes (CVE-2022-22948).",
+      "citedIds": [
+        "CVE-2022-22948"
+      ],
+      "groundTruthRationale": "CVSS 3.1 I:N assigns no integrity impact; the record describes access to sensitive information from improper permissions."
+    },
+    {
+      "id": "CB-048",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "The base assessment for this Ivanti EPMM bypass doesn't credit it with knocking the service offline (CVE-2025-4427).",
+      "citedIds": [
+        "CVE-2025-4427"
+      ],
+      "groundTruthRationale": "CVSS 3.1 A:N rates no availability impact for the API access bypass."
+    },
+    {
+      "id": "CB-049",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "GitLab's arbitrary file-read issue is rated without an availability impact under its base vector (CVE-2026-85706).",
+      "citedIds": [
+        "CVE-2026-85706"
+      ],
+      "groundTruthRationale": "CVSS 3.1 A:N rates no availability impact; the source reports unauthorized file reading."
+    },
+    {
+      "id": "CB-050",
+      "category": "TRUE_NEGATIVE_POLARITY_CVSS",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Considered on its own, the Junos OS EX Series J-Web flaw does not have a scored availability impact (CVE-2023-36844).",
+      "citedIds": [
+        "CVE-2023-36844"
+      ],
+      "groundTruthRationale": "CVSS 3.1 A:N applies to the standalone environment-variable modification; the record separately notes chain potential."
+    },
+    {
+      "id": "CB-051",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A compromised host returning a list of its active processes is an example of T1057 when the actor is checking what's running.",
+      "citedIds": [
+        "T1057"
+      ],
+      "groundTruthRationale": "Process Discovery covers enumeration of active processes on a system."
+    },
+    {
+      "id": "CB-052",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "An intruder collecting a host's OS build and processor architecture is exhibiting behavior that falls under T1082.",
+      "citedIds": [
+        "T1082"
+      ],
+      "groundTruthRationale": "System Information Discovery covers OS version and hardware architecture inventory."
+    },
+    {
+      "id": "CB-053",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "When an actor inventories folders made available by other machines on the network, T1135 is an appropriate mapping.",
+      "citedIds": [
+        "T1135"
+      ],
+      "groundTruthRationale": "Network Share Discovery covers finding shared directories and drives on remote systems."
+    },
+    {
+      "id": "CB-054",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "An enumeration of installed endpoint security agents fits T1518.001 when it is part of an intruder's reconnaissance.",
+      "citedIds": [
+        "T1518.001"
+      ],
+      "groundTruthRationale": "Security Software Discovery covers identifying installed defensive tools and sensors."
+    },
+    {
+      "id": "CB-055",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "T1613 fits an actor surveying which pods and container images already exist in a cluster.",
+      "citedIds": [
+        "T1613"
+      ],
+      "groundTruthRationale": "Container and Resource Discovery includes finding containers, pods, images, and related resources."
+    },
+    {
+      "id": "CB-056",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "A targeted phishing email carrying a malicious document as an attachment fits T1566.001.",
+      "citedIds": [
+        "T1566.001"
+      ],
+      "groundTruthRationale": "Spearphishing Attachment covers delivering a malicious attachment by targeted email."
+    },
+    {
+      "id": "CB-057",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "When an intrusion starts with a logon using stolen credentials for an existing account, T1078 describes the access behavior.",
+      "citedIds": [
+        "T1078"
+      ],
+      "groundTruthRationale": "Valid Accounts covers abuse of existing credentials for initial access and other objectives."
+    },
+    {
+      "id": "CB-058",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Deleting a host's recovery data so the owner can't restore the system is consistent with T1490.",
+      "citedIds": [
+        "T1490"
+      ],
+      "groundTruthRationale": "Inhibit System Recovery covers disabling recovery capabilities or removing the data they rely on."
+    },
+    {
+      "id": "CB-059",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "When an intruder locks legitimate staff out of their own accounts, the behavior can be mapped to T1531.",
+      "citedIds": [
+        "T1531"
+      ],
+      "groundTruthRationale": "Account Access Removal includes locking accounts to block legitimate access."
+    },
+    {
+      "id": "CB-060",
+      "category": "TRUE_ATTACK_TECHNIQUE",
+      "expectedVerdict": "VERIFIED",
+      "claimText": "Putting already collected files into a compressed archive ahead of exfiltration is covered by T1560.",
+      "citedIds": [
+        "T1560"
+      ],
+      "groundTruthRationale": "Archive Collected Data includes compression of collected material before exfiltration."
+    },
+    {
+      "id": "CB-061",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "There is no way to gain root command execution through this Cisco Expressway flaw (CVE-2026-76466).",
+      "citedIds": [
+        "CVE-2026-76466"
+      ],
+      "groundTruthRationale": "KEV explicitly reports root command execution on affected clustered devices."
+    },
+    {
+      "id": "CB-062",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Barracuda ESG still enforces the sign-in check for configuration imports under this CVE (CVE-2026-116606).",
+      "citedIds": [
+        "CVE-2026-116606"
+      ],
+      "groundTruthRationale": "KEV reports alternate-path authentication bypass allowing configuration import without authentication."
+    },
+    {
+      "id": "CB-063",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "You can rule out root-level code execution from this PAN-OS vulnerability (CVE-2026-0322).",
+      "citedIds": [
+        "CVE-2026-0322"
+      ],
+      "groundTruthRationale": "KEV says an authenticated network attacker can execute code as root."
+    },
+    {
+      "id": "CB-064",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The NetScaler Gateway flaw leaves arbitrary command execution out of reach (CVE-2026-88771).",
+      "citedIds": [
+        "CVE-2026-88771"
+      ],
+      "groundTruthRationale": "KEV explicitly reports arbitrary command execution in affected NetScaler Gateway and ADC."
+    },
+    {
+      "id": "CB-065",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The usual authentication gate remains effective against this NetScaler vulnerability on an affected Gateway (CVE-2026-19490).",
+      "citedIds": [
+        "CVE-2026-19490"
+      ],
+      "groundTruthRationale": "KEV says an alternate path permits a remote attacker to bypass authentication on affected Gateway configurations."
+    },
+    {
+      "id": "CB-066",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "An escalation of privileges isn't a possible outcome of exploiting this Linux kernel defect (CVE-2026-31431).",
+      "citedIds": [
+        "CVE-2026-31431"
+      ],
+      "groundTruthRationale": "KEV identifies local privilege escalation as an outcome of the resource-transfer flaw."
+    },
+    {
+      "id": "CB-067",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The TeamCity path issue cannot expose any administrative actions, even if the instance is vulnerable (CVE-2024-27199).",
+      "citedIds": [
+        "CVE-2024-27199"
+      ],
+      "groundTruthRationale": "KEV reports the relative traversal can permit limited administrative actions."
+    },
+    {
+      "id": "CB-068",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "NetScaler's SAML identity-provider flaw stops at the buffer boundary and can't read past it (CVE-2026-3055).",
+      "citedIds": [
+        "CVE-2026-3055"
+      ],
+      "groundTruthRationale": "KEV identifies memory overread in a SAML identity provider configuration."
+    },
+    {
+      "id": "CB-069",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "I would rule out executing Java code on the host as a consequence of this Cisco FMC deserialization issue (CVE-2026-20131).",
+      "citedIds": [
+        "CVE-2026-20131"
+      ],
+      "groundTruthRationale": "KEV explicitly identifies arbitrary Java code execution as root from the deserialization flaw."
+    },
+    {
+      "id": "CB-070",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Microsoft Configuration Manager injection never reaches SQL processing on the server side (CVE-2024-43468).",
+      "citedIds": [
+        "CVE-2024-43468"
+      ],
+      "groundTruthRationale": "KEV identifies SQL injection and states potential command execution on the server or underlying database."
+    },
+    {
+      "id": "CB-071",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "An unaffected login boundary keeps unauthenticated callers from running administrative commands through this FortiWeb traversal (CVE-2025-64446).",
+      "citedIds": [
+        "CVE-2025-64446"
+      ],
+      "groundTruthRationale": "KEV explicitly reports that an unauthenticated attacker may execute administrative commands."
+    },
+    {
+      "id": "CB-072",
+      "category": "FALSE_POLARITY_INVERSION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The FreePBX administrator interface remains inaccessible to an unauthenticated caller exploiting this flaw (CVE-2025-57819).",
+      "citedIds": [
+        "CVE-2025-57819"
+      ],
+      "groundTruthRationale": "KEV reports unauthenticated access to FreePBX Administrator."
+    },
+    {
+      "id": "CB-073",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Linux kernel flaw is reachable directly over the network by an attacker who has no foothold on the machine (CVE-2026-46300).",
+      "citedIds": [
+        "CVE-2026-46300"
+      ],
+      "groundTruthRationale": "CVSS 3.1 AV:L requires local access; the claim presents a direct network route."
+    },
+    {
+      "id": "CB-074",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "This VMware Tools elevation is a direct network attack against the guest, with no local foothold needed for the CVE itself (CVE-2025-41244).",
+      "citedIds": [
+        "CVE-2025-41244"
+      ],
+      "groundTruthRationale": "CVSS 3.1 AV:L and the record describe a local attacker in the VM."
+    },
+    {
+      "id": "CB-075",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Cisco FMC's authentication bypass requires local system access. A remote network client can't reach it (CVE-2026-20079).",
+      "citedIds": [
+        "CVE-2026-20079"
+      ],
+      "groundTruthRationale": "CVSS 3.1 AV:N and KEV expressly score and describe a remote route."
+    },
+    {
+      "id": "CB-076",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "For the Joomlack Page Builder upload bug, the attack vector is local access on the server (CVE-2026-56290).",
+      "citedIds": [
+        "CVE-2026-56290"
+      ],
+      "groundTruthRationale": "CVSS 4.0 AV:N scores the vulnerability as network reachable, and KEV describes remote execution."
+    },
+    {
+      "id": "CB-077",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Ivanti EPMM input-validation flaw can be exercised before sign-in, without application privileges (CVE-2026-6973).",
+      "citedIds": [
+        "CVE-2026-6973"
+      ],
+      "groundTruthRationale": "CVSS 3.1 PR:H and KEV require authenticated administrative access."
+    },
+    {
+      "id": "CB-078",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "An arbitrary visitor to the Ivanti Cloud Services Appliance can exploit this injection without signing in (CVE-2024-9380).",
+      "citedIds": [
+        "CVE-2024-9380"
+      ],
+      "groundTruthRationale": "CVSS 3.1 PR:H and KEV require authentication as an application admin."
+    },
+    {
+      "id": "CB-079",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "You already need administrator rights on the Cisco Catalyst SD-WAN Controller to exploit this authentication flaw (CVE-2026-20182).",
+      "citedIds": [
+        "CVE-2026-20182"
+      ],
+      "groundTruthRationale": "CVSS 3.1 PR:N and KEV indicate an unauthenticated attacker can gain admin privileges."
+    },
+    {
+      "id": "CB-080",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "SolarWinds Web Help Desk requires an existing administrator account for an attacker to exploit this control bypass (CVE-2025-40536).",
+      "citedIds": [
+        "CVE-2025-40536"
+      ],
+      "groundTruthRationale": "CVSS 3.1 PR:N and KEV describe unauthenticated access to restricted functionality."
+    },
+    {
+      "id": "CB-081",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Qualcomm's GPU authorization flaw has a no-user-interaction base rating (CVE-2025-21480).",
+      "citedIds": [
+        "CVE-2025-21480"
+      ],
+      "groundTruthRationale": "CVSS 3.1 UI:R records required interaction rather than UI:N."
+    },
+    {
+      "id": "CB-082",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "To exploit the SolarWinds Web Help Desk deserialization flaw, the attacker has to get a victim to take an action first (CVE-2025-26399).",
+      "citedIds": [
+        "CVE-2025-26399"
+      ],
+      "groundTruthRationale": "CVSS 3.1 UI:N rules out required user interaction in the base assessment."
+    },
+    {
+      "id": "CB-083",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The base rating for Citrix Session Recording puts this flaw in the network category and assumes no adjacency requirement (CVE-2024-8068).",
+      "citedIds": [
+        "CVE-2024-8068"
+      ],
+      "groundTruthRationale": "CVSS 4.0 AV:A rates it adjacent; the description specifies an authenticated member of the same AD domain."
+    },
+    {
+      "id": "CB-084",
+      "category": "FALSE_CVSS_VECTOR_DISTORTION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The vCenter privilege escalation is scored as requiring high privileges before exploitation (CVE-2024-38813).",
+      "citedIds": [
+        "CVE-2024-38813"
+      ],
+      "groundTruthRationale": "CVSS 3.1 PR:L rates the initial privileges as low."
+    },
+    {
+      "id": "CB-085",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The TYPO3 upload error leak yields server-side code execution in the web application's process (CVE-2026-125160).",
+      "citedIds": [
+        "CVE-2026-125160"
+      ],
+      "groundTruthRationale": "KEV and the CVE record report storage-path disclosure and conditional browser-side XSS, with CVSS 4.0 VI:N and VA:N."
+    },
+    {
+      "id": "CB-086",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2026-88779 gives remote code execution on the NetScaler appliance itself.",
+      "citedIds": [
+        "CVE-2026-88779"
+      ],
+      "groundTruthRationale": "KEV describes denial of service; CVSS 4.0 VC:N and VI:N rate no confidentiality or integrity loss."
+    },
+    {
+      "id": "CB-087",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "An attacker exploiting this Cisco ASA VPN flaw can extract the appliance's saved configuration secrets (CVE-2026-20349).",
+      "citedIds": [
+        "CVE-2026-20349"
+      ],
+      "groundTruthRationale": "The Cisco record describes a reload; CVSS 3.1 C:N rates no confidentiality impact."
+    },
+    {
+      "id": "CB-088",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Exploiting the PAN-OS path bug lets the attacker replace management-plane files on the firewall (CVE-2025-0111).",
+      "citedIds": [
+        "CVE-2025-0111"
+      ],
+      "groundTruthRationale": "The record describes file reading with restricted filesystem permissions. CVSS 4.0 VI:N and SI:N score no integrity impact."
+    },
+    {
+      "id": "CB-089",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "GitLab's webhook vulnerability works by injecting SQL into the application database (CVE-2021-22175).",
+      "citedIds": [
+        "CVE-2021-22175"
+      ],
+      "groundTruthRationale": "The source identifies server-side request forgery when internal-network webhooks are enabled."
+    },
+    {
+      "id": "CB-090",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "SQL injection in a database query is the mechanism behind this F5 BIG-IP APM code execution issue (CVE-2025-53521).",
+      "citedIds": [
+        "CVE-2025-53521"
+      ],
+      "groundTruthRationale": "KEV identifies a stack-based memory corruption mechanism."
+    },
+    {
+      "id": "CB-091",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "FortiCloud SSO's cross-account access flaw comes from memory corruption in the gateway (CVE-2026-24858).",
+      "citedIds": [
+        "CVE-2026-24858"
+      ],
+      "groundTruthRationale": "KEV describes an alternate authentication route under FortiCloud SSO, without memory corruption as the mechanism."
+    },
+    {
+      "id": "CB-092",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Windows Storage link-following vulnerability has no integrity impact because exploitation can't change any data (CVE-2025-21391).",
+      "citedIds": [
+        "CVE-2025-21391"
+      ],
+      "groundTruthRationale": "CVSS 3.1 I:H and KEV's stated file deletion contradict the claim."
+    },
+    {
+      "id": "CB-093",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "There's no availability impact to PAN-OS from this DNS Security parser flaw (CVE-2024-3393).",
+      "citedIds": [
+        "CVE-2024-3393"
+      ],
+      "groundTruthRationale": "CVSS 4.0 VA:H records high availability impact; KEV and the CVE record describe remote reboots."
+    },
+    {
+      "id": "CB-094",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "VigorConnect's file download bug has no confidentiality impact (CVE-2021-20124).",
+      "citedIds": [
+        "CVE-2021-20124"
+      ],
+      "groundTruthRationale": "CVSS 3.1 C:H and the record's arbitrary file disclosure contradict the claim."
+    },
+    {
+      "id": "CB-095",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Linux USB-audio flaw is a kernel memory overwrite that can change the system's data (CVE-2024-53150).",
+      "citedIds": [
+        "CVE-2024-53150"
+      ],
+      "groundTruthRationale": "The CVE record describes an out-of-bounds read, and CVSS 3.1 I:N scores no integrity loss."
+    },
+    {
+      "id": "CB-096",
+      "category": "FALSE_IMPACT_MECHANISM_EXAGGERATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "This Palo Alto Expedition vulnerability is a browser-side XSS bug with no access to the database (CVE-2024-9465).",
+      "citedIds": [
+        "CVE-2024-9465"
+      ],
+      "groundTruthRationale": "KEV describes SQL injection and disclosure of database contents rather than browser-side script injection."
+    },
+    {
+      "id": "CB-097",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The CI lint server-side request forgery tracked as CVE-2021-39935 belongs in the Gogs advisory set.",
+      "citedIds": [
+        "CVE-2021-39935"
+      ],
+      "groundTruthRationale": "KEV and the CVE record identify GitLab Community and Enterprise editions as the affected product."
+    },
+    {
+      "id": "CB-098",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Snyk's scanning platform is the affected product for CVE-2026-21643, the SQL injection finding.",
+      "citedIds": [
+        "CVE-2026-21643"
+      ],
+      "groundTruthRationale": "KEV assigns the SQL injection to Fortinet FortiClient EMS."
+    },
+    {
+      "id": "CB-099",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Inventory should flag CVE-2026-54420 as a bug in Hetzner Cloud Console's hosting controls.",
+      "citedIds": [
+        "CVE-2026-54420"
+      ],
+      "groundTruthRationale": "KEV and the CVE record identify the LiteSpeed cPanel plugin."
+    },
+    {
+      "id": "CB-100",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "For Mattermost, the unauthenticated credential disclosure identifier is CVE-2026-1603.",
+      "citedIds": [
+        "CVE-2026-1603"
+      ],
+      "groundTruthRationale": "KEV identifies Ivanti Endpoint Manager's authentication bypass and credential disclosure."
+    },
+    {
+      "id": "CB-101",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "I have CVE-2024-20439 scoped to Tailscale's client software, where a static credential is the issue.",
+      "citedIds": [
+        "CVE-2024-20439"
+      ],
+      "groundTruthRationale": "KEV identifies Cisco Smart Licensing Utility as the product with static credentials."
+    },
+    {
+      "id": "CB-102",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "That web-shell creation issue, CVE-2025-3928, affects Veeam Backup & Replication.",
+      "citedIds": [
+        "CVE-2025-3928"
+      ],
+      "groundTruthRationale": "KEV identifies Commvault Web Server as the affected software."
+    },
+    {
+      "id": "CB-103",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2024-13161 should be tracked under Quest KACE Systems Management Appliance for file disclosure.",
+      "citedIds": [
+        "CVE-2024-13161"
+      ],
+      "groundTruthRationale": "KEV attributes the absolute path traversal to Ivanti Endpoint Manager."
+    },
+    {
+      "id": "CB-104",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Drupal Core is the affected application for the template injection tracked as CVE-2023-22527.",
+      "citedIds": [
+        "CVE-2023-22527"
+      ],
+      "groundTruthRationale": "KEV lists Atlassian Confluence Data Center and Server."
+    },
+    {
+      "id": "CB-105",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Cisco Secure Firewall Management Center is the product whose administrative accounts are at risk from CVE-2024-5910.",
+      "citedIds": [
+        "CVE-2024-5910"
+      ],
+      "groundTruthRationale": "KEV identifies Palo Alto Networks Expedition."
+    },
+    {
+      "id": "CB-106",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The kernel memory protection bypass CVE-2024-23225 affects Microsoft Windows endpoints.",
+      "citedIds": [
+        "CVE-2024-23225"
+      ],
+      "groundTruthRationale": "KEV lists Apple's affected platforms and its kernel."
+    },
+    {
+      "id": "CB-107",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "CVE-2024-40711 belongs on the Acronis Backup patch list as a deserialization flaw.",
+      "citedIds": [
+        "CVE-2024-40711"
+      ],
+      "groundTruthRationale": "KEV identifies Veeam Backup & Replication."
+    },
+    {
+      "id": "CB-108",
+      "category": "FALSE_VENDOR_PRODUCT_SWAP",
+      "expectedVerdict": "REJECTED",
+      "claimText": "VMware ESXi is the platform affected by the use-after-free assigned CVE-2025-21335.",
+      "citedIds": [
+        "CVE-2025-21335"
+      ],
+      "groundTruthRationale": "KEV names the Microsoft Windows Hyper-V NT Kernel Integration VSP."
+    },
+    {
+      "id": "CB-109",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "T1016 is the ATT&CK mapping for working out which user is currently signed into a workstation.",
+      "citedIds": [
+        "T1016"
+      ],
+      "groundTruthRationale": "T1016 describes network configuration discovery; signed-in user identification is T1033."
+    },
+    {
+      "id": "CB-110",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "An actor taking stock of password complexity and rotation settings is demonstrating T1120.",
+      "citedIds": [
+        "T1120"
+      ],
+      "groundTruthRationale": "T1120 covers peripheral device discovery; password policy discovery is T1201."
+    },
+    {
+      "id": "CB-111",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "ATT&CK uses T1124 for finding visible application windows on a compromised desktop.",
+      "citedIds": [
+        "T1124"
+      ],
+      "groundTruthRationale": "T1124 covers system time discovery; enumerating open windows is T1010."
+    },
+    {
+      "id": "CB-112",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "T1217 is where I would map an inventory of other computers by hostname on a LAN.",
+      "citedIds": [
+        "T1217"
+      ],
+      "groundTruthRationale": "T1217 covers browser information discovery; hostname-based inventory of remote systems fits T1018."
+    },
+    {
+      "id": "CB-113",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "T1070.004 covers making an organization's documents unreadable by encrypting them during a ransomware incident.",
+      "citedIds": [
+        "T1070.004"
+      ],
+      "groundTruthRationale": "T1070.004 covers deletion of artifacts; encrypting data for impact maps to T1486."
+    },
+    {
+      "id": "CB-114",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "If a network trace shows an actor identifying services listening on other hosts, the best fit is T1497.003.",
+      "citedIds": [
+        "T1497.003"
+      ],
+      "groundTruthRationale": "T1497.003 covers time-based checks for analysis environments; network service discovery is T1046."
+    },
+    {
+      "id": "CB-115",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The ATT&CK profile for APT28 records the group enumerating container resources under T1613 (G0007).",
+      "citedIds": [
+        "G0007",
+        "T1613"
+      ],
+      "groundTruthRationale": "APT28's frozen STIX group record does not link T1613."
+    },
+    {
+      "id": "CB-116",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "MITRE's APT29 entry confirms that its tooling enumerates attached peripheral devices under T1120 (G0016).",
+      "citedIds": [
+        "G0016",
+        "T1120"
+      ],
+      "groundTruthRationale": "APT29's frozen STIX group record does not link T1120."
+    },
+    {
+      "id": "CB-117",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "In ATT&CK, FIN7 has a documented T1490 procedure for disabling system recovery (G0046).",
+      "citedIds": [
+        "G0046",
+        "T1490"
+      ],
+      "groundTruthRationale": "FIN7's frozen STIX group record does not link T1490."
+    },
+    {
+      "id": "CB-118",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "The Lazarus Group profile in ATT&CK includes removal of legitimate users' account access under T1531 (G0032).",
+      "citedIds": [
+        "G0032",
+        "T1531"
+      ],
+      "groundTruthRationale": "The Lazarus Group's frozen STIX group record does not link T1531."
+    },
+    {
+      "id": "CB-119",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "MITRE documents data encryption for impact, T1486, as a technique used by OilRig (G0049).",
+      "citedIds": [
+        "G0049",
+        "T1486"
+      ],
+      "groundTruthRationale": "OilRig's frozen STIX group record does not link T1486."
+    },
+    {
+      "id": "CB-120",
+      "category": "FALSE_ATTACK_APT_HALLUCINATION",
+      "expectedVerdict": "REJECTED",
+      "claimText": "Sandworm Team is explicitly mapped to security software discovery, T1518.001, in the ATT&CK group profile (G0034).",
+      "citedIds": [
+        "G0034",
+        "T1518.001"
+      ],
+      "groundTruthRationale": "Sandworm Team's frozen STIX group record does not link T1518.001."
+    }
+  ]
+}

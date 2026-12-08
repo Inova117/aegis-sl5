@@ -203,3 +203,31 @@ pnpm run reproduce:paper                     # Single source of truth -> paper/r
 pnpm run build:paper-html                    # Compiles offline monograph -> submission/AEGIS-SL5-Monograph.html (4 inline SVGs, 0 ext deps)
 pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:smoke
 ```
+
+### Cross-Family Post-Freeze Blind Evaluation (`GPT-6.2 Sol`, `n=120`)
+
+An independent GPT-6.2 Sol author froze 120 claims after V15 at `61dfb9febde2958148f74024b98f766f756990ab`, using only the frozen corpus for ground truth. All 98 cited CVEs are distinct and disjoint from both the 16 curated AI-DC CVEs and the CVEs cited by the third-party blind benchmark. The canonical claims SHA-256 is `3f361e3ce9c75cb7d20657fc25e9caa99b2c2b7e2740954fe5c340ca3922bb8d`. [Frozen claims](data/codex-blind-eval-v15.json)
+
+We ran one untuned pass through the production pipeline in deterministic direct-claim mode. The runner supplied the frozen text and citations, a shared claim category and topology, and target layers from the cited records. The source gate recorded local-NLI scores on all 120 claims. With `VERIFIED` as the positive outcome, V15 returned **60 TP, 15 FP, 45 TN, and 0 FN**. No claims received `PARTIAL`.
+
+| Metric | Estimate | 95% CI |
+| --- | ---: | ---: |
+| Precision | 80.00% | 69.59%–87.49% |
+| Recall | 100.00% | 93.98%–100.00% |
+| F1 | 88.89% | 82.07%–93.33% |
+| False positive rate | 25.00% | 15.78%–37.23% |
+
+The proportions use Wilson score intervals. The F1 interval applies the F1 transformation to the Wilson interval for `TP/(TP+FP+FN)`.
+
+| Category | Correct verdicts | Incorrect verdicts |
+| --- | ---: | ---: |
+| True affirmative KEV paraphrases | 35/35 verified | 0 missed |
+| True negative-polarity CVSS claims | 15/15 verified | 0 missed |
+| True ATT&CK technique claims | 10/10 verified | 0 missed |
+| False polarity inversions | 7/12 rejected | 5 falsely verified |
+| False CVSS vector distortions | 9/12 rejected | 3 falsely verified |
+| False impact or mechanism claims | 8/12 rejected | 4 falsely verified |
+| False vendor or product attributions | 10/12 rejected | 2 falsely verified |
+| False ATT&CK definitions or group attributions | 11/12 rejected | 1 falsely verified |
+
+Polarity inversions accounted for five of the 15 false positives, the highest count among the five false categories. The results describe a balanced, single-author benchmark. The report records every verdict and lists the error IDs. [Full results](paper/codex-blind-results.json)

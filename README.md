@@ -72,3 +72,9 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:smoke
 - `GET /api/dossiers/search?q=NVIDIAScape` — Sub-millisecond SQLite FTS5 forensic ledger search
 - `POST /api/sensitivity` — Live Paired-World Monte Carlo (`N=2,000`) & Tornado ±50% sensitivity sweep
 - `GET /api/health` & `GET /api/ready` — Liveness, corpus Merkle root, and SQLite WAL + FTS5 readiness checks
+
+### Cross-Family Post-Freeze Blind Evaluation (`GPT-6.2 Sol`, `n=120`)
+
+One untuned production V15 pass verified **60 of 60 true claims** and rejected **45 of 60 false claims**. Precision was **80.00%** (95% CI 69.59%–87.49%), recall was **100.00%** (93.98%–100.00%), F1 was **88.89%** (82.07%–93.33%), and the false positive rate was **25.00%** (15.78%–37.23%). The false positives comprised five polarity inversions, four impact or mechanism claims, three CVSS vector distortions, two product attributions, and one ATT&CK definition or group attribution.
+
+The GPT-6.2 Sol benchmark was authored after V15 was frozen and cites 98 unique CVEs, all disjoint from the curated AI-DC set and the CVEs cited by the earlier third-party benchmark. [Frozen claims](data/codex-blind-eval-v15.json) · [Runner](scripts/run-codex-blind-eval.ts) · [Full results](paper/codex-blind-results.json)
